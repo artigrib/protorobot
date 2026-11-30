@@ -655,6 +655,17 @@ html.lb-open{overflow:hidden}
 .decks b{font-weight:500;font-size:clamp(18px,1.8vw,24px);letter-spacing:-.01em}
 .decks span{font-size:15px;opacity:.75}
 @media (max-width:640px){.gal .big,.gal .big--r{grid-column:1/-1;grid-row:auto}.gal .big .photo{aspect-ratio:3/2;height:auto}.gal .full .photo{aspect-ratio:3/2}.chap{grid-template-columns:1fr}.chap p{grid-column:1}.gal .m-full{grid-column:1/-1}}
+.quotes{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g)}
+.quote{display:flex;flex-direction:column;gap:var(--s2);padding:var(--s3) var(--s2) var(--s2);background:var(--white);border-radius:18px}
+.quote blockquote{font-weight:300;font-size:clamp(20px,1.7vw,26px);line-height:1.22;letter-spacing:-.015em;flex:1}
+.quote__who{display:flex;flex-direction:column;gap:2px;font-size:15px;line-height:1.3;padding-top:var(--s1);border-top:1px solid var(--grey-line)}
+.quote__who b{font-weight:600}
+.quote__who span{color:var(--grey-text)}
+.quote__link{font-size:13px;letter-spacing:.04em;text-transform:uppercase;font-weight:600;color:inherit;text-decoration:none}
+.quote__link:hover,.quote__link:focus-visible{color:var(--orange)}
+.quotes__partners{margin-top:var(--s2);font-size:15px;color:var(--grey-text)}
+.quotes__partners a{color:var(--black)}
+@media (max-width:900px){.quotes{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -758,6 +769,12 @@ html.lb-open{overflow:hidden}
     <li><a href="/1/prezentace/brno-mars-rover.pdf" target="_blank" rel="noopener"><b>Lightning talk: Brno Mars Rover</b><span>VUT student team · PDF, in Czech</span></a></li>
   </ul>
   <p class="note">More slides will follow once the speakers release them.</p>
+</section>
+
+<section class="mod" id="ohlasy">
+  <h2>What people said</h2>
+  <ul class="quotes"><li class="quote"><blockquote lang="cs">„Nešlo však o&nbsp;klasickou prezentaci produktů. Byla to směs neuvěřitelně zajímavých projektů, dat, čísel, aplikací a&nbsp;hlavně ukázek spolupráce člověka a&nbsp;robota.“</blockquote><p class="quote__who"><b>Iva Straitova</b><span>B2B marketing in mechanical engineering, guest</span></p><a class="quote__link" href="https://lnkd.in/p/d4QpZSVR" target="_blank" rel="noopener">Full post on LinkedIn &rarr;</a></li><li class="quote"><blockquote lang="en">“The questions we discussed are no longer hypothetical, and they will shape how robots enter our hospitals and homes.”</blockquote><p class="quote__who"><b>Yevheniia Orlova</b><span>REVEL Robotics, panel</span></p><a class="quote__link" href="https://lnkd.in/p/dHEZBpwa" target="_blank" rel="noopener">Full post on LinkedIn &rarr;</a></li><li class="quote"><blockquote lang="en">“Thank you for the invitation to join your community in Brno. I’m excited for the next event!”</blockquote><p class="quote__who"><b>Saadya Chevan</b><span>Tropic Square, demo table</span></p><a class="quote__link" href="https://lnkd.in/p/dNbiz6Ru" target="_blank" rel="noopener">Full post on LinkedIn &rarr;</a></li></ul>
+  <p class="quotes__partners">Partners wrote about it beforehand too: <a href="https://lnkd.in/p/dW4_cfYE" target="_blank" rel="noopener">EDIH CTU</a> · <a href="https://lnkd.in/p/dKZQfJYU" target="_blank" rel="noopener">Česká asociace umělé inteligence</a></p>
 </section>
 
 <section class="mod speakers" id="speakers">
