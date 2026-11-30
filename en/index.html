@@ -411,6 +411,9 @@ ul,ol{list-style:none}
 .wall__head{position:relative}
 .wall__toggle:not(:focus-visible){position:absolute;right:var(--gt);bottom:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .wall__toggle:focus-visible{position:absolute;right:var(--gt);bottom:0}
+/* no frosted bar behind the header: pills float on their own (the bar flashed as a white block while scrolling) */
+.top::before{display:none}
+.top.is-solid .top__lang{background:var(--black);color:var(--white)}
 
 </style>
 </head>
