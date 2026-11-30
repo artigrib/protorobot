@@ -5,30 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>document.documentElement.classList.replace('no-js','js')</script>
 
-<title>PROTO ROBOT: robotics meetups in Prague</title>
-<meta name="description" content="PROTO ROBOT is a Prague meetup series on robotics and physical AI. #0 took place on 23 October 2026 at Pracovna, #1 took place on 26 November in Brno: robots in labs and hospitals, photos and slides.">
+<title>PROTO ROBOT: robotics evenings in Prague and Brno</title>
+<meta name="description" content="Open evenings on robotics and physical AI for engineers, researchers, doctors, students and founders. Talks, live demos and demo tables, free to attend. Next up: workshops and a hackathon in Prague in February 2027.">
 <link rel="canonical" href="https://protorobot.cz/en/">
 <link rel="alternate" hreflang="en" href="https://protorobot.cz/en/">
 <link rel="alternate" hreflang="cs" href="https://protorobot.cz/">
 <link rel="alternate" hreflang="x-default" href="https://protorobot.cz/">
-<meta name="theme-color" content="#FF5A00">
+<meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="light">
 
-<!-- Social preview: 1200x630 file at img/og.jpg on the server. Data URIs are not accepted by social crawlers. -->
+<!-- Social preview: 1200x630 file on the server. Data URIs are not accepted by social crawlers. -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://protorobot.cz/en/">
 <meta property="og:locale" content="en_GB">
 <meta property="og:locale:alternate" content="cs_CZ">
-<meta property="og:title" content="PROTO ROBOT: robotics meetups in Prague">
-<meta property="og:description" content="#1 Brno took place on 26 Nov: photos and slides. #0 took place on 23 October 2026.">
+<meta property="og:title" content="PROTO ROBOT: robotics evenings in Prague and Brno">
+<meta property="og:description" content="Two evenings, ~200 people in the room, 12 speakers. Recordings, photos and what&rsquo;s next.">
 <meta property="og:image" content="https://protorobot.cz/img/og-series-en.jpg?v=1">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="PROTO ROBOT, #1 Brno 26 Nov">
+<meta property="og:image:alt" content="PROTO ROBOT, robotics community in Prague and Brno">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23FF5A00'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='30' fill='%23000'%3EPR%3C/text%3E%3C/svg%3E">
 
+<!-- LCP: the hero photo starts loading before the stylesheet and the font -->
+<link rel="preload" as="image" href="/img/1/gal/l-9065.webp" imagesrcset="/img/1/gal/g-9065.webp 900w, /img/1/gal/l-9065.webp 1800w" imagesizes="100vw" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap">
@@ -38,17 +40,31 @@
   "@context": "https://schema.org",
   "@type": "EventSeries",
   "name": "PROTO ROBOT",
-  "description": "PROTO ROBOT is a Prague meetup series on robotics and physical AI. #0 took place on 23 October 2026 at Pracovna, #1 took place on 26 November in Brno. Follow us on Luma.",
+  "description": "A community of people who build robots: evenings with talks and live demos in Prague and Brno. #0 Prague 23 Oct 2026, #1 Brno 26 Nov 2026, hackathon in February 2027.",
   "url": "https://protorobot.cz/en/",
-  "location": {
-    "@type": "Place",
-    "name": "Praha",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Praha",
-      "addressCountry": "CZ"
+  "image": [
+    "https://protorobot.cz/img/og-series-en.jpg"
+  ],
+  "location": [
+    {
+      "@type": "Place",
+      "name": "Praha",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Praha",
+        "addressCountry": "CZ"
+      }
+    },
+    {
+      "@type": "Place",
+      "name": "Brno",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Brno",
+        "addressCountry": "CZ"
+      }
     }
-  },
+  ],
   "organizer": {
     "@type": "Organization",
     "name": "PROTO ROBOT",
@@ -76,6 +92,25 @@
       },
       "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
       "eventStatus": "https://schema.org/EventScheduled"
+    },
+    {
+      "@type": "Event",
+      "name": "PROTO ROBOT #1 Brno",
+      "startDate": "2026-11-26T18:30:00+01:00",
+      "endDate": "2026-11-26T22:00:00+01:00",
+      "url": "https://protorobot.cz/en/1/",
+      "location": {
+        "@type": "Place",
+        "name": "Filozofická fakulta Masarykovy univerzity, aula C33",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Arna Nováka 1",
+          "addressLocality": "Brno",
+          "addressCountry": "CZ"
+        }
+      },
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "eventStatus": "https://schema.org/EventScheduled"
     }
   ]
 }
@@ -84,19 +119,19 @@
 <style>
 /* ---------- tokens ---------- */
 :root{
-  --orange:#FF5A00; --orange-deep:#7A2400; --orange-dim:#5C1C00;
-  --black:#000; --white:#fff; --grey:#F0F0F0; --grey-pill:#D0D0D0; --grey-line:#c8c8c8; --grey-text:#5c5c5c;
+  --orange:#FF5A00; --orange-deep:#7A2400;
+  --black:#000; --ink-2:#111; --white:#fff; --grey:#F0F0F0; --grey-line:#c8c8c8; --grey-text:#5c5c5c;
   --font:"Archivo","Archivo Fallback","Helvetica Neue",Arial,sans-serif;
   --g:10px; --gt:10px; --pill-h:52px; --nav-fs:18px;
   --header-h:calc(var(--g) + var(--pill-h));
   --ease-out:cubic-bezier(.075,.82,.165,1);
-  --ease-slide:cubic-bezier(.77,.05,.31,.89);
-  --beat:4s; --cut:.9s;   /* hero rhythm: one beat per photo, every move lasts one cut */
   /* vertical rhythm: one scale, used everywhere */
   --s1:10px; --s2:20px; --s3:40px; --s4:80px; --s5:160px;
+  /* partner wall: one logo unit, every logo is a multiple of it */
+  --lu:38px;
 }
-@media (max-width:820px){:root{--s3:28px;--s4:56px;--s5:96px}}
-@media (max-width:640px){:root{--pill-h:44px;--nav-fs:15px;--gt:16px;--s4:48px;--s5:72px}}
+@media (max-width:820px){:root{--s3:28px;--s4:56px;--s5:96px;--lu:30px}}
+@media (max-width:640px){:root{--pill-h:44px;--nav-fs:15px;--gt:16px;--s4:48px;--s5:72px;--lu:24px}}
 @font-face{font-family:"Archivo Fallback";src:local("Arial");size-adjust:101%;ascent-override:88%;descent-override:22%;line-gap-override:0%}
 
 /* ---------- base ---------- */
@@ -104,41 +139,20 @@
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font-family:var(--font);background:var(--grey);color:var(--black);font-size:18px;line-height:1.35;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
-img,video{display:block;max-width:100%}
-ul{list-style:none}
-p a{text-decoration:underline;text-underline-offset:.15em;text-decoration-thickness:1px}
+img{display:block;max-width:100%}
+ul,ol{list-style:none}
 :focus-visible{outline:3px solid var(--black);outline-offset:3px}
-.pill:focus-visible,.facts a:focus-visible{border-radius:999px}
-[id]{scroll-margin-top:calc(var(--header-h) + var(--pill-h) + var(--s3))}
+.pill:focus-visible{border-radius:999px}
+[id]{scroll-margin-top:calc(var(--header-h) + var(--s2))}
 .skip{position:fixed;left:var(--g);top:-100px;z-index:100;background:var(--black);color:var(--white);padding:0 20px;height:var(--pill-h);display:inline-flex;align-items:center;border-radius:999px;transition:top .2s}
 .skip:focus{top:var(--g)}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* section shell: same gutter and same bottom air for every module */
-.mod{padding:0 var(--gt) var(--s5)}
-.mod h2{font-weight:300;font-size:clamp(36px,4.8vw,68px);line-height:.95;letter-spacing:-.04em;margin-bottom:var(--s3);text-wrap:balance}
-.lede,.intro p{font-size:clamp(20px,2vw,28px);line-height:1.25;letter-spacing:-.015em;max-width:34em;text-wrap:pretty}
-.tix .lede,.foot__meta{text-wrap:balance}
-.lede+.lede{margin-top:.6em}
-
-/* ---------- motion ---------- */
-@keyframes drift{0%,100%{transform:translate(0,0)}25%{transform:translate(2px,-1px)}50%{transform:translate(-2px,3px)}75%{transform:translate(3px,-3px)}}
-@keyframes breathe{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.03) rotate(1.5deg)}}
-@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.12)}}
-@keyframes float{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,calc(-50% - 10px))}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  /* nothing travels, turns or zooms: no loops, no badge flip, no hover lifts; colour and opacity changes stay */
   *,*::before,*::after{animation:none!important;scroll-behavior:auto!important}
-  .photo,.badge__flip,.hero__type span,.burger::before,.burger::after,.skip{transition:none!important}
-  .gal a:hover .photo,.gal a:focus-visible .photo,.spk:hover .photo img{transform:none}
-  .spk .photo img{transition:opacity .65s var(--ease-out)}
-  /* carousel and title still change, but by crossfade instead of movement */
-  .hero__track--h,.hero__track--v{transform:none!important;transition:none}
-  .slide{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
-  .slide.is-on{opacity:1}
-  .hero__type.is-out span:first-child,.hero__type.is-out span:last-child{transform:none}
+  .burger::before,.burger::after,.skip,.tl__card,.photo img{transition:none!important}
 }
-
 /* ---------- pills ---------- */
 .pill{display:inline-flex;align-items:center;justify-content:center;height:var(--pill-h);padding:0 25px;border-radius:999px;
   background:rgba(0,0,0,.55);color:var(--white);font-size:var(--nav-fs);font-weight:400;text-transform:uppercase;letter-spacing:.01em;
@@ -156,7 +170,7 @@ p a{text-decoration:underline;text-underline-offset:.15em;text-decoration-thickn
 .top__lang{padding:0 18px}
 .city{display:flex;flex-direction:column;gap:18px;align-items:flex-start;padding:10px;border-radius:40px;width:max-content;max-width:calc(100vw - 2*var(--g) - 200px);
   background:rgba(0,0,0,.30);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);transition:background .25s,padding .25s}
-.city__name{height:78px;padding:0 40px;font-size:28px;line-height:1;border-radius:999px;border:0;cursor:pointer;font-family:inherit;background:rgba(0,0,0,.45);color:var(--white);display:inline-flex;align-items:center;text-transform:uppercase;animation:drift calc(var(--beat) * 4) ease-in-out infinite;transition:height .25s,padding .25s,font-size .25s,background .25s}
+.city__name{height:78px;padding:0 40px;font-size:28px;line-height:1;border-radius:999px;border:0;cursor:pointer;font-family:inherit;background:rgba(0,0,0,.45);color:var(--white);display:inline-flex;align-items:center;text-transform:uppercase;transition:height .25s,padding .25s,font-size .25s,background .25s}
 .city__nav{display:flex;gap:10px;flex-wrap:wrap;transition:opacity .3s .3s}
 .city__nav .pill{background:var(--black);backdrop-filter:none}
 .city__nav .pill[aria-current="true"]{background:var(--orange);color:var(--black)}
@@ -204,221 +218,6 @@ p a{text-decoration:underline;text-underline-offset:.15em;text-decoration-thickn
   .city__nav .pill{padding:0 10px;font-size:12px;height:36px}
   .top .top__cta{padding:0 12px;font-size:13px}
 }
-
-/* ---------- hero: two carousels, one per orientation ---------- */
-.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;background:var(--orange-dim);isolation:isolate}
-.hero__bg{position:absolute;inset:0;overflow:hidden}
-.hero__bg::before{content:"";position:absolute;inset:0;background:var(--orange);mix-blend-mode:multiply;z-index:1}
-.hero__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.45) 90%);z-index:1}
-.hero__track{position:absolute;inset:0;display:flex;transition:transform var(--cut) var(--ease-slide);will-change:transform}
-.hero__track.no-anim{transition:none}
-.hero__track--h{flex-direction:row;transform:translate3d(calc(var(--i,0) * -100%),0,0)}
-.hero__track--v{flex-direction:column;transform:translate3d(0,calc(var(--i,0) * -100%),0)}
-.slide{flex:0 0 100%;width:100%;height:100%;overflow:hidden}
-.slide img{width:100%;height:100%;object-fit:cover;object-position:center 40%;filter:contrast(1.2) brightness(1.05);transform-origin:50% 40%}
-@media (orientation:portrait){.hero__track--h{display:none}}
-@media (orientation:landscape){.hero__track--v{display:none}}
-.hero__type{position:absolute;left:0;top:0;width:max-content;transform:translate(var(--tx,0px),var(--ty,0px)) scale(var(--sc,1));transform-origin:50% 50%;z-index:2;pointer-events:none;user-select:none;line-height:.8;visibility:hidden}
-.hero__type.is-ready{visibility:visible}
-.no-js .hero__type{visibility:visible}
-.hero__type__in{}
-.hero__type span{display:block;font-weight:900;font-style:italic;font-stretch:125%;font-size:min(14.5vw,30vh);letter-spacing:-.05em;color:var(--white);white-space:nowrap;transition:transform var(--cut) var(--ease-slide),opacity .6s ease .25s}
-.hero__type.is-out span{opacity:0;transition:transform var(--cut) var(--ease-slide),opacity .5s ease .35s}
-.hero__type.is-out span:first-child{transform:translateX(-260%)}
-.hero__type.is-out span:last-child{transform:translateX(260%)}
-.badge{position:absolute;left:50%;top:var(--by,60%);transform:translateX(-50%);z-index:3;perspective:900px}
-.badge__flip{position:relative;background:var(--black);color:var(--white);border-radius:0;font-size:clamp(26px,2.8vw,40px);height:65px;padding:0 32px;display:grid;place-items:center;text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap;transform-style:preserve-3d;transition:transform var(--cut) var(--ease-slide)}
-.badge__flip span{grid-area:1/1;backface-visibility:hidden;text-align:center}
-.badge__flip .f-b{transform:rotateX(180deg)}
-.badge.is-flipped .badge__flip{transform:rotateX(180deg)}
-@media (max-width:640px){.badge__flip{height:52px;padding:0 20px;font-size:24px;max-width:calc(100vw - 2*var(--gt))}.hero__type span{font-size:22vw}}
-
-/* speakers' companies on the first screen, on the hero's dark bottom */
-.hero__cos{position:absolute;z-index:3;left:0;right:0;bottom:calc(var(--s3) + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 28px;padding:0 var(--gt);color:var(--white)}
-.hero__cos__label{width:100%;text-align:center;font-size:13px;letter-spacing:.02em;text-transform:uppercase;opacity:.75}
-.hero__cos .co{display:inline-flex;align-items:center;gap:10px;font-size:27px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
-.hero__cos .co img{height:34px;width:auto;filter:grayscale(1) brightness(1.25)}
-.hero__cos .co img.co-integra{height:36px;filter:none}
-/* short screens (phones on their side, iPhone SE behind its toolbars): the hero is one screen, never taller */
-@media (max-width:640px),(max-height:500px){.hero{min-height:0}}
-@media (max-width:640px){.hero__cos{gap:8px 18px;bottom:calc(var(--s2) + env(safe-area-inset-bottom))}.hero__cos .co{font-size:19px;gap:7px}.hero__cos .co img{height:24px}.hero__cos .co img.co-integra{height:26px}.hero__cos__label{font-size:11px}}
-
-/* short screens: a smaller badge and company line; phones on their side also get a smaller title and the companies on one line */
-@media (max-height:500px){
-  .badge__flip{height:44px;padding:0 20px;font-size:20px}
-  .hero__cos .co{font-size:16px;gap:6px}
-  .hero__cos .co img{height:20px}.hero__cos .co img.co-integra{height:22px}
-}
-@media (orientation:landscape) and (max-height:500px){
-  .hero{--title-h:.42}
-  .hero__cos{flex-wrap:nowrap;gap:0 16px;bottom:calc(var(--s1) + env(safe-area-inset-bottom))}
-  .hero__cos__label{width:auto;font-size:11px}
-}
-
-/* phones: a real 2:3 frame pinned to the top, its subject composed above the centred title; it fades into black below */
-@media (orientation:portrait){
-  .hero__track--v .slide{background:#000}
-  .hero__track--v .slide img{height:78%;object-position:center top;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
-}
-
-/* ---------- intro ---------- */
-.intro{padding-top:var(--s4)}
-/* read by screen readers only (the hero badge reads its three facts here; its turning faces are aria-hidden) */
-.vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.intro p.facts{font-size:inherit;letter-spacing:0;max-width:none}
-.facts{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:var(--s3)}
-.facts a{text-decoration:none;display:inline-flex;align-items:center;height:var(--pill-h);padding:0 22px;border:2px solid var(--black);border-radius:999px;font-size:var(--nav-fs);text-transform:uppercase;white-space:nowrap;transition:background .18s,color .18s}
-.facts a:hover,.facts a:focus-visible{background:var(--black);color:var(--white)}
-.facts a.pill--orange{border-color:var(--orange)}
-.facts a.pill--orange:hover,.facts a.pill--orange:focus-visible{border-color:var(--black)}
-@media (max-width:640px){.intro{padding-top:var(--s3)}}
-
-/* ---------- photos: orange duotone ---------- */
-.photo{position:relative;overflow:hidden;background:var(--orange-deep);transition:transform .35s var(--ease-out)}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15);opacity:0;transition:opacity .65s var(--ease-out)}
-.photo img.is-loaded,.no-js .photo img{opacity:1}
-.photo::before{content:"";position:absolute;inset:0;background:var(--orange);mix-blend-mode:multiply;z-index:1}
-.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.04),rgba(0,0,0,.42));mix-blend-mode:multiply;z-index:1}
-
-/* ---------- speakers ---------- */
-.spk-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3) var(--g)}
-@media (max-width:1100px){.spk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.spk-grid{grid-template-columns:minmax(0,1fr)}}
-.spk{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;align-content:start}
-.spk .photo{aspect-ratio:1/1}
-.spk .photo img{object-position:center 30%;transition:opacity .65s var(--ease-out),transform .9s var(--ease-out)}
-.spk:hover .photo img{transform:scale(1.04)}
-.spk__demo{position:absolute;z-index:3;left:var(--s1);height:36px;padding:0 12px;display:inline-flex;align-items:center;font-size:15px;text-transform:uppercase;white-space:nowrap}
-.spk__demo{bottom:var(--s1);background:var(--black);color:var(--white)}
-.spk__name{margin-top:var(--s2);font-weight:300;font-size:clamp(30px,2.7vw,42px);line-height:.95;letter-spacing:-.04em;text-wrap:balance}
-.spk__org{margin-top:.55em;font-size:14px;line-height:1.3;text-transform:uppercase;letter-spacing:.02em;color:var(--grey-text)}
-.spk__talk{margin-top:var(--s2);padding-top:var(--s1);border-top:1px solid var(--black);font-size:19px;line-height:1.2;font-weight:600;letter-spacing:-.01em}
-.spk__note{margin-top:.5em;font-size:16px;line-height:1.35}
-
-.spk__name a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.12em;text-decoration-color:transparent;transition:text-decoration-color .2s}
-.spk__name a:hover,.spk__name a:focus-visible{text-decoration-color:currentColor}
-.spk__name a::after{content:"";display:inline-block;width:.32em;height:.32em;margin-left:.06em;vertical-align:.5em;background:currentColor;opacity:.45;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2.5 7.5 7.5 2.5M3.5 2.5h4v4' fill='none' stroke='black' stroke-width='1.2'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2.5 7.5 7.5 2.5M3.5 2.5h4v4' fill='none' stroke='black' stroke-width='1.2'/%3E%3C/svg%3E") center/contain no-repeat}
-
-.spk__bot{position:absolute;z-index:3;right:var(--s1);bottom:var(--s1);width:66px;height:88px;border-radius:0;overflow:hidden;background:rgba(255,255,255,.3);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.photo .spk__bot img{position:static;width:100%;height:100%;object-fit:cover;filter:none;opacity:1;transform:none}
-.spk:hover .photo .spk__bot img{transform:none}
-.spk__orgs{display:flex;flex-wrap:wrap;gap:4px 16px}
-.spk__co{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-@media (max-width:560px){.spk__org{text-transform:none;letter-spacing:0;font-size:13px}.spk__orgs{flex-wrap:nowrap;gap:8px}}
-.photo .spk__bot--wide img{object-fit:contain}
-@media (max-width:380px){.spk__org{font-size:12px}.spk__orgs{flex-wrap:wrap;gap:4px 8px}}
-
-/* ---------- system: one heading scale, one axis, one button set ---------- */
-.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1);margin-top:var(--s3)}
-.pill--lg{height:64px;padding:0 32px;font-size:20px}
-.pill--dark{background:var(--black);color:var(--white);backdrop-filter:none}
-.pill--dark:hover{background:var(--orange);color:var(--black)}
-@media (max-width:640px){.pill--lg{height:56px;padding:0 24px;font-size:17px}}
-
-/* registration: the closing poster, centred like the hero; everything read in between sits on the left axis */
-.tix{text-align:center}
-.tix .lede{max-width:24em;margin-inline:auto}
-.tix .cta-row{justify-content:center}
-
-/* speakers on phones: photo left, text right, so four people fit in about one screen */
-@media (max-width:560px){
-  .spk-grid{gap:var(--s2)}
-  .spk{display:grid;grid-template-columns:120px minmax(0,1fr);grid-template-rows:none;grid-row:auto;column-gap:16px;align-items:start}
-  .spk .photo{grid-row:1/span 4;grid-column:1}
-  .spk>:not(.photo){grid-column:2}
-  .spk__name{margin-top:0;font-size:26px}
-  .spk__org{font-size:12px}
-  .spk__talk{margin-top:var(--s1);padding-top:8px;font-size:16px}
-  .spk__note{font-size:14px}
-  .spk__demo{left:6px;bottom:6px;height:22px;padding:0 7px;font-size:11px}
-  .spk__bot{width:31px;height:42px;right:6px;bottom:6px;top:auto}
-}
-
-.spk__co img{height:18px;width:auto;flex:none;filter:grayscale(1) contrast(1.15)}
-/* the open staircase mark looks smaller than a solid icon at the same height */
-.spk__co img.co-integra{height:22px;margin-block:-2px}
-/* partner logos: sized by eye */
-/* same height is not the same size: the light three-line Pracovna mark goes up, the heavy ČAUI block down */
-.partner{--h:40px}.partner--caai{--h:46px}.partner--edih{--h:46px}.partner--fel{--h:42px}.partner--revel{--h:30px}.partner--pr{--h:32px}
-.partner img{height:var(--h);width:auto;display:block}
-.partner{display:inline-flex}
-.partner:hover img,.partner:focus-visible img{opacity:.6}
-
-/* line-up: who is behind the evening, right under the facts. Everything black, one optical size */
-.lineup{display:flex;justify-content:center;text-align:center;margin-bottom:var(--s4)}
-.lineup__group{display:flex;flex-direction:column;align-items:center}
-.intro .lineup__label{display:block;font-size:13px;line-height:1.2;letter-spacing:.02em;text-transform:uppercase;color:var(--grey-text);max-width:none;margin-bottom:14px}
-.lineup__row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:24px 40px;min-height:44px;list-style:none}
-.lineup .partner{--k:1}
-.lineup .partner img{height:calc(var(--h) * var(--k))}
-/* below 1200px the six partners sit in two rows of three */
-@media (max-width:1200px){.lineup__row{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;justify-items:center}}
-@media (max-width:640px){
-  .lineup{margin-bottom:var(--s3)}
-  .intro .lineup__label{font-size:11px;margin-bottom:10px}
-  .lineup__row{gap:16px;min-height:36px}
-  .lineup .partner img{height:min(calc((100vw - 2 * var(--gt) - 32px) * var(--r)), calc(var(--h) * .85))}
-  /* six logos, two rows of three: each row adds up to the screen width */
-  .lineup .partner{--r:.092}.lineup .partner--edih,.lineup .partner--caai{--r:.1057}.lineup .partner--fel{--r:.0966}.lineup .partner--revel{--r:.069}.lineup .partner--pr{--r:.0736}
-  .lineup__row{row-gap:18px}
-}
-
-/* ---------- after #0: photo grid, timetable as a list ---------- */
-.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g)}
-.gal a{display:block}
-.gal .photo{aspect-ratio:3/2}
-.gal a:hover .photo,.gal a:focus-visible .photo{transform:translateY(-4px)}
-@media (max-width:640px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.gal-more{margin-top:var(--s3)}
-.tl{list-style:none;border-top:1px solid var(--black)}
-.tl li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:var(--s2);padding:var(--s1) 0;border-bottom:1px solid var(--grey-line);align-items:baseline}
-.tl time{font-weight:300;font-size:clamp(24px,2.4vw,34px);letter-spacing:-.03em;line-height:1}
-.tl b{display:block;font-weight:600;font-size:19px;line-height:1.25}
-.tl span{display:block;font-size:16px;line-height:1.35;color:var(--grey-text)}
-.tl-note{margin-top:var(--s2);font-size:16px;color:var(--grey-text)}
-@media (max-width:640px){.tl li{grid-template-columns:72px minmax(0,1fr);gap:var(--s1)}}
-
-/* ---------- photo viewer ---------- */
-.lb{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(0,0,0,.94);color:var(--white);overflow:hidden}
-.lb::backdrop{background:rgba(0,0,0,.94)}
-.lb[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
-.lb__bar{display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) max(var(--g),env(safe-area-inset-right)) 10px max(var(--g),env(safe-area-inset-left))}
-.lb__count{font-size:15px;letter-spacing:.02em;opacity:.8;font-variant-numeric:tabular-nums}
-.lb__stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:0;padding:0 var(--g);touch-action:pan-y}
-.lb__img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;user-select:none;-webkit-user-drag:none;transition:opacity .2s}
-.lb__img.is-loading{opacity:.35}
-.lb__btn{width:52px;height:52px;border-radius:999px;border:0;background:rgba(255,255,255,.14);color:var(--white);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font:inherit;transition:background .18s}
-.lb__btn:hover,.lb__btn:focus-visible{background:var(--orange);color:var(--black)}
-.lb__btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2}
-.lb__nav{position:absolute;top:50%;transform:translateY(-50%)}
-.lb__nav--prev{left:max(var(--g),env(safe-area-inset-left))}
-.lb__nav--next{right:max(var(--g),env(safe-area-inset-right))}
-.lb__foot{height:calc(16px + env(safe-area-inset-bottom))}
-@media (max-width:640px){
-  .lb__stage{padding:0}
-  .lb__nav{top:auto;bottom:calc(-52px - 8px);transform:none}
-  .lb__foot{height:calc(76px + env(safe-area-inset-bottom))}
-}
-html.lb-open{overflow:hidden}
-
-/* #0 in numbers: four figures on one rule, the audience in one line under them */
-.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2) var(--g);margin:0 0 var(--s2);padding-top:var(--s1);border-top:1px solid var(--black);list-style:none;max-width:960px}
-.nums li{display:flex;flex-direction:column;gap:6px}
-.nums b{font-weight:300;font-size:clamp(44px,5vw,72px);line-height:.9;letter-spacing:-.04em}
-.nums span{font-size:14px;line-height:1.2;text-transform:uppercase;letter-spacing:.02em;color:var(--grey-text)}
-.intro p.nums-who{font-size:16px;line-height:1.4;color:var(--grey-text);max-width:44em;margin-bottom:var(--s4)}
-@media (max-width:640px){.nums{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:var(--s2)}.nums span{font-size:12px}.intro p.nums-who{font-size:14px;margin-bottom:var(--s3)}}
-
-/* intro: one centred column under the centred hero and partner row, so the figures, the line and the buttons share its axis */
-.intro{text-align:center}
-.intro .nums{margin-inline:auto;max-width:880px}
-.intro .nums li{align-items:center}
-.intro p{margin-inline:auto}
-.intro p.nums-who{margin-inline:auto;max-width:40em}
-.intro p.facts{justify-content:center}
-
-.gal-lede{margin:calc(var(--s3) * -0.5) 0 var(--s3)}
-
 /* ---------- footer ---------- */
 .foot{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s1) var(--s3);padding:var(--s3) var(--gt) calc(var(--s3) + env(safe-area-inset-bottom));background:var(--black);color:var(--white)}
 .foot a{font-size:16px;text-transform:uppercase;letter-spacing:.02em;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:.25em;transition:text-decoration-color .2s,color .2s}
@@ -432,28 +231,177 @@ html.lb-open{overflow:hidden}
 .foot a::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:max(100%,44px);transform:translateX(-50%)}
 .foot .foot__meta{padding-top:0}
 
-/* #1 report: story gallery */
-.story .photo,#report1 .photo{background:#2a2a2a}
-.story .photo img,#report1 .photo img{filter:none}
-.story .photo::before,.story .photo::after,#report1 .photo::before,#report1 .photo::after{display:none}
-.gal--lead{grid-template-columns:1fr;margin-bottom:var(--s3)}
-.gal .full{grid-column:1/-1}
-.gal .full .photo{aspect-ratio:2/1}
-.gal{grid-auto-flow:dense}
-.gal .big{grid-column:1/span 2;grid-row:span 2}
-.gal .big--r{grid-column:2/span 2}
-.gal .big .photo{aspect-ratio:auto;height:100%;min-height:100%}
-.chap{display:grid;grid-template-columns:auto 1fr;column-gap:var(--s2);align-items:baseline;margin:var(--s4) 0 var(--s2);max-width:62ch}
-.chap time{font-variant-numeric:tabular-nums;font-size:15px;letter-spacing:.04em;color:var(--orange)}
-.chap h3{font-weight:400;font-size:clamp(24px,2.6vw,36px);letter-spacing:-.02em;line-height:1}
-.chap p{grid-column:2;margin-top:.5em;opacity:.8}
-.decks{list-style:none;display:grid;gap:var(--s1)}
-.decks a{display:flex;flex-direction:column;gap:4px;padding:var(--s2);border-radius:18px;background:var(--white);text-decoration:none;color:inherit;transition:background .18s}
-.decks a:hover,.decks a:focus-visible{background:var(--orange)}
-.decks b{font-weight:500;font-size:clamp(18px,1.8vw,24px);letter-spacing:-.01em}
-.decks span{font-size:15px;opacity:.75}
-@media (max-width:640px){.gal .big,.gal .big--r{grid-column:1/-1;grid-row:auto}.gal .big .photo{aspect-ratio:3/2;height:auto}.gal .full .photo{aspect-ratio:3/2}.chap{grid-template-columns:1fr}.chap p{grid-column:1}.gal .m-full{grid-column:1/-1}}
-.decks-h{font-weight:400;font-size:clamp(24px,2.6vw,36px);letter-spacing:-.02em;margin:var(--s3) 0 var(--s2)}
+/* ---------- type system: eyebrow, one heading scale ---------- */
+.eyebrow{font-size:13px;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;color:var(--grey-text);margin-bottom:var(--s1)}
+.eyebrow--light{color:rgba(255,255,255,.72)}
+.eyebrow--ink{color:var(--black)}
+.h2{font-weight:300;font-size:clamp(38px,5vw,76px);line-height:.95;letter-spacing:-.045em;text-wrap:balance}
+.mod{padding:var(--s5) var(--gt) 0}
+.mod>.h2{margin-bottom:var(--s3)}
+.note{font-size:15px;line-height:1.35;color:var(--grey-text)}
+
+/* ---------- buttons ---------- */
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1)}
+.pill--lg{height:60px;padding:0 30px;font-size:19px}
+.pill--dark{background:var(--black);color:var(--white);backdrop-filter:none}
+.pill--dark:hover{background:var(--orange);color:var(--black)}
+.pill--ghost{background:transparent;color:var(--white);box-shadow:inset 0 0 0 2px rgba(255,255,255,.85);backdrop-filter:none}
+.pill--ghost:hover{background:var(--white);color:var(--black)}
+.pill--line{background:transparent;color:var(--black);box-shadow:inset 0 0 0 2px var(--black);backdrop-filter:none}
+.pill--line:hover{background:var(--black);color:var(--white)}
+@media (max-width:640px){.pill--lg{height:54px;padding:0 22px;font-size:16px}}
+.top__cta-s{display:none}
+@media (max-width:380px){.top__cta-l{display:none}.top__cta-s{display:inline}}
+
+/* ---------- hero: the series, one photo, the wordmark, numbers on a rule ---------- */
+.hero{position:relative;isolation:isolate;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:var(--white);background:var(--ink-2);overflow:hidden}
+.hero__bg{position:absolute;inset:0;z-index:-1}
+.hero__bg img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;transform-origin:50% 40%;animation:settle 2.4s var(--ease-out) both}
+.hero__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,.08) 22%,rgba(0,0,0,.18) 45%,rgba(0,0,0,.78) 78%,rgba(0,0,0,.92) 100%)}
+@keyframes settle{from{transform:scale(1.06)}to{transform:scale(1)}}
+.hero__in{padding:calc(var(--header-h) + var(--s4)) var(--gt) calc(var(--s3) + env(safe-area-inset-bottom))}
+.hero__grid{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);align-items:end;gap:var(--s2) var(--s4)}
+.hero__mark{font-weight:900;font-style:italic;font-stretch:125%;font-size:min(12.4vw,23svh);line-height:.8;letter-spacing:-.055em;margin-left:-.03em;text-transform:uppercase}
+.hero__mark span{display:block;white-space:nowrap}
+.hero__side{max-width:30em;padding-bottom:.4em}
+.hero__eyebrow{margin-bottom:var(--s2)}
+.hero__line{font-size:clamp(20px,1.75vw,27px);line-height:1.22;letter-spacing:-.015em;text-wrap:pretty;margin-bottom:var(--s2)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2) var(--g);margin-top:var(--s3);padding-top:var(--s1);border-top:1px solid rgba(255,255,255,.55)}
+.stat{display:flex;flex-direction:column;gap:6px}
+.stat__n{font-weight:300;font-size:clamp(40px,4.6vw,68px);line-height:.9;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.stat__l{font-size:14px;line-height:1.2;text-transform:uppercase;letter-spacing:.04em;color:rgba(255,255,255,.78)}
+@media (max-width:1100px){
+  .hero__grid{grid-template-columns:minmax(0,1fr)}
+  .hero__mark{font-size:min(17vw,19svh)}
+}
+@media (max-width:640px){
+  .hero__in{padding-bottom:calc(var(--s2) + env(safe-area-inset-bottom))}
+  .hero__mark{font-size:min(19.2vw,15svh)}
+  .hero__eyebrow{margin-bottom:var(--s2)}
+.hero__line{font-size:18px;margin-bottom:var(--s2)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:var(--s2);row-gap:14px}
+  .stat__n{font-size:36px}
+  .stat__l{font-size:11px}
+  .hero__side .pill--lg{flex:1 1 auto}
+}
+@media (orientation:portrait){.hero__bg::after{background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,.1) 18%,rgba(0,0,0,.55) 40%,rgba(0,0,0,.85) 62%,rgba(0,0,0,.94) 100%)}}
+@media (orientation:landscape) and (max-height:500px){.hero__mark{font-size:20svh}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* ---------- partner wall: two rows drifting in opposite directions on a black band ---------- */
+.wall{background:var(--black);color:var(--white);padding:var(--s4) 0 var(--s3);overflow:hidden}
+.wall__head{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s2);padding:0 var(--gt);margin-bottom:var(--s3)}
+.wall__rows{display:flex;flex-direction:column;gap:calc(var(--lu) * .9)}
+.wall__row{overflow:hidden}
+.wall__track{display:flex}
+.wall__set{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:calc(var(--lu) * .9) calc(var(--lu) * 1.9);padding:0 var(--gt)}
+.logo a{display:flex;align-items:center;justify-content:center;height:calc(var(--lu) * 1.6)}
+.logo img{height:calc(var(--lu) * var(--k));width:auto;max-width:none;filter:brightness(0) invert(1);opacity:.86;transition:opacity .2s}
+.logo a:hover img,.logo a:focus-visible img{opacity:1}
+.logo a:focus-visible{outline-color:var(--white);outline-offset:6px}
+/* moving: set by the script only when motion is welcome; the second copy closes the loop */
+/* still (no JS, reduced motion): one centred grid of equal cells, five, three or two per row */
+.wall:not(.is-live) .wall__rows{gap:0}
+.wall:not(.is-live) .wall__set{gap:calc(var(--lu) * .7) 0}
+.wall:not(.is-live) .logo{flex:0 0 20%;display:flex;justify-content:center}
+.wall:not(.is-live) .logo img{max-width:88%;object-fit:contain}
+@media (max-width:1099px){.wall:not(.is-live) .logo{flex-basis:33.333%}}
+@media (max-width:640px){.wall:not(.is-live) .logo{flex-basis:50%}}
+.wall:not(.is-live) .wall__row+.wall__row .wall__set{padding-top:calc(var(--lu) * .7)}
+.wall.is-live .wall__row{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.wall.is-live .wall__track{width:max-content;animation:marquee var(--dur,60s) linear infinite}
+.wall.is-live .wall__row--rev .wall__track{animation-direction:reverse}
+.wall.is-live .wall__set{flex-wrap:nowrap;justify-content:space-around;min-width:100vw;padding:0 calc(var(--lu) * .95)}
+.wall.is-live:hover .wall__track,.wall.is-live:focus-within .wall__track,.wall.is-paused .wall__track{animation-play-state:paused}
+@keyframes marquee{to{transform:translate3d(-50%,0,0)}}
+.wall__toggle{flex:none;width:var(--pill-h);height:var(--pill-h);border-radius:999px;border:0;background:rgba(255,255,255,.14);color:var(--white);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .18s,color .18s}
+.wall__toggle:hover,.wall__toggle:focus-visible{background:var(--white);color:var(--black)}
+.wall__toggle:focus-visible{outline-color:var(--white)}
+.wall__toggle[hidden]{display:none}
+.wall__toggle svg{width:20px;height:20px;stroke:currentColor;stroke-width:2.4;fill:none}
+.wall__toggle .i-play{display:none;fill:currentColor;stroke:none}
+.wall__toggle[aria-pressed="true"] .i-pause{display:none}
+.wall__toggle[aria-pressed="true"] .i-play{display:inline}
+.wall__also{padding:var(--s3) var(--gt) 0;font-size:15px;line-height:1.35;color:rgba(255,255,255,.66);text-align:center;text-wrap:balance}
+
+/* ---------- what we do: three pillars on one rule ---------- */
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3) var(--s2)}
+.pillar{border-top:2px solid var(--black);padding-top:var(--s2);display:flex;flex-direction:column;gap:var(--s1)}
+.pillar__n{font-weight:300;font-size:15px;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:var(--grey-text)}
+.pillar__h{font-weight:500;font-size:clamp(24px,2.3vw,34px);line-height:1.02;letter-spacing:-.03em;text-wrap:balance;max-width:14em}
+.pillar__p{font-size:17px;line-height:1.4;max-width:30em;text-wrap:pretty}
+@media (max-width:820px){.pillars{grid-template-columns:minmax(0,1fr);gap:var(--s3)}}
+
+/* ---------- photos: one grade for both evenings (#0 exists only in black and white) ---------- */
+.photo{position:relative;overflow:hidden;background:#2a2a2a}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08);transition:transform .9s var(--ease-out)}
+
+/* ---------- timeline ---------- */
+.tl{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--g)}
+.tl::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--grey-line)}
+/* the rail is black where the evening already happened */
+.tl__item--past::before{content:"";position:absolute;left:0;right:calc(-1 * var(--g));top:7px;height:2px;background:var(--black)}
+.tl__item{position:relative;padding-top:var(--s3);display:flex}
+.tl__dot{position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;background:var(--black)}
+.tl__item--next .tl__dot{background:var(--grey);box-shadow:inset 0 0 0 2px var(--black)}
+.tl__card{display:flex;flex-direction:column;width:100%;background:var(--white);transition:background .18s,color .18s}
+.tl__item--next .tl__card{background:transparent;box-shadow:inset 0 0 0 1px var(--grey-line)}
+.tl__media{aspect-ratio:3/2}
+.tl__mark{display:flex;align-items:flex-end;padding:var(--s1) var(--s2);font-weight:200;font-size:clamp(64px,7vw,112px);line-height:.8;letter-spacing:-.06em;color:var(--grey-line);font-variant-numeric:tabular-nums;border-bottom:1px solid var(--grey-line)}
+.tl__body{display:flex;flex-direction:column;gap:6px;padding:var(--s2);flex:1}
+.tl__meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--grey-text);font-variant-numeric:tabular-nums}
+.tl__status{font-weight:600;color:var(--black)}
+.tl__title{font-weight:300;font-size:clamp(28px,2.6vw,40px);line-height:.98;letter-spacing:-.04em;margin-top:6px;text-wrap:balance}
+.tl__item--next .tl__title{font-size:clamp(22px,1.8vw,28px);font-weight:400;letter-spacing:-.025em;line-height:1.05}
+.tl__sub{font-size:16px;line-height:1.3;font-weight:500;text-wrap:pretty}
+.tl__place{font-size:15px;line-height:1.3;color:var(--grey-text)}
+.tl__stats{font-size:15px;line-height:1.35;padding-top:var(--s1);margin-top:auto;border-top:1px solid var(--grey-line)}
+.tl__item--next .tl__stats{color:var(--grey-text)}
+.tl__link{font-size:14px;text-transform:uppercase;letter-spacing:.04em;font-weight:600;padding-top:var(--s1)}
+.tl__card:hover,.tl__card:focus-visible{background:var(--black);color:var(--white)}
+.tl__card:hover .tl__meta,.tl__card:hover .tl__place,.tl__card:hover .tl__stats,.tl__card:hover .tl__status,
+.tl__card:focus-visible .tl__meta,.tl__card:focus-visible .tl__place,.tl__card:focus-visible .tl__stats,.tl__card:focus-visible .tl__status{color:rgba(255,255,255,.8)}
+.tl__card:hover .photo img,.tl__card:focus-visible .photo img{transform:scale(1.04)}
+.tl-cta{margin-top:var(--s3)}
+@media (max-width:1099px){
+  .tl{grid-template-columns:minmax(0,1fr);gap:var(--s2);padding-left:36px}
+  .tl::before{left:7px;right:auto;top:0;bottom:0;width:2px;height:auto}
+  .tl__item--past::before{left:-29px;right:auto;top:4px;bottom:calc(-1 * var(--s2));width:2px;height:auto}
+  .tl__item{padding-top:0}
+  .tl__dot{left:-36px;top:4px}
+  .tl__card{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+  .tl__item--next .tl__card{grid-template-columns:minmax(0,1fr)}
+  .tl__item--next .tl__body{gap:4px;padding-block:16px}
+  .tl__item--next .tl__mark{display:none}
+}
+@media (max-width:640px){
+  .tl{padding-left:28px}
+  .tl__dot{left:-28px;width:14px;height:14px}
+  .tl::before{left:6px}
+  .tl__item--past::before{left:-22px}
+  .tl__card{grid-template-columns:minmax(0,1fr)}
+  .tl__body{padding:var(--s2) 16px}
+}
+
+/* ---------- photo mosaic: two big frames, two wide, four small ---------- */
+.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:calc((100vw - 2 * var(--gt) - 3 * var(--g)) / 4 * 2 / 3);gap:var(--g);
+  grid-template-areas:"a a b c" "a a d d" "e f g g" "h h g g";margin-bottom:var(--s3)}
+.mosaic__tile{margin:0}
+@media (max-width:640px){
+  .mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:calc((100vw - 2 * var(--gt) - var(--g)) / 2 * 2 / 3);
+    grid-template-areas:"a a" "a a" "b c" "d d" "e f" "g g" "g g" "h h"}
+}
+
+/* ---------- for partners: the one orange band ---------- */
+.join{background:var(--orange);color:var(--black);margin-top:var(--s5)}
+.join__in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--s2) var(--s4);align-items:end;padding:var(--s4) var(--gt)}
+.join .eyebrow{grid-column:1/-1;margin-bottom:0}
+.join__h{font-weight:300;font-size:clamp(40px,5.6vw,88px);line-height:.92;letter-spacing:-.05em;text-wrap:balance}
+.join__p{font-size:clamp(18px,1.6vw,22px);line-height:1.3;letter-spacing:-.01em;margin-bottom:var(--s2);text-wrap:pretty;max-width:30em}
+.join .pill--dark:hover{background:var(--white);color:var(--black)}
+.join :focus-visible{outline-color:var(--black)}
+@media (max-width:900px){.join__in{grid-template-columns:minmax(0,1fr)}}
+.wall.is-off .wall__track{animation-play-state:paused}
+
 </style>
 </head>
 <body>
@@ -463,260 +411,230 @@ html.lb-open{overflow:hidden}
   <nav class="city" id="city" aria-label="Sections">
     <button class="city__name" type="button" id="cityBtn" aria-controls="cityNav" aria-expanded="true" aria-label="Menu"><span class="burger" aria-hidden="true"></span></button>
     <div class="city__nav" id="cityNav">
-      <a class="pill" href="#about">About</a>
-      <a class="pill" href="/en/1/">#1</a>
-      <a class="pill" href="/en/0/">#0</a>
-      <a class="pill" href="/en/akce/">Events</a>
-      <a class="pill" href="#photos">Photos</a>
+      <a class="pill" href="#about"><!--c:nav.about-->About</a>
+      <a class="pill" href="#events"><!--c:nav.events-->Events</a>
+      <a class="pill" href="#photos"><!--c:nav.photos-->Photos</a>
+      <a class="pill" href="#partners"><!--c:nav.partners-->Partners</a>
     </div>
   </nav>
   <div class="top__right">
     <a class="pill top__lang" href="/" hreflang="cs" lang="cs" aria-label="Česky">CS</a>
-    <a class="pill pill--orange top__cta" href="/en/1/#photos">#1 photos</a>
+    <a class="pill pill--orange top__cta" href="https://luma.com/user/protorobot" target="_blank" rel="noopener"><!--c:top.cta--><span class="top__cta-l">Follow on Luma</span><span class="top__cta-s" aria-hidden="true">Luma</span></a>
   </div>
 </header>
 
-<div class="page" id="page">
 <main id="main">
 
-<section class="hero" id="top" aria-label="Proto Robot">
-  <div class="hero__bg">
-    <div class="hero__track hero__track--h" data-track>
-    <div class="slide is-on"><img src="/img/0/h-8141.webp" alt="" fetchpriority="high"></div>
-    <div class="slide"><img src="/img/0/h-8039.webp" alt="" loading="lazy" decoding="async"></div>
-    <div class="slide"><img src="/img/0/h-8035.webp" alt="" loading="lazy" decoding="async"></div>
-    <div class="slide"><img src="/img/0/h-8230.webp" alt="" loading="lazy" decoding="async"></div>
-    <div class="slide"><img src="/img/0/h-8186.webp" alt="" loading="lazy" decoding="async"></div>
-    <div class="slide"><img src="/img/0/h-8357.webp" alt="" loading="lazy" decoding="async"></div>
-    <div class="slide"><img src="/img/0/h-8217.webp" alt="" loading="lazy" decoding="async"></div>
-    <div class="slide"><img src="/img/0/h-8340.webp" alt="" loading="lazy" decoding="async"></div>
+<section class="hero" id="top" aria-label="PROTO ROBOT">
+  <div class="hero__bg"><img src="/img/1/gal/l-9065.webp" srcset="/img/1/gal/g-9065.webp 900w, /img/1/gal/l-9065.webp 1800w" sizes="100vw" alt="Lecture hall C33 in Brno, full at the start of #1" width="1800" height="1200" fetchpriority="high" decoding="async"></div>
+  <div class="hero__in">
+    <p class="eyebrow eyebrow--light hero__eyebrow"><!--c:hero.eyebrow-->Prague · Brno · robotics and physical AI</p>
+    <div class="hero__grid">
+      <h1 class="hero__mark"><span>PROTO</span> <span>ROBOT</span></h1>
+      <div class="hero__side">
+        <p class="hero__line"><!--c:hero.line-->Open evenings on robotics and physical AI for people who build robots, put them to work or invest in them.</p>
+        <div class="cta-row">
+          <a class="pill pill--orange pill--lg" href="https://luma.com/user/protorobot" target="_blank" rel="noopener"><!--c:cta.luma-->Follow on Luma</a>
+          <a class="pill pill--ghost pill--lg" href="#join"><!--c:cta.partners-->Become a partner</a>
+        </div>
+      </div>
     </div>
-    <div class="hero__track hero__track--v" data-track>
-    <div class="slide is-on"><img src="/img/0/v-1-8039.webp" alt="" fetchpriority="high"></div>
-    <div class="slide"><img src="/img/0/v-2-8141.webp" alt="" loading="lazy" decoding="async"></div>
-    <div class="slide"><img src="/img/0/v-3-8217.webp" alt="" loading="lazy" decoding="async"></div>
-    <div class="slide"><img src="/img/0/v-4-8357.webp" alt="" loading="lazy" decoding="async"></div>
-    <div class="slide"><img src="/img/0/v-5-8186.webp" alt="" loading="lazy" decoding="async"></div>
-    <div class="slide"><img src="/img/0/v-6-8230.webp" alt="" loading="lazy" decoding="async"></div>
-    <div class="slide"><img src="/img/0/v-7-8156.webp" alt="" loading="lazy" decoding="async"></div>
-    <div class="slide"><img src="/img/0/v-8-8129.webp" alt="" loading="lazy" decoding="async"></div>
-    </div>
+    <ul class="stats" aria-label="PROTO ROBOT in numbers">
+      <li class="stat"><b class="stat__n"><!--c:hero.stat1.n-->2</b> <span class="stat__l"><!--c:hero.stat1.l-->evenings</span></li>
+      <li class="stat"><b class="stat__n"><!--c:hero.stat2.n-->~200</b> <span class="stat__l"><!--c:hero.stat2.l-->people in the room</span></li>
+      <li class="stat"><b class="stat__n"><!--c:hero.stat3.n-->12</b> <span class="stat__l"><!--c:hero.stat3.l-->speakers</span></li>
+      <li class="stat"><b class="stat__n"><!--c:hero.stat4.n-->19</b> <span class="stat__l"><!--c:hero.stat4.l-->partners and sponsors</span></li>
+    </ul>
   </div>
-  <div class="hero__type" id="type" aria-hidden="true"><div class="hero__type__in"><span>PROTO</span><span>ROBOT</span></div></div>
-  <div class="badge" id="badge" data-faces='["#1 Brno is done", "#0 was on 23.10", "Prague and Brno"]'><span class="vh">#1 Brno took place on 26 Nov, #0 was on 23.10, Prague and Brno</span><div class="badge__flip" aria-hidden="true"><span class="f-a">#1 Brno is done</span><span class="f-b" aria-hidden="true"></span></div></div>
-  <div class="hero__cos"><span class="hero__cos__label">Spoke at #0</span><span class="co"><img src="/img/logo-hf.svg" alt="" height="26">Hugging Face</span><span class="co"><img src="/img/logo-pollen.webp" alt="" height="26">Pollen Robotics</span><span class="co"><img class="co-integra" src="/img/logo-integra-light.svg" alt="" height="28">Integra Robotics</span></div>
 </section>
 
-<section class="mod intro" id="about">
-  <div class="lineup" role="group" aria-label="Partners">
-    <div class="lineup__group"><span class="lineup__label">Partners</span>
-      <div class="lineup__row"><a class="partner partner--edih" href="https://www.edihctu.eu/" target="_blank" rel="noopener"><img src="/img/partner-edih.webp" alt="EDIH CTU" width="94" height="46"></a><a class="partner partner--caai" href="https://asociace.ai/" target="_blank" rel="noopener"><img src="/img/partner-caai-en.svg" alt="Czech Association of Artificial Intelligence" width="175" height="36"></a><a class="partner partner--fel" href="https://fel.cvut.cz/" target="_blank" rel="noopener"><img src="/img/partner-fel.webp" alt="Faculty of Electrical Engineering, CTU in Prague" width="118" height="42"></a><a class="partner" href="https://makerfaire.cz/" target="_blank" rel="noopener"><img src="/img/partner-makerfaire.svg" alt="Maker Faire" width="175" height="40"></a><a class="partner partner--revel" href="https://revelrobotics.com/" target="_blank" rel="noopener"><img src="/img/partner-revel.png" alt="REVEL Robotics" width="101" height="30"></a><a class="partner partner--pr" href="https://printedrobotics.cz/" target="_blank" rel="noopener"><img src="/img/partner-printedrobotics.svg" alt="Printed Robotics" width="151" height="32"></a></div>
+<section class="wall" id="partners" aria-labelledby="wall-h">
+  <div class="wall__head">
+    <div>
+      <p class="eyebrow eyebrow--light"><!--c:partners.eyebrow-->Partners and sponsors</p>
+      <h2 class="h2" id="wall-h"><!--c:partners.h-->Who makes the evenings happen</h2>
+    </div>
+    <button class="wall__toggle" type="button" id="wallToggle" aria-pressed="false" data-pause="Pause the logo strip" data-play="Play the logo strip" aria-label="Pause the logo strip" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14"/><path class="i-play" d="M7 5l12 7-12 7z"/></svg></button>
+  </div>
+  <div class="wall__rows" id="wall" role="group" aria-label="PROTO ROBOT partners">
+    <div class="wall__row"><div class="wall__track"><ul class="wall__set" role="list"><li class="logo" style="--k:0.9;--ar:3.008"><a href="https://revelrobotics.com" target="_blank" rel="noopener"><img src="/img/1/logo/revel.png" alt="REVEL Robotics" width="361" height="120" loading="lazy" decoding="async"></a></li><li class="logo" style="--k:1.08;--ar:2.802"><a href="https://fel.cvut.cz/" target="_blank" rel="noopener"><img src="/img/partner-fel.webp" alt="Faculty of Electrical Engineering, Czech Technical University in Prague" width="269" height="96" loading="lazy" decoding="async"></a></li><li class="logo" style="--k:1.18;--ar:2.041"><a href="https://www.edihctu.eu/" target="_blank" rel="noopener"><img src="/img/1/logo/edih-white.png" alt="EDIH CTU" width="843" height="413" loading="lazy" decoding="async"></a></li><li class="logo" style="--k:0.56;--ar:9.750"><a href="https://printedrobotics.cz" target="_blank" rel="noopener"><img src="/img/1/logo/printedrobotics-white.png" alt="Printed Robotics" width="975" height="100" loading="lazy" decoding="async"></a></li><li class="logo" style="--k:0.8;--ar:4.854"><a href="https://asociace.ai/" target="_blank" rel="noopener"><img src="/img/partner-caai-en.svg" alt="Czech Association of Artificial Intelligence" width="2432" height="501" loading="lazy" decoding="async"></a></li><li class="logo" style="--k:0.86;--ar:6.350"><a href="https://www.fekt.vut.cz" target="_blank" rel="noopener"><img src="/img/1/logo/fekt-white.png" alt="Faculty of Electrical Engineering and Communication, Brno University of Technology" width="1143" height="180" loading="lazy" decoding="async"></a></li><li class="logo" style="--k:0.78;--ar:4.371"><a href="https://makerfaire.cz/" target="_blank" rel="noopener"><img src="/img/partner-makerfaire.svg" alt="Maker Faire" width="271" height="62" loading="lazy" decoding="async"></a></li><li class="logo" style="--k:0.84;--ar:3.504"><a href="https://www.brno.ai" target="_blank" rel="noopener"><img src="/img/1/logo/brnoai-white.svg" alt="Brno.AI" width="1920" height="548" loading="lazy" decoding="async"></a></li><li class="logo" style="--k:1.0;--ar:2.477"><a href="https://cnaip.cz" target="_blank" rel="noopener"><img src="/img/1/logo/cnaip-white.svg" alt="Czech National AI Platform (CNAIP)" width="109" height="44" loading="lazy" decoding="async"></a></li><li class="logo" style="--k:0.86;--ar:6.256"><a href="https://ft.utb.cz" target="_blank" rel="noopener"><img src="/img/1/logo/utbft-white.png" alt="Tomas Bata University in Zlín, Faculty of Technology" width="1126" height="180" loading="lazy" decoding="async"></a></li></ul></div></div>
+    <div class="wall__row wall__row--rev"><div class="wall__track"><ul class="wall__set" role="list"><li class="logo" style="--k:0.46;--ar:11.800"><a href="https://exoskelets.cz" target="_blank" rel="noopener"><img src="/img/1/logo/exoskelets.png" alt="Exoskelets" width="1416" height="120" loading="lazy" decoding="async"></a></li><li class="logo" style="--k:0.86;--ar:4.558"><a href="https://www.promedica-praha.cz" target="_blank" rel="noopener"><img src="/img/1/logo/promedica.png" alt="Promedica Praha Group" width="547" height="120" loading="lazy" decoding="async"></a></li><li class="logo" style="--k:0.92;--ar:3.525"><a href="https://www.humanoidrobots.sk" target="_blank" rel="noopener"><img src="/img/1/logo/kvant.png" alt="KVANT Robotics" width="423" height="120" loading="lazy" decoding="async"></a></li><li class="logo" style="--k:0.74;--ar:6.362"><a href="https://tropicsquare.com" target="_blank" rel="noopener"><img src="/img/1/logo/tropicsquare-white.svg" alt="Tropic Square" width="668" height="105" loading="lazy" decoding="async"></a></li><li class="logo" style="--k:0.62;--ar:8.644"><a href="https://www.linkedin.com/company/technologie-zdrav%C3%AD/" target="_blank" rel="noopener"><img src="/img/1/logo/techzdravi-white.png" alt="Technologie Zdraví" width="1556" height="180" loading="lazy" decoding="async"></a></li><li class="logo" style="--k:1.0;--ar:3.011"><a href="https://mars.fekt.vut.cz" target="_blank" rel="noopener"><img src="/img/1/logo/bmr-white.png" alt="Brno Mars Rover" width="542" height="180" loading="lazy" decoding="async"></a></li><li class="logo" style="--k:1.0;--ar:2.361"><a href="https://www.unify-cr.cz" target="_blank" rel="noopener"><img src="/img/1/logo/unify-white.png" alt="UNIFY ČR, Czech physiotherapists union" width="425" height="180" loading="lazy" decoding="async"></a></li><li class="logo" style="--k:1.7;--ar:1.009"><a href="https://www.cnna.cz" target="_blank" rel="noopener"><img src="/img/1/logo/cas-white.png" alt="Czech Nurses Association" width="460" height="456" loading="lazy" decoding="async"></a></li><li class="logo" style="--k:0.8;--ar:6.763"><a href="https://www.apsscr.cz" target="_blank" rel="noopener"><img src="/img/1/logo/apss-white.png" alt="Association of Social Care Providers of the Czech Republic" width="1082" height="160" loading="lazy" decoding="async"></a></li><li class="logo" style="--k:1.12;--ar:2.242"><a href="https://www.hotskolabrno.cz" target="_blank" rel="noopener"><img src="/img/1/logo/hotskola-white.png" alt="Hotel School Brno" width="408" height="182" loading="lazy" decoding="async"></a></li></ul></div></div>
+  </div>
+  <p class="wall__also"><!--c:partners.speakers-->Speakers came from Hugging Face, Pollen Robotics, Integra Robotics, Robotservice, FEKT at Brno University of Technology, St. Anne&rsquo;s University Hospital, University Hospital Brno, Promedica Praha Group, Exoskelets, Masaryk University, the Institute of Computer Science of the Czech Academy of Sciences and REVEL Robotics.</p>
+</section>
+
+<section class="mod" id="about" aria-labelledby="about-h">
+  <p class="eyebrow"><!--c:about.eyebrow-->About</p>
+  <h2 class="h2" id="about-h"><!--c:about.h-->What we do</h2>
+  <ol class="pillars">
+    <li class="pillar"><span class="pillar__n" aria-hidden="true">01</span><h3 class="pillar__h"><!--c:about.p1.h-->Evenings: talks, a&nbsp;panel and demo tables</h3><p class="pillar__p"><!--c:about.p1.p-->People from companies, labs, hospitals and universities show what they work on. After the programme, the talk moves to the robots. Free entry.</p></li>
+    <li class="pillar"><span class="pillar__n" aria-hidden="true">02</span><h3 class="pillar__h"><!--c:about.p2.h-->Workshops and maker spaces</h3><p class="pillar__p"><!--c:about.p2.p-->Smaller formats where you get hands-on: the open-source robotics stack, a venture workshop for founders, a map of places to build.</p></li>
+    <li class="pillar"><span class="pillar__n" aria-hidden="true">03</span><h3 class="pillar__h"><!--c:about.p3.h-->Hackathon in February 2027</h3><p class="pillar__p"><!--c:about.p3.p-->A weekend of building on real hardware in Prague: teams, mentors, a jury and a public finale with demos.</p></li>
+  </ol>
+</section>
+
+<section class="mod tl-sec" id="events" aria-labelledby="events-h">
+  <p class="eyebrow"><!--c:events.eyebrow-->Events</p>
+  <h2 class="h2" id="events-h"><!--c:events.h-->What happened and what&rsquo;s next</h2>
+  <ol class="tl">
+    <li class="tl__item tl__item--past">
+      <span class="tl__dot" aria-hidden="true"></span>
+      <a class="tl__card" href="/en/0/">
+        <div class="tl__media photo"><img src="/img/0/g-8141.webp" srcset="/img/0/g-8141.webp 900w, /img/0/l-8141.webp 1800w" sizes="(min-width:1100px) 20vw, (min-width:641px) 40vw, 90vw" alt="A full room at Pracovna during a talk at #0" width="900" height="600" loading="lazy" decoding="async"></div>
+        <span class="tl__body">
+          <span class="tl__meta"><span class="tl__status">Done</span> <time datetime="2026-10-23"><!--c:events.e1.when-->23&nbsp;Oct&nbsp;2026</time></span>
+          <span class="tl__title"><!--c:events.e1.title-->#0 Prague</span>
+          <span class="tl__sub"><!--c:events.e1.sub-->Physical AI, humanoids and cobots</span>
+          <span class="tl__place"><!--c:events.e1.place-->Prague · Pracovna</span>
+          <span class="tl__stats"><!--c:events.e1.stats-->143 registered · ~100 people · 4&nbsp;talks · 3&nbsp;live demos</span>
+          <span class="tl__link"><!--c:events.e1.link-->Recordings and photos<span aria-hidden="true"> →</span></span>
+        </span>
+      </a>
+    </li>
+    <li class="tl__item tl__item--past">
+      <span class="tl__dot" aria-hidden="true"></span>
+      <a class="tl__card" href="/en/1/">
+        <div class="tl__media photo"><img src="/img/1/gal/g-9008.webp" srcset="/img/1/gal/g-9008.webp 900w, /img/1/gal/l-9008.webp 1800w" sizes="(min-width:1100px) 20vw, (min-width:641px) 40vw, 90vw" alt="Talk on the openTube lab robot in lecture hall C33" width="900" height="600" loading="lazy" decoding="async"></div>
+        <span class="tl__body">
+          <span class="tl__meta"><span class="tl__status">Done</span> <time datetime="2026-11-26"><!--c:events.e2.when-->26&nbsp;Nov&nbsp;2026</time></span>
+          <span class="tl__title"><!--c:events.e2.title-->#1 Brno</span>
+          <span class="tl__sub"><!--c:events.e2.sub-->Robots in labs and hospitals</span>
+          <span class="tl__place"><!--c:events.e2.place-->Brno · Faculty of Arts MU, C33</span>
+          <span class="tl__stats"><!--c:events.e2.stats-->~100 people · 8&nbsp;speakers · 6&nbsp;demo tables</span>
+          <span class="tl__link"><!--c:events.e2.link-->Photos and slides<span aria-hidden="true"> →</span></span>
+        </span>
+      </a>
+    </li>
+    <li class="tl__item tl__item--next">
+      <span class="tl__dot" aria-hidden="true"></span>
+      <a class="tl__card" href="/en/akce/">
+        <div class="tl__media tl__mark" aria-hidden="true">12</div>
+        <span class="tl__body">
+          <span class="tl__meta"><span class="tl__status">Coming</span> <span><!--c:events.e3.when-->December 2026</span></span>
+          <span class="tl__title"><!--c:events.e3.title-->Open-source robotics stack</span>
+          <span class="tl__sub"><!--c:events.e3.sub-->Workshop: from simulation to real hardware</span>
+          <span class="tl__place"><!--c:events.e3.place-->Prague</span>
+          <span class="tl__stats"><!--c:events.e3.stats-->Date TBA</span>
+          <span class="tl__link"><!--c:events.e3.link-->What&rsquo;s next<span aria-hidden="true"> →</span></span>
+        </span>
+      </a>
+    </li>
+    <li class="tl__item tl__item--next">
+      <span class="tl__dot" aria-hidden="true"></span>
+      <a class="tl__card" href="/en/akce/">
+        <div class="tl__media tl__mark" aria-hidden="true">01</div>
+        <span class="tl__body">
+          <span class="tl__meta"><span class="tl__status">Coming</span> <span><!--c:events.e4.when-->January 2027</span></span>
+          <span class="tl__title"><!--c:events.e4.title-->Venture workshop</span>
+          <span class="tl__sub"><!--c:events.e4.sub-->For robotics founders: first money for hardware</span>
+          <span class="tl__place"><!--c:events.e4.place-->Prague</span>
+          <span class="tl__stats"><!--c:events.e4.stats-->Date TBA</span>
+          <span class="tl__link"><!--c:events.e4.link-->What&rsquo;s next<span aria-hidden="true"> →</span></span>
+        </span>
+      </a>
+    </li>
+    <li class="tl__item tl__item--next">
+      <span class="tl__dot" aria-hidden="true"></span>
+      <a class="tl__card" href="/en/akce/">
+        <div class="tl__media tl__mark" aria-hidden="true">02</div>
+        <span class="tl__body">
+          <span class="tl__meta"><span class="tl__status">Coming</span> <span><!--c:events.e5.when-->26–28&nbsp;Feb&nbsp;2027</span></span>
+          <span class="tl__title"><!--c:events.e5.title-->Hackathon</span>
+          <span class="tl__sub"><!--c:events.e5.sub-->A weekend of building on real hardware</span>
+          <span class="tl__place"><!--c:events.e5.place-->Prague</span>
+          <span class="tl__stats"><!--c:events.e5.stats-->Planned</span>
+          <span class="tl__link"><!--c:events.e5.link-->What&rsquo;s next<span aria-hidden="true"> →</span></span>
+        </span>
+      </a>
+    </li>
+  </ol>
+  <div class="cta-row tl-cta">
+    <a class="pill pill--orange pill--lg" href="https://luma.com/user/protorobot" target="_blank" rel="noopener"><!--c:cta.luma-->Follow on Luma</a>
+    <p class="note"><!--c:events.note-->Dates and registration always land on Luma first.</p>
+  </div>
+</section>
+
+<section class="mod ph-sec" id="photos" aria-labelledby="photos-h">
+  <p class="eyebrow"><!--c:photos.eyebrow-->Photos</p>
+  <h2 class="h2" id="photos-h"><!--c:photos.h-->What it looks like</h2>
+  <div class="mosaic">
+    <figure class="mosaic__tile photo" style="grid-area:a"><img src="/img/1/gal/l-9577.webp" srcset="/img/1/gal/g-9577.webp 900w, /img/1/gal/l-9577.webp 1800w" sizes="(min-width:641px) 50vw, 100vw" alt="Rover Freya, the KVANT humanoid and their teams at #1" width="900" height="600" loading="lazy" decoding="async"></figure>
+    <figure class="mosaic__tile photo" style="grid-area:b"><img src="/img/0/g-8230.webp" srcset="/img/0/g-8230.webp 900w, /img/0/l-8230.webp 1800w" sizes="(min-width:641px) 25vw, 50vw" alt="A humanoid among the audience at #0" width="900" height="600" loading="lazy" decoding="async"></figure>
+    <figure class="mosaic__tile photo" style="grid-area:c"><img src="/img/1/gal/g-9622.webp" srcset="/img/1/gal/g-9622.webp 900w, /img/1/gal/l-9622.webp 1800w" sizes="(min-width:641px) 25vw, 50vw" alt="Exoskeleton at a demo table at #1" width="900" height="600" loading="lazy" decoding="async"></figure>
+    <figure class="mosaic__tile photo" style="grid-area:d"><img src="/img/0/g-8039.webp" srcset="/img/0/g-8039.webp 900w, /img/0/l-8039.webp 1800w" sizes="(min-width:641px) 50vw, 100vw" alt="A speaker with a humanoid at #0" width="900" height="600" loading="lazy" decoding="async"></figure>
+    <figure class="mosaic__tile photo" style="grid-area:e"><img src="/img/0/g-8186.webp" srcset="/img/0/g-8186.webp 900w, /img/0/l-8186.webp 1800w" sizes="(min-width:641px) 25vw, 50vw" alt="A full room at Pracovna at #0" width="900" height="600" loading="lazy" decoding="async"></figure>
+    <figure class="mosaic__tile photo" style="grid-area:f"><img src="/img/0/g-8298.webp" srcset="/img/0/g-8298.webp 900w, /img/0/l-8298.webp 1800w" sizes="(min-width:641px) 25vw, 50vw" alt="Guests with a robot at #0" width="900" height="600" loading="lazy" decoding="async"></figure>
+    <figure class="mosaic__tile photo" style="grid-area:g"><img src="/img/1/gal/l-9544.webp" srcset="/img/1/gal/g-9544.webp 900w, /img/1/gal/l-9544.webp 1800w" sizes="(min-width:641px) 50vw, 100vw" alt="Versius surgical robot VR simulator at #1" width="900" height="600" loading="lazy" decoding="async"></figure>
+    <figure class="mosaic__tile photo" style="grid-area:h"><img src="/img/1/gal/g-9162.webp" srcset="/img/1/gal/g-9162.webp 900w, /img/1/gal/l-9162.webp 1800w" sizes="(min-width:641px) 50vw, 100vw" alt="Applause in lecture hall C33 at #1" width="900" height="600" loading="lazy" decoding="async"></figure>
+  </div>
+  <div class="cta-row">
+    <a class="pill pill--dark" href="/en/1/#photos"><!--c:photos.more1-->All photos from #1</a>
+    <a class="pill pill--line" href="/en/0/"><!--c:photos.more0-->All photos from #0</a>
+  </div>
+</section>
+
+<section class="join" id="join" aria-labelledby="join-h">
+  <div class="join__in">
+    <p class="eyebrow eyebrow--ink"><!--c:join.eyebrow-->For partners</p>
+    <h2 class="join__h" id="join-h"><!--c:join.h-->Want to be part of the next evening?</h2>
+    <div class="join__side">
+      <p class="join__p"><!--c:join.p-->Our audience is engineers, researchers, doctors, nurses, physiotherapists, students and founders. Partners at #1 Brno got their logo on the site, their own demo table or a slot in the programme. We are looking for partners for the next evenings, workshops and the February hackathon.</p>
+      <div class="cta-row">
+        <!-- join.cta: no PROTO ROBOT LinkedIn page is linked anywhere on the site yet; this points to Luma, where people can message us. Swap href + label once the LinkedIn URL is confirmed. -->
+        <a class="pill pill--dark pill--lg" href="https://luma.com/user/protorobot" target="_blank" rel="noopener"><!--c:join.cta-->Talk to us about partnering</a>
+        <a class="pill pill--line pill--lg" href="/en/1/"><!--c:join.cta2-->See how #1 went</a>
+      </div>
     </div>
   </div>
-  <h1 class="vh">PROTO ROBOT</h1>
-  <p>A Prague meetup series on robotics and physical AI. For people who build robots, people who want to, and people who back them. Talks, live demos and networking.</p>
-  <p class="facts"><a href="/en/1/">#1 Brno: photos and slides</a><a href="/en/0/">#0: recordings and photos</a><a class="pill--orange" href="https://luma.com/user/protorobot" target="_blank" rel="noopener">Follow on Luma</a></p>
-</section>
-
-<section class="mod" id="report1">
-  <h2>#1 Brno took place on 26&nbsp;Nov</h2>
-  <p class="lede gal-lede">About a hundred people from hospitals, labs, universities and robotics companies in lecture hall C33 at the Faculty of Arts, Masaryk University. Four talks on robots in labs and hospitals, a panel on robots in care, lightning talks and six demo tables.</p>
-  <div class="gal">
-    <a class="big" href="/brand/photos/1/DSC09065.jpg" data-full="/img/1/gal/l-9065.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/1/gal/l-9065.webp" alt="Lecture hall C33, full at the start" width="1800" height="1200"></div></a>
-    <a href="/brand/photos/1/DSC09093.jpg" data-full="/img/1/gal/l-9093.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/1/gal/g-9093.webp" alt="Questions from the audience" width="900" height="600"></div></a>
-    <a href="/brand/photos/1/DSC09162.jpg" data-full="/img/1/gal/l-9162.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/1/gal/g-9162.webp" alt="Applause in the hall" width="900" height="600"></div></a>
-    <a href="/brand/photos/1/DSC09297.jpg" data-full="/img/1/gal/l-9297.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/1/gal/g-9297.webp" alt="Panel: Robots in care" width="900" height="600"></div></a>
-    <a href="/brand/photos/1/DSC09544.jpg" data-full="/img/1/gal/l-9544.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/1/gal/g-9544.webp" alt="Versius surgical robot VR simulator" width="900" height="600"></div></a>
-    <a class="m-full" href="/brand/photos/1/DSC09577.jpg" data-full="/img/1/gal/l-9577.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/1/gal/g-9577.webp" alt="Rover Freya, the KVANT humanoid and their teams" width="900" height="600"></div></a>
-  </div>
-  <h3 class="decks-h">Slides</h3>
-  <ul class="decks">
-    <li><a href="/1/prezentace/davinci-fnusa.pdf" target="_blank" rel="noopener"><b lang="cs">Robotická chirurgie v&nbsp;praxi: da Vinci ve FNUSA</b><span>Dr Petr Filipenský, St. Anne’s University Hospital Brno · PDF, in Czech</span></a></li>
-    <li><a href="/1/prezentace/versius-promedica.pdf" target="_blank" rel="noopener"><b lang="cs">Jak se chirurgický robot dostane do nemocnice: Versius</b><span>Kamil Bořek, Promedica Praha Group · PDF, in Czech</span></a></li>
-    <li><a href="/1/prezentace/exoskelety-dnes.pdf" target="_blank" rel="noopener"><b lang="cs">Exoskelet v&nbsp;péči: výzkum s&nbsp;Mendelovou univerzitou</b><span>Barbora Křížová, Exoskelets · PDF, in Czech</span></a></li>
-    <li><a href="/1/prezentace/brno-mars-rover.pdf" target="_blank" rel="noopener"><b>Lightning talk: Brno Mars Rover</b><span>VUT student team · PDF, in Czech</span></a></li>
-  </ul>
-  <p class="note">More slides will follow once the speakers release them.</p>
-  <div class="cta-row gal-more"><a class="pill pill--orange pill--lg" href="/en/1/#photos">The whole #1 evening</a><a class="pill pill--dark pill--lg" href="/en/1/">Programme and speakers</a></div>
-</section>
-
-<section class="mod" id="photos">
-  <h2>#0 in pictures</h2>
-  <p class="lede gal-lede">143 registered, ~100 in the room, 4 talks and 3 live demos. <a href="/en/0/">Program, speakers and all photos</a>.</p>
-  <div class="gal">
-    <a href="/brand/photos/0/DSC08039.jpg" data-full="/img/0/l-8039.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/g-8039.webp" alt="Photo from PROTO ROBOT #0" width="900" height="600"></div></a>
-    <a href="/brand/photos/0/DSC08141.jpg" data-full="/img/0/l-8141.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/g-8141.webp" alt="Photo from PROTO ROBOT #0" width="900" height="600"></div></a>
-    <a href="/brand/photos/0/DSC08035.jpg" data-full="/img/0/l-8035.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/g-8035.webp" alt="Photo from PROTO ROBOT #0" width="900" height="600"></div></a>
-    <a href="/brand/photos/0/DSC08230.jpg" data-full="/img/0/l-8230.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/g-8230.webp" alt="Photo from PROTO ROBOT #0" width="900" height="600"></div></a>
-    <a href="/brand/photos/0/DSC08357.jpg" data-full="/img/0/l-8357.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/g-8357.webp" alt="Photo from PROTO ROBOT #0" width="900" height="600"></div></a>
-    <a href="/brand/photos/0/DSC08340.jpg" data-full="/img/0/l-8340.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/g-8340.webp" alt="Photo from PROTO ROBOT #0" width="900" height="600"></div></a>
-  </div>
-  <div class="cta-row gal-more"><a class="pill pill--dark" href="/en/0/">The whole #0 evening</a></div>
 </section>
 
 </main>
 
 <footer class="foot">
-  <a href="#about">About</a>
-  <a href="/en/1/">#1</a>
-  <a href="/en/0/">#0</a>
-  <a href="/en/dilny/">Where to build</a>
-  <a href="/en/granty/">Grants</a>
-  <a href="/en/akce/">What's next</a>
-  <a href="https://luma.com/user/protorobot" target="_blank" rel="noopener">Follow on Luma</a>
+  <a href="#about"><!--c:foot.about-->About</a>
+  <a href="/en/1/"><!--c:foot.1-->#1</a>
+  <a href="/en/0/"><!--c:foot.0-->#0</a>
+  <a href="/en/dilny/"><!--c:foot.dilny-->Where to build</a>
+  <a href="/en/granty/"><!--c:foot.granty-->Grants</a>
+  <a href="/en/akce/"><!--c:foot.akce-->What&rsquo;s next</a>
+  <a href="https://luma.com/user/protorobot" target="_blank" rel="noopener"><!--c:foot.luma-->Follow on Luma</a>
   <a href="/" hreflang="cs" lang="cs">Česky</a>
-  <div class="foot__meta">© 2026 PROTO ROBOT. <span lang="cs">Máme toho hodně. A proto robot.</span></div>
+  <div class="foot__meta"><!--c:foot.meta-->© 2026 PROTO ROBOT. <span lang="cs">Máme toho hodně. A&nbsp;proto robot.</span></div>
 </footer>
-<dialog class="lb" id="lb" aria-label="Photo from a PROTO ROBOT evening" data-of="of">
-  <div class="lb__bar"><span class="lb__count" aria-live="polite"></span><button class="lb__btn lb__close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="lb__stage"><img class="lb__img" alt="" decoding="async"><button class="lb__btn lb__nav lb__nav--prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="lb__btn lb__nav lb__nav--next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-  <div class="lb__foot"></div>
-</dialog>
-</div>
-
-
 
 <script>
 (() => {
   'use strict';
-
-  /* ---------- utils ---------- */
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const debounce = (fn, ms = 80) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
   const hero = $('.hero');
 
-  /* ---------- photos fade in once loaded ---------- */
-  $$('.photo img').forEach(im => {
-    const on = () => im.classList.add('is-loaded');
-    im.complete && im.naturalWidth ? on() : im.addEventListener('load', on, { once: true });
-  });
-
-  /* ---------- layout: "Program" fills the row, hero title is centred on its ink ---------- */
-  const fitEl = $('#fitTitle'), type = $('#type'), typeIn = $('.hero__type__in');
-
-  const fitProgram = () => {
-    if (!fitEl) return;
-    const box = fitEl.parentElement, cs = getComputedStyle(fitEl), bs = getComputedStyle(box);
-    fitEl.style.transform = 'none'; box.style.height = '';
-    const inner = box.clientWidth - parseFloat(bs.paddingLeft) - parseFloat(bs.paddingRight);
-    let inkLeft = 0, inkWidth = fitEl.offsetWidth;
-    try {
-      const ctx = document.createElement('canvas').getContext('2d');
-      ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-      ctx.letterSpacing = cs.letterSpacing;
-      const m = ctx.measureText(fitEl.textContent);
-      if (m.actualBoundingBoxLeft !== undefined) {
-        inkLeft = -m.actualBoundingBoxLeft;
-        inkWidth = m.actualBoundingBoxRight + m.actualBoundingBoxLeft;
-      }
-    } catch (e) { /* old canvas: fall back to the layout box */ }
-    const k = inner / inkWidth;
-    fitEl.style.transform = `translateX(${-inkLeft * k}px) scale(${k})`;
-    box.style.height = fitEl.offsetHeight * k * 1.22 + 'px';   // +22%: room for the descender of the g
-  };
-
-  let typeLayoutPending = false;
-  const centreType = () => {
-    if (type.classList.contains('is-out')) { typeLayoutPending = true; return; }   // letters are slid apart: measure later
-    typeLayoutPending = false;
-    const set = (k, v) => type.style.setProperty(k, v);
-    set('--tx', '0px'); set('--ty', '0px'); set('--sc', '1');
-    const bounds = () => {
-      const rs = $$('span', type).map(el => el.getBoundingClientRect());
-      return { l: Math.min(...rs.map(r => r.left)), r: Math.max(...rs.map(r => r.right)),
-               t: Math.min(...rs.map(r => r.top)),  b: Math.max(...rs.map(r => r.bottom)) };
-    };
-    const H = hero.getBoundingClientRect();
-    let B = bounds();
-    // posters are centred: the title on the hero's centre line, the badge right under its ink
-    const gut = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gt')) || 10;
-    const badgeH = badgeFlipEl.getBoundingClientRect().height || 65;
-    const titleH = parseFloat(getComputedStyle(hero).getPropertyValue('--title-h')) || 0.6;   // share of the hero height the title may take
-    set('--sc', Math.min(1, (H.width - 2 * gut) / (B.r - B.l), (H.height * titleH) / (B.b - B.t)));
-    B = bounds();
-    const blockH = (B.b - B.t) + 24 + badgeH;
-    const top = H.top + (H.height - blockH) / 2 + H.height * 0.04;
-    set('--tx', (H.left + H.width / 2 - (B.l + B.r) / 2) + 'px');
-    set('--ty', (top - B.t) + 'px');
-    hero.style.setProperty('--by', (top - H.top + (B.b - B.t) + 24) + 'px');
-    type.classList.add('is-ready');
-  };
-
-  /* badge keeps one width: measured on the widest of its faces so the flips do not change its size */
-  const badgeEl = $('#badge'), badgeFlipEl = $('.badge__flip', badgeEl);
-  const sizeBadge = () => {
-    const faces = JSON.parse(badgeEl.dataset.faces);
-    const probe = badgeFlipEl.cloneNode(false);
-    probe.style.cssText = 'position:absolute;visibility:hidden;width:auto;left:-9999px;top:0';
-    badgeEl.appendChild(probe);
-    badgeFlipEl.style.width = '';
-    const w = Math.max(...faces.map(f => { probe.textContent = f; return probe.getBoundingClientRect().width; }));
-    probe.remove();
-    badgeFlipEl.style.width = Math.ceil(w) + 'px';
-  };
-  /* nav panel: pick the widest arrangement whose real width fits next to the buttons */
-  const cityEl = $('#city'), cityNav = $('#cityNav'), topRight = $('.top__right'), topEl = $('.top');
+  /* ---------- header: nav panel picks the widest arrangement that fits next to the buttons ---------- */
+  const city = $('#city'), cityNav = $('#cityNav'), topRight = $('.top__right'), topEl = $('.top'), cityBtn = $('#cityBtn');
   const fitNav = () => {
-    cityEl.removeAttribute('data-cols');
+    city.removeAttribute('data-cols');
     const pills = $$('.pill', cityNav).filter(p => getComputedStyle(p).display !== 'none');
     const ws = pills.map(p => p.getBoundingClientRect().width);
     const gap = parseFloat(getComputedStyle(cityNav).columnGap) || 10;
-    // the open panel's padding, also while it is folded into the round button (folded, it has none)
-    const folded = cityEl.classList.contains('city--collapsed') && !cityEl.classList.contains('is-open');
-    const pad = 2 * (folded ? (innerWidth <= 640 ? 8 : 10) : parseFloat(getComputedStyle(cityEl).paddingLeft));
-    // measured from the header's right edge: an over-wide panel pushes the buttons, so their left edge is not a limit
-    const available = topEl.getBoundingClientRect().right - topRight.getBoundingClientRect().width - 12 - cityEl.getBoundingClientRect().left - pad;
+    const folded = city.classList.contains('city--collapsed') && !city.classList.contains('is-open');
+    const pad = 2 * (folded ? (innerWidth <= 640 ? 8 : 10) : parseFloat(getComputedStyle(city).paddingLeft));
+    const available = topEl.getBoundingClientRect().right - topRight.getBoundingClientRect().width - 12 - city.getBoundingClientRect().left - pad;
     const rowWidth = cols => {
       const colW = Array.from({ length: cols }, (_, k) => Math.max(...ws.filter((w, j) => j % cols === k)));
       return colW.reduce((a, b) => a + b, 0) + gap * (cols - 1);
     };
     if (rowWidth(pills.length) <= available) return;
-    cityEl.dataset.cols = [3, 2].find(c => c < pills.length && rowWidth(c) <= available) || 1;
+    city.dataset.cols = [3, 2].find(c => c < pills.length && rowWidth(c) <= available) || 1;
   };
-  const layout = () => { fitNav(); fitProgram(); centreType(); sizeBadge(); };
-  const relayout = debounce(layout);
-  layout();
-  if ('ResizeObserver' in window) {
-    const ro = new ResizeObserver(relayout);
-    [hero, typeIn, fitEl, cityNav, document.documentElement].filter(Boolean).forEach(el => ro.observe(el));
-  } else {
-    addEventListener('resize', relayout);
-  }
-  if (document.fonts) { document.fonts.ready.then(layout); document.fonts.addEventListener('loadingdone', layout); }
-  addEventListener('load', layout);
 
-  /* ---------- navigation ---------- */
-  document.addEventListener('click', e => {
-    const a = e.target.closest('a[href^="#"]'); if (!a) return;
-    const target = document.getElementById(a.getAttribute('href').slice(1)); if (!target) return;
-    e.preventDefault();
-    target.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'start' });
-    try { history.replaceState(null, '', a.getAttribute('href')); } catch (err) { /* sandboxed previews (about:srcdoc) forbid URL changes */ }
-  });
-
-  const city = $('#city');
-
-  const navLinks = $$('.city__nav a');
-  // the link of the section in the middle of the screen is current: aria-current="true" (an empty value means false); none over the hero
-  const setCurrent = id => navLinks.forEach(l => {
-    if (id && l.getAttribute('href') === '#' + id) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current');
-  });
-  const sectionIO = new IntersectionObserver(entries => entries.forEach(e => {
-    if (e.isIntersecting) setCurrent(e.target.id);
-    else if (navLinks.some(l => l.hasAttribute('aria-current') && l.getAttribute('href') === '#' + e.target.id)) setCurrent(null);
-  }), { rootMargin: '-40% 0px -50% 0px' });
-  navLinks.map(l => document.getElementById(l.getAttribute('href').slice(1))).filter(Boolean).forEach(sec => sectionIO.observe(sec));
-
-  const cityBtn = $('#cityBtn');
   const setCityOpen = open => { city.classList.toggle('is-open', open); cityBtn.setAttribute('aria-expanded', String(open || !city.classList.contains('city--collapsed'))); };
-  // on phones (also on their side) the menu starts folded so the hero stays clear; elsewhere it folds once the hero scrolls away
+  // on phones the menu starts folded so the hero stays clear; elsewhere it folds once the hero scrolls away
   const phone = matchMedia('(max-width: 640px), (max-height: 500px)');
   let heroVisible = true;
-  const foldCity = () => { city.classList.toggle('city--collapsed', phone.matches || !heroVisible); setCityOpen(false); };
-  const topBar = $('.top');
-  new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; foldCity(); topBar.classList.toggle('is-solid', !heroVisible); }, { threshold: 0.08 }).observe(hero);
+  const foldCity = () => { city.classList.toggle('city--collapsed', phone.matches || !heroVisible); setCityOpen(false); fitNav(); };
+  new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; foldCity(); topEl.classList.toggle('is-solid', !heroVisible); }, { threshold: 0.08 }).observe(hero);
   phone.addEventListener?.('change', foldCity);
   foldCity();
   cityBtn.addEventListener('click', () => {
@@ -727,173 +645,75 @@ html.lb-open{overflow:hidden}
   document.addEventListener('click', e => { if (!city.contains(e.target)) setCityOpen(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && city.classList.contains('is-open')) { setCityOpen(false); cityBtn.focus(); } });
 
-  /* ---------- hero: one clock for the carousel, the title and the badge ----------
-     BEAT: a photo per beat, and the badge turns to its next face with every photo. While it shows the
-     date the title slides out; with the next photo the title comes back. All moves last one CUT. */
-  const BEAT_MS = 4000, CUT_MS = 900;
-  const tracks = $$('[data-track]');
-  tracks.forEach(t => t.appendChild(t.firstElementChild.cloneNode(true)));   // clone of the first slide closes the loop
-  const visibleTrack = () => tracks.find(t => getComputedStyle(t).display !== 'none');
+  /* ---------- in-page links: smooth unless motion is unwelcome ---------- */
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const target = document.getElementById(a.getAttribute('href').slice(1)); if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'start' });
+    try { history.replaceState(null, '', a.getAttribute('href')); } catch (err) { /* sandboxed previews forbid URL changes */ }
+  });
 
-  const carousel = (() => {
-    let track = null, idx = 0;
-    const show = (i, animate = true) => {
-      track.classList.toggle('no-anim', !animate);
-      track.style.setProperty('--i', i);
-      if (!animate) void track.offsetWidth;   // flush so the jump is not animated
-      $$('.slide', track).forEach((sl, j) => sl.classList.toggle('is-on', j === i));
-    };
-    // slides after the first are lazy; the next one is fetched a beat before it is shown
-    const warm = i => { const img = track && track.children[i] && track.children[i].querySelector('img'); if (img) img.loading = 'eager'; };
-    const reset = () => { track = visibleTrack(); idx = 0; if (track) { show(0, false); warm(1); } };
-    const step = () => {
-      if (!track) return;
-      const last = track.children.length - 1;   // the clone
-      if (idx >= last) { idx = 0; show(0, false); }
-      idx += 1; show(idx); warm(idx + 1);
-      if (idx === last) setTimeout(() => { if (idx === last) { idx = 0; show(0, false); } }, CUT_MS + 50);
-    };
-    return { reset, step };
-  })();
+  /* the nav pill of the section in the middle of the screen is current */
+  const navLinks = $$('.city__nav a');
+  const setCurrent = id => navLinks.forEach(l => {
+    if (id && l.getAttribute('href') === '#' + id) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current');
+  });
+  const sectionIO = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) setCurrent(e.target.id);
+    else if (navLinks.some(l => l.hasAttribute('aria-current') && l.getAttribute('href') === '#' + e.target.id)) setCurrent(null);
+  }), { rootMargin: '-40% 0px -50% 0px' });
+  navLinks.map(l => document.getElementById(l.getAttribute('href').slice(1))).filter(Boolean).forEach(sec => sectionIO.observe(sec));
 
-  const badge = badgeEl;
-  const badgeFlip = (() => {
-    const faces = JSON.parse(badge.dataset.faces), fa = $('.f-a', badge), fb = $('.f-b', badge);
-    let i = 0, flipped = false;
-    const reset = () => { i = 0; flipped = false; fa.textContent = faces[0]; fb.textContent = ''; badge.classList.remove('is-flipped'); };
-    const next = () => {
-      i = (i + 1) % faces.length;
-      (flipped ? fa : fb).textContent = faces[i];   // write onto the hidden face, then turn it to the front
-      flipped = !flipped; badge.classList.toggle('is-flipped', flipped);
-      return i;
-    };
-    return { reset, next, isDate: () => i === faces.length - 1 };
-  })();
-  const titleOut = () => type.classList.add('is-out');
-  const titleIn = () => {
-    type.classList.remove('is-out');
-    if (typeLayoutPending) setTimeout(centreType, CUT_MS + 100);   // measure only once the letters are back
+  /* ---------- partner wall ----------
+     Each row gets a second, hidden copy of its list (aria-hidden, links out of the tab order) so it can loop.
+     Speed is set per row from its real width, so both rows travel at the same pace. Without JS, or with
+     reduced motion, the logos stay a still, centred, wrapped grid. */
+  const wall = $('#wall'), wallSec = wall && wall.closest('.wall'), toggle = $('#wallToggle');
+  const PX_PER_S = 38;
+  const rows = wall ? $$('.wall__row', wall) : [];
+  const ensureCopies = () => rows.forEach(row => {
+    const track = $('.wall__track', row);
+    if (track.children.length > 1) return;
+    const copy = track.firstElementChild.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    copy.removeAttribute('role');
+    $$('a', copy).forEach(a => a.setAttribute('tabindex', '-1'));
+    $$('img', copy).forEach(i => i.setAttribute('alt', ''));
+    track.appendChild(copy);
+  });
+  const dropCopies = () => rows.forEach(row => { const tr = $('.wall__track', row); while (tr.children.length > 1) tr.lastElementChild.remove(); });
+  const setSpeed = () => rows.forEach(row => {
+    const set = $('.wall__set', row);
+    row.style.setProperty('--dur', Math.max(20, set.getBoundingClientRect().width / PX_PER_S).toFixed(1) + 's');
+  });
+  const setWall = () => {
+    if (!wall) return;
+    const live = !reduced.matches;
+    if (live) { ensureCopies(); wallSec.classList.add('is-live'); setSpeed(); }
+    else { wallSec.classList.remove('is-live', 'is-paused'); dropCopies(); }
+    toggle.hidden = !live;
   };
-
-  const heroClock = (() => {
-    let timer = null;
-    const tick = () => {
-      carousel.step();
-      badgeFlip.next();
-      // the title is the logo and stays put; each photo change turns the badge to the next fact: what, when, where
-    };
-    const stop = () => { clearInterval(timer); timer = null; };
-    const start = () => { stop(); carousel.reset(); badgeFlip.reset(); titleIn(); timer = setInterval(tick, BEAT_MS); };
-    return { start, stop };
-  })();
-
-  heroClock.start();
-  matchMedia('(orientation: portrait)').addEventListener?.('change', heroClock.start);
-
-  /* ---------- agenda clips ---------- */
-  const clips = $$('.photo video');
-  const playClip = v => {
-    v.muted = true; v.defaultMuted = true; v.loop = true;
-    const p = v.play(); if (p && p.catch) p.catch(() => {});
-  };
-  const loadClip = v => {
-    if (v.dataset.loaded) return;
-    v.dataset.loaded = '1';
-    const src = v.dataset.src; if (!src) return;
-    if (src.startsWith('data:')) {
-      // blob: URLs are allowed where data: media is blocked by a content security policy
-      try {
-        const bin = atob(src.split(',')[1]), buf = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
-        v.src = URL.createObjectURL(new Blob([buf], { type: 'video/mp4' }));
-      } catch (e) { v.src = src; }
-    } else {
-      v.src = src;
-    }
-    v.addEventListener('ended', () => { v.currentTime = 0; playClip(v); });
-    v.addEventListener('canplay', () => playClip(v), { once: true });
-  };
-  if ('IntersectionObserver' in window) {
-    // a clip is fetched only when it is about to scroll into view
-    const loadIO = new IntersectionObserver(entries => entries.forEach(e => {
-      if (e.isIntersecting) { loadClip(e.target); loadIO.unobserve(e.target); }
-    }), { rootMargin: '400px 0px' });
-    clips.forEach(v => loadIO.observe(v));
-    const clipIO = new IntersectionObserver(entries => entries.forEach(e => e.isIntersecting ? playClip(e.target) : e.target.pause()), { threshold: 0.1 });
-    clips.forEach(v => clipIO.observe(v));
-  } else {
-    clips.forEach(v => { loadClip(v); playClip(v); });
+  if (wall) {
+    setWall();
+    reduced.addEventListener?.('change', setWall);
+    addEventListener('resize', debounce(setSpeed, 150));
+    if (document.fonts) document.fonts.ready.then(setSpeed);
+    addEventListener('load', setSpeed);
+    toggle.addEventListener('click', () => {
+      const paused = wallSec.classList.toggle('is-paused');
+      toggle.setAttribute('aria-pressed', String(paused));
+      toggle.setAttribute('aria-label', paused ? toggle.dataset.play : toggle.dataset.pause);
+    });
+    // off screen, the rows rest
+    new IntersectionObserver(([e]) => wallSec.classList.toggle('is-off', !e.isIntersecting)).observe(wallSec);
   }
-  const kickClips = () => clips.forEach(v => { if (v.paused) playClip(v); });
-  ['pointerdown', 'touchstart', 'keydown', 'scroll'].forEach(ev => addEventListener(ev, kickClips, { passive: true, once: true }));
 
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) heroClock.stop();
-    else { heroClock.start(); kickClips(); }
-  });
+  const relayout = debounce(fitNav);
+  addEventListener('resize', relayout);
+  if (document.fonts) document.fonts.ready.then(fitNav);
+})();
 
-})();
-</script>
-<script>
-/* photo viewer: one dialog for every gallery link on the page */
-(() => {
-  const links = [...document.querySelectorAll('.gal a[data-full]')];
-  const dlg = document.getElementById('lb');
-  if (!links.length || !dlg || typeof dlg.showModal !== 'function') return;
-  const img = dlg.querySelector('.lb__img'), count = dlg.querySelector('.lb__count');
-  const of = dlg.dataset.of;
-  let i = 0, pushed = false;
-  const preload = k => { const n = links[(k + links.length) % links.length]; if (n) { const im = new Image(); im.src = n.dataset.full; } };
-  const show = k => {
-    i = (k + links.length) % links.length;
-    const a = links[i];
-    img.classList.add('is-loading');
-    img.onload = () => img.classList.remove('is-loading');
-    img.src = a.dataset.full;
-    img.alt = a.querySelector('img').alt;
-    count.textContent = (i + 1) + ' ' + of + ' ' + links.length;
-    preload(i + 1); preload(i - 1);
-  };
-  const open = k => {
-    show(k);
-    document.documentElement.classList.add('lb-open');
-    dlg.showModal();
-    // the phone's Back button closes the viewer instead of leaving the page
-    try { history.pushState({ lb: 1 }, ''); pushed = true; } catch (e) { pushed = false; }
-  };
-  const close = (fromHistory) => {
-    if (!dlg.open) return;
-    dlg.close();
-    document.documentElement.classList.remove('lb-open');
-    if (pushed && !fromHistory) { pushed = false; history.back(); }
-    pushed = false;
-    links[i].focus({ preventScroll: true });
-  };
-  links.forEach((a, k) => a.addEventListener('click', e => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;   // let people open the original in a new tab
-    e.preventDefault(); open(k);
-  }));
-  dlg.querySelector('.lb__close').addEventListener('click', () => close());
-  dlg.querySelector('.lb__nav--prev').addEventListener('click', () => show(i - 1));
-  dlg.querySelector('.lb__nav--next').addEventListener('click', () => show(i + 1));
-  dlg.addEventListener('cancel', e => { e.preventDefault(); close(); });
-  dlg.addEventListener('click', e => { if (e.target === dlg || e.target.classList.contains('lb__stage')) close(); });
-  document.addEventListener('keydown', e => {
-    if (!dlg.open) return;
-    if (e.key === 'ArrowRight') { e.preventDefault(); show(i + 1); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); show(i - 1); }
-  });
-  addEventListener('popstate', () => { if (dlg.open) { pushed = false; close(true); } });
-  // swipe left/right on the photo
-  let x0 = null, y0 = 0;
-  const stage = dlg.querySelector('.lb__stage');
-  stage.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
-  stage.addEventListener('touchend', e => {
-    if (x0 === null) return;
-    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(i + (dx < 0 ? 1 : -1));
-  }, { passive: true });
-})();
 </script>
 </body>
 </html>
