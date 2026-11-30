@@ -401,6 +401,12 @@ ul,ol{list-style:none}
 .join :focus-visible{outline-color:var(--black)}
 @media (max-width:900px){.join__in{grid-template-columns:minmax(0,1fr)}}
 .wall.is-off .wall__track{animation-play-state:paused}
+/* portrait phones/tablets: show the audience, not the ceiling — photo sits in the upper part, zoomed to the lower 2/3 of the frame */
+@media (orientation:portrait) and (max-width:900px){
+  .hero__bg{bottom:auto;height:64%;overflow:hidden}
+  .hero__bg img{position:absolute;left:0;bottom:0;width:100%;height:150%;object-position:50% 100%;transform-origin:50% 100%}
+  .hero__bg::after{background:linear-gradient(180deg,rgba(0,0,0,.5) 0,rgba(0,0,0,.05) 20%,rgba(0,0,0,.1) 55%,rgba(0,0,0,.7) 85%,var(--ink-2) 100%)}
+}
 
 </style>
 </head>
