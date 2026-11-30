@@ -433,6 +433,9 @@ html.lb-open{overflow:hidden}
 .foot .foot__meta{padding-top:0}
 
 /* #1 report: story gallery */
+.story .photo,#report1 .photo{background:#2a2a2a}
+.story .photo img,#report1 .photo img{filter:none}
+.story .photo::before,.story .photo::after,#report1 .photo::before,#report1 .photo::after{display:none}
 .gal--lead{grid-template-columns:1fr;margin-bottom:var(--s3)}
 .gal .full{grid-column:1/-1}
 .gal .full .photo{aspect-ratio:2/1}
