@@ -727,6 +727,27 @@ ul,ol{list-style:none}
   if (document.fonts) document.fonts.ready.then(fitNav);
 })();
 
+/* phones: each wordmark line stretched edge to edge (both lines exactly the text width) */
+(() => {
+  const mark = document.querySelector('.hero__mark');
+  if (!mark) return;
+  const spans = [...mark.querySelectorAll('span')];
+  const mq = matchMedia('(max-width:700px)');
+  const fit = () => {
+    spans.forEach(s => { s.style.fontSize = ''; });
+    if (!mq.matches) return;
+    const W = mark.clientWidth;
+    spans.forEach(s => {
+      const r = document.createRange(); r.selectNodeContents(s);
+      const w = r.getBoundingClientRect().width;
+      const fs = parseFloat(getComputedStyle(s).fontSize);
+      if (w > 0) s.style.fontSize = (fs * W * .975 / w).toFixed(2) + 'px';
+    });
+  };
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(fit);
+  addEventListener('resize', fit);
+})();
+
 </script>
 </body>
 </html>
