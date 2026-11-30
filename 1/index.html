@@ -6,7 +6,7 @@
 <script>document.documentElement.classList.replace('no-js','js')</script>
 
 <title>PROTO ROBOT #1 Brno, 26. listopadu 2026: roboti v laboratořích a nemocnicích</title>
-<meta name="description" content="PROTO ROBOT #1 Brno: otevřený večer o robotech v laboratořích a nemocnicích. Čtvrtek 26. 11. 2026, aula C33 FF MU, Arna Nováka 1. Vstup zdarma, registrace nutná.">
+<meta name="description" content="PROTO ROBOT #1 Brno proběhl 26. 11. 2026 v aule C33 FF MU: kolem sta lidí, přednášky o robotické chirurgii a laboratořích, panel o robotech v péči a demo stoly. Fotky a prezentace.">
 <link rel="canonical" href="https://protorobot.cz/1/">
 <link rel="alternate" hreflang="en" href="https://protorobot.cz/en/1/">
 <link rel="alternate" hreflang="cs" href="https://protorobot.cz/1/">
@@ -20,7 +20,7 @@
 <meta property="og:locale" content="cs_CZ">
 <meta property="og:locale:alternate" content="en_GB">
 <meta property="og:title" content="PROTO ROBOT #1 Brno: roboti v laboratořích a nemocnicích">
-<meta property="og:description" content="Čtvrtek 26. 11. 2026 od 18:30, FF MU, Arna Nováka 1. Přednášky, panel a ukázky robotů. Vstup zdarma.">
+<meta property="og:description" content="Jak proběhl #1 v Brně: fotky z večera a prezentace řečníků.">
 <meta property="og:image" content="https://protorobot.cz/img/1/og.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -633,6 +633,25 @@ html.lb-open{overflow:hidden}
   .sponsor-toast,.sponsor-toast.is-on{transform:none;transition:opacity .2s ease,visibility 0s linear .2s}
   .sponsor-toast.is-on{transition:opacity .2s ease,visibility 0s}
 }
+
+/* #1 report: story gallery */
+.gal--lead{grid-template-columns:1fr;margin-bottom:var(--s3)}
+.gal .full{grid-column:1/-1}
+.gal .full .photo{aspect-ratio:2/1}
+.gal{grid-auto-flow:dense}
+.gal .big{grid-column:1/span 2;grid-row:span 2}
+.gal .big--r{grid-column:2/span 2}
+.gal .big .photo{aspect-ratio:auto;height:100%;min-height:100%}
+.chap{display:grid;grid-template-columns:auto 1fr;column-gap:var(--s2);align-items:baseline;margin:var(--s4) 0 var(--s2);max-width:62ch}
+.chap time{font-variant-numeric:tabular-nums;font-size:15px;letter-spacing:.04em;color:var(--orange)}
+.chap h3{font-weight:400;font-size:clamp(24px,2.6vw,36px);letter-spacing:-.02em;line-height:1}
+.chap p{grid-column:2;margin-top:.5em;opacity:.8}
+.decks{list-style:none;display:grid;gap:var(--s1)}
+.decks a{display:flex;flex-direction:column;gap:4px;padding:var(--s2);border-radius:18px;background:var(--white);text-decoration:none;color:inherit;transition:background .18s}
+.decks a:hover,.decks a:focus-visible{background:var(--orange)}
+.decks b{font-weight:500;font-size:clamp(18px,1.8vw,24px);letter-spacing:-.01em}
+.decks span{font-size:15px;opacity:.75}
+@media (max-width:640px){.gal .big,.gal .big--r{grid-column:1/-1;grid-row:auto}.gal .big .photo{aspect-ratio:3/2;height:auto}.gal .full .photo{aspect-ratio:3/2}.chap{grid-template-columns:1fr}.chap p{grid-column:1}.gal .m-full{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -642,6 +661,8 @@ html.lb-open{overflow:hidden}
   <nav class="city" id="city" aria-label="Sekce">
     <button class="city__name" type="button" id="cityBtn" aria-controls="cityNav" aria-expanded="true" aria-label="Menu"><span class="burger" aria-hidden="true"></span></button>
     <div class="city__nav" id="cityNav">
+      <a class="pill" href="#photos">Fotky</a>
+      <a class="pill" href="#slides">Prezentace</a>
       <a class="pill" href="#speakers">Řečníci</a>
       <a class="pill" href="#programme">Program</a>
       <a class="pill" href="#where">Kde</a>
@@ -651,7 +672,7 @@ html.lb-open{overflow:hidden}
   </nav>
   <div class="top__right">
     <a class="pill top__lang" href="/en/1/" hreflang="en" lang="en" aria-label="English">EN</a>
-    <a class="pill pill--orange top__cta" href="https://luma.com/sxk08o64" target="_blank" rel="noopener">Registrace</a>
+    <a class="pill pill--orange top__cta" href="#photos">Fotky</a>
   </div>
 </header>
 
@@ -680,10 +701,59 @@ html.lb-open{overflow:hidden}
 </section>
 
 <section class="mod intro" id="about">
-  <ul class="nums" aria-label="#1 v číslech"><li><b>26. 11.</b><span>čtvrtek</span></li><li><b>18:30</b><span>otevřeno od</span></li><li><b>150</b><span>míst v sále</span></li></ul>
+  <ul class="nums" aria-label="#1 v číslech"><li><b>~100</b><span>lidí v sále</span></li><li><b>8</b><span>řečníků</span></li><li><b>6</b><span>demo stolů</span></li></ul>
   <h1 class="vh">PROTO ROBOT #1 Brno</h1>
-  <p>Roboti už v&nbsp;Česku operují pacienty, pomáhají lidem znovu chodit a&nbsp;ulehčují práci sestrám. Uvidíte, jak jsou zavedená existující řešení, a&nbsp;potkáte lidi z&nbsp;praxe pro budoucí piloty vlastních produktů.</p>
-  <p class="facts"><a href="#speakers">Řečníci</a><a href="#programme">Program</a><a href="#where">Kde</a><a class="pill--orange" href="https://luma.com/sxk08o64" target="_blank" rel="noopener">Registrovat se</a></p>
+  <p>Proběhlo ve čtvrtek 26.&nbsp;11. na Filozofické fakultě MU. Roboti už v&nbsp;Česku operují pacienty, pomáhají lidem znovu chodit a&nbsp;ulehčují práci sestrám. Večer ukázal, jak se taková řešení zavádějí, a&nbsp;dal dohromady lidi z&nbsp;nemocnic, laboratoří a&nbsp;vývoje.</p>
+  <p class="facts"><a href="#photos">Fotky</a><a href="#slides">Prezentace</a><a href="#speakers">Řečníci</a><a href="#programme">Program</a><a class="pill--orange" href="https://luma.com/user/protorobot" target="_blank" rel="noopener">Sledovat na Lumě</a></p>
+</section>
+
+<section class="mod story" id="photos">
+  <h2>Fotky</h2>
+  <p class="lede">Ve čtvrtek 26. 11. se v&nbsp;aule C33 Filozofické fakulty MU sešlo kolem sta lidí z&nbsp;nemocnic, laboratoří, univerzit a&nbsp;robotických firem. Tady je večer od vstupu po poslední lightning talk.</p>
+  <div class="gal gal--lead">
+    <a class="full" href="/brand/photos/1/DSC09065.jpg" data-full="/img/1/gal/l-9065.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/1/gal/l-9065.webp" alt="Plná aula C33 na začátku programu" width="1800" height="1200"></div></a>
+  </div>
+  <div class="chap"><time>18:30</time><h3>Demo stoly</h3><p>Před programem se u stolů dalo vyzkoušet řízení chirurgického robota, zvednout břemeno v exoskeletu nebo si podat ruku s humanoidem.</p></div>
+  <div class="gal">
+    <a href="/brand/photos/1/DSC09544.jpg" data-full="/img/1/gal/l-9544.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/1/gal/g-9544.webp" alt="VR simulátor chirurgického robota Versius" width="900" height="600"></div></a>
+    <a href="/brand/photos/1/DSC09622.jpg" data-full="/img/1/gal/l-9622.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/1/gal/g-9622.webp" alt="Exoskelet Muscle Suit na demo stole" width="900" height="600"></div></a>
+    <a href="/brand/photos/1/DSC08996.jpg" data-full="/img/1/gal/l-8996.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/1/gal/g-8996.webp" alt="Robotická ruka REVEL Robotics" width="900" height="600"></div></a>
+    <a href="/brand/photos/1/DSC08972.jpg" data-full="/img/1/gal/l-8972.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/1/gal/g-8972.webp" alt="Humanoid KVANT a studentky Hotelové školy Brno" width="900" height="600"></div></a>
+    <a href="/brand/photos/1/DSC09327.jpg" data-full="/img/1/gal/l-9327.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/1/gal/g-9327.webp" alt="Obslužný robot rozváží nápoje" width="900" height="600"></div></a>
+    <a href="/brand/photos/1/DSC08928.jpg" data-full="/img/1/gal/l-8928.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/1/gal/g-8928.webp" alt="Živá hudba u vstupu" width="900" height="600"></div></a>
+  </div>
+  <div class="chap"><time>19:30</time><h3>Přednášky</h3><p>Laboratorní robot z VUT, da Vinci ve FNUSA, cesta robota Versius do nemocnice a exoskelet v péči.</p></div>
+  <div class="gal">
+    <a class="big" href="/brand/photos/1/DSC09008.jpg" data-full="/img/1/gal/l-9008.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/1/gal/l-9008.webp" alt="prof. Radomil Matoušek: openTube2 z VUT" width="1800" height="1200"></div></a>
+    <a href="/brand/photos/1/DSC09081.jpg" data-full="/img/1/gal/l-9081.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/1/gal/g-9081.webp" alt="Robotická chirurgie da Vinci ve FNUSA" width="900" height="600"></div></a>
+    <a href="/brand/photos/1/DSC09155.jpg" data-full="/img/1/gal/l-9155.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/1/gal/g-9155.webp" alt="Kamil Bořek, Promedica: robot Versius v nemocnici" width="900" height="600"></div></a>
+    <a class="big big--r" href="/brand/photos/1/DSC09093.jpg" data-full="/img/1/gal/l-9093.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/1/gal/l-9093.webp" alt="Dotazy z publika" width="1800" height="1200"></div></a>
+    <a href="/brand/photos/1/DSC09179.jpg" data-full="/img/1/gal/l-9179.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/1/gal/g-9179.webp" alt="Exoskelet v péči: přednáška Exoskelets" width="900" height="600"></div></a>
+    <a href="/brand/photos/1/DSC09162.jpg" data-full="/img/1/gal/l-9162.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/1/gal/g-9162.webp" alt="Potlesk v sále" width="900" height="600"></div></a>
+  </div>
+  <div class="chap"><time>20:30</time><h3>Panel</h3><p>Roboti v péči: kdo je přijme a co je etické? Sociologie, etika, fyzioterapie a sběr dat pro robotické ruce u jednoho stolu.</p></div>
+  <div class="gal">
+    <a class="full" href="/brand/photos/1/DSC09297.jpg" data-full="/img/1/gal/l-9297.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/1/gal/l-9297.webp" alt="Panel Roboti v péči" width="1800" height="1200"></div></a>
+  </div>
+  <div class="chap"><time>20:55</time><h3>Lightning talky</h3><p>Kdo měl projekt, dostal dvě minuty u mikrofonu. Pořadí podle toho, kdo se přihlásil.</p></div>
+  <div class="gal">
+    <a class="big" href="/brand/photos/1/DSC09435.jpg" data-full="/img/1/gal/l-9435.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/1/gal/l-9435.webp" alt="Lightning talky: dvě minuty na projekt" width="1800" height="1200"></div></a>
+    <a href="/brand/photos/1/DSC09376.jpg" data-full="/img/1/gal/l-9376.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/1/gal/g-9376.webp" alt="Brno Mars Rover hledá úlohu pro svého robota" width="900" height="600"></div></a>
+    <a href="/brand/photos/1/DSC09388.jpg" data-full="/img/1/gal/l-9388.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/1/gal/g-9388.webp" alt="KVANT: humanoidi z Bratislavy" width="900" height="600"></div></a>
+    <a href="/brand/photos/1/DSC09456.jpg" data-full="/img/1/gal/l-9456.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/1/gal/g-9456.webp" alt="Lightning talk o řízení robotů pomocí RL" width="900" height="600"></div></a>
+    <a href="/brand/photos/1/DSC09503.jpg" data-full="/img/1/gal/l-9503.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/1/gal/g-9503.webp" alt="Lightning talk o autonomní laboratoři" width="900" height="600"></div></a>
+    <a class="m-full" href="/brand/photos/1/DSC09577.jpg" data-full="/img/1/gal/l-9577.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/1/gal/g-9577.webp" alt="Rover Freya, humanoid KVANT a jejich týmy" width="900" height="600"></div></a>
+  </div>
+</section>
+
+<section class="mod" id="slides">
+  <h2>Prezentace</h2>
+  <ul class="decks">
+    <li><a href="/1/prezentace/versius-promedica.pdf" target="_blank" rel="noopener"><b>Jak se chirurgický robot dostane do nemocnice: Versius</b><span>Kamil Bořek, Promedica Praha Group · PDF</span></a></li>
+    <li><a href="https://canva.link/wmyv569rsbf08rt" target="_blank" rel="noopener"><b>Exoskelet v&nbsp;péči: výzkum s&nbsp;Mendelovou univerzitou</b><span>Barbora Křížová, Exoskelets · Canva</span></a></li>
+    <li><a href="/1/prezentace/brno-mars-rover.pdf" target="_blank" rel="noopener"><b>Lightning talk: Brno Mars Rover</b><span>Studentský tým VUT · PDF</span></a></li>
+  </ul>
+  <p class="note">Další prezentace doplníme, jakmile nám je řečníci uvolní.</p>
 </section>
 
 <section class="mod speakers" id="speakers">
@@ -727,7 +797,7 @@ html.lb-open{overflow:hidden}
     <article class="spk">
       <div class="photo"><img src="/img/1/sp-cerny.webp" alt="David Černý" width="600" height="600" loading="lazy" decoding="async"></div>
       <h3 class="spk__name">David Černý</h3>
-      <p class="spk__org">Ústav státu a práva AV ČR</p>
+      <p class="spk__org">Ústav informatiky AV ČR</p>
       <p class="spk__talk">Panel: Roboti v péči</p>
       <p class="spk__note">Etik AI a&nbsp;robotů, spolueditor knihy Autonomous Vehicle Ethics (Oxford, 2022).</p>
     </article>
@@ -746,7 +816,7 @@ html.lb-open{overflow:hidden}
       <p class="spk__note">Sběr sEMG dat ze svalů, ze kterých se roboti učí pohyby lidské ruky. Robotickou ruku uvidíte na demo stole.</p>
     </article>
   </div>
-  <p class="note">Lightning talky: týmy po dvou minutách, přihlášení v&nbsp;registraci.</p>
+  <p class="note">Lightning talky: týmy po dvou minutách, pořadí podle toho, kdo se přihlásil.</p>
 </section>
 
 <section class="mod" id="programme">
@@ -758,7 +828,7 @@ html.lb-open{overflow:hidden}
     <li><time datetime="2026-11-26T19:45+01:00">19:45</time><div><b>Robotická chirurgie v praxi: da Vinci ve FNUSA</b><span>prim. MUDr. Petr Filipenský, Fakultní nemocnice u&nbsp;sv. Anny</span></div></li>
     <li><time datetime="2026-11-26T20:00+01:00">20:00</time><div><b>Jak se chirurgický robot dostane do nemocnice: Versius</b><span>Kamil Bořek, Promedica Praha Group</span></div></li>
     <li><time datetime="2026-11-26T20:15+01:00">20:15</time><div><b>Exoskelet v&nbsp;péči: výzkum s&nbsp;Mendelovou univerzitou</b><span>Barbora Křížová, Exoskelets</span></div></li>
-    <li><time datetime="2026-11-26T20:25+01:00">20:25</time><div><b>Panel: Roboti v péči. Kdo je přijme a co je etické?</b><span>Lucie Vidovićová (FSS MU), David Černý (ÚSP AV ČR), Jana Mikešová (Rehabilitační klinika FN Brno), Zhenya Orlova (REVEL Robotics). Moderuje Arti</span></div></li>
+    <li><time datetime="2026-11-26T20:25+01:00">20:25</time><div><b>Panel: Roboti v péči. Kdo je přijme a co je etické?</b><span>Lucie Vidovićová (FSS MU), David Černý (ÚI AV ČR), Jana Mikešová (Rehabilitační klinika FN Brno), Zhenya Orlova (REVEL Robotics). Moderuje Arti</span></div></li>
     <li><time datetime="2026-11-26T20:55+01:00">20:55</time><div><b>Lightning: ukaž svůj projekt</b><span>Týmy po 2&nbsp;minutách, přihlášky v&nbsp;registraci</span></div></li>
     <li><time datetime="2026-11-26T21:10+01:00">21:10</time><div><b>Networking a demo stoly</b><span>Do 21:40. VR simulátor chirurgického robota, exoskelet pro zvedání břemen, robotická ruka, která opakuje pohyb té vaší, humanoidní robot KVANT z Bratislavy, marsovský rover studentů VUT, bezpečnostní čip TROPIC01 od Tropic Square</span></div></li>
   </ol>
@@ -775,7 +845,7 @@ html.lb-open{overflow:hidden}
   <h2>Práce v robotice</h2>
   <div class="jobs__grid">
     <div class="jobs__intro">
-      <p class="lede">REVEL Robotics, hlavní sponzor večera, hledá lidi do týmu. Přijďte 26.&nbsp;11. k&nbsp;jejich demo stolu, nebo se podívejte na jejich web.</p>
+      <p class="lede">REVEL Robotics, hlavní sponzor večera, hledá lidi do týmu. Otevřené pozice najdete níže a&nbsp;na jejich webu.</p>
       <div class="cta-row"><a class="pill pill--dark" href="https://revelrobotics.com" target="_blank" rel="noopener">revelrobotics.com</a></div>
     </div>
     <!-- pozice od REVEL (názvy anglicky v obou jazycích), odkazy na jejich Ashby inzeráty -->
@@ -803,13 +873,13 @@ html.lb-open{overflow:hidden}
 
 <section class="mod" id="who">
   <h2>Pro koho</h2>
-  <p class="lede">Inženýři a&nbsp;vývojáři robotiky, lékaři, sestry, fyzioterapeuti, laboranti, studenti VUT (FEKT, FSI, FIT) a&nbsp;MUNI (FI, LF), zakladatelé medtech startupů. Přijedou lidé z&nbsp;Brna, Prahy, Vídně a&nbsp;Bratislavy.</p>
+  <p class="lede">Inženýři a&nbsp;vývojáři robotiky, lékaři, sestry, fyzioterapeuti, laboranti, studenti VUT (FEKT, FSI, FIT) a&nbsp;MUNI (FI, LF), zakladatelé medtech startupů.</p>
 </section>
 
-<section class="mod tix" id="tickets">
-  <h2>Vstup zdarma, registrace nutná</h2>
-  <p class="lede">Kapacita sálu je 150 míst. Zaregistrujte se na Lumě, ať víme, s&nbsp;kolika lidmi počítat.</p>
-  <div class="cta-row"><a class="pill pill--orange pill--lg" href="https://luma.com/sxk08o64" target="_blank" rel="noopener">Registrovat se na Lumě</a></div>
+<section class="mod tix" id="next">
+  <h2>Další večer</h2>
+  <p class="lede">Další díly chystáme v&nbsp;Praze a&nbsp;v&nbsp;Brně, v&nbsp;únoru 2027 robotický hackathon. Sledujte nás na Lumě, ať vám pozvánka neuteče.</p>
+  <div class="cta-row"><a class="pill pill--orange pill--lg" href="https://luma.com/user/protorobot" target="_blank" rel="noopener">Sledovat na Lumě</a><a class="pill pill--dark pill--lg" href="/akce/">Co chystáme</a></div>
 </section>
 
 <section class="mod" id="prev">
@@ -830,13 +900,18 @@ html.lb-open{overflow:hidden}
   <a href="/en/1/" hreflang="en" lang="en">English</a>
   <div class="foot__meta">© 2026 PROTO ROBOT. Máme toho hodně. A&nbsp;proto robot.</div>
 </footer>
+<dialog class="lb" id="lb" aria-label="Fotka z večera PROTO ROBOT #1" data-of="z">
+  <div class="lb__bar"><span class="lb__count" aria-live="polite"></span><span class="lb__acts"><a class="lb__orig" href="#" target="_blank" rel="noopener" aria-label="Otevřít originál v nové kartě">Originál<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5"/></svg></a><button class="lb__btn lb__close" type="button" aria-label="Zavřít"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span></div>
+  <div class="lb__stage"><img class="lb__img" alt="" decoding="async"><button class="lb__btn lb__nav lb__nav--prev" type="button" aria-label="Předchozí fotka"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="lb__btn lb__nav lb__nav--next" type="button" aria-label="Další fotka"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="lb__foot"></div>
+</dialog>
 </div>
 
 <!-- sponsor toast: to reuse for another sponsor, change data-sponsor (also the key that remembers a close), data-lines,
      the logo, label, title and the CTA's href (the block it points to hides the toast while in view) -->
 <aside class="sponsor-toast" aria-label="Hlavní sponzor REVEL Robotics nabírá" hidden
   data-sponsor="revel" data-after="top" data-snooze-days="7" data-cycle-seconds="4.5"
-  data-lines='["Hledají: sEMG / Biosignal ML Scientist", "Hledají: RAI Robot Learning Engineer", "Hledají: Junior Data Collection Specialist", "Hledají: Mechanical Engineer, Wearables", "Hledají: Data Collection Engineer", "Robotická ruka REVEL na demo stole 26. 11."]'>
+  data-lines='["Hledají: sEMG / Biosignal ML Scientist", "Hledají: RAI Robot Learning Engineer", "Hledají: Junior Data Collection Specialist", "Hledají: Mechanical Engineer, Wearables", "Hledají: Data Collection Engineer"]'>
   <div class="sponsor-toast__head">
     <a class="sponsor-toast__logo" href="https://revelrobotics.com" target="_blank" rel="noopener"><img src="/img/1/logo/revel-orange.png" alt="REVEL Robotics" width="361" height="120"></a>
     <p class="sponsor-toast__label"><span class="sponsor-toast__live" aria-hidden="true"></span>Hlavní sponzor</p>

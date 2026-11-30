@@ -6,7 +6,7 @@
 <script>document.documentElement.classList.replace('no-js','js')</script>
 
 <title>PROTO ROBOT: setkání robotiků v Praze</title>
-<meta name="description" content="PROTO ROBOT je pražská série setkání o robotice a physical AI. #0 proběhl 23. října 2026 v Pracovně, #1 bude 26. listopadu v Brně: roboti v laboratořích a nemocnicích.">
+<meta name="description" content="PROTO ROBOT je pražská série setkání o robotice a physical AI. #0 proběhl 23. října 2026 v Pracovně, #1 proběhl 26. listopadu v Brně: roboti v laboratořích a nemocnicích, fotky a prezentace.">
 <link rel="canonical" href="https://protorobot.cz/">
 <link rel="alternate" hreflang="en" href="https://protorobot.cz/en/">
 <link rel="alternate" hreflang="cs" href="https://protorobot.cz/">
@@ -20,7 +20,7 @@
 <meta property="og:locale" content="cs_CZ">
 <meta property="og:locale:alternate" content="en_GB">
 <meta property="og:title" content="PROTO ROBOT: setkání robotiků v Praze">
-<meta property="og:description" content="#1 Brno 26. 11.: roboti v laboratořích a nemocnicích. #0 proběhl 23. října 2026.">
+<meta property="og:description" content="#1 Brno proběhl 26. 11.: fotky a prezentace. #0 proběhl 23. října 2026.">
 <meta property="og:image" content="https://protorobot.cz/img/og-series-cs.jpg?v=1">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -38,7 +38,7 @@
   "@context": "https://schema.org",
   "@type": "EventSeries",
   "name": "PROTO ROBOT",
-  "description": "PROTO ROBOT je pražská série setkání o robotice a physical AI. #0 proběhl 23. října 2026 v Pracovně, #1 připravujeme. Sledujte nás na Lumě.",
+  "description": "PROTO ROBOT je pražská série setkání o robotice a physical AI. #0 proběhl 23. října 2026 v Pracovně, #1 proběhl 26. listopadu v Brně. Sledujte nás na Lumě.",
   "url": "https://protorobot.cz/",
   "location": {
     "@type": "Place",
@@ -431,6 +431,26 @@ html.lb-open{overflow:hidden}
 .foot a{position:relative;padding:11px 0;margin:-11px 0}
 .foot a::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:max(100%,44px);transform:translateX(-50%)}
 .foot .foot__meta{padding-top:0}
+
+/* #1 report: story gallery */
+.gal--lead{grid-template-columns:1fr;margin-bottom:var(--s3)}
+.gal .full{grid-column:1/-1}
+.gal .full .photo{aspect-ratio:2/1}
+.gal{grid-auto-flow:dense}
+.gal .big{grid-column:1/span 2;grid-row:span 2}
+.gal .big--r{grid-column:2/span 2}
+.gal .big .photo{aspect-ratio:auto;height:100%;min-height:100%}
+.chap{display:grid;grid-template-columns:auto 1fr;column-gap:var(--s2);align-items:baseline;margin:var(--s4) 0 var(--s2);max-width:62ch}
+.chap time{font-variant-numeric:tabular-nums;font-size:15px;letter-spacing:.04em;color:var(--orange)}
+.chap h3{font-weight:400;font-size:clamp(24px,2.6vw,36px);letter-spacing:-.02em;line-height:1}
+.chap p{grid-column:2;margin-top:.5em;opacity:.8}
+.decks{list-style:none;display:grid;gap:var(--s1)}
+.decks a{display:flex;flex-direction:column;gap:4px;padding:var(--s2);border-radius:18px;background:var(--white);text-decoration:none;color:inherit;transition:background .18s}
+.decks a:hover,.decks a:focus-visible{background:var(--orange)}
+.decks b{font-weight:500;font-size:clamp(18px,1.8vw,24px);letter-spacing:-.01em}
+.decks span{font-size:15px;opacity:.75}
+@media (max-width:640px){.gal .big,.gal .big--r{grid-column:1/-1;grid-row:auto}.gal .big .photo{aspect-ratio:3/2;height:auto}.gal .full .photo{aspect-ratio:3/2}.chap{grid-template-columns:1fr}.chap p{grid-column:1}.gal .m-full{grid-column:1/-1}}
+.decks-h{font-weight:400;font-size:clamp(24px,2.6vw,36px);letter-spacing:-.02em;margin:var(--s3) 0 var(--s2)}
 </style>
 </head>
 <body>
@@ -449,7 +469,7 @@ html.lb-open{overflow:hidden}
   </nav>
   <div class="top__right">
     <a class="pill top__lang" href="/en/" hreflang="en" lang="en" aria-label="English">EN</a>
-    <a class="pill pill--orange top__cta" href="https://luma.com/sxk08o64" target="_blank" rel="noopener">Registrace #1</a>
+    <a class="pill pill--orange top__cta" href="/1/#photos">Fotky z #1</a>
   </div>
 </header>
 
@@ -480,7 +500,7 @@ html.lb-open{overflow:hidden}
     </div>
   </div>
   <div class="hero__type" id="type" aria-hidden="true"><div class="hero__type__in"><span>PROTO</span><span>ROBOT</span></div></div>
-  <div class="badge" id="badge" data-faces='["#1 Brno 26. 11.", "#0 proběhl 23. 10.", "Praha a Brno"]'><span class="vh">#1 Brno 26. 11., #0 proběhl 23. 10., Praha a Brno</span><div class="badge__flip" aria-hidden="true"><span class="f-a">#1 Brno 26. 11.</span><span class="f-b" aria-hidden="true"></span></div></div>
+  <div class="badge" id="badge" data-faces='["#1 Brno proběhl", "#0 proběhl 23. 10.", "Praha a Brno"]'><span class="vh">#1 Brno proběhl 26. 11., #0 proběhl 23. 10., Praha a Brno</span><div class="badge__flip" aria-hidden="true"><span class="f-a">#1 Brno proběhl</span><span class="f-b" aria-hidden="true"></span></div></div>
   <div class="hero__cos"><span class="hero__cos__label">Na #0 mluvili</span><span class="co"><img src="/img/logo-hf.svg" alt="" height="26">Hugging Face</span><span class="co"><img src="/img/logo-pollen.webp" alt="" height="26">Pollen Robotics</span><span class="co"><img class="co-integra" src="/img/logo-integra-light.svg" alt="" height="28">Integra Robotics</span></div>
 </section>
 
@@ -492,7 +512,28 @@ html.lb-open{overflow:hidden}
   </div>
   <h1 class="vh">PROTO ROBOT</h1>
   <p>Pražská série setkání o&nbsp;robotice a&nbsp;physical AI. Pro ty, kdo roboty staví, kdo by chtěli, i&nbsp;pro ty, kdo do nich investují. Přednášky, živá dema a&nbsp;řeči o&nbsp;práci.</p>
-  <p class="facts"><a href="/1/">#1 Brno 26. 11.</a><a href="/0/">#0: záznamy a&nbsp;fotky</a><a class="pill--orange" href="https://luma.com/sxk08o64" target="_blank" rel="noopener">Registrace na #1</a></p>
+  <p class="facts"><a href="/1/">#1 Brno: fotky a&nbsp;prezentace</a><a href="/0/">#0: záznamy a&nbsp;fotky</a><a class="pill--orange" href="https://luma.com/user/protorobot" target="_blank" rel="noopener">Sledovat na Lumě</a></p>
+</section>
+
+<section class="mod" id="report1">
+  <h2>#1 Brno proběhl 26.&nbsp;11.</h2>
+  <p class="lede gal-lede">Kolem sta lidí z&nbsp;nemocnic, laboratoří, univerzit a&nbsp;robotických firem v&nbsp;aule C33 Filozofické fakulty MU. Čtyři přednášky o&nbsp;robotech v&nbsp;laboratořích a&nbsp;nemocnicích, panel o&nbsp;robotech v&nbsp;péči, lightning talky a&nbsp;šest demo stolů.</p>
+  <div class="gal">
+    <a class="big" href="/brand/photos/1/DSC09065.jpg" data-full="/img/1/gal/l-9065.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/1/gal/l-9065.webp" alt="Plná aula C33 na začátku programu" width="1800" height="1200"></div></a>
+    <a href="/brand/photos/1/DSC09093.jpg" data-full="/img/1/gal/l-9093.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/1/gal/g-9093.webp" alt="Dotazy z publika" width="900" height="600"></div></a>
+    <a href="/brand/photos/1/DSC09162.jpg" data-full="/img/1/gal/l-9162.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/1/gal/g-9162.webp" alt="Potlesk v sále" width="900" height="600"></div></a>
+    <a href="/brand/photos/1/DSC09297.jpg" data-full="/img/1/gal/l-9297.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/1/gal/g-9297.webp" alt="Panel Roboti v péči" width="900" height="600"></div></a>
+    <a href="/brand/photos/1/DSC09544.jpg" data-full="/img/1/gal/l-9544.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/1/gal/g-9544.webp" alt="VR simulátor chirurgického robota Versius" width="900" height="600"></div></a>
+    <a class="m-full" href="/brand/photos/1/DSC09577.jpg" data-full="/img/1/gal/l-9577.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/1/gal/g-9577.webp" alt="Rover Freya, humanoid KVANT a jejich týmy" width="900" height="600"></div></a>
+  </div>
+  <h3 class="decks-h">Prezentace</h3>
+  <ul class="decks">
+    <li><a href="/1/prezentace/versius-promedica.pdf" target="_blank" rel="noopener"><b>Jak se chirurgický robot dostane do nemocnice: Versius</b><span>Kamil Bořek, Promedica Praha Group · PDF</span></a></li>
+    <li><a href="https://canva.link/wmyv569rsbf08rt" target="_blank" rel="noopener"><b>Exoskelet v&nbsp;péči: výzkum s&nbsp;Mendelovou univerzitou</b><span>Barbora Křížová, Exoskelets · Canva</span></a></li>
+    <li><a href="/1/prezentace/brno-mars-rover.pdf" target="_blank" rel="noopener"><b>Lightning talk: Brno Mars Rover</b><span>Studentský tým VUT · PDF</span></a></li>
+  </ul>
+  <p class="note">Další prezentace doplníme, jakmile nám je řečníci uvolní.</p>
+  <div class="cta-row gal-more"><a class="pill pill--orange pill--lg" href="/1/#photos">Celý večer #1</a><a class="pill pill--dark pill--lg" href="/1/">Program a&nbsp;řečníci</a></div>
 </section>
 
 <section class="mod" id="photos">
@@ -509,12 +550,6 @@ html.lb-open{overflow:hidden}
   <div class="cta-row gal-more"><a class="pill pill--dark" href="/0/">Celý večer #0</a></div>
 </section>
 
-<section class="mod tix" id="next">
-  <h2>#1 Brno, čtvrtek 26. 11.</h2>
-  <p class="lede">Roboti v&nbsp;laboratořích a&nbsp;nemocnicích. Robotická chirurgie z&nbsp;praxe, panel o&nbsp;robotech v&nbsp;péči, demo stoly. Filozofická fakulta MU, aula C33, od&nbsp;18:30. Vstup zdarma. <a href="/1/">Program a&nbsp;řečníci</a>.</p>
-  <div class="cta-row"><a class="pill pill--orange pill--lg" href="https://luma.com/sxk08o64" target="_blank" rel="noopener">Registrace na #1</a><a class="pill pill--dark pill--lg" href="/1/">Program #1</a></div>
-</section>
-
 </main>
 
 <footer class="foot">
@@ -528,7 +563,7 @@ html.lb-open{overflow:hidden}
   <a href="/en/" hreflang="en" lang="en">English</a>
   <div class="foot__meta">© 2026 PROTO ROBOT. Máme toho hodně. A&nbsp;proto robot.</div>
 </footer>
-<dialog class="lb" id="lb" aria-label="Fotka z večera PROTO ROBOT #0" data-of="z">
+<dialog class="lb" id="lb" aria-label="Fotka z večera PROTO ROBOT" data-of="z">
   <div class="lb__bar"><span class="lb__count" aria-live="polite"></span><button class="lb__btn lb__close" type="button" aria-label="Zavřít"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="lb__stage"><img class="lb__img" alt="" decoding="async"><button class="lb__btn lb__nav lb__nav--prev" type="button" aria-label="Předchozí fotka"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="lb__btn lb__nav lb__nav--next" type="button" aria-label="Další fotka"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
   <div class="lb__foot"></div>

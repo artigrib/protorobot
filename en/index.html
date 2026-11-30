@@ -6,7 +6,7 @@
 <script>document.documentElement.classList.replace('no-js','js')</script>
 
 <title>PROTO ROBOT: robotics meetups in Prague</title>
-<meta name="description" content="PROTO ROBOT is a Prague meetup series on robotics and physical AI. #0 took place on 23 October 2026 at Pracovna, #1 is on 26 November in Brno: robots in labs and hospitals.">
+<meta name="description" content="PROTO ROBOT is a Prague meetup series on robotics and physical AI. #0 took place on 23 October 2026 at Pracovna, #1 took place on 26 November in Brno: robots in labs and hospitals, photos and slides.">
 <link rel="canonical" href="https://protorobot.cz/en/">
 <link rel="alternate" hreflang="en" href="https://protorobot.cz/en/">
 <link rel="alternate" hreflang="cs" href="https://protorobot.cz/">
@@ -20,7 +20,7 @@
 <meta property="og:locale" content="en_GB">
 <meta property="og:locale:alternate" content="cs_CZ">
 <meta property="og:title" content="PROTO ROBOT: robotics meetups in Prague">
-<meta property="og:description" content="#1 Brno, 26 Nov: robots in labs and hospitals. #0 took place on 23 October 2026.">
+<meta property="og:description" content="#1 Brno took place on 26 Nov: photos and slides. #0 took place on 23 October 2026.">
 <meta property="og:image" content="https://protorobot.cz/img/og-series-en.jpg?v=1">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -38,7 +38,7 @@
   "@context": "https://schema.org",
   "@type": "EventSeries",
   "name": "PROTO ROBOT",
-  "description": "PROTO ROBOT is a Prague meetup series on robotics and physical AI. #0 took place on 23 October 2026 at Pracovna, #1 is in the works. Follow us on Luma.",
+  "description": "PROTO ROBOT is a Prague meetup series on robotics and physical AI. #0 took place on 23 October 2026 at Pracovna, #1 took place on 26 November in Brno. Follow us on Luma.",
   "url": "https://protorobot.cz/en/",
   "location": {
     "@type": "Place",
@@ -431,6 +431,26 @@ html.lb-open{overflow:hidden}
 .foot a{position:relative;padding:11px 0;margin:-11px 0}
 .foot a::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:max(100%,44px);transform:translateX(-50%)}
 .foot .foot__meta{padding-top:0}
+
+/* #1 report: story gallery */
+.gal--lead{grid-template-columns:1fr;margin-bottom:var(--s3)}
+.gal .full{grid-column:1/-1}
+.gal .full .photo{aspect-ratio:2/1}
+.gal{grid-auto-flow:dense}
+.gal .big{grid-column:1/span 2;grid-row:span 2}
+.gal .big--r{grid-column:2/span 2}
+.gal .big .photo{aspect-ratio:auto;height:100%;min-height:100%}
+.chap{display:grid;grid-template-columns:auto 1fr;column-gap:var(--s2);align-items:baseline;margin:var(--s4) 0 var(--s2);max-width:62ch}
+.chap time{font-variant-numeric:tabular-nums;font-size:15px;letter-spacing:.04em;color:var(--orange)}
+.chap h3{font-weight:400;font-size:clamp(24px,2.6vw,36px);letter-spacing:-.02em;line-height:1}
+.chap p{grid-column:2;margin-top:.5em;opacity:.8}
+.decks{list-style:none;display:grid;gap:var(--s1)}
+.decks a{display:flex;flex-direction:column;gap:4px;padding:var(--s2);border-radius:18px;background:var(--white);text-decoration:none;color:inherit;transition:background .18s}
+.decks a:hover,.decks a:focus-visible{background:var(--orange)}
+.decks b{font-weight:500;font-size:clamp(18px,1.8vw,24px);letter-spacing:-.01em}
+.decks span{font-size:15px;opacity:.75}
+@media (max-width:640px){.gal .big,.gal .big--r{grid-column:1/-1;grid-row:auto}.gal .big .photo{aspect-ratio:3/2;height:auto}.gal .full .photo{aspect-ratio:3/2}.chap{grid-template-columns:1fr}.chap p{grid-column:1}.gal .m-full{grid-column:1/-1}}
+.decks-h{font-weight:400;font-size:clamp(24px,2.6vw,36px);letter-spacing:-.02em;margin:var(--s3) 0 var(--s2)}
 </style>
 </head>
 <body>
@@ -449,7 +469,7 @@ html.lb-open{overflow:hidden}
   </nav>
   <div class="top__right">
     <a class="pill top__lang" href="/" hreflang="cs" lang="cs" aria-label="Česky">CS</a>
-    <a class="pill pill--orange top__cta" href="https://luma.com/sxk08o64" target="_blank" rel="noopener">Register for #1</a>
+    <a class="pill pill--orange top__cta" href="/en/1/#photos">#1 photos</a>
   </div>
 </header>
 
@@ -480,7 +500,7 @@ html.lb-open{overflow:hidden}
     </div>
   </div>
   <div class="hero__type" id="type" aria-hidden="true"><div class="hero__type__in"><span>PROTO</span><span>ROBOT</span></div></div>
-  <div class="badge" id="badge" data-faces='["#1 Brno 26 Nov", "#0 was on 23.10", "Prague and Brno"]'><span class="vh">#1 Brno 26 Nov, #0 was on 23.10, Prague and Brno</span><div class="badge__flip" aria-hidden="true"><span class="f-a">#1 Brno 26 Nov</span><span class="f-b" aria-hidden="true"></span></div></div>
+  <div class="badge" id="badge" data-faces='["#1 Brno is done", "#0 was on 23.10", "Prague and Brno"]'><span class="vh">#1 Brno took place on 26 Nov, #0 was on 23.10, Prague and Brno</span><div class="badge__flip" aria-hidden="true"><span class="f-a">#1 Brno is done</span><span class="f-b" aria-hidden="true"></span></div></div>
   <div class="hero__cos"><span class="hero__cos__label">Spoke at #0</span><span class="co"><img src="/img/logo-hf.svg" alt="" height="26">Hugging Face</span><span class="co"><img src="/img/logo-pollen.webp" alt="" height="26">Pollen Robotics</span><span class="co"><img class="co-integra" src="/img/logo-integra-light.svg" alt="" height="28">Integra Robotics</span></div>
 </section>
 
@@ -492,7 +512,28 @@ html.lb-open{overflow:hidden}
   </div>
   <h1 class="vh">PROTO ROBOT</h1>
   <p>A Prague meetup series on robotics and physical AI. For people who build robots, people who want to, and people who back them. Talks, live demos and networking.</p>
-  <p class="facts"><a href="/en/1/">#1 Brno, 26 Nov</a><a href="/en/0/">#0: recordings and photos</a><a class="pill--orange" href="https://luma.com/sxk08o64" target="_blank" rel="noopener">Register for #1</a></p>
+  <p class="facts"><a href="/en/1/">#1 Brno: photos and slides</a><a href="/en/0/">#0: recordings and photos</a><a class="pill--orange" href="https://luma.com/user/protorobot" target="_blank" rel="noopener">Follow on Luma</a></p>
+</section>
+
+<section class="mod" id="report1">
+  <h2>#1 Brno took place on 26&nbsp;Nov</h2>
+  <p class="lede gal-lede">About a hundred people from hospitals, labs, universities and robotics companies in lecture hall C33 at the Faculty of Arts, Masaryk University. Four talks on robots in labs and hospitals, a panel on robots in care, lightning talks and six demo tables.</p>
+  <div class="gal">
+    <a class="big" href="/brand/photos/1/DSC09065.jpg" data-full="/img/1/gal/l-9065.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/1/gal/l-9065.webp" alt="Lecture hall C33, full at the start" width="1800" height="1200"></div></a>
+    <a href="/brand/photos/1/DSC09093.jpg" data-full="/img/1/gal/l-9093.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/1/gal/g-9093.webp" alt="Questions from the audience" width="900" height="600"></div></a>
+    <a href="/brand/photos/1/DSC09162.jpg" data-full="/img/1/gal/l-9162.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/1/gal/g-9162.webp" alt="Applause in the hall" width="900" height="600"></div></a>
+    <a href="/brand/photos/1/DSC09297.jpg" data-full="/img/1/gal/l-9297.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/1/gal/g-9297.webp" alt="Panel: Robots in care" width="900" height="600"></div></a>
+    <a href="/brand/photos/1/DSC09544.jpg" data-full="/img/1/gal/l-9544.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/1/gal/g-9544.webp" alt="Versius surgical robot VR simulator" width="900" height="600"></div></a>
+    <a class="m-full" href="/brand/photos/1/DSC09577.jpg" data-full="/img/1/gal/l-9577.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/1/gal/g-9577.webp" alt="Rover Freya, the KVANT humanoid and their teams" width="900" height="600"></div></a>
+  </div>
+  <h3 class="decks-h">Slides</h3>
+  <ul class="decks">
+    <li><a href="/1/prezentace/versius-promedica.pdf" target="_blank" rel="noopener"><b lang="cs">Jak se chirurgický robot dostane do nemocnice: Versius</b><span>Kamil Bořek, Promedica Praha Group · PDF, in Czech</span></a></li>
+    <li><a href="https://canva.link/wmyv569rsbf08rt" target="_blank" rel="noopener"><b lang="cs">Exoskelet v&nbsp;péči: výzkum s&nbsp;Mendelovou univerzitou</b><span>Barbora Křížová, Exoskelets · Canva, in Czech</span></a></li>
+    <li><a href="/1/prezentace/brno-mars-rover.pdf" target="_blank" rel="noopener"><b>Lightning talk: Brno Mars Rover</b><span>VUT student team · PDF, in Czech</span></a></li>
+  </ul>
+  <p class="note">More slides will follow once the speakers release them.</p>
+  <div class="cta-row gal-more"><a class="pill pill--orange pill--lg" href="/en/1/#photos">The whole #1 evening</a><a class="pill pill--dark pill--lg" href="/en/1/">Programme and speakers</a></div>
 </section>
 
 <section class="mod" id="photos">
@@ -509,12 +550,6 @@ html.lb-open{overflow:hidden}
   <div class="cta-row gal-more"><a class="pill pill--dark" href="/en/0/">The whole #0 evening</a></div>
 </section>
 
-<section class="mod tix" id="next">
-  <h2>#1 Brno, Thursday 26 Nov</h2>
-  <p class="lede">Robots in labs and hospitals. Robotic surgery from practice, a panel on robots in care, demo tables. Faculty of Arts MU, lecture hall C33, doors 18:30. Free entry. <a href="/en/1/">Programme and speakers</a>.</p>
-  <div class="cta-row"><a class="pill pill--orange pill--lg" href="https://luma.com/sxk08o64" target="_blank" rel="noopener">Register for #1</a><a class="pill pill--dark pill--lg" href="/en/1/">Programme #1</a></div>
-</section>
-
 </main>
 
 <footer class="foot">
@@ -528,7 +563,7 @@ html.lb-open{overflow:hidden}
   <a href="/" hreflang="cs" lang="cs">Česky</a>
   <div class="foot__meta">© 2026 PROTO ROBOT. <span lang="cs">Máme toho hodně. A proto robot.</span></div>
 </footer>
-<dialog class="lb" id="lb" aria-label="Photo from the PROTO ROBOT #0 evening" data-of="of">
+<dialog class="lb" id="lb" aria-label="Photo from a PROTO ROBOT evening" data-of="of">
   <div class="lb__bar"><span class="lb__count" aria-live="polite"></span><button class="lb__btn lb__close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="lb__stage"><img class="lb__img" alt="" decoding="async"><button class="lb__btn lb__nav lb__nav--prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="lb__btn lb__nav lb__nav--next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
   <div class="lb__foot"></div>
