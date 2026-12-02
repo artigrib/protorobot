@@ -454,6 +454,7 @@ html.lb-open{overflow:hidden}
 
 /* intro: one centred column under the centred hero and partner row, so the figures, the line and the buttons share its axis */
 .intro{text-align:center}
+@media (max-width:640px){.intro>p:not(.facts){text-align:left}}
 .intro .nums{margin-inline:auto;max-width:880px}
 .intro .nums li{align-items:center}
 .intro p{margin-inline:auto}
@@ -642,6 +643,7 @@ html.lb-open{overflow:hidden}
 .gal--lead{grid-template-columns:1fr;margin-bottom:var(--s3)}
 .gal .full{grid-column:1/-1}
 .gal .full .photo{aspect-ratio:2/1}
+.gal .full .photo img[src*="l-9297"]{object-position:50% 78%}
 .gal{grid-auto-flow:dense}
 .gal .big{grid-column:1/span 2;grid-row:span 2}
 .gal .big--r{grid-column:2/span 2}
@@ -672,6 +674,7 @@ html.lb-open{overflow:hidden}
 .quotes__partners a{color:var(--black)}
 @media (max-width:900px){.quotes{grid-template-columns:1fr}}
 .quote__tr{font-size:13px;color:var(--grey-text);margin-top:calc(var(--s2)*-1)}
+@media (pointer:coarse){.quote__link,.links a,.src a,.foot a,.row h3 a,.chapters a{display:inline-flex;align-items:center;min-height:44px}}
 </style>
 </head>
 <body>
