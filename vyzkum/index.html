@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FF5A00">
+<meta name="color-scheme" content="light">
+<title>Dotazník pro sestry: ukázka | PROTO ROBOT</title>
+<meta name="description" content="Ukázka dotazníku pro sestry o dokumentaci a administrativě. Odpovědi se nikam neodesílají.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://protorobot.cz/vyzkum/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23FF5A00'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='30' fill='%23000'%3EPR%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap">
+<style>
+/* Same tokens as the rest of protorobot.cz. Page: nurse questionnaire, one question per screen. */
+:root{
+  --orange:#FF5A00; --black:#000; --white:#fff; --grey:#F0F0F0; --grey-line:#c8c8c8; --grey-text:#5c5c5c;
+  --font:"Archivo","Archivo Fallback","Helvetica Neue",Arial,sans-serif;
+  --g:10px; --gt:10px; --pill-h:52px; --nav-fs:18px;
+  --s1:10px; --s2:20px; --s3:40px;
+  color-scheme:light;
+}
+@media (max-width:640px){:root{--pill-h:44px;--nav-fs:15px;--gt:16px;--s3:28px}}
+@font-face{font-family:"Archivo Fallback";src:local("Arial");size-adjust:101%;ascent-override:88%;descent-override:22%;line-gap-override:0%}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font);background:var(--grey);color:var(--black);font-size:18px;line-height:1.35;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--black);outline-offset:3px}
+
+/* header: a pill is something you press, as on the rest of the site */
+.top{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(var(--g) + env(safe-area-inset-top)) var(--g) var(--g);background:rgba(240,240,240,.86);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2)}
+.navpill{display:inline-flex;align-items:center;justify-content:center;height:var(--pill-h);padding:0 25px;border-radius:999px;background:var(--black);color:var(--white);font-size:var(--nav-fs);text-transform:uppercase;letter-spacing:.01em;text-decoration:none;white-space:nowrap}
+.navpill:hover{background:rgba(0,0,0,.8)}
+.navpill:focus-visible{border-radius:999px}
+.top__note{font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--grey-text);padding-right:var(--g)}
+
+/* page */
+.wrap{max-width:720px;margin:0 auto;padding:var(--s3) var(--gt) 96px;display:flex;flex-direction:column;gap:var(--s2)}
+.kicker{font-size:14px;text-transform:uppercase;letter-spacing:.04em;display:flex;align-items:center;gap:10px}
+.kicker svg{width:56px;height:14px}
+h1{font-weight:300;font-size:clamp(44px,11vw,96px);line-height:.88;letter-spacing:-.05em;text-wrap:balance;padding-bottom:var(--s2);border-bottom:2px solid var(--black)}
+h1 b{font-weight:700}
+/* once the questionnaire starts, the title shrinks so the question fits on a phone screen */
+body.in .kicker,body.in .banner{display:none}
+body.in h1{font-size:28px;line-height:1;letter-spacing:-.03em;padding-bottom:var(--s1)}
+body.in .wrap{padding-top:var(--s2)}
+.banner{font-size:14px;text-transform:uppercase;letter-spacing:.03em;color:var(--grey-text)}
+.progress{display:flex;flex-direction:column;gap:6px}
+.progress .meta{display:flex;justify-content:space-between;gap:12px;font-size:14px;text-transform:uppercase;letter-spacing:.03em;color:var(--grey-text);font-variant-numeric:tabular-nums}
+.bar{height:6px;background:var(--grey-line)}
+.bar i{display:block;height:100%;background:var(--orange);width:0}
+
+.card{background:var(--white);border-radius:24px;padding:var(--s2);display:flex;flex-direction:column;gap:16px}
+.card h2{font-weight:300;font-size:clamp(26px,5vw,36px);line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
+.card p{max-width:34em}
+.hint{font-size:15px;color:var(--grey-text)}
+
+/* options are rectangles; the chosen one turns orange */
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:12px;border:2px solid var(--grey-line);padding:12px 14px;cursor:pointer;background:var(--white)}
+.opt input{margin:2px 0 0;width:20px;height:20px;accent-color:var(--black);flex:none}
+.opt:has(input:checked){border-color:var(--black);background:var(--orange)}
+.opt:has(input:disabled){opacity:.4;cursor:not-allowed}
+.opt:has(input:focus-visible){outline:3px solid var(--black);outline-offset:3px}
+input[type=text],textarea{width:100%;font:inherit;color:var(--black);background:var(--white);border:2px solid var(--black);border-radius:0;padding:10px 12px}
+textarea{min-height:120px;resize:vertical}
+.bw{display:flex;flex-direction:column;gap:10px}
+.bw .row{border:2px solid var(--grey-line);padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.bw .picks{display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:2px solid var(--black);border-radius:999px;font-size:14px;text-transform:uppercase;letter-spacing:.01em;cursor:pointer}
+.pill input{accent-color:var(--black)}
+.pill:has(input:checked){background:var(--orange)}
+.pill:has(input:disabled){opacity:.4;cursor:not-allowed}
+.pill:has(input:focus-visible){outline:3px solid var(--black);outline-offset:3px}
+
+.nav{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+button{font-family:inherit;font-size:16px;font-weight:400;height:var(--pill-h);padding:0 25px;border-radius:999px;border:2px solid var(--black);background:transparent;color:var(--black);text-transform:uppercase;letter-spacing:.01em;cursor:pointer;transition:background .18s,color .18s}
+button:focus-visible{border-radius:999px}
+button.primary{background:var(--orange);border-color:var(--orange)}
+button.primary:hover:not(:disabled){background:var(--black);border-color:var(--black);color:var(--white)}
+button:disabled{opacity:.35;cursor:not-allowed}
+
+.sum{display:flex;flex-direction:column;gap:12px;list-style:none}
+.sum li{border-bottom:1px solid var(--grey-line);padding-bottom:10px}
+.sum .q{font-size:15px;color:var(--grey-text)}
+details{border-top:1px solid var(--black);padding-top:var(--s1)}
+summary{cursor:pointer;font-size:14px;text-transform:uppercase;letter-spacing:.03em}
+details h3{font-weight:700;font-size:16px;margin:16px 0 6px}
+details ol{padding-left:22px;display:flex;flex-direction:column;gap:8px}
+details .o{font-size:15px;color:var(--grey-text)}
+details .hint{margin-top:var(--s1)}
+.status{font-size:15px;color:var(--grey-text);min-height:1.4em}
+.dict{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+
+.foot{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s1) var(--s3);padding:var(--s3) var(--gt) calc(var(--s3) + env(safe-area-inset-bottom));background:var(--black);color:var(--white)}
+.foot a{font-size:16px;text-transform:uppercase;letter-spacing:.02em;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:.25em;transition:text-decoration-color .2s,color .2s}
+.foot a:hover,.foot a:focus-visible{color:var(--orange);text-decoration-color:currentColor}
+.foot :focus-visible{outline-color:var(--white)}
+.foot__meta{width:100%;color:rgba(255,255,255,.7);font-size:14px;padding-top:var(--s1)}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .2s}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="navpill" href="/">PROTO ROBOT</a>
+  <span class="top__note">Výzkum</span>
+</header>
+<div class="wrap">
+  <div class="kicker"><svg viewBox="0 0 560 140" aria-hidden="true"><rect x="0" y="58" width="372" height="24" fill="#FF5A00"/><circle cx="442" cy="70" r="70" fill="#FF5A00"/></svg>Komunita PROTO ROBOT</div>
+  <h1><b>Dotazník</b> pro sestry</h1>
+  <div class="banner">Ukázka dotazníku. Odpovědi se nikam neodesílají a po zavření stránky zmizí.</div>
+  <div class="progress" id="progress" hidden>
+    <div class="meta"><span id="section"></span><span id="count"></span></div>
+    <div class="bar"><i id="barfill"></i></div>
+  </div>
+  <main id="main"></main>
+  <details id="overview">
+    <summary>Pro recenzenty: všechny otázky podle větví</summary>
+    <div id="overviewBody"></div>
+  </details>
+</div>
+<footer class="foot">
+  <a href="/">Domů</a><a href="/akce/">Co chystáme</a>
+  <div class="foot__meta">© 2026 PROTO ROBOT. Průzkum připravuje tým PROTO ROBOT, Brno.</div>
+</footer>
+<script>
+"use strict";
+var O = function(l){ return {l:l, other:true}; };   // option with free text
+var X = function(l){ return {l:l, excl:true}; };    // exclusive option in multi-select
+
+var SECTIONS = {
+  s1:"Část 1 · O vás", s2:"Část 2 · Vaše práce", A:"Modul A · Domácí péče", B:"Modul B · Nemocnice",
+  C:"Modul C · Domov pro seniory, LDN, hospic", M:"Část 3M · Vedoucí a koordinátoři", s4:"Část 4 · Nápady"
+};
+
+var Q = {
+  q1:{s:"s1",t:"single",text:"Kde převážně pracujete?",opts:["Nemocnice – standardní lůžkové oddělení","Nemocnice – JIP/ARO","Ambulance","Domácí péče","Domov pro seniory / domov se zvláštním režimem","LDN / následná péče","Hospic / mobilní hospic",O("Jinde")]},
+  q2:{s:"s1",t:"single",text:"Jaká je vaše pozice?",opts:["Všeobecná sestra","Praktická sestra","Sestra se specializací","Staniční sestra","Vrchní sestra","Koordinátor(ka) péče","Vedoucí nebo majitel(ka) agentury domácí péče","Ošetřovatel(ka), sanitář(ka), pečovatel(ka)",O("Jiná")]},
+  q3:{s:"s1",t:"single",text:"Kolik je vám let?",opts:["Do 30","30–44","45–59","60 a více"]},
+  q4:{s:"s1",t:"single",text:"Jaký program používáte pro dokumentaci?",opts:["CYGNUS / CYGNUS DP","e-Sestřička","FONS Akord / FONS Enterprise (STAPRO)","Medicalc","AMIS*H","IKIS",O("Jiný"),"Žádný, jen papír","Nevím"]},
+
+  q5:{s:"s2",t:"multi",text:"Kam záznamy zapisujete?",hint:"Označte vše, co platí.",opts:["Na papír","Do počítače na sesterně nebo v kanceláři","Do tabletu nebo telefonu přímo u pacienta","Nejdřív na papír, potom přepisuji do počítače"]},
+  q6:{s:"s2",t:"single",text:"Vaše poslední směna: jak velkou část zabraly zápisy do dokumentace?",opts:["Asi desetinu","Asi čtvrtinu","Asi třetinu","Polovinu a více","Nedokážu odhadnout"]},
+  q7:{s:"s2",t:"multi",max:3,text:"Co vás na dokumentaci zdržuje nejvíc?",hint:"Vyberte nejvýše 3.",opts:["Stejný údaj píšu na víc míst","Formulování záznamu tak, aby se neopakoval","Během práce není čas, dopisuji později","Pomalý nebo složitý program","Hledání starších záznamů","Hodnoticí škály a plán péče","Výkazy pro pojišťovnu, poukazy","Chybí počítač nebo tablet",X("Nic zvlášť"),O("Jiné")]},
+  q8:{s:"s2",t:"single",text:"Kolikrát jste za poslední týden dopisoval(a) dokumentaci po směně nebo doma?",opts:["Ani jednou","1–2×","3–4×","Skoro po každé směně"]},
+  q9:{s:"s2",t:"multi",text:"Jak si zápisy usnadňujete už dnes?",hint:"Označte vše, co platí.",opts:["Poznámky na papír","Vlastní šablony, osvědčené věty","Diktuji si do telefonu",X("Nijak"),O("Jinak")]},
+  q10:{s:"s2",t:"multi",max:3,text:"Které další činnosti vám nejvíc ubírají čas na pacienty?",hint:"Vyberte nejvýše 3.",opts:["Sklad, objednávky a evidence materiálu","Inventura","Příprava léků","Hledání pomůcek a přístrojů","Donášky (laboratoř, lékárna, prádlo)","Měření hodnot a jejich přepisování","Telefonování a domlouvání","Přejezdy mezi pacienty",X("Nic zvlášť"),O("Jiné")]},
+
+  a1:{s:"A",t:"single",text:"Kolik návštěv máte za běžný den?",opts:["Do 5","6–10","11–15","Více než 15"]},
+  a2:{s:"A",t:"single",text:"Kdy a kde obvykle píšete záznam o návštěvě?",opts:["Hned u pacienta","V autě","Na konci dne v kanceláři","Doma večer"]},
+  a3:{s:"A",t:"single",text:"Vaše poslední návštěva: kolik minut zabral záznam?",opts:["Do 3","3–5","6–10","Více než 10","Nevím"]},
+  a4:{s:"A",t:"single",text:"Jak často podle vás sestry v domácí péči vycházejí z předchozího záznamu a jen ho upraví?",opts:["Téměř nikdy","Občas","Často","Téměř vždy"]},
+  a5:{s:"A",t:"single",text:"Jaké zařízení máte při práci u sebe?",opts:["Služební chytrý telefon","Služební tablet","Jen vlastní telefon","Žádné"]},
+
+  b1:{s:"B",t:"single",text:"O kolik pacientů se obvykle staráte na denní směně?",opts:["Do 6","7–12","13–20","Více než 20"]},
+  b2:{s:"B",t:"single",text:"Jak se naměřené hodnoty dostanou do dokumentace?",opts:["Přepisuji z papíru","Píšu rovnou do počítače","Přenášejí se samy z přístroje"]},
+  b3:{s:"B",t:"single",text:"Kdo se na oddělení stará o sklad a objednávky?",opts:["Staniční sestra","Sestry podle služby","Určená osoba",O("Někdo jiný")]},
+  b4:{s:"B",t:"single",text:"Vaše poslední směna: kolik času zabrala příprava léků?",opts:["Do 30 minut","30–60 minut","Více než hodinu","Léky nepřipravuji"]},
+
+  c1:{s:"C",t:"single",text:"Vedete zdravotní a sociální dokumentaci zvlášť?",opts:["Ano, podobné věci zapisuji dvakrát","Ano, ale nepřekrývají se","Ne, je to jedna dokumentace","Netýká se mě"]},
+  c2:{s:"C",t:"single",text:"Kolik klientů připadá na jednu sestru na denní směně?",opts:["Do 15","16–30","31–50","Více než 50"]},
+  c3:{s:"C",t:"single",text:"Kolik času týdně vám zabere vykazování výkonů pro pojišťovnu?",opts:["Do 1 hodiny","1–3 hodiny","Více než 3 hodiny","Nedělám to já"]},
+  c4:{s:"C",t:"single",text:"Jak evidujete inkontinenční a další pomůcky?",opts:["Na papíře","V programu","V tabulce","Neevidujeme podrobně"]},
+
+  m1:{s:"M",t:"single",text:"Kolik lidí vedete nebo koordinujete?",opts:["Do 5","6–15","16–40","Více než 40"]},
+  m2:{s:"M",t:"single",text:"Minulý týden: kolik času vám zabrala kontrola dokumentace?",opts:["Do 1 hodiny","1–3 hodiny","3–6 hodin","Více","Nekontroluji"]},
+  m3:{s:"M",t:"multi",max:2,text:"Co při kontrole dokumentace řešíte nejčastěji?",hint:"Vyberte nejvýše 2.",opts:["Chybějící záznam","Opakující se text","Chybějící hodnoty","Nesrozumitelný zápis","Pozdní zápis"]},
+  m4:{s:"M",t:"single",text:"Měli jste za poslední 2 roky revizi zdravotní pojišťovny? Co vám vytkla?",opts:["Ne","Ano, bez výhrad",O("Ano, s výhradami"),"Nevím"]},
+  m5:{s:"M",t:"single",text:"Kdo u vás vyžaduje, aby se denní záznamy neopakovaly?",opts:["Zdravotní pojišťovna (revize)","Vedení zařízení","Vnitřní předpis / akreditace","Je to zvyk","Nikdo","Nevím"]},
+  m6:{s:"M",t:"single",text:"Kolik hodin měsíčně stojí váš tým inventura a objednávky?",opts:["Do 5","5–10","11–20","Více než 20","Nevím"]},
+  m7:{s:"M",t:"single",text:"Kdo u vás rozhoduje o novém programu nebo vybavení?",opts:["Já","Vedení zařízení","Zřizovatel nebo kraj","IT oddělení"]},
+  m8:{s:"M",t:"multi",max:2,text:"Co by vás přesvědčilo, abyste novou pomůcku vyzkoušeli?",hint:"Vyberte nejvýše 2.",opts:["Prokázaná úspora času","Cena","Napojení na náš program","Doporučení od jiného zařízení","Zájem sester"]},
+
+  q11:{s:"s4",t:"bw",text:"Níže je několik nápadů. Nic z toho zatím neexistuje.",hint:"Označte jeden, který by vám ulehčil práci NEJVÍC, a jeden, který by vám byl K NIČEMU.",opts:["Záznam nadiktuji, program ho napíše, já ho opravím a potvrdím","Naměřené hodnoty se z přístroje zapíšou samy","Program navrhne záznam z toho, co zadám, a já ho zkontroluji","Materiál se odepisuje načtením kódu","Program navrhne pořadí návštěv a trasu"]},
+  q12:{s:"s4",t:"multi",max:2,text:"Co by vám na takových pomocnících vadilo?",hint:"Vyberte nejvýše 2.",opts:["Chyby, za které ponesu odpovědnost já","Budu to stejně dělat dvakrát","Ochrana údajů pacientů","Mluvit nahlas před pacientem","Podle dat se bude hodnotit moje práce","Nebude čas se to naučit",X("Nic")]},
+  q13:{s:"s4",t:"text",optional:true,text:"Kdybyste mohl(a) ve své práci změnit jednu věc, co by to bylo?",hint:"Nepovinné."}
+};
+
+var MGR = ["Staniční sestra","Vrchní sestra","Koordinátor(ka) péče","Vedoucí nebo majitel(ka) agentury domácí péče"];
+var MODULE = {
+  "Nemocnice – standardní lůžkové oddělení":["b1","b2","b3","b4"],
+  "Nemocnice – JIP/ARO":["b1","b2","b3","b4"],
+  "Domácí péče":["a1","a2","a3","a4","a5"],
+  "Domov pro seniory / domov se zvláštním režimem":["c1","c2","c3","c4"],
+  "LDN / následná péče":["c1","c2","c3","c4"],
+  "Hospic / mobilní hospic":["c1","c2","c3","c4"]
+};
+
+var ans = {};      // id -> {v, other} | {best, worst, none} | {v:text}
+var step = -1;     // -1 intro, flow index, or 'end'
+var main = document.getElementById("main");
+
+function lab(o){ return typeof o === "string" ? o : o.l; }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+function flow(){
+  var f = ["q1","q2","q3","q4"];
+  var pos = ans.q2 && ans.q2.v;
+  if (MGR.indexOf(pos) >= 0){
+    f = f.concat(["m1","m2","m3","m4","m5","m6","m7","m8"]);
+  } else {
+    f = f.concat(["q5","q6","q7","q8","q9","q10"]);
+    var w = ans.q1 && ans.q1.v;
+    if (MODULE[w]) f = f.concat(MODULE[w]);
+  }
+  return f.concat(["q11","q12","q13"]);
+}
+
+function valid(id){
+  var q = Q[id], a = ans[id];
+  if (q.optional) return true;
+  if (!a) return false;
+  if (q.t === "single") return !!a.v;
+  if (q.t === "multi") return a.v && a.v.length > 0;
+  if (q.t === "bw") return a.none || (a.best != null && a.worst != null && a.best !== a.worst);
+  return true;
+}
+
+function answerText(id){
+  var q = Q[id], a = ans[id];
+  if (!a) return "bez odpovědi";
+  if (q.t === "single") return a.v + (a.other ? ": " + a.other : "");
+  if (q.t === "multi") return a.v.map(function(v){
+    var o = q.opts.filter(function(x){ return lab(x) === v; })[0];
+    return v + (o && o.other && a.other ? ": " + a.other : "");
+  }).join("; ");
+  if (q.t === "bw") return a.none ? "Žádný z nich" : "NEJVÍC: " + q.opts[a.best] + " | K NIČEMU: " + q.opts[a.worst];
+  return a.v ? a.v : "bez odpovědi";
+}
+
+function renderIntro(){
+  document.getElementById("progress").hidden = true;
+  main.innerHTML =
+    '<section class="card">' +
+    '<h2>Vážené sestry, vážení bratři,</h2>' +
+    '<p>jsme tým inženýrů z Brna, vyvíjíme aplikace a zařízení. Ve spolupráci s Českou asociací sester zjišťujeme, co vám v práci bere nejvíc času a kde by technika mohla skutečně pomoci. Zatím nic neprodáváme ani nezavádíme.</p>' +
+    '<p>Dotazník je anonymní. Neptáme se na jméno ani na název pracoviště a váš zaměstnavatel odpovědi neuvidí. Vyplnění zabere 5–7 minut. Žádná odpověď není špatná.</p>' +
+    '<p class="hint">Pokračováním souhlasíte s anonymním zpracováním odpovědí pro účely tohoto průzkumu.</p>' +
+    '<div class="nav"><span></span><button class="primary" id="start" type="button">Začít</button></div>' +
+    '</section>';
+  document.getElementById("start").onclick = function(){ step = 0; render(); };
+}
+
+function renderQuestion(){
+  var f = flow(), id = f[step], q = Q[id], a = ans[id], h = "";
+  document.getElementById("progress").hidden = false;
+  document.getElementById("section").textContent = SECTIONS[q.s];
+  document.getElementById("count").textContent = "Otázka " + (step + 1) + " / " + f.length;
+  document.getElementById("barfill").style.width = Math.round(100 * step / f.length) + "%";
+
+  h += '<section class="card"><h2 id="qtitle">' + esc(q.text) + '</h2>';
+  if (q.hint) h += '<p class="hint">' + esc(q.hint) + '</p>';
+
+  if (q.t === "single" || q.t === "multi"){
+    var type = q.t === "single" ? "radio" : "checkbox";
+    var sel = a ? (q.t === "single" ? [a.v] : a.v) : [];
+    h += '<div class="opts" role="group" aria-labelledby="qtitle">';
+    q.opts.forEach(function(o, i){
+      var l = lab(o), on = sel.indexOf(l) >= 0;
+      h += '<label class="opt"><input type="' + type + '" name="' + id + '" id="' + id + '_o' + i + '" value="' + i + '"' + (on ? " checked" : "") + '><span>' + esc(l) + '</span></label>';
+      if (o.other && on) h += '<input type="text" id="' + id + '_other" aria-label="Upřesněte" placeholder="Upřesněte" value="' + esc(a.other || "") + '">';
+    });
+    h += '</div>';
+  } else if (q.t === "bw"){
+    var none = a && a.none;
+    h += '<div class="bw">';
+    q.opts.forEach(function(o, i){
+      h += '<div class="row"><span>' + esc(o) + '</span><div class="picks">' +
+        '<label class="pill"><input type="radio" name="' + id + '_best" id="' + id + '_b' + i + '" value="' + i + '"' + (a && a.best === i ? " checked" : "") + (none ? " disabled" : "") + '>Nejvíc</label>' +
+        '<label class="pill"><input type="radio" name="' + id + '_worst" id="' + id + '_w' + i + '" value="' + i + '"' + (a && a.worst === i ? " checked" : "") + (none ? " disabled" : "") + '>K ničemu</label>' +
+        '</div></div>';
+    });
+    h += '<label class="opt"><input type="checkbox" id="' + id + '_none"' + (none ? " checked" : "") + '><span>Žádný z nich</span></label></div>';
+  } else {
+    h += '<textarea id="' + id + '_text" aria-labelledby="qtitle">' + esc(a && a.v || "") + '</textarea>' +
+         '<div class="dict"><button type="button" id="mic" hidden>Nadiktovat odpověď</button>' +
+         '<span class="hint" id="micHint">Nechce se vám psát? Klepněte na mikrofon na klávesnici telefonu a odpověď nadiktujte.</span></div>' +
+         '<div class="status" id="micStatus" role="status"></div>';
+  }
+
+  var last = step === f.length - 1;
+  h += '<div class="nav"><button type="button" id="back">Zpět</button>' +
+       '<button type="button" class="primary" id="next"' + (valid(id) ? "" : " disabled") + '>' + (last ? "Dokončit" : "Další") + '</button></div></section>';
+  main.innerHTML = h;
+
+  // limit for "max N" and exclusive options
+  if (q.t === "multi") applyLimits(id);
+
+  main.querySelectorAll("input[type=radio],input[type=checkbox]").forEach(function(el){
+    el.addEventListener("change", function(){ onChange(id, el); });
+  });
+  var ot = document.getElementById(id + "_other");
+  if (ot) ot.addEventListener("input", function(){ ans[id].other = ot.value; });
+  var tx = document.getElementById(id + "_text");
+  if (tx) tx.addEventListener("input", function(){ ans[id] = {v: tx.value.trim()}; });
+  setupMic(id);
+
+  document.getElementById("back").onclick = function(){ stopMic(); step = step === 0 ? -1 : step - 1; render(); };
+  document.getElementById("next").onclick = function(){
+    if (!valid(id)) return;
+    stopMic();
+    var nf = flow();
+    step = step >= nf.length - 1 ? "end" : step + 1;
+    render();
+  };
+}
+
+function applyLimits(id){
+  var q = Q[id], a = ans[id], sel = a ? a.v : [];
+  var exclOn = q.opts.some(function(o){ return o.excl && sel.indexOf(o.l) >= 0; });
+  q.opts.forEach(function(o, i){
+    var el = document.getElementById(id + "_o" + i), l = lab(o), on = sel.indexOf(l) >= 0;
+    var block = !on && ((q.max && sel.length >= q.max) || (exclOn && !o.excl));
+    el.disabled = block;
+  });
+}
+
+function onChange(id, el){
+  var q = Q[id];
+  if (q.t === "single"){
+    var o = q.opts[+el.value];
+    ans[id] = {v: lab(o), other: ""};
+    if (id === "q1" || id === "q2") pruneAnswers();
+    renderQuestion(); focusOther(id);
+  } else if (q.t === "multi"){
+    var a = ans[id] || {v: [], other: ""};
+    var o2 = q.opts[+el.value], l = lab(o2), k = a.v.indexOf(l);
+    if (el.checked && k < 0){
+      if (o2.excl) a.v = [l]; else a.v.push(l);
+    } else if (!el.checked && k >= 0){
+      a.v.splice(k, 1);
+      if (o2.other) a.other = "";
+    }
+    ans[id] = a;
+    renderQuestion(); if (el.checked && o2.other) focusOther(id);
+  } else if (q.t === "bw"){
+    var b = ans[id] || {best: null, worst: null, none: false};
+    if (el.id === id + "_none"){
+      b = {best: null, worst: null, none: el.checked};
+    } else if (el.name === id + "_best"){
+      b.best = +el.value; if (b.worst === b.best) b.worst = null;
+    } else {
+      b.worst = +el.value; if (b.best === b.worst) b.best = null;
+    }
+    ans[id] = b;
+    renderQuestion();
+  }
+}
+
+function focusOther(id){ var ot = document.getElementById(id + "_other"); if (ot) ot.focus(); }
+
+// drop answers that no longer belong to the respondent's path
+function pruneAnswers(){
+  var f = flow();
+  Object.keys(ans).forEach(function(k){ if (f.indexOf(k) < 0) delete ans[k]; });
+}
+
+function summaryText(){
+  return flow().map(function(id, i){ return (i + 1) + ". " + Q[id].text + "\n   " + answerText(id); }).join("\n");
+}
+
+function renderEnd(){
+  var f = flow();
+  document.getElementById("section").textContent = "Hotovo";
+  document.getElementById("count").textContent = f.length + " / " + f.length;
+  document.getElementById("barfill").style.width = "100%";
+  var h = '<section class="card"><h2>Děkujeme.</h2>' +
+    '<p>Výsledky pošleme stejnou cestou, jakou k vám přišel tento dotazník.</p>' +
+    '<p>Chcete se zapojit víc? Na samostatném odkazu [doplníme] můžete nechat kontakt pro krátký rozhovor, pro vyzkoušení nové pomůcky v praxi nebo pro zaslání výsledků. Kontakt s vašimi odpověďmi v dotazníku nepropojíme.</p>' +
+    '</section><section class="card"><h2>Vaše odpovědi v této ukázce</h2><ol class="sum">';
+  f.forEach(function(id){
+    h += '<li><div class="q">' + esc(Q[id].text) + '</div><div>' + esc(answerText(id)) + '</div></li>';
+  });
+  h += '</ol><div class="nav"><button type="button" id="restart">Začít znovu</button><button type="button" class="primary" id="copy">Kopírovat odpovědi</button></div>' +
+       '<div class="status" id="status" role="status"></div><textarea id="fallback" hidden readonly aria-label="Odpovědi jako text"></textarea></section>';
+  main.innerHTML = h;
+  document.getElementById("restart").onclick = function(){ ans = {}; step = -1; render(); };
+  document.getElementById("copy").onclick = function(){
+    var t = summaryText(), st = document.getElementById("status");
+    var fail = function(){
+      var fb = document.getElementById("fallback");
+      fb.hidden = false; fb.value = t; fb.focus(); fb.select();
+      st.textContent = "Kopírování se nepodařilo. Text je níže, označte ho a zkopírujte ručně.";
+    };
+    try {
+      navigator.clipboard.writeText(t).then(function(){ st.textContent = "Odpovědi jsou zkopírované."; }, fail);
+    } catch (e){ fail(); }
+  };
+}
+
+function render(){
+  document.body.classList.toggle("in", step !== -1);
+  if (step === -1) renderIntro();
+  else if (step === "end") renderEnd();
+  else renderQuestion();
+  window.scrollTo(0, 0);
+}
+
+function renderOverview(){
+  var paths = [
+    ["Všichni","s1"],["Všichni kromě vedoucích","s2"],["Jen domácí péče","A"],["Jen nemocnice","B"],
+    ["Jen domov pro seniory, LDN, hospic","C"],["Jen staniční, vrchní, koordinátoři, vedoucí","M"],["Všichni","s4"]
+  ];
+  var h = '<p class="hint">Sestra v domácí péči vidí 17 otázek + 1 nepovinnou, v nemocnici a v domově 16 + 1, v ambulanci 12 + 1, vedoucí a koordinátoři 14 + 1.</p>';
+  paths.forEach(function(p){
+    h += '<h3>' + esc(SECTIONS[p[1]]) + ' (' + esc(p[0]) + ')</h3><ol>';
+    Object.keys(Q).forEach(function(id){
+      var q = Q[id]; if (q.s !== p[1]) return;
+      h += '<li>' + esc(q.text) + (q.hint ? ' <span class="o">' + esc(q.hint) + '</span>' : '') +
+           (q.opts ? '<div class="o">' + q.opts.map(function(o){ return esc(lab(o)); }).join(" · ") + (q.t === "bw" ? " · Žádný z nich" : "") + '</div>' : '') + '</li>';
+    });
+    h += '</ol>';
+  });
+  document.getElementById("overviewBody").innerHTML = h;
+}
+
+// ---- dictation (speech to text); the page works without it ----
+var dict = null, micOff = false, listening = false, micQ = null;
+
+function micEl(n){ return document.getElementById(n); }
+function micSay(t){ var s = micEl("micStatus"); if (s) s.textContent = t; }
+
+function setupMic(id){
+  var b = micEl("mic");
+  if (!b || Q[id].t !== "text") { micQ = null; return; }
+  micQ = id;
+  if (!dict || micOff) return;
+  b.hidden = false;
+  b.textContent = listening ? "Zastavit diktování" : "Nadiktovat odpověď";
+  var hint = micEl("micHint");
+  if (hint) hint.textContent = "Řeč se převede na text, zvuk se neukládá. Nejmenujte prosím pacienty.";
+  b.onclick = function(){
+    if (listening){ dict.stop().catch(function(){}); return; }
+    dict.start().catch(function(e){
+      var why = String(e && (e.code || e.message || e));
+      if (why.indexOf("not_granted") >= 0){
+        micOff = true; b.hidden = true;
+        micSay("Mikrofon není povolen. Odpověď můžete napsat.");
+      } else {
+        micSay("Diktování se nespustilo. Zkuste to znovu, nebo odpověď napište.");
+      }
+    });
+  };
+}
+
+function stopMic(){ if (dict && listening) dict.stop().catch(function(){}); }
+
+function initDictation(d){
+  if (!d) return;
+  dict = d;
+  d.onPartial(function(m){ if (micQ) micSay("… " + (m && m.text || "")); });
+  d.onFinal(function(m){
+    var t = m && m.text ? String(m.text).trim() : "";
+    if (!t || !micQ) return;
+    var tx = micEl(micQ + "_text");
+    var cur = tx ? tx.value : (ans[micQ] && ans[micQ].v) || "";
+    var val = (cur ? cur.replace(/\s+$/, "") + " " : "") + t;
+    if (tx) tx.value = val;
+    ans[micQ] = {v: val.trim()};
+    micSay("");
+  });
+  d.onState(function(m){
+    listening = !!m && m.state === "listening";
+    var b = micEl("mic");
+    if (b) b.textContent = listening ? "Zastavit diktování" : "Nadiktovat odpověď";
+    micSay(listening ? "Poslouchám…" : "");
+  });
+  if (typeof step === "number" && step >= 0) setupMic(flow()[step]);
+}
+
+try {
+  if (window.claude && typeof window.claude.use === "function"){
+    window.claude.use("dictation").then(initDictation, function(){});
+  }
+} catch (e) {}
+
+renderOverview();
+render();
+</script>
+</body>
+</html>
