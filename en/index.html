@@ -312,7 +312,7 @@ ul,ol{list-style:none}
 .wall.is-live .wall__track{width:max-content;animation:marquee var(--dur,60s) linear infinite}
 .wall.is-live .wall__row--rev .wall__track{animation-direction:reverse}
 .wall.is-live .wall__set{flex-wrap:nowrap;justify-content:space-around;min-width:100vw;padding:0 calc(var(--lu) * .95)}
-.wall.is-live:hover .wall__track,.wall.is-live:focus-within .wall__track,.wall.is-paused .wall__track{animation-play-state:paused}
+.wall.is-paused .wall__track{animation-play-state:paused}
 @keyframes marquee{to{transform:translate3d(-50%,0,0)}}
 .wall__toggle{flex:none;width:var(--pill-h);height:var(--pill-h);border-radius:999px;border:0;background:rgba(255,255,255,.14);color:var(--white);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .18s,color .18s}
 .wall__toggle:hover,.wall__toggle:focus-visible{background:var(--white);color:var(--black)}
@@ -408,7 +408,7 @@ ul,ol{list-style:none}
   .hero__bg img{position:absolute;left:0;bottom:0;width:100%;height:150%;object-position:50% 100%;transform-origin:50% 100%}
   .hero__bg::after{background:linear-gradient(180deg,rgba(0,0,0,.5) 0,rgba(0,0,0,.05) 20%,rgba(0,0,0,.1) 55%,rgba(0,0,0,.7) 85%,var(--ink-2) 100%)}
 }
-/* pause control: invisible until reached by keyboard (hover/tap/focus already pause the strip) */
+/* pause control: invisible until reached by keyboard; hover and touch never stop the strip */
 .wall__head{position:relative}
 .wall__toggle:not(:focus-visible){position:absolute;right:var(--gt);bottom:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .wall__toggle:focus-visible{position:absolute;right:var(--gt);bottom:0}
