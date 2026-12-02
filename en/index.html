@@ -416,10 +416,14 @@ ul,ol{list-style:none}
 .top.is-solid .top__lang{background:var(--black);color:var(--white)}
 /* testimonials */
 .q-sec .h2{margin-bottom:var(--s3)}
-.quotes{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g)}
+.quotes{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g)}
 .quote{display:flex;flex-direction:column;gap:var(--s2);padding:var(--s3) var(--s2) var(--s2);background:var(--white);border-radius:18px}
 .quote blockquote{font-weight:300;font-size:clamp(20px,1.7vw,26px);line-height:1.22;letter-spacing:-.015em;flex:1}
-.quote__who{display:flex;flex-direction:column;gap:2px;font-size:15px;line-height:1.3;padding-top:var(--s1);border-top:1px solid var(--grey-line)}
+.quote__who{display:flex;align-items:center;gap:14px;font-size:15px;line-height:1.3;padding-top:var(--s2);border-top:1px solid var(--grey-line)}
+.quote__ava{flex:none;width:48px;height:48px;border-radius:50%;object-fit:cover;background:var(--grey-line)}
+.quote__ava--txt{display:grid;place-items:center;font-size:15px;font-weight:600;color:var(--grey-text)}
+.quote__id{display:flex;flex-direction:column;gap:2px;min-width:0}
+.quote__who b{color:var(--black)}
 .quote__who b{font-weight:600}
 .quote__who span{color:var(--grey-text)}
 .quote__link{font-size:13px;letter-spacing:.04em;text-transform:uppercase;font-weight:600;color:inherit;text-decoration:none}
@@ -611,9 +615,10 @@ ul,ol{list-style:none}
   <p class="eyebrow">What people said</p>
   <h2 class="h2" id="q-h">What people wrote about the evenings</h2>
   <ul class="quotes">
-    <li class="quote"><blockquote lang="en">“We will definitely build on this great debate. We would love to bring it straight to our festival in May 2027!”</blockquote><span class="quote__tr">Translated from Czech</span><p class="quote__who"><b>Barbora Pešek</b><span>Maker Faire CZ, on #0 Prague</span></p><a class="quote__link" href="https://lnkd.in/p/d5n9iHf8" target="_blank" rel="noopener">Full post on LinkedIn &rarr;</a></li>
-    <li class="quote"><blockquote lang="en">“It wasn’t a typical product presentation. It was a mix of incredibly interesting projects, data, numbers, applications and, above all, demonstrations of humans and robots working together.”</blockquote><span class="quote__tr">Translated from Czech</span><p class="quote__who"><b>Iva Straitova</b><span>B2B marketing in mechanical engineering, guest at #1 Brno</span></p><a class="quote__link" href="https://lnkd.in/p/d4QpZSVR" target="_blank" rel="noopener">Full post on LinkedIn &rarr;</a></li>
-    <li class="quote"><blockquote lang="en">“The questions we discussed are no longer hypothetical, and they will shape how robots enter our hospitals and homes.”</blockquote><p class="quote__who"><b>Yevheniia Orlova</b><span>REVEL Robotics, panel at #1 Brno</span></p><a class="quote__link" href="https://lnkd.in/p/dHEZBpwa" target="_blank" rel="noopener">Full post on LinkedIn &rarr;</a></li>
+    <li class="quote"><blockquote lang="en">“We will definitely build on this great debate. We would love to bring it straight to our festival in May 2027!”</blockquote><span class="quote__tr">Translated from Czech</span><p class="quote__who"><img class="quote__ava" src="/img/q/pesek.webp" alt="" width="48" height="48" loading="lazy" decoding="async"><span class="quote__id"><b>Barbora Pešek</b><span>Maker Faire CZ, on #0 Prague</span></span></p><a class="quote__link" href="https://lnkd.in/p/d5n9iHf8" target="_blank" rel="noopener">Full post on LinkedIn &rarr;</a></li>
+    <li class="quote"><blockquote lang="en">“It wasn’t a typical product presentation. It was a mix of incredibly interesting projects, data, numbers, applications and, above all, demonstrations of humans and robots working together.”</blockquote><span class="quote__tr">Translated from Czech</span><p class="quote__who"><img class="quote__ava" src="/img/q/straitova.webp" alt="" width="48" height="48" loading="lazy" decoding="async"><span class="quote__id"><b>Iva Straitova</b><span>B2B marketing in mechanical engineering, guest at #1 Brno</span></span></p><a class="quote__link" href="https://lnkd.in/p/d4QpZSVR" target="_blank" rel="noopener">Full post on LinkedIn &rarr;</a></li>
+    <li class="quote"><blockquote lang="en">“The questions we discussed are no longer hypothetical, and they will shape how robots enter our hospitals and homes.”</blockquote><p class="quote__who"><img class="quote__ava" src="/img/q/orlova.webp" alt="" width="48" height="48" loading="lazy" decoding="async"><span class="quote__id"><b>Yevheniia Orlova</b><span>REVEL Robotics, panel at #1 Brno</span></span></p><a class="quote__link" href="https://lnkd.in/p/dHEZBpwa" target="_blank" rel="noopener">Full post on LinkedIn &rarr;</a></li>
+    <li class="quote"><blockquote lang="en">“Then you meet someone who’s willing to travel pretty much from the other side of the country through an intense snowstorm just to meet the team… And suddenly, the impact feels a whole lot more REAL.”</blockquote><p class="quote__who"><img class="quote__ava" src="/img/q/olli.webp" alt="" width="48" height="48" loading="lazy" decoding="async"><span class="quote__id"><b>Kristo Olli</b><span>Head of Marketing, REVEL Robotics, at #1 Brno</span></span></p><a class="quote__link" href="https://lnkd.in/p/d8Vj8ZMq" target="_blank" rel="noopener">Full post on LinkedIn &rarr;</a></li>
   </ul>
   <p class="quotes__partners">Partners wrote about it too: <a href="https://lnkd.in/p/dW4_cfYE" target="_blank" rel="noopener">EDIH CTU</a> · <a href="https://lnkd.in/p/dKZQfJYU" target="_blank" rel="noopener">Česká asociace umělé inteligence</a></p>
 </section>
