@@ -25,6 +25,7 @@ h1 b{font-weight:700}
 .ev{list-style:none;margin-top:var(--s3);display:grid;gap:10px}
 .e{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr) auto;gap:var(--s1) var(--s3);align-items:start;background:var(--white);border-radius:24px;padding:var(--s3)}
 .e--now{background:var(--black);color:var(--white)}
+.e--past{background:transparent;border:2px solid var(--grey-line,#d0d0d0)}.e--past .tag{color:var(--grey-text)}
 .when{font-size:clamp(28px,3vw,44px);font-weight:700;letter-spacing:-.04em;line-height:.95}
 .e--now .when{color:var(--orange)}
 .city{display:block;margin-top:8px;font-size:14px;font-weight:400;letter-spacing:.02em;text-transform:uppercase;color:var(--grey-text)}
@@ -41,29 +42,31 @@ h1 b{font-weight:700}
 .join{margin-top:var(--s4);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s2);align-items:end;border-top:2px solid var(--black);padding-top:var(--s2)}
 .join p{font-size:clamp(20px,2vw,28px);line-height:1.25;letter-spacing:-.015em;max-width:30em}
 @media (max-width:700px){.join{grid-template-columns:1fr}}
+@media (pointer:coarse){.quote__link,.links a,.src a,.foot a,.row h3 a,.chapters a{display:inline-flex;align-items:center;min-height:44px}}
+@media (max-width:640px){.top{flex-wrap:nowrap}.top nav{flex-wrap:nowrap;overflow-x:auto;min-width:0;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:24px}.top nav::-webkit-scrollbar{display:none}.top .pill{height:44px;flex:none}}
 """
 
 T = {
  "cs": dict(
   path="akce/", other="/en/akce/", other_lang="en", other_label="EN", other_aria="English",
   title="Co chystáme | PROTO ROBOT",
-  desc="Další setkání PROTO ROBOT: Brno 26. 11., v prosinci open-source robotický stack, v lednu venture workshop pro zakladatele, v únoru robotický hackathon v Praze.",
+  desc="Další setkání PROTO ROBOT: v prosinci open-source robotický stack, 12. 1. večer s fondem Tensor Ventures, v únoru nebo březnu robotický hackathon v Praze.",
   skip="Přeskočit na obsah", kicker="Komunita PROTO ROBOT",
   h1="<b>Co</b> chystáme",
   lede="Otevřená setkání lidí z&nbsp;robotiky v&nbsp;Praze a&nbsp;Brně. Vstup zdarma, přesné termíny a&nbsp;registrace vždy nejdřív na Lumě.",
   nav=[("/1/", "#1"), ("/0/", "#0"), ("/dilny/", "Mapa"), ("/granty/", "Granty")], here="Akce", follow="Sledovat",
   events=[
-   dict(now=True, when="26.&nbsp;11.", city="Brno · FF MU, aula C33", tag="Registrace otevřená",
+   dict(past=True, when="26.&nbsp;11.", city="Brno · FF MU, aula C33", tag="Proběhlo",
         name="#1 Roboti v&nbsp;laboratořích a&nbsp;nemocnicích",
-        text="Robotická chirurgie z&nbsp;praxe, laboratorní robot openTube, panel o&nbsp;robotech v&nbsp;péči a&nbsp;demo stoly. Od&nbsp;18:30.",
-        acts=[(LUMA_EVT, "Registrace", True, True), ("/1/", "Program", False, False)]),
-   dict(when="Prosinec", city="Praha", tag="Termín upřesníme",
+        text="Robotická chirurgie z&nbsp;praxe, laboratorní robot openTube2, panel o&nbsp;robotech v&nbsp;péči a&nbsp;demo stoly. Kolem 100 lidí v&nbsp;sále.",
+        acts=[("/1/", "Fotky a&nbsp;prezentace", False, False)]),
+   dict(now=True, when="Prosinec", city="Praha", tag="Termín upřesníme",
         name="Open-source robotický stack",
         text="Workshop o&nbsp;otevřeném softwaru pro roboty: co dnes funguje od simulace po reálný hardware a&nbsp;jak s&nbsp;tím začít."),
-   dict(when="Leden", city="Praha", tag="Termín upřesníme",
-        name="Venture workshop pro robotické zakladatele",
-        text="Jak získat první peníze na hardware a&nbsp;robotiku: co investoři sledují, jak vypadá dobrý pitch a&nbsp;kde hledat podporu."),
-   dict(when="26.–28.&nbsp;2.", city="Praha · 2027", tag="Plánujeme",
+   dict(when="12.&nbsp;1.", city="Praha · Tensor Ventures · 17:00", tag="Registrace brzy",
+        name="Robotický startup očima investora",
+        text="Večer s&nbsp;deep-tech fondem Tensor Ventures. Nejdřív panel s&nbsp;hardwarovými a&nbsp;robotickými startupy, otevřený pro všechny. Pak workshop pro ty, kdo staví vlastní startup: projekt očima investora, data table a&nbsp;plán, jak získat kapitál."),
+   dict(when="Únor / březen", city="Praha · 2027", tag="Termín upřesníme",
         name="Robotický hackathon",
         text="Víkend stavění na reálném hardwaru: týmy, mentoři, porota a&nbsp;v&nbsp;neděli veřejné finále s&nbsp;demy."),
   ],
@@ -75,23 +78,23 @@ T = {
  "en": dict(
   path="en/akce/", other="/akce/", other_lang="cs", other_label="CZ", other_aria="Česky",
   title="Upcoming events | PROTO ROBOT",
-  desc="Next PROTO ROBOT events: Brno on 26 Nov, an open-source robotics stack workshop in December, a venture workshop for founders in January and a robotics hackathon in Prague in February.",
+  desc="Next PROTO ROBOT events: an open-source robotics stack workshop in December, an evening with the fund Tensor Ventures on 12 Jan and a robotics hackathon in Prague in February or March.",
   skip="Skip to content", kicker="PROTO ROBOT community",
   h1="<b>What's</b> next",
   lede="Open meetups for people in robotics in Prague and Brno. Free entry; exact dates and registration always land on Luma first.",
   nav=[("/en/1/", "#1"), ("/en/0/", "#0"), ("/en/dilny/", "Map"), ("/en/granty/", "Grants")], here="Events", follow="Follow",
   events=[
-   dict(now=True, when="26&nbsp;Nov", city="Brno · Faculty of Arts MU, C33", tag="Registration open",
+   dict(past=True, when="26&nbsp;Nov", city="Brno · Faculty of Arts MU, C33", tag="Took place",
         name="#1 Robots in labs and hospitals",
-        text="Robotic surgery in practice, the openTube lab robot, a panel on robots in care and demo tables. From 18:30. Talks in Czech, demos and networking in English.",
-        acts=[(LUMA_EVT, "Register", True, True), ("/en/1/", "Programme", False, False)]),
-   dict(when="December", city="Prague", tag="Date TBA",
+        text="Robotic surgery in practice, the openTube2 lab robot, a panel on robots in care and demo tables. About 100 people in the room.",
+        acts=[("/en/1/", "Photos and slides", False, False)]),
+   dict(now=True, when="December", city="Prague", tag="Date TBA",
         name="Open-source robotics stack",
         text="A workshop on open software for robots: what works today, from simulation to real hardware, and how to get started."),
-   dict(when="January", city="Prague", tag="Date TBA",
-        name="Venture workshop for robotics founders",
-        text="How to raise your first money for hardware and robotics: what investors look for, what a good pitch looks like and where to find support."),
-   dict(when="26–28&nbsp;Feb", city="Prague · 2027", tag="Planned",
+   dict(when="12&nbsp;Jan", city="Prague · Tensor Ventures · 17:00", tag="Registration soon",
+        name="Your robotics startup through an investor&rsquo;s eyes",
+        text="An evening with the deep-tech fund Tensor Ventures. First a panel with hardware and robotics startups, open to everyone. Then a workshop for those building their own startup: your project through an investor&rsquo;s eyes, a data table and a plan for raising capital."),
+   dict(when="Feb / March", city="Prague · 2027", tag="Date TBA",
         name="Robotics hackathon",
         text="A weekend of building on real hardware: teams, mentors, a jury and a public finale with demos on Sunday."),
   ],
@@ -114,7 +117,7 @@ def page(lang):
             acts = '<div class="acts">' + "".join(
                 f'<a class="pill{" pill--orange" if o else ""}" href="{h}"{" target=\"_blank\" rel=\"noopener\"" if ext else ""}>{l}</a>'
                 for h, l, o, ext in e["acts"]) + "</div>"
-        evs.append(f'''  <li class="e{" e--now" if e.get("now") else ""}">
+        evs.append(f'''  <li class="e{" e--now" if e.get("now") else ""}{" e--past" if e.get("past") else ""}">
     <div><div class="when">{e["when"]}</div><span class="city">{e["city"]}</span></div>
     <div><h2>{e["name"]}</h2><p>{e["text"]}</p>{acts}</div>
     <span class="tag">{e["tag"]}</span>
@@ -142,9 +145,6 @@ def page(lang):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 {icon}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap">
 <style>{base_css}{foot_css}
 {PAGE_CSS}</style>
 </head>
