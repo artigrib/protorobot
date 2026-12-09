@@ -41,6 +41,7 @@ h1 b{font-weight:700}
 @media (max-width:480px){.e{grid-template-columns:minmax(0,1fr)}.e>div:nth-child(2){grid-column:1;grid-row:auto}.tag{grid-column:1;grid-row:auto;order:-1;justify-self:start;white-space:normal;height:auto;min-height:30px;padding:4px 12px}}
 .join{margin-top:var(--s4);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s2);align-items:end;border-top:2px solid var(--black);padding-top:var(--s2)}
 .join p{font-size:clamp(20px,2vw,28px);line-height:1.25;letter-spacing:-.015em;max-width:30em}
+.join p a{text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:.2em}
 @media (max-width:700px){.join{grid-template-columns:1fr}}
 @media (pointer:coarse){.quote__link,.links a,.src a,.foot a,.row h3 a,.chapters a{display:inline-flex;align-items:center;min-height:44px}}
 @media (max-width:640px){.top{flex-wrap:nowrap}.top nav{flex-wrap:nowrap;overflow-x:auto;min-width:0;scrollbar-width:none;padding-right:24px}.top nav::-webkit-scrollbar{display:none}.top .pill{height:44px;flex:none}}
@@ -50,7 +51,7 @@ T = {
  "cs": dict(
   path="akce/", other="/en/akce/", other_lang="en", other_label="EN", other_aria="English",
   title="Co chystáme | PROTO ROBOT",
-  desc="Další setkání PROTO ROBOT: Brno 26. 11., v prosinci open-source robotický stack, v lednu venture workshop pro zakladatele, v únoru robotický hackathon v Praze.",
+  desc="Další setkání PROTO ROBOT: v lednu venture workshop pro zakladatele, na jaře 2027 robotický hackathon Build Season.",
   skip="Přeskočit na obsah", kicker="Komunita PROTO ROBOT",
   h1="<b>Co</b> chystáme",
   lede="Otevřená setkání lidí z&nbsp;robotiky v&nbsp;Praze a&nbsp;Brně. Vstup zdarma, přesné termíny a&nbsp;registrace vždy nejdřív na Lumě.",
@@ -64,17 +65,16 @@ T = {
         name="#1 Roboti v&nbsp;laboratořích a&nbsp;nemocnicích",
         text="Robotická chirurgie z&nbsp;praxe, laboratorní robot openTube2, panel o&nbsp;robotech v&nbsp;péči a&nbsp;demo stoly. Kolem 100 lidí v&nbsp;sále.",
         acts=[("/1/", "Fotky a&nbsp;prezentace", False, False)]),
-   dict(now=True, when="Prosinec", city="Praha", tag="Termín upřesníme",
-        name="Open-source robotický stack",
-        text="Workshop o&nbsp;otevřeném softwaru pro roboty: co dnes funguje od simulace po reálný hardware a&nbsp;jak s&nbsp;tím začít."),
-   dict(when="Leden", city="Praha", tag="Termín upřesníme",
+   # December open-source stack workshop: taken off on 9 Dec until a venue is confirmed (Arti)
+   dict(now=True, when="Leden", city="Praha", tag="Termín upřesníme",
         name="Venture workshop pro robotické zakladatele",
         text="Jak získat první peníze na hardware a&nbsp;robotiku: co investoři sledují, jak vypadá dobrý pitch a&nbsp;kde hledat podporu."),
-   dict(when="26.–28.&nbsp;2.", city="Praha · 2027", tag="Plánujeme",
-        name="Robotický hackathon",
-        text="Víkend stavění na reálném hardwaru: týmy, mentoři, porota a&nbsp;v&nbsp;neděli veřejné finále s&nbsp;demy."),
+   dict(when="Jaro 2027", city="Termíny oznámíme měsíc předem", tag="Plánujeme",
+        name="Build Season: robotický hackathon",
+        text="Hardwarový víkend, pět týdnů stavění a&nbsp;demo den před partnery a&nbsp;investory.",
+        acts=[("/hackathon/", "Jak to proběhne a&nbsp;předregistrace", True, False)]),
   ],
-  join="Chcete se zapojit jako řečník, mentor, partner nebo tým na hackathon? Sledujte nás na Lumě a&nbsp;napište nám tam nebo na LinkedInu.",
+  join="Chcete se zapojit jako řečník, mentor, partner nebo tým na <a href=\"/hackathon/\">hackathon</a>? Sledujte nás na Lumě a&nbsp;napište nám tam nebo na LinkedInu.",
   join_btn="Sledovat na Lumě",
   foot=[("/", "Domů"), ("/1/", "#1"), ("/0/", "#0"), ("/dilny/", "Kde stavět"), ("/granty/", "Granty")],
   foot_other="English", meta="© 2026 PROTO ROBOT. Máme toho hodně. A&nbsp;proto robot.",
@@ -82,7 +82,7 @@ T = {
  "en": dict(
   path="en/akce/", other="/akce/", other_lang="cs", other_label="CZ", other_aria="Česky",
   title="Upcoming events | PROTO ROBOT",
-  desc="Next PROTO ROBOT events: Brno on 26 Nov, an open-source robotics stack workshop in December, a venture workshop for founders in January and a robotics hackathon in Prague in February.",
+  desc="Next PROTO ROBOT events: a venture workshop for founders in January and the Build Season robotics hackathon in spring 2027.",
   skip="Skip to content", kicker="PROTO ROBOT community",
   h1="<b>What's</b> next",
   lede="Open meetups for people in robotics in Prague and Brno. Free entry; exact dates and registration always land on Luma first.",
@@ -96,17 +96,15 @@ T = {
         name="#1 Robots in labs and hospitals",
         text="Robotic surgery in practice, the openTube2 lab robot, a panel on robots in care and demo tables. About 100 people in the room.",
         acts=[("/en/1/", "Photos and slides", False, False)]),
-   dict(now=True, when="December", city="Prague", tag="Date TBA",
-        name="Open-source robotics stack",
-        text="A workshop on open software for robots: what works today, from simulation to real hardware, and how to get started."),
-   dict(when="January", city="Prague", tag="Date TBA",
+   dict(now=True, when="January", city="Prague", tag="Date TBA",
         name="Venture workshop for robotics founders",
         text="How to raise your first money for hardware and robotics: what investors look for, what a good pitch looks like and where to find support."),
-   dict(when="26–28&nbsp;Feb", city="Prague · 2027", tag="Planned",
-        name="Robotics hackathon",
-        text="A weekend of building on real hardware: teams, mentors, a jury and a public finale with demos on Sunday."),
+   dict(when="Spring 2027", city="Final timing announced one month ahead", tag="Planned",
+        name="Build Season: robotics hackathon",
+        text="A hardware weekend, five weeks of building and a demo day in front of partners and investors.",
+        acts=[("/en/hackathon/", "How it works and pre-registration", True, False)]),
   ],
-  join="Want to join as a speaker, mentor, partner or hackathon team? Follow us on Luma and message us there or on LinkedIn.",
+  join="Want to join as a speaker, mentor, partner or <a href=\"/en/hackathon/\">hackathon</a> team? Follow us on Luma and message us there or on LinkedIn.",
   join_btn="Follow on Luma",
   foot=[("/en/", "Home"), ("/en/1/", "#1"), ("/en/0/", "#0"), ("/en/dilny/", "Where to build"), ("/en/granty/", "Grants")],
   foot_other="Česky", meta='© 2026 PROTO ROBOT. <span lang="cs">Máme toho hodně. A&nbsp;proto robot.</span>',

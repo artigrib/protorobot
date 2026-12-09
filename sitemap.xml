@@ -84,4 +84,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://protorobot.cz/en/akce/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://protorobot.cz/akce/"/>
   </url>
+  <url>
+    <loc>https://protorobot.cz/hackathon/</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://protorobot.cz/hackathon/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://protorobot.cz/en/hackathon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://protorobot.cz/hackathon/"/>
+  </url>
+  <url>
+    <loc>https://protorobot.cz/en/hackathon/</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://protorobot.cz/hackathon/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://protorobot.cz/en/hackathon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://protorobot.cz/hackathon/"/>
+  </url>
 </urlset>

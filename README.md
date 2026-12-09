@@ -121,6 +121,8 @@ Some pages are written by scripts in tools/pages. Edit the script or template, t
     python3 tools/pages/gen.py .          /dilny/, /dilny/brno/ and their /en/ versions (template tpl.html)
     python3 tools/pages/gen_granty.py .   /granty/ and /en/granty/ (template tpl_granty.html, base CSS from tpl.html)
     python3 tools/pages/gen_akce.py .     /akce/ and /en/akce/ (reads CSS from the generated granty and dilny pages, so run it last)
+    python3 tools/pages/gen_hackathon.py .   /hackathon/ and /en/hackathon/ (Build Season concept, partner form, pre-registration; reads CSS from /akce/, so run it after gen_akce.py)
+                                          FORM_ENDPOINT at the top must be set before publishing: while it is empty the forms send nothing
 
 As of 9 Dec 2026 these three reproduce the published pages exactly. The home page, /0/, /1/ and /vyzkum/ are edited by hand:
 gen_1.py and redesign_0.py are old one-off scripts and would overwrite the current pages.

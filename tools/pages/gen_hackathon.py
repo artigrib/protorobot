@@ -1,0 +1,416 @@
+#!/usr/bin/env python3
+"""Generate /hackathon/ and /en/hackathon/ (Build Season concept + pre-registration).
+Run from repo root: python3 tools/pages/gen_hackathon.py .
+
+Shared look (fonts, tokens, header, footer) is read from the live /akce/ page, so this page follows it.
+Texts live in T below, one dict per language. Facts only from claude/00-START-HERE.md:
+no dates beyond "spring 2027", no named hackerspaces, coworkings or residency hosts until they agree.
+
+FORM_ENDPOINT: where the pre-registration form posts (JSON, CORS). While it is empty the page must NOT
+be published: the form only shows a notice instead of sending anything."""
+import sys, os, html, re, json
+
+root = sys.argv[1] if len(sys.argv) > 1 else "."
+LUMA_CAL = "https://luma.com/user/protorobot"
+FORM_ENDPOINT = ""          # e.g. "https://api.web3forms.com/submit"
+FORM_EXTRA = {}             # fixed fields the endpoint needs, e.g. {"access_key": "..."}
+
+akce = open(os.path.join(root, "akce/index.html"), encoding="utf-8").read()
+styles = re.findall(r"<style>.*?</style>", akce, re.S)
+assert len(styles) == 2, "expected font block + page styles in /akce/"
+icon = re.search(r'<link rel="icon"[^>]*>', akce).group(0)
+
+PAGE_CSS = """
+/* page: hackathon (Build Season) */
+.hero .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:var(--s2)}
+.note{margin-top:var(--s1);font-size:15px;color:var(--grey-text)}
+.sec{margin-top:var(--s4)}
+.sec__h{font-weight:300;font-size:clamp(34px,4.6vw,68px);line-height:.95;letter-spacing:-.045em;text-wrap:balance}
+.sec__p{font-size:clamp(18px,1.6vw,22px);line-height:1.4;max-width:36em;margin-top:var(--s1);text-wrap:pretty}
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:var(--s2)}
+.why>div{background:var(--white);border-radius:24px;padding:var(--s2) var(--s3)}
+.why>div+div{background:var(--black);color:var(--white)}
+.why b{display:block;font-weight:700;font-size:clamp(34px,4vw,56px);letter-spacing:-.04em;line-height:1}
+.why>div+div b{color:var(--orange)}
+.why span{display:block;margin-top:10px;font-size:18px;line-height:1.35;max-width:22em}
+.steps{list-style:none;margin-top:var(--s2);display:grid;gap:10px}
+.step{display:grid;grid-template-columns:minmax(64px,120px) minmax(0,1fr) auto;gap:var(--s1) var(--s3);align-items:start;background:var(--white);border-radius:24px;padding:var(--s2) var(--s3)}
+.step--key{background:var(--black);color:var(--white)}
+.step__n{font-weight:700;font-size:clamp(28px,3vw,44px);letter-spacing:-.04em;line-height:.95;color:var(--orange);font-variant-numeric:tabular-nums}
+.step h3{font-weight:600;font-size:clamp(22px,2.2vw,32px);line-height:1.05;letter-spacing:-.03em}
+.step p{margin-top:8px;font-size:18px;line-height:1.4;max-width:38em;text-wrap:pretty}
+.step .tag{align-self:start}
+.step--key .tag{border-color:var(--orange);color:var(--orange)}
+.who{list-style:none;margin-top:var(--s2);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2) var(--s3)}
+.who li{border-top:2px solid var(--black);padding-top:var(--s1);font-size:18px;line-height:1.4}
+.who b{display:block;font-weight:600;font-size:22px;letter-spacing:-.02em;margin-bottom:6px}
+.trust{color:var(--grey-text)}
+.trust a{color:var(--black);text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:.2em;white-space:nowrap}
+.faq{margin-top:var(--s2);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2) var(--s3)}
+.faq div{border-top:2px solid var(--black);padding-top:var(--s1)}
+.faq dt{font-weight:600;font-size:22px;letter-spacing:-.02em;line-height:1.15}
+.faq dd{margin:6px 0 0;font-size:18px;line-height:1.4;max-width:30em}
+.step p a{text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:.2em;white-space:nowrap}
+.kicker{font-size:16px;font-weight:500}
+.pf__h{margin-top:var(--s3);font-weight:600;font-size:clamp(22px,2.2vw,32px);letter-spacing:-.03em}
+.partners .f--light label,.partners .f--light legend{color:var(--black)}
+.partners .f--light input[type=text],.partners .f--light input[type=email]{background:var(--white);color:var(--black);border-color:var(--black)}
+.partners .f--light .opt span{border-color:var(--black)}
+.partners .f--light .opt input:checked+span{background:var(--black);border-color:var(--black);color:var(--white)}
+.partners .f--light .opt input:focus-visible+span,.partners .f--light input:focus-visible{outline-color:var(--black)}
+.partners .f--light button{background:var(--black);color:var(--white)}
+.partners .f--light .f__small{color:var(--black)}
+.partners .f--light .f__msg[data-kind=err]{color:var(--black);font-weight:600}
+.partners .done{color:var(--black)}
+.sticky{display:none}
+@media (max-width:820px){.sticky{display:inline-flex;position:fixed;z-index:40;left:var(--g);right:var(--g);bottom:calc(var(--g) + env(safe-area-inset-bottom));height:56px;font-size:17px;box-shadow:0 6px 24px rgba(0,0,0,.28);transition:transform .25s,opacity .25s}.sticky.is-off{transform:translateY(140%);opacity:0;pointer-events:none}.faq{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sticky{transition:none}}
+.partners{margin-top:var(--s4);background:var(--orange);color:var(--black);border-radius:24px;padding:var(--s3)}
+.partners .who li{border-color:var(--black)}
+.form{margin-top:var(--s4);background:var(--black);color:var(--white);border-radius:24px;padding:var(--s3);scroll-margin-top:110px}
+.form .sec__p{color:rgba(255,255,255,.8)}
+.f{margin-top:var(--s2);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px var(--s2);max-width:980px}
+.f__row{display:flex;flex-direction:column;gap:8px}
+.f__row--wide{grid-column:1/-1}
+.f label,.f legend{font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:rgba(255,255,255,.8)}
+.f input[type=text],.f input[type=email],.f select,.f textarea{width:100%;min-height:52px;padding:12px 16px;border-radius:14px;border:2px solid rgba(255,255,255,.45);background:#161616;color:var(--white);font:inherit;font-size:18px}
+.f textarea{min-height:110px;resize:vertical}
+.f input:focus-visible,.f select:focus-visible,.f textarea:focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-color:var(--white)}
+.f fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid rgba(255,255,255,.45);font-size:16px}
+.opt input:checked+span{background:var(--orange);border-color:var(--orange);color:var(--black)}
+.opt input:focus-visible+span{outline:3px solid var(--white);outline-offset:2px}
+.f .check{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;font-size:16px;line-height:1.4;text-transform:none;letter-spacing:0;color:var(--white);min-height:44px}
+.check input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--orange)}
+.f__send{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1) var(--s2)}
+.f button{height:60px;padding:0 34px;border-radius:999px;border:0;background:var(--orange);color:var(--black);font:inherit;font-size:19px;text-transform:uppercase;letter-spacing:.01em;cursor:pointer}
+.f button:disabled{opacity:.6;cursor:default}
+.f :focus-visible{outline-color:var(--white)}
+.f__msg{font-size:17px;line-height:1.4}
+.f__msg[data-kind=err]{color:#ffb199}
+.f__small{font-size:14px;line-height:1.45;color:rgba(255,255,255,.7);max-width:44em}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.done{margin-top:var(--s2);font-size:clamp(22px,2.4vw,32px);line-height:1.2;letter-spacing:-.02em;max-width:26em}
+@media (hover:hover){.f button:hover:not(:disabled){background:var(--white);color:var(--black)}}
+@media (max-width:820px){.who{grid-template-columns:minmax(0,1fr)}.why{grid-template-columns:minmax(0,1fr)}.step{grid-template-columns:minmax(0,1fr) auto;padding:var(--s2)}.step__n{grid-column:1}.step .tag{grid-column:2;grid-row:1;justify-self:end}.step>div:nth-child(2){grid-column:1/-1}.partners,.form{padding:var(--s2)}.why>div{padding:var(--s2)}}
+@media (max-width:640px){.f{grid-template-columns:minmax(0,1fr)}.f button{width:100%}}
+@media (max-width:480px){.step .tag{white-space:normal;height:auto;min-height:30px;padding:4px 12px;text-align:right}}
+"""
+
+T = {
+ "cs": dict(
+  path="hackathon/", other="/en/hackathon/", other_lang="en", other_label="EN", other_aria="English",
+  title="Build Season: robotický hackathon na jaře 2027 | PROTO ROBOT",
+  desc="Robotický hackathon, který neskončí v neděli večer: hardwarový víkend, pět týdnů stavění a demo den. Jaro 2027. Předregistrace je otevřená.",
+  skip="Přeskočit na obsah", kicker="Hackathon PROTO ROBOT · jaro 2027",
+  h1="<b>Build</b> Season",
+  lede="Robotický hackathon, který neskončí v&nbsp;neděli večer. Hardwarový víkend, pět týdnů stavění, demo den před partnery a&nbsp;investory a&nbsp;pro nejlepší týmy rezidence u&nbsp;partnerů.",
+  trust="Pořádá komunita PROTO ROBOT: 2&nbsp;večery v&nbsp;Praze a&nbsp;Brně, ~200&nbsp;lidí v&nbsp;sálech, 22&nbsp;partnerů a&nbsp;sponzorů.", trust_a="Jak vypadal poslední večer", trust_href="/1/",
+  cta="Předregistrovat se", cta2="Jsem firma",
+  note="Nezávazně, zabere minutu. Jaro 2027, přesné termíny oznámíme měsíc předem.",
+  firm="Firmy: zadejte týmům problém ze svého provozu.",
+  note2="Ceny a hardware oznámíme spolu s termíny.",
+  nav=[("/akce/", "Akce"), ("/dilny/", "Kde stavět"), ("/granty/", "Granty"), ("/#join", "Pro partnery")], here="Hackathon", follow="Sledovat",
+  why_h="Proč ne jen víkend",
+  why=[("48 hodin", "stačí na demo na stole. V&nbsp;pondělí většina projektů končí."),
+       ("5 týdnů", "stačí na prototyp, který ukážete zákazníkovi nebo investorovi.")],
+  steps_h="Jak to proběhne",
+  steps=[
+   ("01", "Přípravné workshopy", "Workshopy v&nbsp;lednu a&nbsp;únoru. První je lednový venture workshop pro zakladatele, další přidáme. Poznáte lidi do týmu a&nbsp;vyzkoušíte si nástroje. Tým mít nemusíte, vznikne na workshopech nebo na úvodním víkendu. <a href=\"/akce/\">Co chystáme</a>", "Před startem", False),
+   ("02", "Hardwarový víkend", "Firmy představí výzvy z&nbsp;praxe, vzniknou týmy a&nbsp;začne se stavět.", "Start", True),
+   ("03", "Pět týdnů stavění", "Týmy pokračují vlastním tempem. Domlouváme pro ně přístup do hackerspaců, fablabů a&nbsp;partnerských coworkingů, k&nbsp;tomu mentory a&nbsp;workshopy partnerů.", "5 týdnů", False),
+   ("04", "Demo den", "Živá dema před partnery a&nbsp;investory.", "Finále", True),
+   ("05", "Rezidence", "Pro nejlepší týmy připravujeme krátké rezidence u&nbsp;partnerů, kde si řešení vyzkouší v&nbsp;reálném prostředí.", "Po finále", False),
+  ],
+  who_h="Pro koho to je",
+  who=[("Studenti a&nbsp;výzkumníci", "Postavte něco, co funguje i&nbsp;mimo laboratoř."),
+       ("Inženýři a&nbsp;vývojáři", "Pár hodin týdně pro vlastního robota."),
+       ("Zakladatelé", "Tým, zpětná vazba a&nbsp;první kontakty na zákazníky.")],
+  who_p="Přijďte s&nbsp;týmem i&nbsp;sami. Přineste vlastní projekt, nebo si vyberte výzvu partnera.",
+  faq_h="Krátce",
+  faq=[("Musím mít tým?", "Ne. Týmy vzniknou na přípravných workshopech a&nbsp;na úvodním víkendu."),
+       ("Můžu přijít s&nbsp;vlastním projektem?", "Ano. Vyberete si mezi vlastním projektem a&nbsp;výzvou partnera."),
+       ("Kdy to bude?", "Na jaře 2027. Přesné termíny oznámíme měsíc předem, předregistrovaným e-mailem."),
+       ("K&nbsp;čemu se předregistrací zavazuji?", "K&nbsp;ničemu. Dáte nám vědět, že máte zájem, a&nbsp;my vás pozveme na workshopy a&nbsp;včas pošleme termíny.")],
+  sticky="Předregistrovat se",
+  par_h="Pro průmyslové partnery",
+  par_p="Hledáme firmy, které dají týmům reálný problém a&nbsp;umožní jim vyzkoušet řešení na svých technologiích, ty nejlepší i&nbsp;přímo v&nbsp;provozu.",
+  par_proof="V&nbsp;anketě před večerem v&nbsp;Brně chtěla zhruba čtvrtina registrovaných kontakt na pilotní projekt.",
+  par=[("Zadejte výzvu", "Problém z&nbsp;vašeho provozu, na kterém týmy pracují pět týdnů, ne 48 hodin."),
+       ("Dejte týmům technologii", "Hardware, software nebo data. Týmy s&nbsp;vaší technologií pracují pět týdnů a&nbsp;vy dostanete zpětnou vazbu."),
+       ("Pozvěte tým k&nbsp;sobě", "Krátká rezidence po demo dni: řešení si vyzkoušíte ve svém prostředí.")],
+  par_btn="Ozvat se jako partner",
+  pf=dict(h="Ozvěte se nám", name="Jméno a příjmení", email="Pracovní e-mail", org="Firma", what="Co vás zajímá",
+          what_o=[("challenge", "Výzva"), ("technology", "Technologie"), ("residency", "Rezidence"), ("unsure", "Zatím nevím")],
+          send="Odeslat", small="Ozveme se vám a&nbsp;domluvíme krátký hovor.",
+          ok="Děkujeme. Ozveme se vám a&nbsp;domluvíme krátký hovor."),
+  form_h="Předregistrace",
+  form_p="Nezávazně. Pomůže nám nastavit kapacitu, města a&nbsp;výzvy. Ozveme se, jakmile budeme znát termíny.",
+  f=dict(name="Jméno a příjmení", email="E-mail", role="Kdo jste", city="Město", hours="Kolik hodin týdně byste tomu mohli věnovat? (odhad, nepovinné)",
+         what="S čím přijdete",
+         pick="Vyberte",
+         roles=[("student", "Student"), ("engineer", "Inženýr nebo vývojář"), ("researcher", "Výzkumník"), ("founder", "Zakladatel"), ("other", "Jiné")],
+         hours_o=[("<5", "Do 5"), ("5-10", "5 až 10"), ("10-20", "10 až 20"), ("20+", "Více než 20")],
+         what_o=[("own", "Vlastní projekt"), ("challenge", "Výzva partnera"), ("unsure", "Ještě nevím")],
+         consent="Souhlasím, aby PROTO ROBOT předal můj kontakt partnerům hackathonu, například kvůli výzvám, stážím nebo práci. Nepovinné.",
+         send="Odeslat předregistraci", sending="Odesílám…",
+         small="Údaje použijeme k&nbsp;organizaci hackathonu a&nbsp;k&nbsp;pozvánkám na související akce. Partnerům je předáme jen s&nbsp;vaším souhlasem. Na požádání je smažeme.",
+         ok="Děkujeme, máme vás v&nbsp;seznamu. Pozveme vás na přípravné workshopy a&nbsp;ozveme se, jakmile budeme znát termíny.",
+         err="Odeslání se nepovedlo. Zkuste to prosím znovu.",
+         closed="Předregistraci právě připravujeme. Zkuste to prosím za pár dní."),
+  foot=[("/", "Domů"), ("/1/", "#1"), ("/0/", "#0"), ("/akce/", "Co chystáme"), ("/dilny/", "Kde stavět"), ("/granty/", "Granty")],
+  foot_other="English", meta="© 2026 PROTO ROBOT. Máme toho hodně. A&nbsp;proto robot.",
+ ),
+ "en": dict(
+  path="en/hackathon/", other="/hackathon/", other_lang="cs", other_label="CZ", other_aria="Česky",
+  title="Build Season: robotics hackathon, spring 2027 | PROTO ROBOT",
+  desc="A robotics hackathon that does not end on Sunday night: a hardware weekend, five weeks of building and a demo day. Spring 2027. Pre-registration is open.",
+  skip="Skip to content", kicker="PROTO ROBOT hackathon · spring 2027",
+  h1="<b>Build</b> Season",
+  lede="A robotics hackathon that does not end on Sunday night. A hardware weekend, five weeks of building, a demo day in front of partners and investors, and residencies with partners for the best teams.",
+  trust="Run by the PROTO ROBOT community: 2&nbsp;evenings in Prague and Brno, ~200&nbsp;people in the room, 22&nbsp;partners and sponsors.", trust_a="See the last evening", trust_href="/en/1/",
+  cta="Pre-register", cta2="I'm a company",
+  note="No commitment, takes a minute. Spring 2027; final timing announced one month ahead.",
+  firm="Companies: give teams a problem from your operations.",
+  note2="Prizes and hardware will be announced with the dates.",
+  nav=[("/en/akce/", "Events"), ("/en/dilny/", "Where to build"), ("/en/granty/", "Grants"), ("/en/#join", "For partners")], here="Hackathon", follow="Follow",
+  why_h="Why not just a weekend",
+  why=[("48 hours", "gets you a tabletop demo. By Monday most projects are dead."),
+       ("5 weeks", "gets you a prototype you can show to a customer or an investor.")],
+  steps_h="How it works",
+  steps=[
+   ("01", "Warm-up workshops", "Workshops in January and February. The first is a venture workshop for founders in January, more to come. Meet future teammates and try the tools. No team needed: teams form at the workshops or at the opening weekend. <a href=\"/en/akce/\">What's next</a>", "Before the start", False),
+   ("02", "Hardware weekend", "Companies present real challenges, teams form and building starts.", "Start", True),
+   ("03", "Five weeks of building", "Teams keep going at their own pace. We are arranging access to hackerspaces, fablabs and partner coworking spaces, plus mentors and partner workshops.", "5 weeks", False),
+   ("04", "Demo day", "Live demos in front of partners and investors.", "Finale", True),
+   ("05", "Residencies", "For the best teams we are preparing short residencies with partners, to try the solution in a real environment.", "After the finale", False),
+  ],
+  who_h="Who it is for",
+  who=[("Students and researchers", "Build something that works outside the lab."),
+       ("Engineers and developers", "A few hours a week for a robot of your own."),
+       ("Founders", "A team, feedback and first customer contacts.")],
+  who_p="Come with a team or solo. Bring your own project or pick a partner challenge.",
+  faq_h="In short",
+  faq=[("Do I need a team?", "No. Teams form at the warm-up workshops and at the opening weekend."),
+       ("Can I bring my own project?", "Yes. You choose between your own project and a partner challenge."),
+       ("When is it?", "Spring 2027. Final timing is announced one month ahead, by e-mail to everyone pre-registered."),
+       ("What do I commit to by pre-registering?", "Nothing. You tell us you are interested; we invite you to the workshops and send the dates in time.")],
+  sticky="Pre-register",
+  par_h="For industry partners",
+  par_p="We are looking for companies that give teams a real problem and let them test the solution on their technology; the best ones on site.",
+  par_proof="In the survey before the Brno evening, about a quarter of those registered wanted a contact for a pilot project.",
+  par=[("Set a challenge", "A problem from your operations that teams work on for five weeks, not 48 hours."),
+       ("Give teams your technology", "Hardware, software or data. Teams work with your technology for five weeks and you get their feedback."),
+       ("Host a team", "A short residency after demo day: try the solution in your own environment.")],
+  par_btn="Get in touch as a partner",
+  pf=dict(h="Get in touch", name="Full name", email="Work e-mail", org="Company", what="What interests you",
+          what_o=[("challenge", "Challenge"), ("technology", "Technology"), ("residency", "Residency"), ("unsure", "Not sure yet")],
+          send="Send", small="We will get back to you and set up a short call.",
+          ok="Thank you. We will get back to you and set up a short call."),
+  form_h="Pre-registration",
+  form_p="No commitment. It helps us set capacity, cities and challenges. We will write as soon as we know the dates.",
+  f=dict(name="Full name", email="E-mail", role="I am a…", city="City", hours="Hours per week you could spare (rough guess, optional)",
+         what="What will you work on?",
+         pick="Choose",
+         roles=[("student", "Student"), ("engineer", "Engineer or developer"), ("researcher", "Researcher"), ("founder", "Founder"), ("other", "Other")],
+         hours_o=[("<5", "Up to 5"), ("5-10", "5 to 10"), ("10-20", "10 to 20"), ("20+", "More than 20")],
+         what_o=[("own", "My own project"), ("challenge", "A partner challenge"), ("unsure", "Not sure yet")],
+         consent="I agree that PROTO ROBOT may pass my contact to hackathon partners, for example about challenges, internships or jobs. Optional.",
+         send="Send pre-registration", sending="Sending…",
+         small="We use your data to organise the hackathon and to invite you to related events. Partners get it only with your consent. We delete it on request.",
+         ok="Thank you, you are on the list. We will invite you to the warm-up workshops and write as soon as we know the dates.",
+         err="Sending failed. Please try again.",
+         closed="Pre-registration is being prepared. Please try again in a few days."),
+  foot=[("/en/", "Home"), ("/en/1/", "#1"), ("/en/0/", "#0"), ("/en/akce/", "What's next"), ("/en/dilny/", "Where to build"), ("/en/granty/", "Grants")],
+  foot_other="Česky", meta='© 2026 PROTO ROBOT. <span lang="cs">Máme toho hodně. A&nbsp;proto robot.</span>',
+ ),
+}
+
+JS = r"""
+(function(){
+  const C=__CFG__;
+  document.querySelectorAll('form.f').forEach(f=>{
+    const msg=f.querySelector('.f__msg'),btn=f.querySelector('button'),kind=f.dataset.kind;
+    const say=(t,k)=>{msg.textContent=t;msg.dataset.kind=k||''};
+    f.addEventListener('submit',async e=>{
+      e.preventDefault();
+      if(f.elements.website.value)return;            // honeypot
+      if(!C.endpoint){say(C.closed,'err');return}
+      const d=Object.assign({},C.extra,Object.fromEntries(new FormData(f)));
+      delete d.website; d.form=kind; d.lang=document.documentElement.lang;
+      if(f.elements.consent_partners)d.consent_partners=f.elements.consent_partners.checked?'yes':'no';
+      btn.disabled=true;const l=btn.textContent;btn.textContent=C.sending;say('');
+      try{
+        const r=await fetch(C.endpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)});
+        if(!r.ok)throw new Error(r.status);
+        const p=document.createElement('p');p.className='done';p.setAttribute('role','status');p.tabIndex=-1;p.textContent=C.ok[kind];f.replaceWith(p);p.focus();
+      }catch(_){btn.disabled=false;btn.textContent=l;say(C.err,'err')}
+    });
+  });
+  // phone: a fixed "pre-register" button until either form is on screen
+  const st=document.getElementById('sticky');
+  if(st&&'IntersectionObserver' in window){
+    const seen=new Set();
+    const io=new IntersectionObserver(es=>{es.forEach(x=>x.isIntersecting?seen.add(x.target):seen.delete(x.target));st.classList.toggle('is-off',seen.size>0)},{rootMargin:'0px 0px -80px 0px'});
+    document.querySelectorAll('#prereg-sec,#partners,.hero .acts,.foot').forEach(el=>io.observe(el));
+  }
+})();
+"""
+
+def opts(name, items, required=True):
+    return '<div class="opts">' + "".join(
+        f'<label class="opt"><input type="radio" name="{name}" value="{v}"{" required" if required else ""}><span>{l}</span></label>'
+        for v, l in items) + "</div>"
+
+def page(lang):
+    t = T[lang]; f = t["f"]; pf = t["pf"]
+    faq = "".join(f"<div><dt>{q}</dt><dd>{a}</dd></div>" for q, a in t["faq"])
+    url = "https://protorobot.cz/" + t["path"]
+    # current page first, so it is visible in the scrolling menu on phones
+    nav = f'    <a class="pill" href="{url}" aria-current="page">{t["here"]}</a>\n'
+    nav += "\n".join(f'    <a class="pill" href="{h}">{l}</a>' for h, l in t["nav"])
+    why = "".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in t["why"])
+    steps = "\n".join(f'''  <li class="step{" step--key" if key else ""}">
+    <span class="step__n" aria-hidden="true">{n}</span>
+    <div><h3>{h}</h3><p>{p}</p></div>
+    <span class="tag">{tag}</span>
+  </li>''' for n, h, p, tag, key in t["steps"])
+    who = "".join(f"<li><b>{a}</b>{b}</li>" for a, b in t["who"])
+    par = "".join(f"<li><b>{a}</b>{b}</li>" for a, b in t["par"])
+    roles = "".join(f'<option value="{v}">{l}</option>' for v, l in f["roles"])
+    hours = "".join(f'<option value="{v}">{l}</option>' for v, l in f["hours_o"])
+    foot = "".join(f'<a href="{h}">{l}</a>' for h, l in t["foot"])
+    unent = lambda s: html.unescape(s)
+    cfg = json.dumps(dict(endpoint=FORM_ENDPOINT, extra=FORM_EXTRA, sending=f["sending"],
+                          ok=dict(participant=unent(f["ok"]), partner=unent(pf["ok"])),
+                          err=unent(f["err"]), closed=unent(f["closed"])), ensure_ascii=False)
+    return f'''<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{t["title"]}</title>
+<meta name="description" content="{html.escape(t["desc"])}">
+<link rel="canonical" href="{url}">
+<link rel="alternate" hreflang="cs" href="https://protorobot.cz/hackathon/">
+<link rel="alternate" hreflang="en" href="https://protorobot.cz/en/hackathon/">
+<link rel="alternate" hreflang="x-default" href="https://protorobot.cz/hackathon/">
+<meta name="theme-color" content="#FF5A00">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{url}">
+<meta property="og:title" content="{html.escape(t["title"])}">
+<meta property="og:description" content="{html.escape(t["desc"])}">
+<meta property="og:image" content="https://protorobot.cz/img/og.jpg?v=4">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+{icon}
+{styles[0]}
+{styles[1]}
+<style>{PAGE_CSS}</style>
+</head>
+<body>
+<a class="skip" href="#main">{t["skip"]}</a>
+<header class="top">
+  <nav aria-label="Menu">
+{nav}
+  </nav>
+  <div class="top__right">
+    <a class="pill top__lang" href="{t["other"]}" hreflang="{t["other_lang"]}" lang="{t["other_lang"]}" aria-label="{t["other_aria"]}">{t["other_label"]}</a>
+    <a class="pill pill--orange" href="{LUMA_CAL}" target="_blank" rel="noopener">{t["follow"]}</a>
+  </div>
+</header>
+
+<main id="main">
+<div class="hero">
+  <div class="kicker"><svg viewBox="0 0 560 140" aria-hidden="true"><rect x="0" y="58" width="372" height="24" fill="#FF5A00"/><circle cx="442" cy="70" r="70" fill="#FF5A00"/></svg>{t["kicker"]}</div>
+  <h1>{t["h1"]}</h1>
+  <p class="lede">{t["lede"]}</p>
+  <div class="acts"><a class="pill pill--orange" href="#prereg-sec">{t["cta"]}</a><a class="pill" href="#partners">{t["cta2"]}</a></div>
+  <p class="note">{t["note"]}</p>
+  <p class="note">{t["firm"]}</p>
+  <p class="note trust">{t["trust"]} <a href="{t["trust_href"]}">{t["trust_a"]}</a></p>
+</div>
+
+<section class="sec" aria-labelledby="why-h">
+  <h2 class="sec__h" id="why-h">{t["why_h"]}</h2>
+  <div class="why">{why}</div>
+</section>
+
+<section class="sec" aria-labelledby="steps-h">
+  <h2 class="sec__h" id="steps-h">{t["steps_h"]}</h2>
+  <ol class="steps">
+{steps}
+  </ol>
+  <p class="note">{t["note2"]}</p>
+</section>
+
+<section class="sec" aria-labelledby="who-h">
+  <h2 class="sec__h" id="who-h">{t["who_h"]}</h2>
+  <ul class="who">{who}</ul>
+  <p class="sec__p">{t["who_p"]}</p>
+</section>
+
+<section class="sec" aria-labelledby="faq-h">
+  <h2 class="sec__h" id="faq-h">{t["faq_h"]}</h2>
+  <dl class="faq">{faq}</dl>
+</section>
+
+<section class="partners" id="partners" aria-labelledby="par-h">
+  <h2 class="sec__h" id="par-h">{t["par_h"]}</h2>
+  <p class="sec__p">{t["par_p"]}</p>
+  <ul class="who">{par}</ul>
+  <p class="sec__p">{t["par_proof"]}</p>
+  <h3 class="pf__h">{pf["h"]}</h3>
+  <form class="f f--light" id="partner" data-kind="partner">
+    <div class="f__row"><label for="p-name">{pf["name"]}</label><input id="p-name" name="name" type="text" autocomplete="name" required></div>
+    <div class="f__row"><label for="p-email">{pf["email"]}</label><input id="p-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
+    <div class="f__row"><label for="p-org">{pf["org"]}</label><input id="p-org" name="organisation" type="text" autocomplete="organization" required></div>
+    <fieldset class="f__row"><legend>{pf["what"]}</legend>{opts("interest", pf["what_o"])}</fieldset>
+    <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="f__send f__row--wide"><button type="submit">{pf["send"]}</button><p class="f__msg" role="status" aria-live="polite"></p></div>
+    <p class="f__small f__row--wide">{pf["small"]}</p>
+  </form>
+</section>
+
+<section class="form" id="prereg-sec" aria-labelledby="form-h">
+  <h2 class="sec__h" id="form-h">{t["form_h"]}</h2>
+  <p class="sec__p">{t["form_p"]}</p>
+  <form class="f" id="prereg" data-kind="participant">
+    <div class="f__row"><label for="f-name">{f["name"]}</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+    <div class="f__row"><label for="f-email">{f["email"]}</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
+    <div class="f__row"><label for="f-role">{f["role"]}</label><select id="f-role" name="role" required><option value="">{f["pick"]}</option>{roles}</select></div>
+    <div class="f__row"><label for="f-city">{f["city"]}</label><input id="f-city" name="city" type="text" autocomplete="address-level2" required></div>
+    <fieldset class="f__row"><legend>{f["what"]}</legend>{opts("project", f["what_o"])}</fieldset>
+    <div class="f__row"><label for="f-hours">{f["hours"]}</label><select id="f-hours" name="hours_per_week"><option value="">{f["pick"]}</option>{hours}</select></div>
+    <label class="check f__row--wide"><input type="checkbox" name="consent_partners" value="yes"><span>{f["consent"]}</span></label>
+    <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="f__send f__row--wide"><button type="submit">{f["send"]}</button><p class="f__msg" role="status" aria-live="polite"></p></div>
+    <p class="f__small f__row--wide">{f["small"]}</p>
+  </form>
+</section>
+</main>
+<a class="sticky pill pill--orange" id="sticky" href="#prereg-sec">{t["sticky"]}</a>
+
+<footer class="foot">
+  {foot}
+  <a href="{LUMA_CAL}" target="_blank" rel="noopener">Luma</a>
+  <a href="{t["other"]}" hreflang="{t["other_lang"]}" lang="{t["other_lang"]}">{t["foot_other"]}</a>
+  <div class="foot__meta">{t["meta"]}</div>
+</footer>
+<script>{JS.replace("__CFG__", cfg)}</script>
+</body>
+</html>
+'''.replace(" novalidate-off", "")
+
+for lang in ("cs", "en"):
+    out = os.path.join(root, T[lang]["path"], "index.html")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    open(out, "w", encoding="utf-8").write(page(lang))
+    print("wrote", out)
+if not FORM_ENDPOINT:
+    print("WARNING: FORM_ENDPOINT is empty, the form does not send anything. Do not publish.")
