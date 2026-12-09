@@ -25,6 +25,7 @@ h1 b{font-weight:700}
 .ev{list-style:none;margin-top:var(--s3);display:grid;gap:10px}
 .e{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr) auto;gap:var(--s1) var(--s3);align-items:start;background:var(--white);border-radius:24px;padding:var(--s3)}
 .e--now{background:var(--black);color:var(--white)}
+.pasth{margin:var(--s4) 0 var(--s2);font-weight:400}
 .e--past{background:transparent;border:2px solid var(--grey-line,#d0d0d0)}.e--past .tag{color:var(--grey-text)}
 .when{font-size:clamp(28px,3vw,44px);font-weight:700;letter-spacing:-.04em;line-height:.95}
 .e--now .when{color:var(--orange)}
@@ -51,6 +52,7 @@ T = {
  "cs": dict(
   path="akce/", other="/en/akce/", other_lang="en", other_label="EN", other_aria="English",
   title="Co chystáme | PROTO ROBOT",
+  past_h="Co už proběhlo",
   desc="Další setkání PROTO ROBOT: 12. ledna 2027 venture workshop pro zakladatele, na jaře 2027 robotický hackathon Build Season.",
   skip="Přeskočit na obsah", kicker="Komunita PROTO ROBOT",
   h1="<b>Co</b> chystáme",
@@ -82,6 +84,7 @@ T = {
  "en": dict(
   path="en/akce/", other="/akce/", other_lang="cs", other_label="CZ", other_aria="Česky",
   title="Upcoming events | PROTO ROBOT",
+  past_h="Past events",
   desc="Next PROTO ROBOT events: a venture workshop for founders on 12 January 2027 and the Build Season robotics hackathon in spring 2027.",
   skip="Skip to content", kicker="PROTO ROBOT community",
   h1="<b>What's</b> next",
@@ -116,14 +119,15 @@ def page(lang):
     url = "https://protorobot.cz/" + t["path"]
     nav = f'    <a class="pill" href="/{t["path"]}" aria-current="page">{t["here"]}</a>\n'
     nav += "\n".join(f'    <a class="pill{" pill--home" if "#" in h else ""}" href="{h}">{l}</a>' for h, l in t["nav"])
-    evs = []
+    # upcoming first (in date order), past below (newest first): a visitor comes for what is next
+    evs, past = [], []
     for e in t["events"]:
         acts = ""
         if e.get("acts"):
             acts = '<div class="acts">' + "".join(
                 f'<a class="pill{" pill--orange" if o else ""}" href="{h}"{" target=\"_blank\" rel=\"noopener\"" if ext else ""}>{l}</a>'
                 for h, l, o, ext in e["acts"]) + "</div>"
-        evs.append(f'''  <li class="e{" e--now" if e.get("now") else ""}{" e--past" if e.get("past") else ""}">
+        (past if e.get("past") else evs).append(f'''  <li class="e{" e--now" if e.get("now") else ""}{" e--past" if e.get("past") else ""}">
     <div><div class="when">{e["when"]}</div><span class="city">{e["city"]}</span></div>
     <div><h2>{e["name"]}</h2><p>{e["text"]}</p>{acts}</div>
     <span class="tag">{e["tag"]}</span>
@@ -182,6 +186,11 @@ def page(lang):
 
 <ol class="ev">
 {chr(10).join(evs)}
+</ol>
+
+<h2 class="kicker pasth">{t["past_h"]}</h2>
+<ol class="ev" reversed>
+{chr(10).join(reversed(past))}
 </ol>
 
 <div class="join"><p>{t["join"]}</p><a class="pill pill--orange" href="{LUMA_CAL}" target="_blank" rel="noopener">{t["join_btn"]}</a></div>
