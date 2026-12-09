@@ -486,26 +486,44 @@ section[id],[id="main"]>[id]{scroll-margin-top:calc(var(--pill-h) + 2 * var(--g)
 }
 
 </style>
+<link rel="stylesheet" href="/site.css?v=1">
+<script src="/site.js?v=1" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="top">
-  <nav class="city" id="city" aria-label="Sections">
-    <button class="city__name" type="button" id="cityBtn" aria-controls="cityNav" aria-expanded="true" aria-label="Menu"><span class="burger" aria-hidden="true"></span></button>
-    <div class="city__nav" id="cityNav">
-      <a class="pill" href="#events"><!--c:nav.events-->Events</a>
-      <a class="pill" href="#about"><!--c:nav.about-->About</a>
-      <a class="pill" href="/en/dilny/">Where to build</a>
-      <a class="pill" href="/en/granty/">Grants</a>
-      <a class="pill" href="#join"><!--c:nav.join-->For partners</a>
+<!--chrome:header-->
+<header class="sh sh--over sh--home sh--overhero" id="sh">
+  <div class="sh__bar">
+    <a class="sh__brand" href="/en/">PROTO ROBOT</a>
+    <nav class="sh__nav" aria-label="Menu">
+      <a class="sh__p" href="/en/akce/">Events</a>
+      <a class="sh__p" href="/en/dilny/">Where to build</a>
+      <a class="sh__p" href="/en/granty/">Grants</a>
+      <a class="sh__p" href="#about">About</a>
+      <a class="sh__p" href="#join">For partners</a>
+    </nav>
+    <div class="sh__right">
+      <a class="sh__p sh__lang" href="/" hreflang="cs" lang="cs" aria-label="Česky">CZ</a>
+      <a class="sh__p sh__cta" href="https://luma.com/user/protorobot" target="_blank" rel="noopener"><span class="sh__cta-l">Follow on Luma</span><span class="sh__cta-s" aria-hidden="true">Follow</span></a>
+      <button class="sh__burger" type="button" aria-controls="shMenu" aria-expanded="false" aria-label="Menu"><span aria-hidden="true"></span></button>
     </div>
-  </nav>
-  <div class="top__right">
-    <a class="pill top__lang" href="/" hreflang="cs" lang="cs" aria-label="Česky">CS</a>
-    <a class="pill pill--orange top__cta" href="https://luma.com/user/protorobot" target="_blank" rel="noopener"><!--c:top.cta--><span class="top__cta-l">Follow on Luma</span><span class="top__cta-s" aria-hidden="true">Luma</span></a>
+  </div>
+  <div class="sh__menu" id="shMenu" hidden>
+    <nav class="sh__menu-main" aria-label="Menu">
+      <a href="/en/akce/">Events</a>
+      <a href="/en/dilny/">Where to build</a>
+      <a href="/en/granty/">Grants</a>
+      <a href="#about">About</a>
+      <a href="#join">For partners</a>
+    </nav>
+    <div class="sh__menu-cta">
+      <a href="https://luma.com/user/protorobot" target="_blank" rel="noopener">Follow on Luma</a>
+      <a href="#join">Become a partner</a>
+    </div>
   </div>
 </header>
+<!--/chrome:header-->
 
 <main id="main">
 
@@ -685,17 +703,17 @@ section[id],[id="main"]>[id]{scroll-margin-top:calc(var(--pill-h) + 2 * var(--g)
 
 </main>
 
-<footer class="foot">
-  <a href="#about"><!--c:foot.about-->About</a>
-  <a href="/en/1/"><!--c:foot.1-->#1</a>
-  <a href="/en/0/"><!--c:foot.0-->#0</a>
-  <a href="/en/dilny/"><!--c:foot.dilny-->Where to build</a>
-  <a href="/en/granty/"><!--c:foot.granty-->Grants</a>
-  <a href="/en/akce/"><!--c:foot.akce-->What&rsquo;s next</a>
-  <a href="https://luma.com/user/protorobot" target="_blank" rel="noopener"><!--c:foot.luma-->Follow on Luma</a>
-  <a href="/" hreflang="cs" lang="cs">Česky</a>
-  <div class="foot__meta"><!--c:foot.meta-->© 2026 PROTO ROBOT. <span lang="cs">Máme toho hodně. A&nbsp;proto robot.</span></div>
+<!--chrome:footer-->
+<footer class="sf">
+  <div class="sf__in">
+    <div class="sf__about"><a class="sf__brand" href="/en/">PROTO ROBOT</a><p class="sf__line">Open evenings on robotics and physical AI for people who build robots, put them to work or invest in them.</p></div>
+    <div class="sf__col"><h2 class="sf__h">Events</h2><ul><li><a href="/en/akce/">What&rsquo;s next</a></li><li><a href="/en/1/">#1 Brno</a></li><li><a href="/en/0/">#0 Prague</a></li></ul></div>
+    <div class="sf__col"><h2 class="sf__h">For builders</h2><ul><li><a href="/en/dilny/">Where to build: Prague</a></li><li><a href="/en/dilny/brno/">Where to build: Brno</a></li><li><a href="/en/granty/">Grants</a></li></ul></div>
+    <div class="sf__col"><h2 class="sf__h">Community</h2><ul><li><a href="#about">About</a></li><li><a href="#join">For partners</a></li><li><a href="https://luma.com/user/protorobot" target="_blank" rel="noopener">Follow on Luma</a></li><li><a href="/" hreflang="cs" lang="cs">Česky</a></li></ul></div>
+  </div>
+  <div class="sf__meta"><!--c:foot.meta-->© 2026 PROTO ROBOT. <span lang="cs">Máme toho hodně. A&nbsp;proto robot.</span></div>
 </footer>
+<!--/chrome:footer-->
 
 <script>
 (() => {
@@ -705,49 +723,6 @@ section[id],[id="main"]>[id]{scroll-margin-top:calc(var(--pill-h) + 2 * var(--g)
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const debounce = (fn, ms = 80) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
   const hero = $('.hero');
-
-  /* ---------- header: nav panel picks the widest arrangement that fits next to the buttons ---------- */
-  const city = $('#city'), cityNav = $('#cityNav'), topRight = $('.top__right'), topEl = $('.top'), cityBtn = $('#cityBtn');
-  const fitNav = () => {
-    city.removeAttribute('data-cols');
-    const pills = $$('.pill', cityNav).filter(p => getComputedStyle(p).display !== 'none');
-    const ws = pills.map(p => p.getBoundingClientRect().width);
-    const gap = parseFloat(getComputedStyle(cityNav).columnGap) || 10;
-    const folded = city.classList.contains('city--collapsed') && !city.classList.contains('is-open');
-    const pad = 2 * (folded ? (innerWidth <= 640 ? 8 : 10) : parseFloat(getComputedStyle(city).paddingLeft));
-    const available = topEl.getBoundingClientRect().right - topRight.getBoundingClientRect().width - 12 - city.getBoundingClientRect().left - pad;
-    const rowWidth = cols => {
-      const colW = Array.from({ length: cols }, (_, k) => Math.max(...ws.filter((w, j) => j % cols === k)));
-      return colW.reduce((a, b) => a + b, 0) + gap * (cols - 1);
-    };
-    if (rowWidth(pills.length) <= available) return;
-    city.dataset.cols = [3, 2].find(c => c < pills.length && rowWidth(c) <= available) || 1;
-  };
-
-  const setCityOpen = open => { city.classList.toggle('is-open', open); document.documentElement.classList.toggle('menu-open', open && innerWidth <= 640); document.querySelectorAll('main, footer').forEach(el => { el.inert = open && innerWidth <= 640; }); if (open) topEl.classList.remove('top--away'); cityBtn.setAttribute('aria-expanded', String(open || !city.classList.contains('city--collapsed'))); fitNav(); };
-  // on phones the menu starts folded so the hero stays clear; elsewhere it folds once the hero scrolls away
-  const phone = matchMedia('(max-width: 640px), (max-height: 500px)');
-  let heroVisible = true;
-  const foldCity = () => { city.classList.toggle('city--collapsed', phone.matches || !heroVisible); setCityOpen(false); fitNav(); };
-  new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; foldCity(); topEl.classList.toggle('is-solid', !heroVisible); }, { threshold: 0.08 }).observe(hero);
-  phone.addEventListener?.('change', foldCity);
-  // past the hero the header steps out of the way while reading down and returns on any scroll up
-  let lastY = scrollY;
-  addEventListener('scroll', () => {
-    const y = scrollY, d = y - lastY;
-    if (Math.abs(d) < 6) return;
-    const away = d > 0 && !heroVisible && !city.classList.contains('is-open') && !topEl.contains(document.activeElement);
-    topEl.classList.toggle('top--away', away);
-    lastY = y;
-  }, { passive: true });
-  foldCity();
-  cityBtn.addEventListener('click', () => {
-    if (!city.classList.contains('city--collapsed')) { window.scrollTo({ top: 0, behavior: reduced.matches ? 'auto' : 'smooth' }); return; }
-    setCityOpen(!city.classList.contains('is-open'));
-  });
-  $$('a', city).forEach(a => a.addEventListener('click', () => setCityOpen(false)));
-  document.addEventListener('click', e => { if (!city.contains(e.target)) setCityOpen(false); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && city.classList.contains('is-open')) { setCityOpen(false); cityBtn.focus(); } });
 
   /* ---------- hero wordmark on wide screens: one line, margin to margin ---------- */
   const mark = $('.hero__mark'), markSpans = $$('span', mark), wideHero = matchMedia('(min-width:1101px) and (orientation:landscape)');
@@ -774,7 +749,7 @@ section[id],[id="main"]>[id]{scroll-margin-top:calc(var(--pill-h) + 2 * var(--g)
   });
 
   /* the nav pill of the section in the middle of the screen is current */
-  const navLinks = $$('.city__nav a');
+  const navLinks = $$('.sh a[href^="#"]');
   const setCurrent = id => navLinks.forEach(l => {
     if (id && l.getAttribute('href') === '#' + id) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current');
   });
@@ -828,9 +803,6 @@ section[id],[id="main"]>[id]{scroll-margin-top:calc(var(--pill-h) + 2 * var(--g)
     new IntersectionObserver(([e]) => wallSec.classList.toggle('is-off', !e.isIntersecting)).observe(wallSec);
   }
 
-  const relayout = debounce(fitNav);
-  addEventListener('resize', relayout);
-  if (document.fonts) document.fonts.ready.then(fitNav);
 })();
 
 /* phones: each wordmark line stretched edge to edge (both lines exactly the text width) */

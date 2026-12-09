@@ -525,25 +525,46 @@ html.lb-open{overflow:hidden}
 @media (max-width:640px){.rec .spk__name{font-size:26px}.rec__ico{width:48px;height:48px;margin:-24px 0 0 -24px}.rec__ico svg{width:20px;height:20px}.rec__dur{right:6px;bottom:6px}}
 @media (pointer:coarse){.quote__link,.links a,.src a,.foot a,.row h3 a,.chapters a{display:inline-flex;align-items:center;min-height:44px}}
 </style>
+<link rel="stylesheet" href="/site.css?v=1">
+<script src="/site.js?v=1" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Přeskočit na obsah</a>
 
-<header class="top">
-  <nav class="city" id="city" aria-label="Sekce">
-    <button class="city__name" type="button" id="cityBtn" aria-controls="cityNav" aria-expanded="true" aria-label="Menu"><span class="burger" aria-hidden="true"></span></button>
-    <div class="city__nav" id="cityNav">
-      <a class="pill" href="#recordings">Záznamy</a>
-      <a class="pill" href="#photos">Fotky</a>
-      <a class="pill" href="/1/">#1</a>
-      <a class="pill" href="/akce/">Akce</a>
+<!--chrome:header-->
+<header class="sh sh--over" id="sh">
+  <div class="sh__bar">
+    <a class="sh__brand" href="/">PROTO ROBOT</a>
+    <nav class="sh__nav" aria-label="Menu">
+      <a class="sh__p" href="/akce/">Akce</a>
+      <a class="sh__p" href="/dilny/">Kde stavět</a>
+      <a class="sh__p" href="/granty/">Granty</a>
+      <a class="sh__p" href="/#about">O&nbsp;nás</a>
+      <a class="sh__p" href="/#join">Pro partnery</a>
+    </nav>
+    <div class="sh__right">
+      <a class="sh__p sh__lang" href="/en/0/" hreflang="en" lang="en" aria-label="English">EN</a>
+      <a class="sh__p sh__cta" href="https://luma.com/user/protorobot" target="_blank" rel="noopener"><span class="sh__cta-l">Sledovat na Lumě</span><span class="sh__cta-s" aria-hidden="true">Sledovat</span></a>
+      <button class="sh__burger" type="button" aria-controls="shMenu" aria-expanded="false" aria-label="Menu"><span aria-hidden="true"></span></button>
     </div>
-  </nav>
-  <div class="top__right">
-    <a class="pill top__lang" href="/en/0/" hreflang="en" lang="en" aria-label="English">EN</a>
-    <a class="pill pill--orange top__cta" href="https://luma.com/user/protorobot" target="_blank" rel="noopener">Sledovat</a>
+  </div>
+  <nav class="sh__sub" aria-label="Na této stránce"><a href="#recordings">Záznamy</a><a href="#photos">Fotky</a></nav>
+  <div class="sh__menu" id="shMenu" hidden>
+    <nav class="sh__menu-main" aria-label="Menu">
+      <a href="/akce/">Akce</a>
+      <a href="/dilny/">Kde stavět</a>
+      <a href="/granty/">Granty</a>
+      <a href="/#about">O&nbsp;nás</a>
+      <a href="/#join">Pro partnery</a>
+    </nav>
+    <nav class="sh__menu-sub" aria-label="Na této stránce"><a href="#recordings">Záznamy</a><a href="#photos">Fotky</a></nav>
+    <div class="sh__menu-cta">
+      <a href="https://luma.com/user/protorobot" target="_blank" rel="noopener">Sledovat na Lumě</a>
+      <a href="/#join">Chci být partnerem</a>
+    </div>
   </div>
 </header>
+<!--/chrome:header-->
 
 <div class="page" id="page">
 <main id="main">
@@ -684,18 +705,17 @@ html.lb-open{overflow:hidden}
 
 </main>
 
-<footer class="foot">
-  <a href="/">Domů</a>
-  <a href="/1/">#1</a>
-  <a href="#recordings">Záznamy</a>
-  <a href="#photos">Fotky</a>
-  <a href="/dilny/">Kde stavět</a>
-  <a href="/granty/">Granty</a>
-  <a href="/akce/">Co chystáme</a>
-  <a href="https://luma.com/user/protorobot" target="_blank" rel="noopener">Sledovat na Lumě</a>
-  <a href="/en/0/" hreflang="en" lang="en">English</a>
-  <div class="foot__meta">© 2026 PROTO ROBOT. Máme toho hodně. A&nbsp;proto robot.</div>
+<!--chrome:footer-->
+<footer class="sf">
+  <div class="sf__in">
+    <div class="sf__about"><a class="sf__brand" href="/">PROTO ROBOT</a><p class="sf__line">Otevřené večery o&nbsp;robotice a&nbsp;physical AI pro ty, kdo roboty staví, nasazují nebo do nich investují.</p></div>
+    <div class="sf__col"><h2 class="sf__h">Akce</h2><ul><li><a href="/akce/">Co chystáme</a></li><li><a href="/1/">#1 Brno</a></li><li><a href="/0/">#0 Praha</a></li></ul></div>
+    <div class="sf__col"><h2 class="sf__h">Pro stavitele</h2><ul><li><a href="/dilny/">Kde stavět: Praha</a></li><li><a href="/dilny/brno/">Kde stavět: Brno</a></li><li><a href="/granty/">Granty</a></li></ul></div>
+    <div class="sf__col"><h2 class="sf__h">Komunita</h2><ul><li><a href="/#about">O&nbsp;nás</a></li><li><a href="/#join">Pro partnery</a></li><li><a href="https://luma.com/user/protorobot" target="_blank" rel="noopener">Sledovat na Lumě</a></li><li><a href="/en/0/" hreflang="en" lang="en">English</a></li></ul></div>
+  </div>
+  <div class="sf__meta">© 2026 PROTO ROBOT. Máme toho hodně. A&nbsp;proto robot.</div>
 </footer>
+<!--/chrome:footer-->
 <dialog class="lb" id="lb" aria-label="Fotka z večera PROTO ROBOT #0" data-of="z">
   <div class="lb__bar"><span class="lb__count" aria-live="polite"></span><span class="lb__acts"><a class="lb__orig" href="#" target="_blank" rel="noopener" aria-label="Otevřít originál v nové kartě">Originál<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5"/></svg></a><button class="lb__btn lb__close" type="button" aria-label="Zavřít"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span></div>
   <div class="lb__stage"><img class="lb__img" alt="" decoding="async"><button class="lb__btn lb__nav lb__nav--prev" type="button" aria-label="Předchozí fotka"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="lb__btn lb__nav lb__nav--next" type="button" aria-label="Další fotka"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
@@ -785,31 +805,12 @@ html.lb-open{overflow:hidden}
     probe.remove();
     badgeFlipEl.style.width = Math.ceil(w) + 'px';
   };
-  /* nav panel: pick the widest arrangement whose real width fits next to the buttons */
-  const cityEl = $('#city'), cityNav = $('#cityNav'), topRight = $('.top__right'), topEl = $('.top');
-  const fitNav = () => {
-    cityEl.removeAttribute('data-cols');
-    const pills = $$('.pill', cityNav).filter(p => getComputedStyle(p).display !== 'none');
-    const ws = pills.map(p => p.getBoundingClientRect().width);
-    const gap = parseFloat(getComputedStyle(cityNav).columnGap) || 10;
-    // the open panel's padding, also while it is folded into the round button (folded, it has none)
-    const folded = cityEl.classList.contains('city--collapsed') && !cityEl.classList.contains('is-open');
-    const pad = 2 * (folded ? (innerWidth <= 640 ? 8 : 10) : parseFloat(getComputedStyle(cityEl).paddingLeft));
-    // measured from the header's right edge: an over-wide panel pushes the buttons, so their left edge is not a limit
-    const available = topEl.getBoundingClientRect().right - topRight.getBoundingClientRect().width - 12 - cityEl.getBoundingClientRect().left - pad;
-    const rowWidth = cols => {
-      const colW = Array.from({ length: cols }, (_, k) => Math.max(...ws.filter((w, j) => j % cols === k)));
-      return colW.reduce((a, b) => a + b, 0) + gap * (cols - 1);
-    };
-    if (rowWidth(pills.length) <= available) return;
-    cityEl.dataset.cols = [3, 2].find(c => c < pills.length && rowWidth(c) <= available) || 1;
-  };
-  const layout = () => { fitNav(); fitProgram(); centreType(); sizeBadge(); };
+  const layout = () => { fitProgram(); centreType(); sizeBadge(); };
   const relayout = debounce(layout);
   layout();
   if ('ResizeObserver' in window) {
     const ro = new ResizeObserver(relayout);
-    [hero, typeIn, fitEl, cityNav, document.documentElement].filter(Boolean).forEach(el => ro.observe(el));
+    [hero, typeIn, fitEl, document.documentElement].filter(Boolean).forEach(el => ro.observe(el));
   } else {
     addEventListener('resize', relayout);
   }
@@ -827,9 +828,8 @@ html.lb-open{overflow:hidden}
     try { history.replaceState(null, '', a.getAttribute('href')); } catch (err) { /* sandboxed previews (about:srcdoc) forbid URL changes */ }
   });
 
-  const city = $('#city');
 
-  const navLinks = $$('.city__nav a');
+  const navLinks = $$('.sh a[href^="#"]');
   // the link of the section in the middle of the screen is current: aria-current="true" (an empty value means false); none over the hero
   const setCurrent = id => navLinks.forEach(l => {
     if (id && l.getAttribute('href') === '#' + id) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current');
@@ -840,23 +840,6 @@ html.lb-open{overflow:hidden}
   }), { rootMargin: '-40% 0px -50% 0px' });
   navLinks.map(l => document.getElementById(l.getAttribute('href').slice(1))).filter(Boolean).forEach(sec => sectionIO.observe(sec));
 
-  const cityBtn = $('#cityBtn');
-  const setCityOpen = open => { city.classList.toggle('is-open', open); cityBtn.setAttribute('aria-expanded', String(open || !city.classList.contains('city--collapsed'))); };
-  // on phones (also on their side) the menu starts folded so the hero stays clear; elsewhere it folds once the hero scrolls away
-  const phone = matchMedia('(max-width: 640px), (max-height: 500px)');
-  let heroVisible = true;
-  const foldCity = () => { city.classList.toggle('city--collapsed', phone.matches || !heroVisible); setCityOpen(false); };
-  const topBar = $('.top');
-  new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; foldCity(); topBar.classList.toggle('is-solid', !heroVisible); }, { threshold: 0.08 }).observe(hero);
-  phone.addEventListener?.('change', foldCity);
-  foldCity();
-  cityBtn.addEventListener('click', () => {
-    if (!city.classList.contains('city--collapsed')) { window.scrollTo({ top: 0, behavior: reduced.matches ? 'auto' : 'smooth' }); return; }
-    setCityOpen(!city.classList.contains('is-open'));
-  });
-  $$('a', city).forEach(a => a.addEventListener('click', () => setCityOpen(false)));
-  document.addEventListener('click', e => { if (!city.contains(e.target)) setCityOpen(false); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && city.classList.contains('is-open')) { setCityOpen(false); cityBtn.focus(); } });
 
   /* ---------- hero: one clock for the carousel, the title and the badge ----------
      BEAT: a photo per beat, and the badge turns to its next face with every photo. While it shows the

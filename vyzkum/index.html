@@ -110,12 +110,41 @@ details .hint{margin-top:var(--s1)}
 @media (prefers-reduced-motion:no-preference){.bar i{transition:width .2s}}
 @media (pointer:coarse){.quote__link,.links a,.src a,.foot a,.row h3 a,.chapters a{display:inline-flex;align-items:center;min-height:44px}}
 </style>
+<link rel="stylesheet" href="/site.css?v=1">
+<script src="/site.js?v=1" defer></script>
 </head>
 <body>
-<header class="top">
-  <a class="navpill" href="/">PROTO ROBOT</a>
-  <span class="top__note">Výzkum</span>
+<!--chrome:header-->
+<header class="sh sh--solid" id="sh">
+  <div class="sh__bar">
+    <a class="sh__brand" href="/">PROTO ROBOT</a>
+    <nav class="sh__nav" aria-label="Menu">
+      <a class="sh__p" href="/akce/">Akce</a>
+      <a class="sh__p" href="/dilny/">Kde stavět</a>
+      <a class="sh__p" href="/granty/">Granty</a>
+      <a class="sh__p" href="/#about">O&nbsp;nás</a>
+      <a class="sh__p" href="/#join">Pro partnery</a>
+    </nav>
+    <div class="sh__right">
+      <a class="sh__p sh__cta" href="https://luma.com/user/protorobot" target="_blank" rel="noopener"><span class="sh__cta-l">Sledovat na Lumě</span><span class="sh__cta-s" aria-hidden="true">Sledovat</span></a>
+      <button class="sh__burger" type="button" aria-controls="shMenu" aria-expanded="false" aria-label="Menu"><span aria-hidden="true"></span></button>
+    </div>
+  </div>
+  <div class="sh__menu" id="shMenu" hidden>
+    <nav class="sh__menu-main" aria-label="Menu">
+      <a href="/akce/">Akce</a>
+      <a href="/dilny/">Kde stavět</a>
+      <a href="/granty/">Granty</a>
+      <a href="/#about">O&nbsp;nás</a>
+      <a href="/#join">Pro partnery</a>
+    </nav>
+    <div class="sh__menu-cta">
+      <a href="https://luma.com/user/protorobot" target="_blank" rel="noopener">Sledovat na Lumě</a>
+      <a href="/#join">Chci být partnerem</a>
+    </div>
+  </div>
 </header>
+<!--/chrome:header-->
 <div class="wrap">
   <div class="kicker"><svg viewBox="0 0 560 140" aria-hidden="true"><rect x="0" y="58" width="372" height="24" fill="#FF5A00"/><circle cx="442" cy="70" r="70" fill="#FF5A00"/></svg>Komunita PROTO ROBOT</div>
   <h1><b>Dotazník</b> pro sestry</h1>
@@ -130,10 +159,17 @@ details .hint{margin-top:var(--s1)}
     <div id="overviewBody"></div>
   </details>
 </div>
-<footer class="foot">
-  <a href="/">Domů</a><a href="/akce/">Co chystáme</a>
-  <div class="foot__meta">© 2026 PROTO ROBOT. Průzkum připravuje tým PROTO ROBOT, Brno.</div>
+<!--chrome:footer-->
+<footer class="sf">
+  <div class="sf__in">
+    <div class="sf__about"><a class="sf__brand" href="/">PROTO ROBOT</a><p class="sf__line">Otevřené večery o&nbsp;robotice a&nbsp;physical AI pro ty, kdo roboty staví, nasazují nebo do nich investují.</p></div>
+    <div class="sf__col"><h2 class="sf__h">Akce</h2><ul><li><a href="/akce/">Co chystáme</a></li><li><a href="/1/">#1 Brno</a></li><li><a href="/0/">#0 Praha</a></li></ul></div>
+    <div class="sf__col"><h2 class="sf__h">Pro stavitele</h2><ul><li><a href="/dilny/">Kde stavět: Praha</a></li><li><a href="/dilny/brno/">Kde stavět: Brno</a></li><li><a href="/granty/">Granty</a></li></ul></div>
+    <div class="sf__col"><h2 class="sf__h">Komunita</h2><ul><li><a href="/#about">O&nbsp;nás</a></li><li><a href="/#join">Pro partnery</a></li><li><a href="https://luma.com/user/protorobot" target="_blank" rel="noopener">Sledovat na Lumě</a></li></ul></div>
+  </div>
+  <div class="sf__meta">© 2026 PROTO ROBOT. Průzkum připravuje tým PROTO ROBOT, Brno.</div>
 </footer>
+<!--/chrome:footer-->
 <script>
 "use strict";
 var O = function(l){ return {l:l, other:true}; };   // option with free text

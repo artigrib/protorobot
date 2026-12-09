@@ -105,22 +105,43 @@ h1 b{font-weight:700}
 @media (pointer:coarse){.quote__link,.links a,.src a,.foot a,.row h3 a,.chapters a{display:inline-flex;align-items:center;min-height:44px}}
 @media (max-width:640px){.top{flex-wrap:nowrap}.top nav{flex-wrap:nowrap;overflow-x:auto;min-width:0;scrollbar-width:none;padding-right:24px}.top nav::-webkit-scrollbar{display:none}.top .pill{height:44px;flex:none}}
 </style>
+<link rel="stylesheet" href="/site.css?v=1">
+<script src="/site.js?v=1" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <nav aria-label="Menu">
-    <a class="pill" href="/en/akce/" aria-current="page">Events</a>
-    <a class="pill pill--home" href="/en/#about">About</a>
-    <a class="pill" href="/en/dilny/">Where to build</a>
-    <a class="pill" href="/en/granty/">Grants</a>
-    <a class="pill pill--home" href="/en/#join">For partners</a>
-  </nav>
-  <div class="top__right">
-    <a class="pill top__lang" href="/akce/" hreflang="cs" lang="cs" aria-label="Česky">CZ</a>
-    <a class="pill pill--orange" href="https://luma.com/user/protorobot" target="_blank" rel="noopener">Follow</a>
+<!--chrome:header-->
+<header class="sh sh--solid" id="sh">
+  <div class="sh__bar">
+    <a class="sh__brand" href="/en/">PROTO ROBOT</a>
+    <nav class="sh__nav" aria-label="Menu">
+      <a class="sh__p" href="/en/akce/" aria-current="page">Events</a>
+      <a class="sh__p" href="/en/dilny/">Where to build</a>
+      <a class="sh__p" href="/en/granty/">Grants</a>
+      <a class="sh__p" href="/en/#about">About</a>
+      <a class="sh__p" href="/en/#join">For partners</a>
+    </nav>
+    <div class="sh__right">
+      <a class="sh__p sh__lang" href="/akce/" hreflang="cs" lang="cs" aria-label="Česky">CZ</a>
+      <a class="sh__p sh__cta" href="https://luma.com/user/protorobot" target="_blank" rel="noopener"><span class="sh__cta-l">Follow on Luma</span><span class="sh__cta-s" aria-hidden="true">Follow</span></a>
+      <button class="sh__burger" type="button" aria-controls="shMenu" aria-expanded="false" aria-label="Menu"><span aria-hidden="true"></span></button>
+    </div>
+  </div>
+  <div class="sh__menu" id="shMenu" hidden>
+    <nav class="sh__menu-main" aria-label="Menu">
+      <a href="/en/akce/" aria-current="page">Events</a>
+      <a href="/en/dilny/">Where to build</a>
+      <a href="/en/granty/">Grants</a>
+      <a href="/en/#about">About</a>
+      <a href="/en/#join">For partners</a>
+    </nav>
+    <div class="sh__menu-cta">
+      <a href="https://luma.com/user/protorobot" target="_blank" rel="noopener">Follow on Luma</a>
+      <a href="/en/#join">Become a partner</a>
+    </div>
   </div>
 </header>
+<!--/chrome:header-->
 
 <main id="main">
 <div class="hero">
@@ -160,11 +181,16 @@ h1 b{font-weight:700}
 <div class="join"><p>Want to join as a speaker, mentor, partner or hackathon team? Follow us on Luma and message us there or on LinkedIn.</p><a class="pill pill--orange" href="https://luma.com/user/protorobot" target="_blank" rel="noopener">Follow on Luma</a></div>
 </main>
 
-<footer class="foot">
-  <a href="/en/">Home</a><a href="/en/1/">#1</a><a href="/en/0/">#0</a><a href="/en/dilny/">Where to build</a><a href="/en/granty/">Grants</a>
-  <a href="https://luma.com/user/protorobot" target="_blank" rel="noopener">Luma</a>
-  <a href="/akce/" hreflang="cs" lang="cs">Česky</a>
-  <div class="foot__meta">© 2026 PROTO ROBOT. <span lang="cs">Máme toho hodně. A&nbsp;proto robot.</span></div>
+<!--chrome:footer-->
+<footer class="sf">
+  <div class="sf__in">
+    <div class="sf__about"><a class="sf__brand" href="/en/">PROTO ROBOT</a><p class="sf__line">Open evenings on robotics and physical AI for people who build robots, put them to work or invest in them.</p></div>
+    <div class="sf__col"><h2 class="sf__h">Events</h2><ul><li><a href="/en/akce/">What&rsquo;s next</a></li><li><a href="/en/1/">#1 Brno</a></li><li><a href="/en/0/">#0 Prague</a></li></ul></div>
+    <div class="sf__col"><h2 class="sf__h">For builders</h2><ul><li><a href="/en/dilny/">Where to build: Prague</a></li><li><a href="/en/dilny/brno/">Where to build: Brno</a></li><li><a href="/en/granty/">Grants</a></li></ul></div>
+    <div class="sf__col"><h2 class="sf__h">Community</h2><ul><li><a href="/en/#about">About</a></li><li><a href="/en/#join">For partners</a></li><li><a href="https://luma.com/user/protorobot" target="_blank" rel="noopener">Follow on Luma</a></li><li><a href="/akce/" hreflang="cs" lang="cs">Česky</a></li></ul></div>
+  </div>
+  <div class="sf__meta">© 2026 PROTO ROBOT. <span lang="cs">Máme toho hodně. A&nbsp;proto robot.</span></div>
 </footer>
+<!--/chrome:footer-->
 </body>
 </html>
