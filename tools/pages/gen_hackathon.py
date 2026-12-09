@@ -65,7 +65,7 @@ PAGE_CSS = """
 .sticky{display:none}
 @media (max-width:820px){.sticky{display:inline-flex;position:fixed;z-index:40;left:var(--g);right:var(--g);bottom:calc(var(--g) + env(safe-area-inset-bottom));height:56px;font-size:17px;box-shadow:0 6px 24px rgba(0,0,0,.28);transition:transform .25s,opacity .25s}.sticky.is-off{transform:translateY(140%);opacity:0;pointer-events:none}.faq{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sticky{transition:none}}
-.partners{margin-top:var(--s4);background:var(--orange);color:var(--black);border-radius:24px;padding:var(--s3)}
+.partners{margin-top:var(--s4);background:var(--orange);color:var(--black);border-radius:24px;padding:var(--s3);scroll-margin-top:110px}
 .partners .who li{border-color:var(--black)}
 .form{margin-top:var(--s4);background:var(--black);color:var(--white);border-radius:24px;padding:var(--s3);scroll-margin-top:110px}
 .form .sec__p{color:rgba(255,255,255,.8)}
@@ -113,7 +113,7 @@ T = {
   note="Nezávazně, zabere minutu. Jaro 2027, přesné termíny oznámíme měsíc předem.",
   firm="Firmy: zadejte týmům problém ze svého provozu.",
   note2="Ceny a hardware oznámíme spolu s termíny.",
-  nav=[("/akce/", "Akce"), ("/dilny/", "Kde stavět"), ("/granty/", "Granty"), ("/#join", "Pro partnery")], here="Hackathon", follow="Sledovat",
+  nav=[("/akce/", "Akce"), ("/dilny/", "Kde stavět"), ("/granty/", "Granty"), ("#partners", "Pro partnery")], here="Hackathon", follow="Sledovat",
   why_h="Proč ne jen víkend",
   why=[("48 hodin", "stačí na demo na stole. V&nbsp;pondělí většina projektů končí."),
        ("5 týdnů", "stačí na prototyp, který ukážete zákazníkovi nebo investorovi.")],
@@ -121,7 +121,7 @@ T = {
   steps=[
    ("01", "Přípravné workshopy", "Workshopy v&nbsp;lednu a&nbsp;únoru. První je venture workshop pro zakladatele 12.&nbsp;ledna v&nbsp;Praze, další přidáme. Poznáte lidi do týmu a&nbsp;vyzkoušíte si nástroje. Tým mít nemusíte, vznikne na workshopech nebo na úvodním víkendu. <a href=\"/akce/\">Co chystáme</a>", "Před startem", False),
    ("02", "Hardwarový víkend", "Firmy představí výzvy z&nbsp;praxe, vzniknou týmy a&nbsp;začne se stavět.", "Start", True),
-   ("03", "Pět týdnů stavění", "Týmy pokračují vlastním tempem. Domlouváme pro ně přístup do hackerspaců, fablabů a&nbsp;partnerských coworkingů, k&nbsp;tomu mentory a&nbsp;workshopy partnerů.", "5 týdnů", False),
+   ("03", "Pět týdnů stavění", "Týmy pokračují vlastním tempem. Domlouváme pro ně přístup do <a href=\"/dilny/\">hackerspaců a&nbsp;fablabů</a> a&nbsp;partnerských coworkingů, k&nbsp;tomu mentory a&nbsp;workshopy partnerů.", "5 týdnů", False),
    ("04", "Demo den", "Živá dema před partnery a&nbsp;investory.", "Finále", True),
    ("05", "Rezidence", "Pro nejlepší týmy připravujeme krátké rezidence u&nbsp;partnerů, kde si řešení vyzkouší v&nbsp;reálném prostředí.", "Po finále", False),
   ],
@@ -176,7 +176,7 @@ T = {
   note="No commitment, takes a minute. Spring 2027; final timing announced one month ahead.",
   firm="Companies: give teams a problem from your operations.",
   note2="Prizes and hardware will be announced with the dates.",
-  nav=[("/en/akce/", "Events"), ("/en/dilny/", "Where to build"), ("/en/granty/", "Grants"), ("/en/#join", "For partners")], here="Hackathon", follow="Follow",
+  nav=[("/en/akce/", "Events"), ("/en/dilny/", "Where to build"), ("/en/granty/", "Grants"), ("#partners", "For partners")], here="Hackathon", follow="Follow",
   why_h="Why not just a weekend",
   why=[("48 hours", "gets you a tabletop demo. By Monday most projects are dead."),
        ("5 weeks", "gets you a prototype you can show to a customer or an investor.")],
@@ -184,7 +184,7 @@ T = {
   steps=[
    ("01", "Warm-up workshops", "Workshops in January and February. The first is a venture workshop for founders on 12&nbsp;January in Prague, more to come. Meet future teammates and try the tools. No team needed: teams form at the workshops or at the opening weekend. <a href=\"/en/akce/\">What's next</a>", "Before the start", False),
    ("02", "Hardware weekend", "Companies present real challenges, teams form and building starts.", "Start", True),
-   ("03", "Five weeks of building", "Teams keep going at their own pace. We are arranging access to hackerspaces, fablabs and partner coworking spaces, plus mentors and partner workshops.", "5 weeks", False),
+   ("03", "Five weeks of building", "Teams keep going at their own pace. We are arranging access to <a href=\"/en/dilny/\">hackerspaces and fablabs</a> and partner coworking spaces, plus mentors and partner workshops.", "5 weeks", False),
    ("04", "Demo day", "Live demos in front of partners and investors.", "Finale", True),
    ("05", "Residencies", "For the best teams we are preparing short residencies with partners, to try the solution in a real environment.", "After the finale", False),
   ],
@@ -200,7 +200,7 @@ T = {
        ("What do I commit to by pre-registering?", "Nothing. You tell us you are interested; we invite you to the workshops and send the dates in time.")],
   sticky="Pre-register",
   par_h="For industry partners",
-  par_p="We are looking for companies that give teams a real problem and let them test the solution on their technology; the best ones on site.",
+  par_p="We are looking for companies that give teams a real problem and let them test their solutions on your technology, the best ones at your site.",
   par_proof="In the survey before the Brno evening, about a quarter of those registered wanted a contact for a pilot project.",
   par=[("Set a challenge", "A problem from your operations that teams work on for five weeks, not 48 hours."),
        ("Give teams your technology", "Hardware, software or data. Teams work with your technology for five weeks and you get their feedback."),

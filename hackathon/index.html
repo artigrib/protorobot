@@ -85,6 +85,7 @@ h1 b{font-weight:700}
 .ev{list-style:none;margin-top:var(--s3);display:grid;gap:10px}
 .e{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr) auto;gap:var(--s1) var(--s3);align-items:start;background:var(--white);border-radius:24px;padding:var(--s3)}
 .e--now{background:var(--black);color:var(--white)}
+.pasth{margin:var(--s4) 0 var(--s2);font-weight:400}
 .e--past{background:transparent;border:2px solid var(--grey-line,#d0d0d0)}.e--past .tag{color:var(--grey-text)}
 .when{font-size:clamp(28px,3vw,44px);font-weight:700;letter-spacing:-.04em;line-height:.95}
 .e--now .when{color:var(--orange)}
@@ -151,7 +152,7 @@ h1 b{font-weight:700}
 .sticky{display:none}
 @media (max-width:820px){.sticky{display:inline-flex;position:fixed;z-index:40;left:var(--g);right:var(--g);bottom:calc(var(--g) + env(safe-area-inset-bottom));height:56px;font-size:17px;box-shadow:0 6px 24px rgba(0,0,0,.28);transition:transform .25s,opacity .25s}.sticky.is-off{transform:translateY(140%);opacity:0;pointer-events:none}.faq{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sticky{transition:none}}
-.partners{margin-top:var(--s4);background:var(--orange);color:var(--black);border-radius:24px;padding:var(--s3)}
+.partners{margin-top:var(--s4);background:var(--orange);color:var(--black);border-radius:24px;padding:var(--s3);scroll-margin-top:110px}
 .partners .who li{border-color:var(--black)}
 .form{margin-top:var(--s4);background:var(--black);color:var(--white);border-radius:24px;padding:var(--s3);scroll-margin-top:110px}
 .form .sec__p{color:rgba(255,255,255,.8)}
@@ -194,7 +195,7 @@ h1 b{font-weight:700}
     <a class="pill" href="/akce/">Akce</a>
     <a class="pill" href="/dilny/">Kde stavět</a>
     <a class="pill" href="/granty/">Granty</a>
-    <a class="pill" href="/#join">Pro partnery</a>
+    <a class="pill" href="#partners">Pro partnery</a>
   </nav>
   <div class="top__right">
     <a class="pill top__lang" href="/en/hackathon/" hreflang="en" lang="en" aria-label="English">EN</a>
@@ -233,7 +234,7 @@ h1 b{font-weight:700}
   </li>
   <li class="step">
     <span class="step__n" aria-hidden="true">03</span>
-    <div><h3>Pět týdnů stavění</h3><p>Týmy pokračují vlastním tempem. Domlouváme pro ně přístup do hackerspaců, fablabů a&nbsp;partnerských coworkingů, k&nbsp;tomu mentory a&nbsp;workshopy partnerů.</p></div>
+    <div><h3>Pět týdnů stavění</h3><p>Týmy pokračují vlastním tempem. Domlouváme pro ně přístup do <a href="/dilny/">hackerspaců a&nbsp;fablabů</a> a&nbsp;partnerských coworkingů, k&nbsp;tomu mentory a&nbsp;workshopy partnerů.</p></div>
     <span class="tag">5 týdnů</span>
   </li>
   <li class="step step--key">
