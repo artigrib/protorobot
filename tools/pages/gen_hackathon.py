@@ -119,7 +119,7 @@ T = {
        ("5 týdnů", "stačí na prototyp, který ukážete zákazníkovi nebo investorovi.")],
   steps_h="Jak to proběhne",
   steps=[
-   ("01", "Přípravné workshopy", "Workshopy v&nbsp;lednu a&nbsp;únoru. První je lednový venture workshop pro zakladatele, další přidáme. Poznáte lidi do týmu a&nbsp;vyzkoušíte si nástroje. Tým mít nemusíte, vznikne na workshopech nebo na úvodním víkendu. <a href=\"/akce/\">Co chystáme</a>", "Před startem", False),
+   ("01", "Přípravné workshopy", "Workshopy v&nbsp;lednu a&nbsp;únoru. První je venture workshop pro zakladatele 12.&nbsp;ledna v&nbsp;Praze, další přidáme. Poznáte lidi do týmu a&nbsp;vyzkoušíte si nástroje. Tým mít nemusíte, vznikne na workshopech nebo na úvodním víkendu. <a href=\"/akce/\">Co chystáme</a>", "Před startem", False),
    ("02", "Hardwarový víkend", "Firmy představí výzvy z&nbsp;praxe, vzniknou týmy a&nbsp;začne se stavět.", "Start", True),
    ("03", "Pět týdnů stavění", "Týmy pokračují vlastním tempem. Domlouváme pro ně přístup do hackerspaců, fablabů a&nbsp;partnerských coworkingů, k&nbsp;tomu mentory a&nbsp;workshopy partnerů.", "5 týdnů", False),
    ("04", "Demo den", "Živá dema před partnery a&nbsp;investory.", "Finále", True),
@@ -182,7 +182,7 @@ T = {
        ("5 weeks", "gets you a prototype you can show to a customer or an investor.")],
   steps_h="How it works",
   steps=[
-   ("01", "Warm-up workshops", "Workshops in January and February. The first is a venture workshop for founders in January, more to come. Meet future teammates and try the tools. No team needed: teams form at the workshops or at the opening weekend. <a href=\"/en/akce/\">What's next</a>", "Before the start", False),
+   ("01", "Warm-up workshops", "Workshops in January and February. The first is a venture workshop for founders on 12&nbsp;January in Prague, more to come. Meet future teammates and try the tools. No team needed: teams form at the workshops or at the opening weekend. <a href=\"/en/akce/\">What's next</a>", "Before the start", False),
    ("02", "Hardware weekend", "Companies present real challenges, teams form and building starts.", "Start", True),
    ("03", "Five weeks of building", "Teams keep going at their own pace. We are arranging access to hackerspaces, fablabs and partner coworking spaces, plus mentors and partner workshops.", "5 weeks", False),
    ("04", "Demo day", "Live demos in front of partners and investors.", "Finale", True),
@@ -244,8 +244,9 @@ JS = r"""
       if(f.elements.consent_partners)d.consent_partners=f.elements.consent_partners.checked?'yes':'no';
       btn.disabled=true;const l=btn.textContent;btn.textContent=C.sending;say('');
       try{
-        const r=await fetch(C.endpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)});
+        const r=await fetch(C.endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});  // text/plain: no CORS preflight (Apps Script)
         if(!r.ok)throw new Error(r.status);
+        const j=await r.json().catch(()=>null);if(!j||j.ok!==true)throw new Error('rejected');
         const p=document.createElement('p');p.className='done';p.setAttribute('role','status');p.tabIndex=-1;p.textContent=C.ok[kind];f.replaceWith(p);p.focus();
       }catch(_){btn.disabled=false;btn.textContent=l;say(C.err,'err')}
     });

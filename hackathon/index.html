@@ -223,7 +223,7 @@ h1 b{font-weight:700}
   <ol class="steps">
   <li class="step">
     <span class="step__n" aria-hidden="true">01</span>
-    <div><h3>Přípravné workshopy</h3><p>Workshopy v&nbsp;lednu a&nbsp;únoru. První je lednový venture workshop pro zakladatele, další přidáme. Poznáte lidi do týmu a&nbsp;vyzkoušíte si nástroje. Tým mít nemusíte, vznikne na workshopech nebo na úvodním víkendu. <a href="/akce/">Co chystáme</a></p></div>
+    <div><h3>Přípravné workshopy</h3><p>Workshopy v&nbsp;lednu a&nbsp;únoru. První je venture workshop pro zakladatele 12.&nbsp;ledna v&nbsp;Praze, další přidáme. Poznáte lidi do týmu a&nbsp;vyzkoušíte si nástroje. Tým mít nemusíte, vznikne na workshopech nebo na úvodním víkendu. <a href="/akce/">Co chystáme</a></p></div>
     <span class="tag">Před startem</span>
   </li>
   <li class="step step--key">
@@ -318,8 +318,9 @@ h1 b{font-weight:700}
       if(f.elements.consent_partners)d.consent_partners=f.elements.consent_partners.checked?'yes':'no';
       btn.disabled=true;const l=btn.textContent;btn.textContent=C.sending;say('');
       try{
-        const r=await fetch(C.endpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)});
+        const r=await fetch(C.endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});  // text/plain: no CORS preflight (Apps Script)
         if(!r.ok)throw new Error(r.status);
+        const j=await r.json().catch(()=>null);if(!j||j.ok!==true)throw new Error('rejected');
         const p=document.createElement('p');p.className='done';p.setAttribute('role','status');p.tabIndex=-1;p.textContent=C.ok[kind];f.replaceWith(p);p.focus();
       }catch(_){btn.disabled=false;btn.textContent=l;say(C.err,'err')}
     });
