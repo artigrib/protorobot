@@ -24,7 +24,7 @@ T = {
    ("2020","Covid zavírá dílny. PrusaLab se mění v prototypové centrum a akcelerátor.","end"),
    ("2021","Z FutLabu se stává umělecká slévárna bronzu.","end"),
    ("2024","Magistrát otevírá HW Lab Praha. NTK přidává svařování s FS ČVUT. Paralelní Polis končí.",""),
-   ("2026","brmlab slaví 16. narozeniny. Veřejné dílny fungují v NTK, HW Labu i na Hybernské.","now")]
+   ("2026","brmlab oslavil 16. narozeniny. Veřejné dílny fungují v NTK, HW Labu i na Hybernské.","now")]
  ),
  "en": dict(
   title="Where to build in Prague: hackerspaces and workshops | PROTO ROBOT",
@@ -48,15 +48,15 @@ T = {
    ("2020","Covid closes the workshops. PrusaLab becomes a prototyping centre and accelerator.","end"),
    ("2021","FutLab turns into an art bronze foundry.","end"),
    ("2024","The city opens HW Lab Praha. NTK adds welding with ČVUT. Paralelní Polis closes.",""),
-   ("2026","brmlab turns 16. Public workshops run at NTK, HW Lab and Hybernská.","now")]
+   ("2026","brmlab turned 16. Public workshops run at NTK, HW Lab and Hybernská.","now")]
  )
 }
 
 P_PRAHA = [
  dict(n=1,name="brmlab",lat=50.0835,lon=14.4803,acc="members",q="Pod Kapličkou 3155/20, Praha",web="https://brmlab.cz",mail="brmlab@brmlab.cz",
   src=[("mailing list 2026","https://brmlab.cz/mailman3/hyperkitty/list/brmlab@brmlab.cz/latest?count=100"),("Lupa 2018","https://www.lupa.cz/clanky/jako-cukrarna-pro-geeky-a-kutily-v-praze-otevira-komunitni-dilna-futlab/")],
-  cs=dict(kind="hackerspace",area="Praha 3, Pod Kapličkou 3155/20",who="Členství 1 000 Kč měsíčně, studenti 250 Kč. Hosté jsou vítáni na přednáškách a akcích.",gear=["3D tisk","výroba DPS","elektronika","biolab"],lore="První český hackerspace, otevřený v říjnu 2010 v Bubenské 1. Odtud robot BRMBOT pro soutěž RoboTour, větev RepRapu, kterou komunita přijala jako doporučenou, a dílna s Mitchem Altmanem. V roce 2018 se přestěhoval na Žižkov, v říjnu 2026 slaví 16. narozeniny."),
-  en=dict(kind="hackerspace",area="Praha 3, Pod Kapličkou 3155/20",who="Membership CZK 1,000 a month, students CZK 250. Guests are welcome at talks and events.",gear=["3D printing","PCB making","electronics","biolab"],lore="The first Czech hackerspace, opened in October 2010 at Bubenská 1. Home of BRMBOT, built for the RoboTour contest, a RepRap branch the community adopted as recommended, and a workshop with Mitch Altman. Moved to Žižkov in 2018 and turns 16 in October 2026.")),
+  cs=dict(kind="hackerspace",area="Praha 3, Pod Kapličkou 3155/20",who="Členství 1 000 Kč měsíčně, studenti 250 Kč. Hosté jsou vítáni na přednáškách a akcích.",gear=["3D tisk","výroba DPS","elektronika","biolab"],lore="První český hackerspace, otevřený v říjnu 2010 v Bubenské 1. Odtud robot BRMBOT pro soutěž RoboTour, větev RepRapu, kterou komunita přijala jako doporučenou, a dílna s Mitchem Altmanem. V roce 2018 se přestěhoval na Žižkov, v říjnu 2026 oslavil 16. narozeniny."),
+  en=dict(kind="hackerspace",area="Praha 3, Pod Kapličkou 3155/20",who="Membership CZK 1,000 a month, students CZK 250. Guests are welcome at talks and events.",gear=["3D printing","PCB making","electronics","biolab"],lore="The first Czech hackerspace, opened in October 2010 at Bubenská 1. Home of BRMBOT, built for the RoboTour contest, a RepRap branch the community adopted as recommended, and a workshop with Mitch Altman. Moved to Žižkov in 2018 and turned 16 in October 2026.")),
  dict(n=2,name="Polytechnická dílna NTK",lat=50.1039,lon=14.3905,acc="public",q="Národní technická knihovna, Technická 6, Praha",web="https://www.techlib.cz/cs/84997-polytechnicka-dilna",mail="dilna@techlib.cz",
   src=[("techlib.cz","https://www.techlib.cz/cs/84997-polytechnicka-dilna"),("fablabs.io","https://fablabs.io/labs/ntk3dworkshop")],
   cs=dict(kind="veřejná dílna v knihovně",area="Praha 6, Technická 6, přízemí NTK",who="Registrace v NTK a česká adresa, od 18 let. Online školení a certifikát pro každý stroj, rezervace předem. Zdarma, platí se materiál.",gear=["3D tisk Prusa XL, MK4","laser Epilog","elektronika","dílna dřevo a kov","3D sken","svařování"],lore="Svařování MIG/MAG, TIG a MMA jednou měsíčně v halách FS ČVUT, od roku 2024. Pořádá i opravárenské dny otevřené všem."),
@@ -106,7 +106,7 @@ P_BRNO = [
   en=dict(kind="public library makerspace",area="centre, náměstí Svobody 15, 2nd floor of Klein Palace",who="Free for everyone, you pay only for printing: CZK 30 plus CZK 7 per 10 g. 3D printing Monday, Tuesday and Thursday 15:00 to 18:00, book online, by phone or e-mail.",gear=["Prusa MK3S+ and MK4S","VR Meta Quest 2","Ozobot robots","digital skills courses"],lore="The Jiří Mahen Library's branch for digital skills. No fixed opening hours, it runs on courses and bookings. The lowest entry barrier in Brno: just come.")),
  dict(n=4,name="strojLAB, FSI VUT",lat=49.2262,lon=16.5755,acc="students",q="Technická 2896/2, Brno",web="https://www.fme.vutbr.cz",mail="david.skaroupka@vut.cz",
   src=[("Interreg DiSTT 2/2026","https://www.interreg-central.eu/?p=41904"),("Prototyp Brno","https://www.prototypbrno.cz/portfolio/strojlab/")],
-  cs=dict(kind="univerzitní FabLab",area="Královo Pole, hlavní budova FSI, Technická 2896/2",who="Studenti a zaměstnanci VUT po vstupním školení. Veřejnosti není určen, kontakt přes vedoucího David Škaroupka.",gear=["3D tisk","pájení","prototypování","aditivní technologie"],lore="První univerzitní FabLab v Česku, studentům slouží skoro deset let. V únoru 2026 otevřel nový prostor v hlavní budově FSI při akci strojLAB DAY, s projektem DiSTT k digitálním dovednostem."),
+  cs=dict(kind="univerzitní FabLab",area="Královo Pole, hlavní budova FSI, Technická 2896/2",who="Studenti a zaměstnanci VUT po vstupním školení. Veřejnosti není určen, kontakt přes vedoucího Davida Škaroupku.",gear=["3D tisk","pájení","prototypování","aditivní technologie"],lore="První univerzitní FabLab v Česku, studentům slouží skoro deset let. V únoru 2026 otevřel nový prostor v hlavní budově FSI při akci strojLAB DAY, s projektem DiSTT k digitálním dovednostem."),
   en=dict(kind="university FabLab",area="Královo Pole, FME main building, Technická 2896/2",who="VUT students and staff after an entry training. Not meant for the public; contact via the lead David Škaroupka.",gear=["3D printing","soldering","prototyping","additive technologies"],lore="The first university FabLab in Czechia, serving students for almost ten years. In February 2026 it opened a new space in the FME main building at strojLAB DAY, together with the DiSTT digital skills project.")),
  dict(n=5,name="Hobbylab",lat=None,lon=None,acc="members",q="Hobbylab, Rousínov",web="https://hobbylab.cz",mail="veronika@hobbylab.cz",
   src=[("hobbylab.cz","https://hobbylab.cz/"),("Objev Brno 4/2026","https://www.objevbrno.cz/cs/article/kutilem-v-brne-objevte-mista-kde-vam-pujci-3-d-tiskarnu-truhlarske-stroje-i-sitotisk")],

@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>document.documentElement.classList.replace('no-js','js')</script>
 
-<title>PROTO ROBOT #0, 23 October 2026: program, speakers and photos</title>
-<meta name="description" content="How PROTO ROBOT #0 went at Pracovna in Prague: four talks, the Integra Robotics humanoid and Reachy Mini by Pollen Robotics / Hugging Face. Program, speakers and photos from the evening.">
+<title>PROTO ROBOT #0, 23 October 2026: recordings, speakers and photos</title>
+<meta name="description" content="How PROTO ROBOT #0 went at Pracovna in Prague: four talks, the Integra Robotics humanoid and Reachy Mini by Pollen Robotics / Hugging Face. Recordings, speakers and photos from the evening.">
 <link rel="canonical" href="https://protorobot.cz/en/0/">
 <link rel="alternate" hreflang="en" href="https://protorobot.cz/en/0/">
 <link rel="alternate" hreflang="cs" href="https://protorobot.cz/0/">
@@ -20,7 +20,7 @@
 <meta property="og:locale" content="en_GB">
 <meta property="og:locale:alternate" content="cs_CZ">
 <meta property="og:title" content="PROTO ROBOT #0: how it went">
-<meta property="og:description" content="Four talks, a humanoid and Reachy Mini in the room. Program, speakers and photos from 23 October 2026.">
+<meta property="og:description" content="Four talks, a humanoid and Reachy Mini in the room. Recordings, speakers and photos from 23 October 2026.">
 <meta property="og:image" content="https://protorobot.cz/img/og.jpg?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -1056,7 +1056,7 @@ window.PR_I18N = {"h": "Recordings", "lede": "All four talks from PROTO ROBOT #0
       l.ch.forEach(([s, n]) => { const li = el('li'), b = el('button'); b.type = 'button'; b.dataset.t = s; b.innerHTML = `<time>${fmt(s)}</time><span></span>`; b.lastChild.textContent = n; b.onclick = () => jump(s); li.appendChild(b); ulC.appendChild(li); });
       cards.forEach((c, k) => c.classList.toggle('is-on', k === i));
       root.classList.remove('has-played');
-      if (history.replaceState) history.replaceState(null, '', '#' + l.id);
+      if (booted && history.replaceState) history.replaceState(null, '', '#' + l.id);
     }
     if (t) { const go = () => { v.currentTime = t; }; v.readyState ? go() : v.addEventListener('loadedmetadata', go, { once: true }); }
     if (play) v.play().catch(() => {});
@@ -1095,8 +1095,11 @@ window.PR_I18N = {"h": "Recordings", "lede": "All four talks from PROTO ROBOT #0
     if (h && !(k === ' ' && e.target.tagName === 'BUTTON')) { e.preventDefault(); h(); wake(); }
   });
 
+  let booted = false;
   const fromHash = list.findIndex(l => '#' + l.id === location.hash && avail(l));
   load(fromHash >= 0 ? fromHash : Math.max(0, list.findIndex(avail)));
+  booted = true;
+  if (fromHash >= 0) root.scrollIntoView();
 })();
 </script>
 </body>

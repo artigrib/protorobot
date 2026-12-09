@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>document.documentElement.classList.replace('no-js','js')</script>
 
-<title>PROTO ROBOT #0, 23. října 2026: program, řečníci a fotky</title>
-<meta name="description" content="Jak proběhl PROTO ROBOT #0 v pražské Pracovně: čtyři přednášky, humanoid Integra Robotics a Reachy Mini od Pollen Robotics / Hugging Face. Program, řečníci a fotky z večera.">
+<title>PROTO ROBOT #0, 23. října 2026: záznamy, řečníci a fotky</title>
+<meta name="description" content="Jak proběhl PROTO ROBOT #0 v pražské Pracovně: čtyři přednášky, humanoid Integra Robotics a Reachy Mini od Pollen Robotics / Hugging Face. Záznamy, řečníci a fotky z večera.">
 <link rel="canonical" href="https://protorobot.cz/0/">
 <link rel="alternate" hreflang="en" href="https://protorobot.cz/en/0/">
 <link rel="alternate" hreflang="cs" href="https://protorobot.cz/0/">
@@ -20,7 +20,7 @@
 <meta property="og:locale" content="cs_CZ">
 <meta property="og:locale:alternate" content="en_GB">
 <meta property="og:title" content="PROTO ROBOT #0: jak to proběhlo">
-<meta property="og:description" content="Čtyři přednášky, humanoid a Reachy Mini v sále. Program, řečníci a fotky z 23. října 2026.">
+<meta property="og:description" content="Čtyři přednášky, humanoid a Reachy Mini v sále. Záznamy, řečníci a fotky z 23. října 2026.">
 <meta property="og:image" content="https://protorobot.cz/img/og.jpg?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -599,7 +599,7 @@ html.lb-open{overflow:hidden}
         <input class="vp__seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Posun ve videu">
         <span class="vp__time">0:00 / 0:00</span>
         <button class="vp__btn vp__mute" type="button" aria-label="Ztlumit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="i-vol" d="M16 8.5a5 5 0 0 1 0 7"/><path class="i-x" d="M16 9l5 6m0-6l-5 6"/></svg></button>
-        <input class="vp__vol" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume">
+        <input class="vp__vol" type="range" min="0" max="1" step="0.05" value="1" aria-label="Hlasitost">
         <button class="vp__btn vp__speed" type="button" aria-label="Rychlost">1×</button>
         <button class="vp__btn vp__fs" type="button" aria-label="Celá obrazovka"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
       </div>
@@ -1056,7 +1056,7 @@ window.PR_I18N = {"h": "Záznamy", "lede": "Všechny čtyři přednášky z PROT
       l.ch.forEach(([s, n]) => { const li = el('li'), b = el('button'); b.type = 'button'; b.dataset.t = s; b.innerHTML = `<time>${fmt(s)}</time><span></span>`; b.lastChild.textContent = n; b.onclick = () => jump(s); li.appendChild(b); ulC.appendChild(li); });
       cards.forEach((c, k) => c.classList.toggle('is-on', k === i));
       root.classList.remove('has-played');
-      if (history.replaceState) history.replaceState(null, '', '#' + l.id);
+      if (booted && history.replaceState) history.replaceState(null, '', '#' + l.id);
     }
     if (t) { const go = () => { v.currentTime = t; }; v.readyState ? go() : v.addEventListener('loadedmetadata', go, { once: true }); }
     if (play) v.play().catch(() => {});
@@ -1095,8 +1095,11 @@ window.PR_I18N = {"h": "Záznamy", "lede": "Všechny čtyři přednášky z PROT
     if (h && !(k === ' ' && e.target.tagName === 'BUTTON')) { e.preventDefault(); h(); wake(); }
   });
 
+  let booted = false;
   const fromHash = list.findIndex(l => '#' + l.id === location.hash && avail(l));
   load(fromHash >= 0 ? fromHash : Math.max(0, list.findIndex(avail)));
+  booted = true;
+  if (fromHash >= 0) root.scrollIntoView();
 })();
 </script>
 </body>
