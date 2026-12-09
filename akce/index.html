@@ -83,6 +83,8 @@ h1{font-weight:300;font-size:clamp(48px,9vw,140px);line-height:.88;letter-spacin
 h1 b{font-weight:700}
 .lede{font-size:clamp(20px,2vw,28px);line-height:1.25;letter-spacing:-.015em;max-width:34em;margin-top:var(--s2);text-wrap:pretty}
 .ev{list-style:none;margin-top:var(--s3);display:grid;gap:10px}
+.past-h{font-weight:300;font-size:clamp(32px,4vw,56px);line-height:1;letter-spacing:-.04em;margin-top:var(--s4)}
+.ev--past{margin-top:var(--s2)}
 .e{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr) auto;gap:var(--s1) var(--s3);align-items:start;background:var(--white);border-radius:24px;padding:var(--s3)}
 .e--now{background:var(--black);color:var(--white)}
 .e--past{background:transparent;border:2px solid var(--grey-line,#d0d0d0)}.e--past .tag{color:var(--grey-text)}
@@ -151,16 +153,6 @@ h1 b{font-weight:700}
 </div>
 
 <ol class="ev">
-  <li class="e e--past">
-    <div><div class="when">23.&nbsp;10.</div><span class="city">Praha · Pracovna</span></div>
-    <div><h2>#0 Physical AI, humanoidi a&nbsp;koboti</h2><p>143 registrací, kolem 100 lidí v&nbsp;sále, 4&nbsp;přednášky a&nbsp;3&nbsp;živá dema.</p><div class="acts"><a class="pill" href="/0/">Záznamy a&nbsp;fotky</a></div></div>
-    <span class="tag">Proběhlo</span>
-  </li>
-  <li class="e e--past">
-    <div><div class="when">26.&nbsp;11.</div><span class="city">Brno · FF MU, aula C33</span></div>
-    <div><h2>#1 Roboti v&nbsp;laboratořích a&nbsp;nemocnicích</h2><p>Robotická chirurgie z&nbsp;praxe, laboratorní robot openTube2, panel o&nbsp;robotech v&nbsp;péči a&nbsp;demo stoly. Kolem 100 lidí v&nbsp;sále.</p><div class="acts"><a class="pill" href="/1/">Fotky a&nbsp;prezentace</a></div></div>
-    <span class="tag">Proběhlo</span>
-  </li>
   <li class="e e--now">
     <div><div class="when">Prosinec</div><span class="city">Praha</span></div>
     <div><h2>Open-source robotický stack</h2><p>Workshop o&nbsp;otevřeném softwaru pro roboty: co dnes funguje od simulace po reálný hardware a&nbsp;jak s&nbsp;tím začít.</p></div>
@@ -175,6 +167,20 @@ h1 b{font-weight:700}
     <div><div class="when">26.–28.&nbsp;2.</div><span class="city">Praha · 2027</span></div>
     <div><h2>Robotický hackathon</h2><p>Víkend stavění na reálném hardwaru: týmy, mentoři, porota a&nbsp;v&nbsp;neděli veřejné finále s&nbsp;demy.</p></div>
     <span class="tag">Plánujeme</span>
+  </li>
+</ol>
+
+<h2 class="past-h">Proběhlo</h2>
+<ol class="ev ev--past">
+  <li class="e e--past">
+    <div><div class="when">26.&nbsp;11.</div><span class="city">Brno · FF MU, aula C33</span></div>
+    <div><h2>#1 Roboti v&nbsp;laboratořích a&nbsp;nemocnicích</h2><p>Robotická chirurgie z&nbsp;praxe, laboratorní robot openTube2, panel o&nbsp;robotech v&nbsp;péči a&nbsp;demo stoly. Kolem 100 lidí v&nbsp;sále.</p><div class="acts"><a class="pill" href="/1/">Fotky a&nbsp;prezentace</a></div></div>
+    <span class="tag">Proběhlo</span>
+  </li>
+  <li class="e e--past">
+    <div><div class="when">23.&nbsp;10.</div><span class="city">Praha · Pracovna</span></div>
+    <div><h2>#0 Physical AI, humanoidi a&nbsp;koboti</h2><p>143 registrací, kolem 100 lidí v&nbsp;sále, 4&nbsp;přednášky a&nbsp;3&nbsp;živá dema.</p><div class="acts"><a class="pill" href="/0/">Záznamy a&nbsp;fotky</a></div></div>
+    <span class="tag">Proběhlo</span>
   </li>
 </ol>
 

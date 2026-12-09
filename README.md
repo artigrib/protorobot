@@ -122,5 +122,14 @@ Some pages are written by scripts in tools/pages. Edit the script or template, t
     python3 tools/pages/gen_granty.py .   /granty/ and /en/granty/ (template tpl_granty.html, base CSS from tpl.html)
     python3 tools/pages/gen_akce.py .     /akce/ and /en/akce/ (reads CSS from the generated granty and dilny pages, so run it last)
 
+Header and footer are shared by every page. Their markup lives in tools/pages/chrome.py, their styles in /site.css and their
+behaviour in /site.js. The three generators call chrome.py themselves; after editing a hand-made page's header or footer, or the
+menu itself, run it on its own (it rewrites all pages listed in its PAGES table and is safe to run twice):
+
+    python3 tools/pages/chrome.py
+
+A new page gets the shared header by adding it to PAGES with an old-style `<header class="top">…</header>` and
+`<footer class="foot">…<div class="foot__meta">…</div></footer>` placeholder in its HTML.
+
 As of 9 Dec 2026 these three reproduce the published pages exactly. The home page, /0/, /1/ and /vyzkum/ are edited by hand:
 gen_1.py and redesign_0.py are old one-off scripts and would overwrite the current pages.

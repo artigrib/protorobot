@@ -83,6 +83,8 @@ h1{font-weight:300;font-size:clamp(48px,9vw,140px);line-height:.88;letter-spacin
 h1 b{font-weight:700}
 .lede{font-size:clamp(20px,2vw,28px);line-height:1.25;letter-spacing:-.015em;max-width:34em;margin-top:var(--s2);text-wrap:pretty}
 .ev{list-style:none;margin-top:var(--s3);display:grid;gap:10px}
+.past-h{font-weight:300;font-size:clamp(32px,4vw,56px);line-height:1;letter-spacing:-.04em;margin-top:var(--s4)}
+.ev--past{margin-top:var(--s2)}
 .e{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr) auto;gap:var(--s1) var(--s3);align-items:start;background:var(--white);border-radius:24px;padding:var(--s3)}
 .e--now{background:var(--black);color:var(--white)}
 .e--past{background:transparent;border:2px solid var(--grey-line,#d0d0d0)}.e--past .tag{color:var(--grey-text)}
@@ -151,16 +153,6 @@ h1 b{font-weight:700}
 </div>
 
 <ol class="ev">
-  <li class="e e--past">
-    <div><div class="when">23&nbsp;Oct</div><span class="city">Prague · Pracovna</span></div>
-    <div><h2>#0 Physical AI, humanoids and cobots</h2><p>143 registered, about 100 people in the room, 4&nbsp;talks and 3&nbsp;live demos.</p><div class="acts"><a class="pill" href="/en/0/">Recordings and photos</a></div></div>
-    <span class="tag">Took place</span>
-  </li>
-  <li class="e e--past">
-    <div><div class="when">26&nbsp;Nov</div><span class="city">Brno · Faculty of Arts MU, C33</span></div>
-    <div><h2>#1 Robots in labs and hospitals</h2><p>Robotic surgery in practice, the openTube2 lab robot, a panel on robots in care and demo tables. About 100 people in the room.</p><div class="acts"><a class="pill" href="/en/1/">Photos and slides</a></div></div>
-    <span class="tag">Took place</span>
-  </li>
   <li class="e e--now">
     <div><div class="when">December</div><span class="city">Prague</span></div>
     <div><h2>Open-source robotics stack</h2><p>A workshop on open software for robots: what works today, from simulation to real hardware, and how to get started.</p></div>
@@ -175,6 +167,20 @@ h1 b{font-weight:700}
     <div><div class="when">26–28&nbsp;Feb</div><span class="city">Prague · 2027</span></div>
     <div><h2>Robotics hackathon</h2><p>A weekend of building on real hardware: teams, mentors, a jury and a public finale with demos on Sunday.</p></div>
     <span class="tag">Planned</span>
+  </li>
+</ol>
+
+<h2 class="past-h">Past events</h2>
+<ol class="ev ev--past">
+  <li class="e e--past">
+    <div><div class="when">26&nbsp;Nov</div><span class="city">Brno · Faculty of Arts MU, C33</span></div>
+    <div><h2>#1 Robots in labs and hospitals</h2><p>Robotic surgery in practice, the openTube2 lab robot, a panel on robots in care and demo tables. About 100 people in the room.</p><div class="acts"><a class="pill" href="/en/1/">Photos and slides</a></div></div>
+    <span class="tag">Took place</span>
+  </li>
+  <li class="e e--past">
+    <div><div class="when">23&nbsp;Oct</div><span class="city">Prague · Pracovna</span></div>
+    <div><h2>#0 Physical AI, humanoids and cobots</h2><p>143 registered, about 100 people in the room, 4&nbsp;talks and 3&nbsp;live demos.</p><div class="acts"><a class="pill" href="/en/0/">Recordings and photos</a></div></div>
+    <span class="tag">Took place</span>
   </li>
 </ol>
 

@@ -170,3 +170,8 @@ for city, C in CITIES.items():
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w", encoding="utf-8").write(html)
     print("wrote", out)
+
+# the header and the footer are the same on every page: tools/pages/chrome.py puts them in
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import chrome
+chrome.apply_all()

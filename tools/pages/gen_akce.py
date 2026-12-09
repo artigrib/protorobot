@@ -23,6 +23,8 @@ h1{font-weight:300;font-size:clamp(48px,9vw,140px);line-height:.88;letter-spacin
 h1 b{font-weight:700}
 .lede{font-size:clamp(20px,2vw,28px);line-height:1.25;letter-spacing:-.015em;max-width:34em;margin-top:var(--s2);text-wrap:pretty}
 .ev{list-style:none;margin-top:var(--s3);display:grid;gap:10px}
+.past-h{font-weight:300;font-size:clamp(32px,4vw,56px);line-height:1;letter-spacing:-.04em;margin-top:var(--s4)}
+.ev--past{margin-top:var(--s2)}
 .e{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr) auto;gap:var(--s1) var(--s3);align-items:start;background:var(--white);border-radius:24px;padding:var(--s3)}
 .e--now{background:var(--black);color:var(--white)}
 .e--past{background:transparent;border:2px solid var(--grey-line,#d0d0d0)}.e--past .tag{color:var(--grey-text)}
@@ -51,7 +53,7 @@ T = {
   path="akce/", other="/en/akce/", other_lang="en", other_label="EN", other_aria="English",
   title="Co chystáme | PROTO ROBOT",
   desc="Další setkání PROTO ROBOT: Brno 26. 11., v prosinci open-source robotický stack, v lednu venture workshop pro zakladatele, v únoru robotický hackathon v Praze.",
-  skip="Přeskočit na obsah", kicker="Komunita PROTO ROBOT",
+  skip="Přeskočit na obsah", past_h="Proběhlo", kicker="Komunita PROTO ROBOT",
   h1="<b>Co</b> chystáme",
   lede="Otevřená setkání lidí z&nbsp;robotiky v&nbsp;Praze a&nbsp;Brně. Vstup zdarma, přesné termíny a&nbsp;registrace vždy nejdřív na Lumě.",
   nav=[("/#about", "O&nbsp;nás"), ("/dilny/", "Kde stavět"), ("/granty/", "Granty"), ("/#join", "Pro partnery")], here="Akce", follow="Sledovat",
@@ -83,7 +85,7 @@ T = {
   path="en/akce/", other="/akce/", other_lang="cs", other_label="CZ", other_aria="Česky",
   title="Upcoming events | PROTO ROBOT",
   desc="Next PROTO ROBOT events: Brno on 26 Nov, an open-source robotics stack workshop in December, a venture workshop for founders in January and a robotics hackathon in Prague in February.",
-  skip="Skip to content", kicker="PROTO ROBOT community",
+  skip="Skip to content", past_h="Past events", kicker="PROTO ROBOT community",
   h1="<b>What's</b> next",
   lede="Open meetups for people in robotics in Prague and Brno. Free entry; exact dates and registration always land on Luma first.",
   nav=[("/en/#about", "About"), ("/en/dilny/", "Where to build"), ("/en/granty/", "Grants"), ("/en/#join", "For partners")], here="Events", follow="Follow",
@@ -183,7 +185,12 @@ def page(lang):
 </div>
 
 <ol class="ev">
-{chr(10).join(evs)}
+{chr(10).join(ev for ev, e in zip(evs, t["events"]) if not e.get("past"))}
+</ol>
+
+<h2 class="past-h">{t["past_h"]}</h2>
+<ol class="ev ev--past">
+{chr(10).join(ev for ev, e in reversed(list(zip(evs, t["events"]))) if e.get("past"))}
 </ol>
 
 <div class="join"><p>{t["join"]}</p><a class="pill pill--orange" href="{LUMA_CAL}" target="_blank" rel="noopener">{t["join_btn"]}</a></div>
@@ -204,3 +211,8 @@ for lang in ("cs", "en"):
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w", encoding="utf-8").write(page(lang))
     print("wrote", out)
+
+# the header and the footer are the same on every page: tools/pages/chrome.py puts them in
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import chrome
+chrome.apply_all()

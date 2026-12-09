@@ -1,24 +1,25 @@
 /* Shared header and footer for every page of protorobot.cz.
    Markup comes from tools/pages/chrome.py; behaviour from /site.js.
    Class names are prefixed (sh = site header, sf = site footer) so they never meet a page's own styles. */
-.sh{--sh-g:10px;--sh-pill:52px;--sh-fs:18px;--sh-pad:22px;--sh-ink:#111;--sh-orange:#FF5A00;--sh-paper:#f0f0f0;
+.sh{--sh-gap:10px;--sh-g:10px;--sh-pill:52px;--sh-fs:18px;--sh-pad:22px;--sh-ink:#111;--sh-orange:#FF5A00;--sh-paper:#f0f0f0;
   position:sticky;top:0;left:0;right:0;z-index:60;font-size:var(--sh-fs);line-height:1;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
 .sh--over{position:fixed}
 .sh--away{transform:translateY(-100%)}
-.sh a{color:inherit;text-decoration:none}
+.sh a{text-decoration:none}
+.sh__menu a{color:inherit}
 .sh :focus-visible{outline:3px solid var(--sh-orange);outline-offset:2px;border-radius:999px}
-.sh__bar{position:relative;z-index:2;display:flex;align-items:center;gap:10px;padding:calc(var(--sh-g) + env(safe-area-inset-top)) var(--sh-g) var(--sh-g);
+.sh__bar{position:relative;z-index:2;display:flex;align-items:center;gap:var(--sh-gap);padding:calc(var(--sh-g) + env(safe-area-inset-top)) var(--sh-g) var(--sh-g);
   background:var(--sh-paper);box-shadow:0 1px 0 rgba(0,0,0,.12);transition:background .25s,box-shadow .25s}
 .sh--over:not(.sh--solid) .sh__bar{background:transparent;box-shadow:none}
-.sh__nav{display:flex;gap:10px;min-width:0}
-.sh__right{display:flex;gap:10px;margin-left:auto;flex:none}
+.sh__nav{display:flex;gap:var(--sh-gap);min-width:0}
+.sh__right{display:flex;gap:var(--sh-gap);margin-left:auto;flex:none}
 .sh__p,.sh__brand,.sh__burger{display:inline-flex;align-items:center;justify-content:center;height:var(--sh-pill);padding:0 var(--sh-pad);border-radius:999px;border:0;
   background:#000;color:#fff;font:inherit;font-weight:400;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap;cursor:pointer;transition:background .18s,color .18s}
 .sh__p:hover,.sh__brand:hover,.sh__burger:hover{background:#333}
 .sh__p[aria-current]{background:var(--sh-orange);color:#000}
 .sh__brand{font-style:italic;font-weight:900;letter-spacing:-.02em;flex:none;overflow:hidden;max-width:15em;transition:max-width .3s,padding .3s,opacity .2s,background .18s}
 /* on the home page the hero already carries the wordmark at full size, so the small one waits until the hero is gone */
-.sh--home.sh--overhero:not(.sh--open) .sh__brand{max-width:0;padding:0;opacity:0;margin-right:-10px;visibility:hidden}
+.sh--home.sh--overhero:not(.sh--open) .sh__brand{max-width:0;padding:0;opacity:0;margin-right:calc(-1 * var(--sh-gap));visibility:hidden}
 .sh__lang{padding:0 18px}
 .sh__cta{background:var(--sh-orange);color:#000}
 .sh__cta:hover{background:#000;color:#fff}
@@ -61,12 +62,11 @@ html.sh-has-sub [id]{scroll-margin-top:136px}
 .sh--open .sh__brand,.sh--open .sh__burger,.sh--open .sh__lang{background:rgba(255,255,255,.12);color:#fff}
 html.sh-lock{overflow:hidden}
 
-@media (max-width:1239px){.sh{--sh-fs:15px;--sh-pad:15px}.sh__lang{padding:0 14px}.sh__bar,.sh__nav,.sh__right{gap:6px}.sh__cta-l{display:none}.sh__cta-s{display:inline}}
+@media (max-width:1239px){.sh{--sh-fs:15px;--sh-pad:15px;--sh-gap:6px}.sh__lang{padding:0 14px}.sh__cta-l{display:none}.sh__cta-s{display:inline}}
 @media (max-width:1023px){
-  .sh{--sh-fs:16px;--sh-pad:18px}
+  .sh{--sh-fs:16px;--sh-pad:18px;--sh-gap:8px}
   .sh__nav,.sh__cta,.sh__sub{display:none}
   .sh__burger{display:inline-flex}
-  .sh__bar,.sh__right{gap:8px}
   html.sh-has-sub [id]{scroll-margin-top:88px}
 }
 @media (max-width:640px){.sh{--sh-pill:44px;--sh-fs:15px;--sh-pad:16px}}
