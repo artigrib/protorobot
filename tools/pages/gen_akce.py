@@ -54,8 +54,12 @@ T = {
   skip="Přeskočit na obsah", kicker="Komunita PROTO ROBOT",
   h1="<b>Co</b> chystáme",
   lede="Otevřená setkání lidí z&nbsp;robotiky v&nbsp;Praze a&nbsp;Brně. Vstup zdarma, přesné termíny a&nbsp;registrace vždy nejdřív na Lumě.",
-  nav=[("/1/", "#1"), ("/0/", "#0"), ("/dilny/", "Mapa"), ("/granty/", "Granty")], here="Akce", follow="Sledovat",
+  nav=[("/#about", "O&nbsp;nás"), ("/dilny/", "Kde stavět"), ("/granty/", "Granty"), ("/#join", "Pro partnery")], here="Akce", follow="Sledovat",
   events=[
+   dict(past=True, when="23.&nbsp;10.", city="Praha · Pracovna", tag="Proběhlo",
+        name="#0 Physical AI, humanoidi a&nbsp;koboti",
+        text="143 registrací, kolem 100 lidí v&nbsp;sále, 4&nbsp;přednášky a&nbsp;3&nbsp;živá dema.",
+        acts=[("/0/", "Záznamy a&nbsp;fotky", False, False)]),
    dict(past=True, when="26.&nbsp;11.", city="Brno · FF MU, aula C33", tag="Proběhlo",
         name="#1 Roboti v&nbsp;laboratořích a&nbsp;nemocnicích",
         text="Robotická chirurgie z&nbsp;praxe, laboratorní robot openTube2, panel o&nbsp;robotech v&nbsp;péči a&nbsp;demo stoly. Kolem 100 lidí v&nbsp;sále.",
@@ -82,8 +86,12 @@ T = {
   skip="Skip to content", kicker="PROTO ROBOT community",
   h1="<b>What's</b> next",
   lede="Open meetups for people in robotics in Prague and Brno. Free entry; exact dates and registration always land on Luma first.",
-  nav=[("/en/1/", "#1"), ("/en/0/", "#0"), ("/en/dilny/", "Map"), ("/en/granty/", "Grants")], here="Events", follow="Follow",
+  nav=[("/en/#about", "About"), ("/en/dilny/", "Where to build"), ("/en/granty/", "Grants"), ("/en/#join", "For partners")], here="Events", follow="Follow",
   events=[
+   dict(past=True, when="23&nbsp;Oct", city="Prague · Pracovna", tag="Took place",
+        name="#0 Physical AI, humanoids and cobots",
+        text="143 registered, about 100 people in the room, 4&nbsp;talks and 3&nbsp;live demos.",
+        acts=[("/en/0/", "Recordings and photos", False, False)]),
    dict(past=True, when="26&nbsp;Nov", city="Brno · Faculty of Arts MU, C33", tag="Took place",
         name="#1 Robots in labs and hospitals",
         text="Robotic surgery in practice, the openTube2 lab robot, a panel on robots in care and demo tables. About 100 people in the room.",
@@ -108,8 +116,8 @@ T = {
 def page(lang):
     t = T[lang]
     url = "https://protorobot.cz/" + t["path"]
-    nav = "\n".join(f'    <a class="pill" href="{h}">{l}</a>' for h, l in t["nav"])
-    nav += f'\n    <a class="pill" href="/{t["path"]}" aria-current="page">{t["here"]}</a>'
+    nav = f'    <a class="pill" href="/{t["path"]}" aria-current="page">{t["here"]}</a>\n'
+    nav += "\n".join(f'    <a class="pill{" pill--home" if "#" in h else ""}" href="{h}">{l}</a>' for h, l in t["nav"])
     evs = []
     for e in t["events"]:
         acts = ""

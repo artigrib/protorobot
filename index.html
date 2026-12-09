@@ -290,6 +290,23 @@ ul,ol{list-style:none}
 @media (orientation:portrait){.hero__bg::after{background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,.1) 18%,rgba(0,0,0,.55) 40%,rgba(0,0,0,.85) 62%,rgba(0,0,0,.94) 100%)}}
 @media (orientation:landscape) and (max-height:500px){.hero__mark{font-size:20svh}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
+/* ---------- hero on wide screens: type and numbers on ink, the hall as a clean full-bleed panorama ---------- */
+@media (min-width:1101px) and (orientation:landscape){
+  .hero{justify-content:flex-start}
+  .hero__in{order:1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s2);align-items:end;padding:calc(var(--header-h) + var(--s3)) var(--gt) var(--s3)}
+  .hero__grid{display:contents}
+  .hero__mark{grid-column:1/-1;display:flex;gap:.2em;font-size:10vw;margin-left:-.02em;margin-bottom:var(--s3)}
+  .hero__side{grid-column:1/7;max-width:none;padding:0}
+  .hero__line{max-width:26em}
+  .stats{grid-column:7/-1;margin:0;column-gap:var(--s2)}
+  .stat__n{font-size:clamp(36px,3.7vw,60px)}
+  .hero__bg{order:2;position:relative;inset:auto;z-index:0;flex:1 1 0;min-height:40svh}
+  .hero__bg img{position:absolute;inset:0;object-position:50% 57%}
+  .hero__bg::after{display:none}
+}
+/* one Luma button per screen: while the hero is in view its own button does the job */
+.top:not(.is-solid) .top__cta{display:none}
+
 /* ---------- partner wall: two rows drifting in opposite directions on a black band ---------- */
 .wall{background:var(--black);color:var(--white);padding:var(--s4) 0 var(--s3);overflow:hidden}
 .wall__head{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s2);padding:0 var(--gt);margin-bottom:var(--s3)}
@@ -475,15 +492,11 @@ section[id],[id="main"]>[id]{scroll-margin-top:calc(var(--pill-h) + 2 * var(--g)
   <nav class="city" id="city" aria-label="Sekce">
     <button class="city__name" type="button" id="cityBtn" aria-controls="cityNav" aria-expanded="true" aria-label="Menu"><span class="burger" aria-hidden="true"></span></button>
     <div class="city__nav" id="cityNav">
-      <a class="pill" href="#about"><!--c:nav.about-->O&nbsp;nás</a>
       <a class="pill" href="#events"><!--c:nav.events-->Akce</a>
-      <a class="pill" href="#photos"><!--c:nav.photos-->Fotky</a>
-      <a class="pill" href="#partners"><!--c:nav.partners-->Partneři</a>
-      <a class="pill pill--page" href="/1/">#1 Brno</a>
-      <a class="pill pill--page" href="/0/">#0 Praha</a>
-      <a class="pill pill--page" href="/akce/">Všechny akce</a>
-      <a class="pill pill--page" href="/dilny/">Kde stavět</a>
-      <a class="pill pill--page" href="/granty/">Granty</a>
+      <a class="pill" href="#about"><!--c:nav.about-->O&nbsp;nás</a>
+      <a class="pill" href="/dilny/">Kde stavět</a>
+      <a class="pill" href="/granty/">Granty</a>
+      <a class="pill" href="#join"><!--c:nav.join-->Pro partnery</a>
     </div>
   </nav>
   <div class="top__right">
@@ -497,7 +510,6 @@ section[id],[id="main"]>[id]{scroll-margin-top:calc(var(--pill-h) + 2 * var(--g)
 <section class="hero" id="top" aria-label="PROTO ROBOT">
   <div class="hero__bg"><img src="/img/1/gal/l-9065.webp" srcset="/img/1/gal/g-9065.webp 900w, /img/1/gal/l-9065.webp 1800w" sizes="100vw" alt="Plná aula C33 v Brně na začátku večera #1" width="1800" height="1200" fetchpriority="high" decoding="async"></div>
   <div class="hero__in">
-    <p class="eyebrow eyebrow--light hero__eyebrow"><!--c:hero.eyebrow-->Praha · Brno · robotika a&nbsp;physical AI</p>
     <div class="hero__grid">
       <h1 class="hero__mark"><span>PROTO</span> <span>ROBOT</span></h1>
       <div class="hero__side">
@@ -734,6 +746,20 @@ section[id],[id="main"]>[id]{scroll-margin-top:calc(var(--pill-h) + 2 * var(--g)
   $$('a', city).forEach(a => a.addEventListener('click', () => setCityOpen(false)));
   document.addEventListener('click', e => { if (!city.contains(e.target)) setCityOpen(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && city.classList.contains('is-open')) { setCityOpen(false); cityBtn.focus(); } });
+
+  /* ---------- hero wordmark on wide screens: one line, margin to margin ---------- */
+  const mark = $('.hero__mark'), markSpans = $$('span', mark), wideHero = matchMedia('(min-width:1101px) and (orientation:landscape)');
+  const fitMark = () => {
+    mark.style.fontSize = '';
+    if (!wideHero.matches) return;
+    const inn = mark.closest('.hero__in'), cs = getComputedStyle(inn);
+    const W = inn.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const fs = parseFloat(getComputedStyle(mark).fontSize);
+    const w = markSpans[markSpans.length - 1].getBoundingClientRect().right - markSpans[0].getBoundingClientRect().left;
+    if (w > 0) mark.style.fontSize = (fs * W / w * 0.992) + 'px';
+  };
+  fitMark(); addEventListener('resize', debounce(fitMark));
+  if (document.fonts) document.fonts.ready.then(fitMark);
 
   /* ---------- in-page links: smooth unless motion is unwelcome ---------- */
   document.addEventListener('click', e => {

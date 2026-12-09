@@ -61,6 +61,8 @@ a{color:inherit;text-decoration:none}
 @media (max-width:430px){.top .pill{padding:0 9px;font-size:12px;height:34px}.top__lang{padding:0 9px}}
 /* five menu pills: on phones the Follow pill (also in the footer) makes room for them */
 @media (max-width:640px){.top__right .pill--orange{display:none}}
+/* phones and tablets: the two links back to home sections give way, the three pages stay in one row */
+@media (max-width:1000px){.top .pill--home{display:none}}
 @media (max-width:400px){.top .pill{padding:0 7px;font-size:11px;height:32px}.top__lang{padding:0 8px}.top nav,.top__right{gap:4px}}
 
 
@@ -108,11 +110,11 @@ h1 b{font-weight:700}
 <a class="skip" href="#main">Přeskočit na obsah</a>
 <header class="top">
   <nav aria-label="Menu">
-    <a class="pill" href="/1/">#1</a>
-    <a class="pill" href="/0/">#0</a>
-    <a class="pill" href="/dilny/">Mapa</a>
-    <a class="pill" href="/granty/">Granty</a>
     <a class="pill" href="/akce/" aria-current="page">Akce</a>
+    <a class="pill pill--home" href="/#about">O&nbsp;nás</a>
+    <a class="pill" href="/dilny/">Kde stavět</a>
+    <a class="pill" href="/granty/">Granty</a>
+    <a class="pill pill--home" href="/#join">Pro partnery</a>
   </nav>
   <div class="top__right">
     <a class="pill top__lang" href="/en/akce/" hreflang="en" lang="en" aria-label="English">EN</a>
@@ -128,6 +130,11 @@ h1 b{font-weight:700}
 </div>
 
 <ol class="ev">
+  <li class="e e--past">
+    <div><div class="when">23.&nbsp;10.</div><span class="city">Praha · Pracovna</span></div>
+    <div><h2>#0 Physical AI, humanoidi a&nbsp;koboti</h2><p>143 registrací, kolem 100 lidí v&nbsp;sále, 4&nbsp;přednášky a&nbsp;3&nbsp;živá dema.</p><div class="acts"><a class="pill" href="/0/">Záznamy a&nbsp;fotky</a></div></div>
+    <span class="tag">Proběhlo</span>
+  </li>
   <li class="e e--past">
     <div><div class="when">26.&nbsp;11.</div><span class="city">Brno · FF MU, aula C33</span></div>
     <div><h2>#1 Roboti v&nbsp;laboratořích a&nbsp;nemocnicích</h2><p>Robotická chirurgie z&nbsp;praxe, laboratorní robot openTube2, panel o&nbsp;robotech v&nbsp;péči a&nbsp;demo stoly. Kolem 100 lidí v&nbsp;sále.</p><div class="acts"><a class="pill" href="/1/">Fotky a&nbsp;prezentace</a></div></div>

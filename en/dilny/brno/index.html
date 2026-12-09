@@ -60,6 +60,8 @@ a{color:inherit;text-decoration:none}
 @media (max-width:430px){.top .pill{padding:0 9px;font-size:12px;height:34px}.top__lang{padding:0 9px}}
 /* five menu pills: on phones the Follow pill (also in the footer) makes room for them */
 @media (max-width:640px){.top__right .pill--orange{display:none}}
+/* phones and tablets: the two links back to home sections give way, the three pages stay in one row */
+@media (max-width:1000px){.top .pill--home{display:none}}
 @media (max-width:400px){.top .pill{padding:0 7px;font-size:11px;height:32px}.top__lang{padding:0 8px}.top nav,.top__right{gap:4px}}
 
 /* page */
@@ -144,12 +146,11 @@ section{margin-top:var(--s4)}
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <nav aria-label="Menu">
-    <a class="pill" href="/en/1/">#1</a>
-    <a class="pill" href="/en/0/">#0</a>
     <a class="pill" href="/en/akce/">Events</a>
-    <a class="pill" href="/en/dilny/brno/" aria-current="page">Map</a>
-    <a class="pill" href="/en/dilny/">Prague</a>
+    <a class="pill pill--home" href="/en/#about">About</a>
+    <a class="pill" href="/en/dilny/brno/" aria-current="page">Where to build</a>
     <a class="pill" href="/en/granty/">Grants</a>
+    <a class="pill pill--home" href="/en/#join">For partners</a>
   </nav>
   <div class="top__right">
     <a class="pill top__lang" href="/dilny/brno/" hreflang="cs" lang="cs" aria-label="Česky">CZ</a>
