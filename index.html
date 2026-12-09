@@ -282,12 +282,13 @@ ul,ol{list-style:none}
   .hero__mark{font-size:min(19.2vw,15svh)}
   .hero__eyebrow{margin-bottom:var(--s2)}
 .hero__line{font-size:18px;margin-bottom:var(--s2)}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:var(--s2);row-gap:14px}
-  .stat__n{font-size:36px}
-  .stat__l{font-size:11px}
+  .stats{grid-template-columns:repeat(4,auto);justify-content:space-between;column-gap:12px;margin-top:var(--s2)}
+  .stat__n{font-size:32px}
+  .stat__l{font-size:11px;max-width:7.5em}
   .hero__side .pill--lg{flex:1 1 auto}
 }
 @media (orientation:portrait){.hero__bg::after{background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,.1) 18%,rgba(0,0,0,.55) 40%,rgba(0,0,0,.85) 62%,rgba(0,0,0,.94) 100%)}}
+@media (max-width:340px){.stats{column-gap:6px}.stat__n{font-size:28px}.stat__l{font-size:10px}}
 @media (orientation:landscape) and (max-height:500px){.hero__mark{font-size:20svh}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 /* ---------- hero on wide screens: one centred axis, as on /0/ and /1/. Wordmark, line and buttons on ink,
@@ -547,7 +548,7 @@ section[id],[id="main"]>[id]{scroll-margin-top:calc(var(--pill-h) + 2 * var(--g)
       <li class="stat"><b class="stat__n"><!--c:hero.stat1.n-->2</b> <span class="stat__l"><!--c:hero.stat1.l-->večery</span></li>
       <li class="stat"><b class="stat__n"><!--c:hero.stat2.n-->~200</b> <span class="stat__l"><!--c:hero.stat2.l-->lidí v&nbsp;sálech</span></li>
       <li class="stat"><b class="stat__n"><!--c:hero.stat3.n-->12</b> <span class="stat__l"><!--c:hero.stat3.l-->řečníků</span></li>
-      <li class="stat"><b class="stat__n"><!--c:hero.stat4.n-->22</b> <span class="stat__l"><!--c:hero.stat4.l-->partnerů a&nbsp;sponzorů</span></li>
+      <li class="stat"><b class="stat__n"><!--c:hero.stat4.n-->22</b> <span class="stat__l"><!--c:hero.stat4.l-->partnerů</span></li>
     </ul>
   </div>
 </section>
