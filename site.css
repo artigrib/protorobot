@@ -62,8 +62,9 @@ html.sh-has-sub [id]{scroll-margin-top:136px}
 .sh--open .sh__brand,.sh--open .sh__burger,.sh--open .sh__lang{background:rgba(255,255,255,.12);color:#fff}
 html.sh-lock{overflow:hidden}
 
-@media (max-width:1239px){.sh{--sh-fs:15px;--sh-pad:15px;--sh-gap:6px}.sh__lang{padding:0 14px}.sh__cta-l{display:none}.sh__cta-s{display:inline}}
-@media (max-width:1023px){
+@media (max-width:1499px){.sh{--sh-pad:16px}.sh__cta-l{display:none}.sh__cta-s{display:inline}}
+@media (max-width:1299px){.sh{--sh-fs:15px;--sh-pad:14px;--sh-gap:6px}.sh__lang{padding:0 14px}}
+@media (max-width:1139px){
   .sh{--sh-fs:16px;--sh-pad:18px;--sh-gap:8px}
   .sh__nav,.sh__cta,.sh__sub{display:none}
   .sh__burger{display:inline-flex}

@@ -14,28 +14,28 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 LUMA = "https://luma.com/user/protorobot"
-VERSION = "1"
+VERSION = "3"
 
 T = {
     "cs": dict(
         home="/", menu="Menu", on_page="Na této stránce",
-        nav=[("akce", "/akce/", "Akce"), ("dilny", "/dilny/", "Kde stavět"), ("granty", "/granty/", "Granty"),
+        nav=[("akce", "/akce/", "Akce"), ("hackathon", "/hackathon/", "Hackathon"), ("dilny", "/dilny/", "Kde stavět"), ("granty", "/granty/", "Granty"),
              ("about", "/#about", "O&nbsp;nás"), ("join", "/#join", "Pro partnery")],
         follow="Sledovat na Lumě", follow_s="Sledovat", partner="Chci být partnerem",
         other_lang="en", other_label="EN", other_aria="English", other_name="English",
         line="Otevřené večery o&nbsp;robotice a&nbsp;physical AI pro ty, kdo roboty staví, nasazují nebo do nich investují.",
-        cols=[("Akce", [("/akce/", "Co chystáme"), ("/1/", "#1 Brno"), ("/0/", "#0 Praha")]),
+        cols=[("Akce", [("/akce/", "Co chystáme"), ("/hackathon/", "Hackathon"), ("/1/", "#1 Brno"), ("/0/", "#0 Praha")]),
               ("Pro stavitele", [("/dilny/", "Kde stavět: Praha"), ("/dilny/brno/", "Kde stavět: Brno"), ("/granty/", "Granty")]),
               ("Komunita", [("/#about", "O&nbsp;nás"), ("/#join", "Pro partnery"), (LUMA, "Sledovat na Lumě")])],
     ),
     "en": dict(
         home="/en/", menu="Menu", on_page="On this page",
-        nav=[("akce", "/en/akce/", "Events"), ("dilny", "/en/dilny/", "Where to build"), ("granty", "/en/granty/", "Grants"),
+        nav=[("akce", "/en/akce/", "Events"), ("hackathon", "/en/hackathon/", "Hackathon"), ("dilny", "/en/dilny/", "Where to build"), ("granty", "/en/granty/", "Grants"),
              ("about", "/en/#about", "About"), ("join", "/en/#join", "For partners")],
         follow="Follow on Luma", follow_s="Follow", partner="Become a partner",
         other_lang="cs", other_label="CZ", other_aria="Česky", other_name="Česky",
         line="Open evenings on robotics and physical AI for people who build robots, put them to work or invest in them.",
-        cols=[("Events", [("/en/akce/", "What&rsquo;s next"), ("/en/1/", "#1 Brno"), ("/en/0/", "#0 Prague")]),
+        cols=[("Events", [("/en/akce/", "What&rsquo;s next"), ("/en/hackathon/", "Hackathon"), ("/en/1/", "#1 Brno"), ("/en/0/", "#0 Prague")]),
               ("For builders", [("/en/dilny/", "Where to build: Prague"), ("/en/dilny/brno/", "Where to build: Brno"), ("/en/granty/", "Grants")]),
               ("Community", [("/en/#about", "About"), ("/en/#join", "For partners"), (LUMA, "Follow on Luma")])],
     ),
@@ -47,6 +47,7 @@ SUB_1 = {"cs": [("#photos", "Fotky"), ("#slides", "Prezentace"), ("#speakers", "
          "en": [("#photos", "Photos"), ("#slides", "Slides"), ("#speakers", "Speakers"), ("#programme", "Programme"), ("#where", "Where")]}
 
 # file -> lang, current menu item, the same page in the other language, over a hero, home page, in-page links
+# a seventh value, where present, is the page's own target for the partner links (the hackathon page has its own partner form)
 PAGES = {
     "index.html":               ("cs", None, "/en/", True, True, None),
     "en/index.html":            ("en", None, "/", True, True, None),
@@ -56,6 +57,8 @@ PAGES = {
     "en/dilny/index.html":      ("en", "dilny", "/dilny/", False, False, None),
     "dilny/brno/index.html":    ("cs", "dilny", "/en/dilny/brno/", False, False, None),
     "en/dilny/brno/index.html": ("en", "dilny", "/dilny/brno/", False, False, None),
+    "hackathon/index.html":     ("cs", "hackathon", "/en/hackathon/", False, False, None, "#partners"),
+    "en/hackathon/index.html":  ("en", "hackathon", "/hackathon/", False, False, None, "#partners"),
     "granty/index.html":        ("cs", "granty", "/en/granty/", False, False, None),
     "en/granty/index.html":     ("en", "granty", "/granty/", False, False, None),
     "0/index.html":             ("cs", None, "/en/0/", True, False, SUB_0),
@@ -70,10 +73,12 @@ def ext(href):
     return ' target="_blank" rel="noopener"' if href.startswith("http") else ""
 
 
-def header(lang, current, twin, over, home, sub):
+def header(lang, current, twin, over, home, sub, join=None):
     t = T[lang]
 
     def href(h):
+        if join and h.endswith("#join"):
+            return join
         # on the home page the two section links stay on the page
         return h[len(t["home"]):] if home and h.startswith(t["home"] + "#") else h
 
@@ -113,10 +118,12 @@ def header(lang, current, twin, over, home, sub):
 <!--/chrome:header-->'''
 
 
-def footer(lang, twin, home, meta):
+def footer(lang, twin, home, meta, join=None):
     t = T[lang]
 
     def href(h):
+        if join and h.endswith("#join"):
+            return join
         return h[len(t["home"]):] if home and h.startswith(t["home"] + "#") else h
 
     cols = ""
@@ -144,14 +151,15 @@ ASSETS_RE = re.compile(r'<link rel="stylesheet" href="/site\.css[^>]*>\n<script 
 
 
 def apply(rel):
-    lang, current, twin, over, home, sub = PAGES[rel]
+    lang, current, twin, over, home, sub, *rest = PAGES[rel]
+    join = rest[0] if rest else None
     path = ROOT / rel
     s = path.read_text(encoding="utf-8")
     old_footer = FOOTER_RE.search(s)
     assert HEADER_RE.search(s) and old_footer, f"{rel}: header or footer not found"
     meta = META_RE.search(old_footer.group(0)).group(1)
-    s = HEADER_RE.sub(lambda m: header(lang, current, twin, over, home, sub), s, count=1)
-    s = FOOTER_RE.sub(lambda m: footer(lang, twin, home, meta), s, count=1)
+    s = HEADER_RE.sub(lambda m: header(lang, current, twin, over, home, sub, join), s, count=1)
+    s = FOOTER_RE.sub(lambda m: footer(lang, twin, home, meta, join), s, count=1)
     s = ASSETS_RE.sub("", s)
     assert "</head>" in s, rel
     s = s.replace("</head>", ASSETS + "</head>", 1)

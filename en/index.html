@@ -6,7 +6,7 @@
 <script>document.documentElement.classList.replace('no-js','js')</script>
 
 <title>PROTO ROBOT: robotics evenings in Prague and Brno</title>
-<meta name="description" content="Open evenings on robotics and physical AI for engineers, researchers, doctors, students and founders. Talks, live demos and demo tables, free to attend. Next up: workshops and a hackathon in Prague in February 2027.">
+<meta name="description" content="Open evenings on robotics and physical AI for engineers, researchers, doctors, students and founders. Talks, live demos and demo tables, free to attend. Next up: workshops and the Build Season hackathon in spring 2027.">
 <link rel="canonical" href="https://protorobot.cz/en/">
 <link rel="alternate" hreflang="en" href="https://protorobot.cz/en/">
 <link rel="alternate" hreflang="cs" href="https://protorobot.cz/">
@@ -37,7 +37,7 @@
   "@context": "https://schema.org",
   "@type": "EventSeries",
   "name": "PROTO ROBOT",
-  "description": "A community of people who build robots: evenings with talks and live demos in Prague and Brno. #0 Prague 23 Oct 2026, #1 Brno 26 Nov 2026, hackathon in February 2027.",
+  "description": "A community of people who build robots: evenings with talks and live demos in Prague and Brno. #0 Prague 23 Oct 2026, #1 Brno 26 Nov 2026, Build Season hackathon in spring 2027.",
   "url": "https://protorobot.cz/en/",
   "image": [
     "https://protorobot.cz/img/og-series-en.jpg"
@@ -352,6 +352,7 @@ ul,ol{list-style:none}
 .pillar__n{font-weight:300;font-size:15px;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:var(--grey-text)}
 .pillar__h{font-weight:500;font-size:clamp(24px,2.3vw,34px);line-height:1.02;letter-spacing:-.03em;text-wrap:balance;max-width:14em}
 .pillar__p{font-size:17px;line-height:1.4;max-width:30em;text-wrap:pretty}
+.pillar__a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:.3em}
 @media (max-width:820px){.pillars{grid-template-columns:minmax(0,1fr);gap:var(--s3)}}
 
 /* ---------- photos: one grade for both evenings (#0 exists only in black and white) ---------- */
@@ -486,8 +487,8 @@ section[id],[id="main"]>[id]{scroll-margin-top:calc(var(--pill-h) + 2 * var(--g)
 }
 
 </style>
-<link rel="stylesheet" href="/site.css?v=1">
-<script src="/site.js?v=1" defer></script>
+<link rel="stylesheet" href="/site.css?v=3">
+<script src="/site.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -498,6 +499,7 @@ section[id],[id="main"]>[id]{scroll-margin-top:calc(var(--pill-h) + 2 * var(--g)
     <a class="sh__brand" href="/en/">PROTO ROBOT</a>
     <nav class="sh__nav" aria-label="Menu">
       <a class="sh__p" href="/en/akce/">Events</a>
+      <a class="sh__p" href="/en/hackathon/">Hackathon</a>
       <a class="sh__p" href="/en/dilny/">Where to build</a>
       <a class="sh__p" href="/en/granty/">Grants</a>
       <a class="sh__p" href="#about">About</a>
@@ -512,6 +514,7 @@ section[id],[id="main"]>[id]{scroll-margin-top:calc(var(--pill-h) + 2 * var(--g)
   <div class="sh__menu" id="shMenu" hidden>
     <nav class="sh__menu-main" aria-label="Menu">
       <a href="/en/akce/">Events</a>
+      <a href="/en/hackathon/">Hackathon</a>
       <a href="/en/dilny/">Where to build</a>
       <a href="/en/granty/">Grants</a>
       <a href="#about">About</a>
@@ -570,7 +573,7 @@ section[id],[id="main"]>[id]{scroll-margin-top:calc(var(--pill-h) + 2 * var(--g)
   <ol class="pillars">
     <li class="pillar"><span class="pillar__n" aria-hidden="true">01</span><h3 class="pillar__h"><!--c:about.p1.h-->Evenings: talks, a&nbsp;panel and demo tables</h3><p class="pillar__p"><!--c:about.p1.p-->People from companies, labs, hospitals and universities show what they work on. After the programme, the talk moves to the robots. Free entry.</p></li>
     <li class="pillar"><span class="pillar__n" aria-hidden="true">02</span><h3 class="pillar__h"><!--c:about.p2.h-->Workshops and maker spaces</h3><p class="pillar__p"><!--c:about.p2.p-->Smaller formats where you get hands-on: the open-source robotics stack, a venture workshop for founders, a map of places to build.</p></li>
-    <li class="pillar"><span class="pillar__n" aria-hidden="true">03</span><h3 class="pillar__h"><!--c:about.p3.h-->Hackathon in February 2027</h3><p class="pillar__p"><!--c:about.p3.p-->A weekend of building on real hardware in Prague: teams, mentors, a jury and a public finale with demos.</p></li>
+    <li class="pillar"><span class="pillar__n" aria-hidden="true">03</span><h3 class="pillar__h"><!--c:about.p3.h-->Build Season hackathon, spring 2027</h3><p class="pillar__p"><!--c:about.p3.p-->A hardware weekend, five weeks of building and a demo day in front of partners and investors. Pre-registration is open.</p><a class="pillar__a" href="/en/hackathon/"><!--c:about.p3.more-->How it works and pre-registration<span aria-hidden="true"> →</span></a></li>
   </ol>
 </section>
 
@@ -611,40 +614,26 @@ section[id],[id="main"]>[id]{scroll-margin-top:calc(var(--pill-h) + 2 * var(--g)
       <a class="tl__card" href="/en/akce/">
         
         <span class="tl__body">
-          <span class="tl__meta"><span class="tl__status">Coming</span> <span><!--c:events.e3.when-->December 2026</span></span>
-          <span class="tl__title"><!--c:events.e3.title-->Open-source robotics stack</span>
-          <span class="tl__sub"><!--c:events.e3.sub-->Workshop: from simulation to real hardware</span>
-          <span class="tl__place"><!--c:events.e3.place-->Prague</span>
-          <span class="tl__stats"><!--c:events.e3.stats-->Date TBA</span>
-          <span class="tl__link"><!--c:events.e3.link-->What&rsquo;s next<span aria-hidden="true"> →</span></span>
-        </span>
-      </a>
-    </li>
-    <li class="tl__item tl__item--next">
-      <span class="tl__dot" aria-hidden="true"></span>
-      <a class="tl__card" href="/en/akce/">
-        
-        <span class="tl__body">
-          <span class="tl__meta"><span class="tl__status">Coming</span> <span><!--c:events.e4.when-->January 2027</span></span>
+          <span class="tl__meta"><span class="tl__status">Coming</span> <span><!--c:events.e4.when-->12 Jan 2027</span></span>
           <span class="tl__title"><!--c:events.e4.title-->Venture workshop</span>
           <span class="tl__sub"><!--c:events.e4.sub-->For robotics founders: first money for hardware</span>
           <span class="tl__place"><!--c:events.e4.place-->Prague</span>
-          <span class="tl__stats"><!--c:events.e4.stats-->Date TBA</span>
+          <span class="tl__stats"><!--c:events.e4.stats-->17:00–20:00</span>
           <span class="tl__link"><!--c:events.e4.link-->What&rsquo;s next<span aria-hidden="true"> →</span></span>
         </span>
       </a>
     </li>
     <li class="tl__item tl__item--next">
       <span class="tl__dot" aria-hidden="true"></span>
-      <a class="tl__card" href="/en/akce/">
+      <a class="tl__card" href="/en/hackathon/">
         
         <span class="tl__body">
-          <span class="tl__meta"><span class="tl__status">Coming</span> <span><!--c:events.e5.when-->26–28&nbsp;Feb&nbsp;2027</span></span>
-          <span class="tl__title"><!--c:events.e5.title-->Hackathon</span>
-          <span class="tl__sub"><!--c:events.e5.sub-->A weekend of building on real hardware</span>
-          <span class="tl__place"><!--c:events.e5.place-->Prague</span>
-          <span class="tl__stats"><!--c:events.e5.stats-->Planned</span>
-          <span class="tl__link"><!--c:events.e5.link-->What&rsquo;s next<span aria-hidden="true"> →</span></span>
+          <span class="tl__meta"><span class="tl__status">Coming</span> <span><!--c:events.e5.when-->Spring 2027</span></span>
+          <span class="tl__title"><!--c:events.e5.title-->Build Season</span>
+          <span class="tl__sub"><!--c:events.e5.sub-->A hardware weekend, five weeks of building, a demo day</span>
+          <span class="tl__place"><!--c:events.e5.place-->Venue to be announced</span>
+          <span class="tl__stats"><!--c:events.e5.stats-->Final timing announced one month ahead</span>
+          <span class="tl__link"><!--c:events.e5.link-->Pre-register<span aria-hidden="true"> →</span></span>
         </span>
       </a>
     </li>
@@ -691,11 +680,12 @@ section[id],[id="main"]>[id]{scroll-margin-top:calc(var(--pill-h) + 2 * var(--g)
     <p class="eyebrow eyebrow--ink"><!--c:join.eyebrow-->For partners</p>
     <h2 class="join__h" id="join-h"><!--c:join.h-->Want to be part of the next evening?</h2>
     <div class="join__side">
-      <p class="join__p"><!--c:join.p-->Our audience is engineers, researchers, doctors, nurses, physiotherapists, students and founders. Partners at #1 Brno got their logo on the site, their own demo table or a slot in the programme. We are looking for partners for the next evenings, workshops and the February hackathon.</p>
+      <p class="join__p"><!--c:join.p-->Our audience is engineers, researchers, doctors, nurses, physiotherapists, students and founders. Partners at #1 Brno got their logo on the site, their own demo table or a slot in the programme. We are looking for partners for the next evenings, workshops and the spring Build Season hackathon.</p>
       <div class="cta-row">
         <!-- join.cta: no PROTO ROBOT LinkedIn page is linked anywhere on the site yet; this points to Luma, where people can message us. Swap href + label once the LinkedIn URL is confirmed. -->
         <a class="pill pill--dark pill--lg" href="https://luma.com/user/protorobot" target="_blank" rel="noopener"><!--c:join.cta-->Talk to us about partnering</a>
         <a class="pill pill--line pill--lg" href="/en/1/"><!--c:join.cta2-->See how #1 went</a>
+        <a class="pill pill--line pill--lg" href="/en/hackathon/#partners"><!--c:join.hack-->Hackathon for partners</a>
       </div>
     </div>
   </div>
@@ -707,7 +697,7 @@ section[id],[id="main"]>[id]{scroll-margin-top:calc(var(--pill-h) + 2 * var(--g)
 <footer class="sf">
   <div class="sf__in">
     <div class="sf__about"><a class="sf__brand" href="/en/">PROTO ROBOT</a><p class="sf__line">Open evenings on robotics and physical AI for people who build robots, put them to work or invest in them.</p></div>
-    <div class="sf__col"><h2 class="sf__h">Events</h2><ul><li><a href="/en/akce/">What&rsquo;s next</a></li><li><a href="/en/1/">#1 Brno</a></li><li><a href="/en/0/">#0 Prague</a></li></ul></div>
+    <div class="sf__col"><h2 class="sf__h">Events</h2><ul><li><a href="/en/akce/">What&rsquo;s next</a></li><li><a href="/en/hackathon/">Hackathon</a></li><li><a href="/en/1/">#1 Brno</a></li><li><a href="/en/0/">#0 Prague</a></li></ul></div>
     <div class="sf__col"><h2 class="sf__h">For builders</h2><ul><li><a href="/en/dilny/">Where to build: Prague</a></li><li><a href="/en/dilny/brno/">Where to build: Brno</a></li><li><a href="/en/granty/">Grants</a></li></ul></div>
     <div class="sf__col"><h2 class="sf__h">Community</h2><ul><li><a href="#about">About</a></li><li><a href="#join">For partners</a></li><li><a href="https://luma.com/user/protorobot" target="_blank" rel="noopener">Follow on Luma</a></li><li><a href="/" hreflang="cs" lang="cs">Česky</a></li></ul></div>
   </div>

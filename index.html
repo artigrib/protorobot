@@ -6,7 +6,7 @@
 <script>document.documentElement.classList.replace('no-js','js')</script>
 
 <title>PROTO ROBOT: večery o robotice v Praze a Brně</title>
-<meta name="description" content="Otevřené večery o robotice a physical AI pro inženýry, výzkumníky, lékaře, studenty a zakladatele. Přednášky, živá dema a demo stoly, vstup zdarma. Další: workshopy a v únoru 2027 hackathon v Praze.">
+<meta name="description" content="Otevřené večery o robotice a physical AI pro inženýry, výzkumníky, lékaře, studenty a zakladatele. Přednášky, živá dema a demo stoly, vstup zdarma. Další: workshopy a na jaře 2027 hackathon Build Season.">
 <link rel="canonical" href="https://protorobot.cz/">
 <link rel="alternate" hreflang="en" href="https://protorobot.cz/en/">
 <link rel="alternate" hreflang="cs" href="https://protorobot.cz/">
@@ -37,7 +37,7 @@
   "@context": "https://schema.org",
   "@type": "EventSeries",
   "name": "PROTO ROBOT",
-  "description": "Komunita lidí, kteří staví roboty: večery s přednáškami a živými demy v Praze a Brně. #0 Praha 23. 10. 2026, #1 Brno 26. 11. 2026, hackathon v únoru 2027.",
+  "description": "Komunita lidí, kteří staví roboty: večery s přednáškami a živými demy v Praze a Brně. #0 Praha 23. 10. 2026, #1 Brno 26. 11. 2026, hackathon Build Season na jaře 2027.",
   "url": "https://protorobot.cz/",
   "image": [
     "https://protorobot.cz/img/og-series-cs.jpg"
@@ -352,6 +352,7 @@ ul,ol{list-style:none}
 .pillar__n{font-weight:300;font-size:15px;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:var(--grey-text)}
 .pillar__h{font-weight:500;font-size:clamp(24px,2.3vw,34px);line-height:1.02;letter-spacing:-.03em;text-wrap:balance;max-width:14em}
 .pillar__p{font-size:17px;line-height:1.4;max-width:30em;text-wrap:pretty}
+.pillar__a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:.3em}
 @media (max-width:820px){.pillars{grid-template-columns:minmax(0,1fr);gap:var(--s3)}}
 
 /* ---------- photos: one grade for both evenings (#0 exists only in black and white) ---------- */
@@ -486,8 +487,8 @@ section[id],[id="main"]>[id]{scroll-margin-top:calc(var(--pill-h) + 2 * var(--g)
 }
 
 </style>
-<link rel="stylesheet" href="/site.css?v=1">
-<script src="/site.js?v=1" defer></script>
+<link rel="stylesheet" href="/site.css?v=3">
+<script src="/site.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Přeskočit na obsah</a>
@@ -498,6 +499,7 @@ section[id],[id="main"]>[id]{scroll-margin-top:calc(var(--pill-h) + 2 * var(--g)
     <a class="sh__brand" href="/">PROTO ROBOT</a>
     <nav class="sh__nav" aria-label="Menu">
       <a class="sh__p" href="/akce/">Akce</a>
+      <a class="sh__p" href="/hackathon/">Hackathon</a>
       <a class="sh__p" href="/dilny/">Kde stavět</a>
       <a class="sh__p" href="/granty/">Granty</a>
       <a class="sh__p" href="#about">O&nbsp;nás</a>
@@ -512,6 +514,7 @@ section[id],[id="main"]>[id]{scroll-margin-top:calc(var(--pill-h) + 2 * var(--g)
   <div class="sh__menu" id="shMenu" hidden>
     <nav class="sh__menu-main" aria-label="Menu">
       <a href="/akce/">Akce</a>
+      <a href="/hackathon/">Hackathon</a>
       <a href="/dilny/">Kde stavět</a>
       <a href="/granty/">Granty</a>
       <a href="#about">O&nbsp;nás</a>
@@ -570,7 +573,7 @@ section[id],[id="main"]>[id]{scroll-margin-top:calc(var(--pill-h) + 2 * var(--g)
   <ol class="pillars">
     <li class="pillar"><span class="pillar__n" aria-hidden="true">01</span><h3 class="pillar__h"><!--c:about.p1.h-->Večery: přednášky, panel a&nbsp;demo stoly</h3><p class="pillar__p"><!--c:about.p1.p-->Lidé z&nbsp;firem, laboratoří, nemocnic a&nbsp;univerzit ukazují, na čem pracují. Po programu se mluví u&nbsp;robotů. Vstup zdarma.</p></li>
     <li class="pillar"><span class="pillar__n" aria-hidden="true">02</span><h3 class="pillar__h"><!--c:about.p2.h-->Dílny a&nbsp;workshopy</h3><p class="pillar__p"><!--c:about.p2.p-->Menší formáty, kde se pracuje: open-source robotický stack, venture workshop pro zakladatele, mapa dílen, kde stavět.</p></li>
-    <li class="pillar"><span class="pillar__n" aria-hidden="true">03</span><h3 class="pillar__h"><!--c:about.p3.h-->Hackathon v&nbsp;únoru 2027</h3><p class="pillar__p"><!--c:about.p3.p-->Víkend stavění na reálném hardwaru v&nbsp;Praze: týmy, mentoři, porota a&nbsp;veřejné finále s&nbsp;demy.</p></li>
+    <li class="pillar"><span class="pillar__n" aria-hidden="true">03</span><h3 class="pillar__h"><!--c:about.p3.h-->Hackathon Build Season, jaro 2027</h3><p class="pillar__p"><!--c:about.p3.p-->Hardwarový víkend, pět týdnů stavění a&nbsp;demo den před partnery a&nbsp;investory. Předregistrace je otevřená.</p><a class="pillar__a" href="/hackathon/"><!--c:about.p3.more-->Jak to proběhne a&nbsp;předregistrace<span aria-hidden="true"> →</span></a></li>
   </ol>
 </section>
 
@@ -611,40 +614,26 @@ section[id],[id="main"]>[id]{scroll-margin-top:calc(var(--pill-h) + 2 * var(--g)
       <a class="tl__card" href="/akce/">
         
         <span class="tl__body">
-          <span class="tl__meta"><span class="tl__status">Chystáme</span> <span><!--c:events.e3.when-->Prosinec 2026</span></span>
-          <span class="tl__title"><!--c:events.e3.title-->Open-source robotický stack</span>
-          <span class="tl__sub"><!--c:events.e3.sub-->Workshop: od simulace po reálný hardware</span>
-          <span class="tl__place"><!--c:events.e3.place-->Praha</span>
-          <span class="tl__stats"><!--c:events.e3.stats-->Termín upřesníme</span>
-          <span class="tl__link"><!--c:events.e3.link-->Co chystáme<span aria-hidden="true"> →</span></span>
-        </span>
-      </a>
-    </li>
-    <li class="tl__item tl__item--next">
-      <span class="tl__dot" aria-hidden="true"></span>
-      <a class="tl__card" href="/akce/">
-        
-        <span class="tl__body">
-          <span class="tl__meta"><span class="tl__status">Chystáme</span> <span><!--c:events.e4.when-->Leden 2027</span></span>
+          <span class="tl__meta"><span class="tl__status">Chystáme</span> <span><!--c:events.e4.when-->12. 1. 2027</span></span>
           <span class="tl__title"><!--c:events.e4.title-->Venture workshop</span>
           <span class="tl__sub"><!--c:events.e4.sub-->Pro robotické zakladatele: první peníze na hardware</span>
           <span class="tl__place"><!--c:events.e4.place-->Praha</span>
-          <span class="tl__stats"><!--c:events.e4.stats-->Termín upřesníme</span>
+          <span class="tl__stats"><!--c:events.e4.stats-->17:00–20:00</span>
           <span class="tl__link"><!--c:events.e4.link-->Co chystáme<span aria-hidden="true"> →</span></span>
         </span>
       </a>
     </li>
     <li class="tl__item tl__item--next">
       <span class="tl__dot" aria-hidden="true"></span>
-      <a class="tl__card" href="/akce/">
+      <a class="tl__card" href="/hackathon/">
         
         <span class="tl__body">
-          <span class="tl__meta"><span class="tl__status">Chystáme</span> <span><!--c:events.e5.when-->26.–28.&nbsp;2.&nbsp;2027</span></span>
-          <span class="tl__title"><!--c:events.e5.title-->Hackathon</span>
-          <span class="tl__sub"><!--c:events.e5.sub-->Víkend stavění na reálném hardwaru</span>
-          <span class="tl__place"><!--c:events.e5.place-->Praha</span>
-          <span class="tl__stats"><!--c:events.e5.stats-->Plánujeme</span>
-          <span class="tl__link"><!--c:events.e5.link-->Co chystáme<span aria-hidden="true"> →</span></span>
+          <span class="tl__meta"><span class="tl__status">Chystáme</span> <span><!--c:events.e5.when-->Jaro 2027</span></span>
+          <span class="tl__title"><!--c:events.e5.title-->Build Season</span>
+          <span class="tl__sub"><!--c:events.e5.sub-->Hardwarový víkend, pět týdnů stavění, demo den</span>
+          <span class="tl__place"><!--c:events.e5.place-->Místo upřesníme</span>
+          <span class="tl__stats"><!--c:events.e5.stats-->Termíny oznámíme měsíc předem</span>
+          <span class="tl__link"><!--c:events.e5.link-->Předregistrace<span aria-hidden="true"> →</span></span>
         </span>
       </a>
     </li>
@@ -691,11 +680,12 @@ section[id],[id="main"]>[id]{scroll-margin-top:calc(var(--pill-h) + 2 * var(--g)
     <p class="eyebrow eyebrow--ink"><!--c:join.eyebrow-->Pro partnery</p>
     <h2 class="join__h" id="join-h"><!--c:join.h-->Chcete být u&nbsp;dalšího večera?</h2>
     <div class="join__side">
-      <p class="join__p"><!--c:join.p-->Na večery chodí inženýři, výzkumníci, lékaři, sestry, fyzioterapeuti, studenti a&nbsp;zakladatelé. Partneři #1 Brno měli logo na webu, vlastní demo stůl nebo místo v&nbsp;programu. Hledáme partnery pro další večery, workshopy a&nbsp;únorový hackathon.</p>
+      <p class="join__p"><!--c:join.p-->Na večery chodí inženýři, výzkumníci, lékaři, sestry, fyzioterapeuti, studenti a&nbsp;zakladatelé. Partneři #1 Brno měli logo na webu, vlastní demo stůl nebo místo v&nbsp;programu. Hledáme partnery pro další večery, workshopy a&nbsp;jarní hackathon Build Season.</p>
       <div class="cta-row">
         <!-- join.cta: no PROTO ROBOT LinkedIn page is linked anywhere on the site yet; this points to Luma, where people can message us. Swap href + label once the LinkedIn URL is confirmed. -->
         <a class="pill pill--dark pill--lg" href="https://luma.com/user/protorobot" target="_blank" rel="noopener"><!--c:join.cta-->Domluvit partnerství</a>
         <a class="pill pill--line pill--lg" href="/1/"><!--c:join.cta2-->Jak vypadal #1</a>
+        <a class="pill pill--line pill--lg" href="/hackathon/#partners"><!--c:join.hack-->Hackathon pro partnery</a>
       </div>
     </div>
   </div>
@@ -707,7 +697,7 @@ section[id],[id="main"]>[id]{scroll-margin-top:calc(var(--pill-h) + 2 * var(--g)
 <footer class="sf">
   <div class="sf__in">
     <div class="sf__about"><a class="sf__brand" href="/">PROTO ROBOT</a><p class="sf__line">Otevřené večery o&nbsp;robotice a&nbsp;physical AI pro ty, kdo roboty staví, nasazují nebo do nich investují.</p></div>
-    <div class="sf__col"><h2 class="sf__h">Akce</h2><ul><li><a href="/akce/">Co chystáme</a></li><li><a href="/1/">#1 Brno</a></li><li><a href="/0/">#0 Praha</a></li></ul></div>
+    <div class="sf__col"><h2 class="sf__h">Akce</h2><ul><li><a href="/akce/">Co chystáme</a></li><li><a href="/hackathon/">Hackathon</a></li><li><a href="/1/">#1 Brno</a></li><li><a href="/0/">#0 Praha</a></li></ul></div>
     <div class="sf__col"><h2 class="sf__h">Pro stavitele</h2><ul><li><a href="/dilny/">Kde stavět: Praha</a></li><li><a href="/dilny/brno/">Kde stavět: Brno</a></li><li><a href="/granty/">Granty</a></li></ul></div>
     <div class="sf__col"><h2 class="sf__h">Komunita</h2><ul><li><a href="#about">O&nbsp;nás</a></li><li><a href="#join">Pro partnery</a></li><li><a href="https://luma.com/user/protorobot" target="_blank" rel="noopener">Sledovat na Lumě</a></li><li><a href="/en/" hreflang="en" lang="en">English</a></li></ul></div>
   </div>

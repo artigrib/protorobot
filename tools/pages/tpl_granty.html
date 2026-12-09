@@ -96,6 +96,12 @@ section{margin-top:var(--s4)}
 html{scroll-padding-top:200px}
 @media (max-width:820px){.filters{position:static}html{scroll-padding-top:90px}.row{grid-template-columns:1fr auto}.row p{grid-column:1/-1;grid-row:2}.when{grid-column:2;grid-row:1}}
 @media (max-width:480px){.row{grid-template-columns:1fr}.when{grid-column:1;grid-row:auto;text-align:left}.when b{display:inline}.when span{margin-right:8px}}
+.pastbtn{margin-top:var(--s3);min-height:44px;padding:0 22px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;font:inherit;font-size:15px;cursor:pointer}
+.pastbtn:hover{background:var(--black,#000);color:#fff;border-color:var(--black,#000)}
+.row.closed{display:none}
+.showpast .row.closed{display:grid}
+.grp.allclosed{display:none}
+.showpast .grp.allclosed:not([hidden]){display:block}
 .missing{margin-top:var(--s4);font-size:clamp(20px,2vw,28px);line-height:1.25;letter-spacing:-.015em;max-width:34em}
 @media (pointer:coarse){.quote__link,.links a,.src a,.foot a,.row h3 a,.chapters a{display:inline-flex;align-items:center;min-height:44px}}
 @media (max-width:640px){.top{flex-wrap:nowrap}.top nav{flex-wrap:nowrap;overflow-x:auto;min-width:0;scrollbar-width:none;padding-right:24px}.top nav::-webkit-scrollbar{display:none}.top .pill{height:44px;flex:none}}
@@ -137,6 +143,7 @@ html{scroll-padding-top:200px}
 
 <div class="filters"><div class="legend" id="legend" role="group" aria-label="{{filterlabel}}"></div></div>
 <div id="list"></div>
+<button class="pastbtn" id="pastbtn" type="button" aria-controls="list" aria-expanded="false" hidden></button>
 <p class="missing">{{missing}}</p>
 </main>
 
@@ -159,7 +166,10 @@ const inDays=n=>n===0?D.t.today:(D.lang==="cs"?(n===1?"zítra":`za ${n} ${n<5?"d
 const G=D.items;
 // each item may carry several dates: show the next one ahead, or the last one if all have passed
 G.forEach(g=>{if(!g.dates||!g.dates.length)return;const s=g.dates.slice().sort((a,b)=>a[0].localeCompare(b[0]));const nx=s.find(d=>daysTo(d[0])>=0)||s[s.length-1];g.date=nx[0];g.dkind=nx[1]});
-document.getElementById("count").textContent=G.length;
+// closed = every known date is behind us: hidden by default, shown by the button under the list
+G.forEach(g=>{g.closed=!!g.date&&daysTo(g.date)<0});
+const OPEN=G.filter(g=>!g.closed);
+document.getElementById("count").textContent=OPEN.length;
 
 // deadlines in the next 90 days, closing dates first
 const soon=G.filter(g=>g.date&&daysTo(g.date)>=0&&daysTo(g.date)<=90).sort((a,b)=>a.date.localeCompare(b.date));
@@ -172,19 +182,24 @@ const list=document.getElementById("list");
 D.cats.forEach(([k,label])=>{
   const items=G.filter(g=>g.cat===k);if(!items.length)return;
   const s=document.createElement("section");s.className="grp";s.dataset.cat=k;s.setAttribute("aria-label",label);
+  if(items.every(g=>g.closed))s.classList.add("allclosed");
   s.innerHTML=`<h2>${esc(label)}</h2>`+items.map(g=>{
     let w;
     if(g.date){const n=daysTo(g.date);const cls=n<0?"past":(n<=30?"live":"");w=`<div class="when ${cls}"><span>${n<0?D.t.past:D.t[g.dkind]}</span><b>${fmtY(g.date)}</b></div>`}
     else w=`<div class="when"><span>${D.t.when}</span><b style="font-size:17px;font-weight:500">${esc(g.when)}</b></div>`;
-    return `<div class="row"><div><h3><a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.name)}</a></h3>${g.amount?`<span class="amt">${esc(g.amount)}</span>`:""}</div><p>${esc(g.text)}</p>${w}</div>`}).join("");
+    return `<div class="row${g.closed?" closed":""}"><div><h3><a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.name)}</a></h3>${g.amount?`<span class="amt">${esc(g.amount)}</span>`:""}</div><p>${esc(g.text)}</p>${w}</div>`}).join("");
   list.appendChild(s)});
 
 const lg=document.getElementById("legend");let cur="all";
-const chips=[["all",D.t.all,G.length]].concat(D.cats.map(([k,l])=>[k,l,G.filter(g=>g.cat===k).length]).filter(c=>c[2]));
+const chips=[["all",D.t.all,OPEN.length]].concat(D.cats.map(([k,l])=>[k,l,OPEN.filter(g=>g.cat===k).length]).filter(c=>c[2]));
 chips.forEach(([k,l,n])=>{const b=document.createElement("button");b.className="chip";b.type="button";b.setAttribute("aria-pressed",String(k==="all"));
   b.innerHTML=`${esc(l)} <span class="c">${n}</span>`;
   b.addEventListener("click",()=>{cur=k;lg.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");
     document.querySelectorAll(".grp").forEach(s=>s.hidden=!(k==="all"||s.dataset.cat===k));const L=document.getElementById("list");if(L&&L.getBoundingClientRect().top<0)L.scrollIntoView()});lg.appendChild(b)});
+// toggle for closed items
+const nClosed=G.length-OPEN.length,pb=document.getElementById("pastbtn");
+if(nClosed){pb.hidden=false;const lab=()=>{const on=list.classList.contains("showpast");pb.textContent=`${on?D.t.hidepast:D.t.showpast} (${nClosed})`;pb.setAttribute("aria-expanded",String(on))};lab();
+  pb.addEventListener("click",()=>{list.classList.toggle("showpast");lab()})}
 </script>
 </body>
 </html>

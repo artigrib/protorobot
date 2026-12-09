@@ -5,7 +5,7 @@
   if (!sh) return;
   const root = document.documentElement;
   const btn = sh.querySelector('.sh__burger'), menu = sh.querySelector('.sh__menu');
-  const wide = matchMedia('(min-width:1024px)'), phone = matchMedia('(max-width:820px)');
+  const wide = matchMedia('(min-width:1140px)'), phone = matchMedia('(max-width:820px)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   if (sh.querySelector('.sh__sub')) root.classList.add('sh-has-sub');
 
