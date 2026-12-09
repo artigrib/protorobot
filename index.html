@@ -290,6 +290,22 @@ ul,ol{list-style:none}
 @media (orientation:portrait){.hero__bg::after{background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,.1) 18%,rgba(0,0,0,.55) 40%,rgba(0,0,0,.85) 62%,rgba(0,0,0,.94) 100%)}}
 @media (orientation:landscape) and (max-height:500px){.hero__mark{font-size:20svh}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
+/* ---------- hero on wide screens: one centred axis, as on /0/ and /1/. Wordmark, line and buttons on ink,
+   the hall below as a full-bleed strip cropped to the audience, the four figures centred on a rule at its foot ---------- */
+@media (min-width:1101px) and (orientation:landscape){
+  .hero{justify-content:flex-start;text-align:center}
+  .hero__in,.hero__grid{display:contents}
+  .hero__mark{order:1;display:flex;justify-content:center;gap:.2em;font-size:10vw;margin:calc(var(--header-h) + var(--s3)) var(--gt) var(--s2)}
+  .hero__side{order:2;max-width:none;padding:0 var(--gt) var(--s3);display:flex;flex-direction:column;align-items:center}
+  .hero__line{max-width:30em}
+  .hero__side .cta-row{justify-content:center}
+  .hero__bg{order:3;position:relative;inset:auto;z-index:0;flex:1 1 0;min-height:44svh}
+  .hero__bg img{position:absolute;inset:0;object-position:50% 68%;transform-origin:50% 70%}
+  .hero__bg::after{background:linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) 50%,rgba(0,0,0,.74) 78%,rgba(0,0,0,.93) 100%)}
+  .stats{position:absolute;z-index:1;left:50%;bottom:calc(var(--s3) + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(960px,calc(100% - 2 * var(--gt)));margin:0}
+  .stat{align-items:center}
+  .stat__n{font-size:clamp(44px,5vw,72px)}
+}
 /* one Luma button per screen: while the hero is in view its own button does the job */
 .top:not(.is-solid) .top__cta{display:none}
 
@@ -731,6 +747,19 @@ section[id],[id="main"]>[id]{scroll-margin-top:calc(var(--pill-h) + 2 * var(--g)
   $$('a', city).forEach(a => a.addEventListener('click', () => setCityOpen(false)));
   document.addEventListener('click', e => { if (!city.contains(e.target)) setCityOpen(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && city.classList.contains('is-open')) { setCityOpen(false); cityBtn.focus(); } });
+
+  /* ---------- hero wordmark on wide screens: one line, margin to margin ---------- */
+  const mark = $('.hero__mark'), markSpans = $$('span', mark), wideHero = matchMedia('(min-width:1101px) and (orientation:landscape)');
+  const fitMark = () => {
+    mark.style.fontSize = '';
+    if (!wideHero.matches) return;
+    const W = hero.clientWidth - 2 * parseFloat(getComputedStyle(mark).marginLeft);
+    const fs = parseFloat(getComputedStyle(mark).fontSize);
+    const w = markSpans[markSpans.length - 1].getBoundingClientRect().right - markSpans[0].getBoundingClientRect().left;
+    if (w > 0) mark.style.fontSize = (fs * W / w * 0.972) + 'px';
+  };
+  fitMark(); addEventListener('resize', debounce(fitMark));
+  if (document.fonts) document.fonts.ready.then(fitMark);
 
   /* ---------- in-page links: smooth unless motion is unwelcome ---------- */
   document.addEventListener('click', e => {
