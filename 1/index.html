@@ -105,6 +105,8 @@ img,video{display:block;max-width:100%}
 ul{list-style:none}
 p a{text-decoration:underline;text-underline-offset:.15em;text-decoration-thickness:1px}
 :focus-visible{outline:3px solid var(--black);outline-offset:3px}
+.top :focus-visible,.hero :focus-visible{outline-color:var(--orange)}
+[tabindex="-1"]:focus{outline:none}
 .pill:focus-visible,.facts a:focus-visible{border-radius:999px}
 [id]{scroll-margin-top:calc(var(--header-h) + var(--pill-h) + var(--s3))}
 .skip{position:fixed;left:var(--g);top:-100px;z-index:100;background:var(--black);color:var(--white);padding:0 20px;height:var(--pill-h);display:inline-flex;align-items:center;border-radius:999px;transition:top .2s}
@@ -674,7 +676,7 @@ html.lb-open{overflow:hidden}
 .quotes__partners a{color:var(--black)}
 @media (max-width:900px){.quotes{grid-template-columns:1fr}}
 .quote__tr{font-size:13px;color:var(--grey-text);margin-top:calc(var(--s2)*-1)}
-@media (pointer:coarse){.quote__link,.links a,.src a,.foot a,.row h3 a,.chapters a{display:inline-flex;align-items:center;min-height:44px}}
+@media (pointer:coarse){.quotes__partners a,.quote__link,.links a,.src a,.foot a,.row h3 a,.chapters a{display:inline-flex;align-items:center;min-height:44px}}
 </style>
 </head>
 <body>
@@ -1098,6 +1100,8 @@ html.lb-open{overflow:hidden}
     const target = document.getElementById(a.getAttribute('href').slice(1)); if (!target) return;
     e.preventDefault();
     target.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'start' });
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
     try { history.replaceState(null, '', a.getAttribute('href')); } catch (err) { /* sandboxed previews (about:srcdoc) forbid URL changes */ }
   });
 

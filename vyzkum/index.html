@@ -103,6 +103,8 @@ details .hint{margin-top:var(--s1)}
 .foot{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s1) var(--s3);padding:var(--s3) var(--gt) calc(var(--s3) + env(safe-area-inset-bottom));background:var(--black);color:var(--white)}
 .foot a{font-size:16px;text-transform:uppercase;letter-spacing:.02em;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:.25em;transition:text-decoration-color .2s,color .2s}
 .foot a:hover,.foot a:focus-visible{color:var(--orange);text-decoration-color:currentColor}
+.foot a{position:relative;padding:11px 0;margin:-11px 0}
+.foot a::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:max(100%,44px);transform:translateX(-50%)}
 .foot :focus-visible{outline-color:var(--white)}
 .foot__meta{width:100%;color:rgba(255,255,255,.7);font-size:14px;padding-top:var(--s1)}
 @media (prefers-reduced-motion:no-preference){.bar i{transition:width .2s}}
