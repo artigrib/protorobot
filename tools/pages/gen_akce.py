@@ -9,7 +9,7 @@ LUMA_CAL = "https://luma.com/user/protorobot"
 granty = open(os.path.join(root, "granty/index.html"), encoding="utf-8").read()
 dilny = open(os.path.join(root, "dilny/index.html"), encoding="utf-8").read()
 # shared tokens, reset, pills and header from the grants page
-base_css = granty.split("<style>", 1)[1].split("/* page: grants list */", 1)[0]
+base_css = granty.split("/* page: grants list */", 1)[0].rsplit("<style>", 1)[1]
 foot_css = "\n".join(l for l in dilny.splitlines() if l.startswith(".foot"))
 icon = re.search(r'<link rel="icon"[^>]*>', granty).group(0)
 
@@ -25,6 +25,7 @@ h1 b{font-weight:700}
 .ev{list-style:none;margin-top:var(--s3);display:grid;gap:10px}
 .e{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr) auto;gap:var(--s1) var(--s3);align-items:start;background:var(--white);border-radius:24px;padding:var(--s3)}
 .e--now{background:var(--black);color:var(--white)}
+.e--past{background:transparent;border:2px solid var(--grey-line,#d0d0d0)}.e--past .tag{color:var(--grey-text)}
 .when{font-size:clamp(28px,3vw,44px);font-weight:700;letter-spacing:-.04em;line-height:.95}
 .e--now .when{color:var(--orange)}
 .city{display:block;margin-top:8px;font-size:14px;font-weight:400;letter-spacing:.02em;text-transform:uppercase;color:var(--grey-text)}
@@ -41,6 +42,8 @@ h1 b{font-weight:700}
 .join{margin-top:var(--s4);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s2);align-items:end;border-top:2px solid var(--black);padding-top:var(--s2)}
 .join p{font-size:clamp(20px,2vw,28px);line-height:1.25;letter-spacing:-.015em;max-width:30em}
 @media (max-width:700px){.join{grid-template-columns:1fr}}
+@media (pointer:coarse){.quote__link,.links a,.src a,.foot a,.row h3 a,.chapters a{display:inline-flex;align-items:center;min-height:44px}}
+@media (max-width:640px){.top{flex-wrap:nowrap}.top nav{flex-wrap:nowrap;overflow-x:auto;min-width:0;scrollbar-width:none;padding-right:24px}.top nav::-webkit-scrollbar{display:none}.top .pill{height:44px;flex:none}}
 """
 
 T = {
@@ -53,11 +56,11 @@ T = {
   lede="Otevřená setkání lidí z&nbsp;robotiky v&nbsp;Praze a&nbsp;Brně. Vstup zdarma, přesné termíny a&nbsp;registrace vždy nejdřív na Lumě.",
   nav=[("/1/", "#1"), ("/0/", "#0"), ("/dilny/", "Mapa"), ("/granty/", "Granty")], here="Akce", follow="Sledovat",
   events=[
-   dict(now=True, when="26.&nbsp;11.", city="Brno · FF MU, aula C33", tag="Registrace otevřená",
+   dict(past=True, when="26.&nbsp;11.", city="Brno · FF MU, aula C33", tag="Proběhlo",
         name="#1 Roboti v&nbsp;laboratořích a&nbsp;nemocnicích",
-        text="Robotická chirurgie z&nbsp;praxe, laboratorní robot openTube, panel o&nbsp;robotech v&nbsp;péči a&nbsp;demo stoly. Od&nbsp;18:30.",
-        acts=[(LUMA_EVT, "Registrace", True, True), ("/1/", "Program", False, False)]),
-   dict(when="Prosinec", city="Praha", tag="Termín upřesníme",
+        text="Robotická chirurgie z&nbsp;praxe, laboratorní robot openTube2, panel o&nbsp;robotech v&nbsp;péči a&nbsp;demo stoly. Kolem 100 lidí v&nbsp;sále.",
+        acts=[("/1/", "Fotky a&nbsp;prezentace", False, False)]),
+   dict(now=True, when="Prosinec", city="Praha", tag="Termín upřesníme",
         name="Open-source robotický stack",
         text="Workshop o&nbsp;otevřeném softwaru pro roboty: co dnes funguje od simulace po reálný hardware a&nbsp;jak s&nbsp;tím začít."),
    dict(when="Leden", city="Praha", tag="Termín upřesníme",
@@ -81,11 +84,11 @@ T = {
   lede="Open meetups for people in robotics in Prague and Brno. Free entry; exact dates and registration always land on Luma first.",
   nav=[("/en/1/", "#1"), ("/en/0/", "#0"), ("/en/dilny/", "Map"), ("/en/granty/", "Grants")], here="Events", follow="Follow",
   events=[
-   dict(now=True, when="26&nbsp;Nov", city="Brno · Faculty of Arts MU, C33", tag="Registration open",
+   dict(past=True, when="26&nbsp;Nov", city="Brno · Faculty of Arts MU, C33", tag="Took place",
         name="#1 Robots in labs and hospitals",
-        text="Robotic surgery in practice, the openTube lab robot, a panel on robots in care and demo tables. From 18:30. Talks in Czech, demos and networking in English.",
-        acts=[(LUMA_EVT, "Register", True, True), ("/en/1/", "Programme", False, False)]),
-   dict(when="December", city="Prague", tag="Date TBA",
+        text="Robotic surgery in practice, the openTube2 lab robot, a panel on robots in care and demo tables. About 100 people in the room.",
+        acts=[("/en/1/", "Photos and slides", False, False)]),
+   dict(now=True, when="December", city="Prague", tag="Date TBA",
         name="Open-source robotics stack",
         text="A workshop on open software for robots: what works today, from simulation to real hardware, and how to get started."),
    dict(when="January", city="Prague", tag="Date TBA",
@@ -106,7 +109,7 @@ def page(lang):
     t = T[lang]
     url = "https://protorobot.cz/" + t["path"]
     nav = "\n".join(f'    <a class="pill" href="{h}">{l}</a>' for h, l in t["nav"])
-    nav += f'\n    <a class="pill" href="{url}" aria-current="page">{t["here"]}</a>'
+    nav += f'\n    <a class="pill" href="/{t["path"]}" aria-current="page">{t["here"]}</a>'
     evs = []
     for e in t["events"]:
         acts = ""
@@ -114,7 +117,7 @@ def page(lang):
             acts = '<div class="acts">' + "".join(
                 f'<a class="pill{" pill--orange" if o else ""}" href="{h}"{" target=\"_blank\" rel=\"noopener\"" if ext else ""}>{l}</a>'
                 for h, l, o, ext in e["acts"]) + "</div>"
-        evs.append(f'''  <li class="e{" e--now" if e.get("now") else ""}">
+        evs.append(f'''  <li class="e{" e--now" if e.get("now") else ""}{" e--past" if e.get("past") else ""}">
     <div><div class="when">{e["when"]}</div><span class="city">{e["city"]}</span></div>
     <div><h2>{e["name"]}</h2><p>{e["text"]}</p>{acts}</div>
     <span class="tag">{e["tag"]}</span>
@@ -142,9 +145,13 @@ def page(lang):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 {icon}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap">
+<style>
+@font-face{{font-family:"Archivo";font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(/fonts/archivo-latin-ext-wdth-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}}
+@font-face{{font-family:"Archivo";font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(/fonts/archivo-latin-wdth-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}}
+@font-face{{font-family:"Archivo";font-style:italic;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(/fonts/archivo-latin-ext-wdth-italic.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}}
+@font-face{{font-family:"Archivo";font-style:italic;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(/fonts/archivo-latin-wdth-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}}
+@font-face{{font-family:"Archivo Fallback";src:local("Arial");size-adjust:101%;ascent-override:88%;descent-override:22%;line-gap-override:0%}}
+</style>
 <style>{base_css}{foot_css}
 {PAGE_CSS}</style>
 </head>

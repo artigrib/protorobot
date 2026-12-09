@@ -204,12 +204,12 @@ I = [
 
 TPL = open(os.path.join(HERE, "tpl_granty.html"), encoding="utf-8").read()
 base = open(os.path.join(HERE, "tpl.html"), encoding="utf-8").read()
-base = base[base.index("<style>")+7:base.index("/* page */")]
+base = base[base.rindex("<style>", 0, base.index("/* page */"))+7:base.index("/* page */")]
 for lang, t in T.items():
     k = 0 if lang == "cs" else 1
     items = [dict(name=n, cat=c, url=u, dates=d, amount=(a[k] if a else ""), text=x[k], when=(w[k] if w else "")) for n,c,u,d,a,x,w in I]
     rep = {kk: v for kk, v in t.items() if isinstance(v, str)}
-    rep.update(lang=lang, basecss=base, homehref=("/" if lang=="cs" else "/en/"),
+    rep.update(lang=lang, basecss=base, homehref=("/" if lang=="cs" else "/en/"), selfhref=("/granty/" if lang=="cs" else "/en/granty/"),
                footlinks="".join(f'<a href="{h}">{l}</a>' for h,l in t["footlinks"]),
                datajson=json.dumps(dict(lang=lang, t=t["t"], cats=t["cats"], items=items), ensure_ascii=False))
     html = TPL

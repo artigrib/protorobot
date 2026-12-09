@@ -162,6 +162,7 @@ for city, C in CITIES.items():
     rep["timeline"] = "".join(f'<div class="ev {c}"><b>{y}</b><span>{s}</span></div>' for y, s, c in t["timeline"])
     rep["footlinks"] = "".join(f'<a href="{h}">{l}</a>' for h, l in t["footlinks"])
     rep["homehref"] = "/" if lang == "cs" else "/en/"
+    rep["selfhref"] = rep["homehref"] + C["dir"] + "/"
     for k, v in rep.items():
         html = html.replace("{{" + k + "}}", v)
     assert "{{" not in html, html[html.index("{{"):html.index("{{")+40]

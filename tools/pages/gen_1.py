@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Build /1/ and /en/1/ (PROTO ROBOT #1 Brno) from the /0/ pages: same head, CSS and scripts, new body.
 Run from repo root: python3 tools/pages/gen_1.py .
+OUT OF DATE (9 Dec 2026): /1/ and /en/1/ were rewritten by hand into the recap after the event.
+Running this script overwrites that recap with the pre-event page. Do not run it without syncing first.
 Names and places appear only with written confirmation; everything else is a labelled placeholder.
 """
 import re, sys, pathlib

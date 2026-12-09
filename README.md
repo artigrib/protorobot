@@ -113,3 +113,14 @@ DNS: `protorobot.cz` A records → 185.199.108.153, 185.199.109.153, 185.199.110
     tools/pages/gen_granty.py, tpl_granty.html   build granty/ and en/granty/ (programmes are in gen_granty.py)
     Run from the repo root: python3 tools/pages/gen.py . && python3 tools/pages/gen_granty.py .
     Edit the data or templates there, never the generated index.html files by hand.
+
+## Generated pages
+
+Some pages are written by scripts in tools/pages. Edit the script or template, then run it from the repo root:
+
+    python3 tools/pages/gen.py .          /dilny/, /dilny/brno/ and their /en/ versions (template tpl.html)
+    python3 tools/pages/gen_granty.py .   /granty/ and /en/granty/ (template tpl_granty.html, base CSS from tpl.html)
+    python3 tools/pages/gen_akce.py .     /akce/ and /en/akce/ (reads CSS from the generated granty and dilny pages, so run it last)
+
+As of 9 Dec 2026 these three reproduce the published pages exactly. The home page, /0/, /1/ and /vyzkum/ are edited by hand:
+gen_1.py and redesign_0.py are old one-off scripts and would overwrite the current pages.
