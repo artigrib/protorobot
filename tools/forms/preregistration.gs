@@ -9,7 +9,7 @@
  */
 var NOTIFY = true;   // e-mail the sheet owner about every new row
 var TABS = {
-  participant: { name: 'Ucastnici', cols: ['name', 'email', 'role', 'city', 'project', 'hours_per_week', 'consent_partners', 'lang'] },
+  participant: { name: 'Ucastnici', cols: ['name', 'email', 'role', 'city', 'project', 'hours_per_week', 'consent_partners', 'lang', 'captain'] },   // new columns go at the end: older rows stay aligned
   partner:     { name: 'Partneri',  cols: ['name', 'email', 'organisation', 'interest', 'lang'] }
 };
 
@@ -32,7 +32,15 @@ function doPost(e) {
       sh.setFrozenRows(1);
       sh.getRange(1, 1, 1, tab.cols.length + 1).setFontWeight('bold');
     }
-    var row = [new Date()].concat(tab.cols.map(function (k) { return clean(d[k]); }));
+    // Write by header name, and add any column the tab does not have yet, so the code and an older tab never drift.
+    var head = sh.getRange(1, 1, 1, Math.max(sh.getLastColumn(), 1)).getValues()[0].map(String);
+    tab.cols.forEach(function (k) {
+      if (head.indexOf(k) < 0) { head.push(k); sh.getRange(1, head.length).setValue(k).setFontWeight('bold'); }
+    });
+    var row = head.map(function (k) {
+      if (k === 'received') return new Date();
+      return tab.cols.indexOf(k) < 0 ? '' : clean(d[k]);
+    });
     sh.appendRow(row);
 
     if (NOTIFY) {

@@ -155,6 +155,7 @@ T = {
          roles=[("student", "Student"), ("engineer", "Inženýr nebo vývojář"), ("researcher", "Výzkumník"), ("founder", "Zakladatel"), ("other", "Jiné")],
          hours_o=[("<5", "Do 5"), ("5-10", "5 až 10"), ("10-20", "10 až 20"), ("20+", "Více než 20")],
          what_o=[("own", "Vlastní projekt"), ("challenge", "Výzva partnera"), ("unsure", "Ještě nevím")],
+         captain="Chci být kapitánem týmu: dám dohromady lidi a&nbsp;povedu tým. Nepovinné.",
          consent="Souhlasím, aby PROTO ROBOT předal můj kontakt partnerům hackathonu, například kvůli výzvám, stážím nebo práci. Nepovinné.",
          send="Odeslat předregistraci", sending="Odesílám…",
          small="Údaje použijeme k&nbsp;organizaci hackathonu a&nbsp;k&nbsp;pozvánkám na související akce. Partnerům je předáme jen s&nbsp;vaším souhlasem. Na požádání je smažeme.",
@@ -218,6 +219,7 @@ T = {
          roles=[("student", "Student"), ("engineer", "Engineer or developer"), ("researcher", "Researcher"), ("founder", "Founder"), ("other", "Other")],
          hours_o=[("<5", "Up to 5"), ("5-10", "5 to 10"), ("10-20", "10 to 20"), ("20+", "More than 20")],
          what_o=[("own", "My own project"), ("challenge", "A partner challenge"), ("unsure", "Not sure yet")],
+         captain="I want to captain a team: I will bring people together and lead it. Optional.",
          consent="I agree that PROTO ROBOT may pass my contact to hackathon partners, for example about challenges, internships or jobs. Optional.",
          send="Send pre-registration", sending="Sending…",
          small="We use your data to organise the hackathon and to invite you to related events. Partners get it only with your consent. We delete it on request.",
@@ -241,7 +243,7 @@ JS = r"""
       if(!C.endpoint){say(C.closed,'err');return}
       const d=Object.assign({},C.extra,Object.fromEntries(new FormData(f)));
       delete d.website; d.form=kind; d.lang=document.documentElement.lang;
-      if(f.elements.consent_partners)d.consent_partners=f.elements.consent_partners.checked?'yes':'no';
+      ['captain','consent_partners'].forEach(n=>{if(f.elements[n])d[n]=f.elements[n].checked?'yes':'no'});
       btn.disabled=true;const l=btn.textContent;btn.textContent=C.sending;say('');
       try{
         const r=await fetch(C.endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});  // text/plain: no CORS preflight (Apps Script)
@@ -388,6 +390,7 @@ def page(lang):
     <div class="f__row"><label for="f-city">{f["city"]}</label><input id="f-city" name="city" type="text" autocomplete="address-level2" required></div>
     <fieldset class="f__row"><legend>{f["what"]}</legend>{opts("project", f["what_o"])}</fieldset>
     <div class="f__row"><label for="f-hours">{f["hours"]}</label><select id="f-hours" name="hours_per_week"><option value="">{f["pick"]}</option>{hours}</select></div>
+    <label class="check f__row--wide"><input type="checkbox" name="captain" value="yes"><span>{f["captain"]}</span></label>
     <label class="check f__row--wide"><input type="checkbox" name="consent_partners" value="yes"><span>{f["consent"]}</span></label>
     <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
     <div class="f__send f__row--wide"><button type="submit">{f["send"]}</button><p class="f__msg" role="status" aria-live="polite"></p></div>
