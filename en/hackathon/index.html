@@ -313,6 +313,7 @@ h1 b{font-weight:700}
     <div class="f__row"><label for="f-city">City</label><input id="f-city" name="city" type="text" autocomplete="address-level2" required></div>
     <fieldset class="f__row"><legend>What will you work on?</legend><div class="opts"><label class="opt"><input type="radio" name="project" value="own" required><span>My own project</span></label><label class="opt"><input type="radio" name="project" value="challenge" required><span>A partner challenge</span></label><label class="opt"><input type="radio" name="project" value="unsure" required><span>Not sure yet</span></label></div></fieldset>
     <div class="f__row"><label for="f-hours">Hours per week you could spare (rough guess, optional)</label><select id="f-hours" name="hours_per_week"><option value="">Choose</option><option value="<5">Up to 5</option><option value="5-10">5 to 10</option><option value="10-20">10 to 20</option><option value="20+">More than 20</option></select></div>
+    <label class="check f__row--wide"><input type="checkbox" name="captain" value="yes"><span>I want to captain a team: I will bring people together and lead it. Optional.</span></label>
     <label class="check f__row--wide"><input type="checkbox" name="consent_partners" value="yes"><span>I agree that PROTO ROBOT may pass my contact to hackathon partners, for example about challenges, internships or jobs. Optional.</span></label>
     <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
     <div class="f__send f__row--wide"><button type="submit">Send pre-registration</button><p class="f__msg" role="status" aria-live="polite"></p></div>
@@ -345,7 +346,7 @@ h1 b{font-weight:700}
       if(!C.endpoint){say(C.closed,'err');return}
       const d=Object.assign({},C.extra,Object.fromEntries(new FormData(f)));
       delete d.website; d.form=kind; d.lang=document.documentElement.lang;
-      if(f.elements.consent_partners)d.consent_partners=f.elements.consent_partners.checked?'yes':'no';
+      ['captain','consent_partners'].forEach(n=>{if(f.elements[n])d[n]=f.elements[n].checked?'yes':'no'});
       btn.disabled=true;const l=btn.textContent;btn.textContent=C.sending;say('');
       try{
         const r=await fetch(C.endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});  // text/plain: no CORS preflight (Apps Script)
