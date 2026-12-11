@@ -523,6 +523,22 @@ html.lb-open{overflow:hidden}
 .rec__dur{position:absolute;z-index:3;right:var(--s1);bottom:var(--s1);background:var(--black);color:var(--white);font:600 13px/1 var(--font);padding:7px 9px;letter-spacing:.02em}
 .rec .spk__name{margin-top:var(--s2)}
 @media (max-width:640px){.rec .spk__name{font-size:26px}.rec__ico{width:48px;height:48px;margin:-24px 0 0 -24px}.rec__ico svg{width:20px;height:20px}.rec__dur{right:6px;bottom:6px}}
+/* story gallery (same as #1) */
+.story .photo{background:#2a2a2a}
+.story .photo img{filter:none}
+.story .photo::before,.story .photo::after{display:none}
+.gal--lead{grid-template-columns:1fr;margin-bottom:var(--s3)}
+.gal .full{grid-column:1/-1}
+.gal .full .photo{aspect-ratio:2/1}
+.gal{grid-auto-flow:dense}
+.gal .big{grid-column:1/span 2;grid-row:span 2}
+.gal .big--r{grid-column:2/span 2}
+.gal .big .photo{aspect-ratio:auto;height:100%;min-height:100%}
+.chap{display:grid;grid-template-columns:auto 1fr;column-gap:var(--s2);align-items:baseline;margin:var(--s4) 0 var(--s2);max-width:62ch}
+.chap time,.chap__k{font-variant-numeric:tabular-nums;font-size:15px;letter-spacing:.04em;color:var(--orange)}
+.chap h3{font-weight:400;font-size:clamp(24px,2.6vw,36px);letter-spacing:-.02em;line-height:1}
+.chap p{grid-column:2;margin-top:.5em;opacity:.8}
+@media (max-width:640px){.gal .big,.gal .big--r{grid-column:1/-1;grid-row:auto}.gal .big .photo{aspect-ratio:3/2;height:auto}.gal .full .photo{aspect-ratio:3/2}.chap{grid-template-columns:1fr}.chap p{grid-column:1}.gal .m-full{grid-column:1/-1}}
 @media (pointer:coarse){.quote__link,.links a,.src a,.foot a,.row h3 a,.chapters a{display:inline-flex;align-items:center;min-height:44px}}
 </style>
 <link rel="stylesheet" href="/site.css?v=3">
@@ -549,7 +565,7 @@ html.lb-open{overflow:hidden}
       <button class="sh__burger" type="button" aria-controls="shMenu" aria-expanded="false" aria-label="Menu"><span aria-hidden="true"></span></button>
     </div>
   </div>
-  <nav class="sh__sub" aria-label="Na této stránce"><a href="#recordings">Záznamy</a><a href="#photos">Fotky</a></nav>
+  <nav class="sh__sub" aria-label="Na této stránce"><a href="#photos">Fotky</a><a href="#recordings">Záznamy</a></nav>
   <div class="sh__menu" id="shMenu" hidden>
     <nav class="sh__menu-main" aria-label="Menu">
       <a href="/akce/">Akce</a>
@@ -559,7 +575,7 @@ html.lb-open{overflow:hidden}
       <a href="/#about">O&nbsp;nás</a>
       <a href="/#join">Pro partnery</a>
     </nav>
-    <nav class="sh__menu-sub" aria-label="Na této stránce"><a href="#recordings">Záznamy</a><a href="#photos">Fotky</a></nav>
+    <nav class="sh__menu-sub" aria-label="Na této stránce"><a href="#photos">Fotky</a><a href="#recordings">Záznamy</a></nav>
     <div class="sh__menu-cta">
       <a href="https://luma.com/user/protorobot" target="_blank" rel="noopener">Sledovat na Lumě</a>
       <a href="/#join">Chci být partnerem</a>
@@ -609,7 +625,50 @@ html.lb-open{overflow:hidden}
   <p class="nums-who">Mezi registrovanými: 73 inženýrů a&nbsp;výzkumníků, 37 studentů (ČVUT, CIIRC, Matfyz, 42 Prague) a&nbsp;31 zakladatelů. V&nbsp;sále i&nbsp;investoři z&nbsp;českých VC fondů.</p>
   <h1 class="vh">PROTO ROBOT #0</h1>
   <p>Pátek 23. října 2026, Pracovna, Praha 3. Čtyři přednášky, tři živá dema (humanoid AgiBot X2 Ultra od Integra Robotics, Reachy Mini od Pollen Robotics a&nbsp;Krabičák) a&nbsp;plný sál lidí z&nbsp;robotiky.</p>
-  <p class="facts"><a href="#recordings">Záznamy</a><a href="#photos">Fotky</a><a class="pill--orange" href="https://luma.com/user/protorobot" target="_blank" rel="noopener">Sledovat na Lumě</a></p>
+  <p class="facts"><a href="#photos">Fotky</a><a href="#recordings">Záznamy</a><a class="pill--orange" href="https://luma.com/user/protorobot" target="_blank" rel="noopener">Sledovat na Lumě</a></p>
+</section>
+
+<section class="mod story" id="photos">
+  <h2>Fotky</h2>
+  <p class="lede">V&nbsp;pátek 23. října 2026 se v&nbsp;Pracovně v&nbsp;Praze 3 sešlo kolem sta lidí z&nbsp;robotiky. Tady je večer ve fotkách: dema, přednášky a&nbsp;lidé v&nbsp;sále.</p>
+  <div class="gal gal--lead">
+    <a class="full" href="/brand/photos/0/DSC08186.jpg" data-full="/img/0/l-8186.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/l-8186.webp" alt="Plný sál Pracovny během přednášky" width="1800" height="1200"></div></a>
+  </div>
+  <div class="chap"><span class="chap__k">3 dema</span><h3>Živá dema</h3><p>Humanoid AgiBot X2 Ultra od Integra Robotics, Reachy Mini od Pollen Robotics a&nbsp;Krabičák. Roboty si šlo prohlédnout zblízka.</p></div>
+  <div class="gal">
+    <a class="big" href="/brand/photos/0/DSC08039.jpg" data-full="/img/0/l-8039.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/l-8039.webp" alt="Humanoid při živém demu" width="1800" height="1200"></div></a>
+    <a href="/brand/photos/0/DSC08230.jpg" data-full="/img/0/l-8230.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/l-8230.webp" alt="Humanoid mezi publikem" width="1800" height="1200"></div></a>
+    <a href="/brand/photos/0/DSC08064.jpg" data-full="/img/0/l-8064.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/l-8064.webp" alt="Krabičák" width="1800" height="1200"></div></a>
+    <a class="big big--r" href="/brand/photos/0/DSC08340.jpg" data-full="/img/0/l-8340.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/l-8340.webp" alt="Fotka z PROTO ROBOT #0" width="1800" height="1200"></div></a>
+    <a href="/brand/photos/0/DSC08035.jpg" data-full="/img/0/l-8035.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/l-8035.webp" alt="Návštěvník si prohlíží Reachy Mini" width="1800" height="1200"></div></a>
+    <a href="/brand/photos/0/DSC08370.jpg" data-full="/img/0/l-8370.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/l-8370.webp" alt="Fotka z PROTO ROBOT #0" width="1800" height="1200"></div></a>
+    <a href="/brand/photos/0/DSC08156.jpg" data-full="/img/0/l-8156.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/l-8156.webp" alt="Fotka z PROTO ROBOT #0" width="1800" height="1200"></div></a>
+    <a href="/brand/photos/0/DSC08217.jpg" data-full="/img/0/l-8217.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/l-8217.webp" alt="Fotka z PROTO ROBOT #0" width="1800" height="1200"></div></a>
+    <a class="m-full" href="/brand/photos/0/DSC08298.jpg" data-full="/img/0/l-8298.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/l-8298.webp" alt="Fotka z PROTO ROBOT #0" width="1800" height="1200"></div></a>
+    <a class="full" href="/brand/photos/0/DSC08308.jpg" data-full="/img/0/l-8308.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/l-8308.webp" alt="Fotka z PROTO ROBOT #0" width="1800" height="1200"></div></a>
+  </div>
+  <div class="chap"><span class="chap__k">4 přednášky</span><h3>Přednášky</h3><p>Tomáš Konečný o&nbsp;běžných problémech servisních robotů, Lukáš Vítek o&nbsp;humanoidech v&nbsp;průmyslu, Fabien Danieau o&nbsp;open-source robotu Reachy Mini a&nbsp;Ondřej Bruna o&nbsp;lekcích z&nbsp;KORD. Celé <a href="#recordings">záznamy</a> jsou níž.</p></div>
+  <div class="gal">
+    <a class="big" href="/brand/photos/0/DSC08141.jpg" data-full="/img/0/l-8141.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/l-8141.webp" alt="Fotka z PROTO ROBOT #0" width="1800" height="1200"></div></a>
+    <a href="/brand/photos/0/DSC08129.jpg" data-full="/img/0/l-8129.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/l-8129.webp" alt="Fotka z PROTO ROBOT #0" width="1800" height="1200"></div></a>
+    <a href="/brand/photos/0/DSC08202.jpg" data-full="/img/0/l-8202.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/l-8202.webp" alt="Fotka z PROTO ROBOT #0" width="1800" height="1200"></div></a>
+    <a class="big big--r" href="/brand/photos/0/DSC08357.jpg" data-full="/img/0/l-8357.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/l-8357.webp" alt="Fotka z PROTO ROBOT #0" width="1800" height="1200"></div></a>
+    <a href="/brand/photos/0/DSC08353.jpg" data-full="/img/0/l-8353.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/l-8353.webp" alt="Fotka z PROTO ROBOT #0" width="1800" height="1200"></div></a>
+    <a href="/brand/photos/0/DSC08397.jpg" data-full="/img/0/l-8397.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/l-8397.webp" alt="Fotka z PROTO ROBOT #0" width="1800" height="1200"></div></a>
+    <a href="/brand/photos/0/DSC08178.jpg" data-full="/img/0/l-8178.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/l-8178.webp" alt="Fotka z PROTO ROBOT #0" width="1800" height="1200"></div></a>
+    <a href="/brand/photos/0/DSC08214.jpg" data-full="/img/0/l-8214.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/l-8214.webp" alt="Fotka z PROTO ROBOT #0" width="1800" height="1200"></div></a>
+    <a class="m-full" href="/brand/photos/0/DSC08388.jpg" data-full="/img/0/l-8388.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/l-8388.webp" alt="Fotka z PROTO ROBOT #0" width="1800" height="1200"></div></a>
+  </div>
+  <div class="chap"><span class="chap__k">~100 lidí</span><h3>Lidé</h3><p>Ze 143 registrovaných: inženýři a&nbsp;výzkumníci, studenti a&nbsp;zakladatelé. V&nbsp;sále i&nbsp;investoři z&nbsp;českých VC fondů.</p></div>
+  <div class="gal">
+    <a class="big" href="/brand/photos/0/DSC08071.jpg" data-full="/img/0/l-8071.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/l-8071.webp" alt="Fotka z PROTO ROBOT #0" width="1800" height="1200"></div></a>
+    <a href="/brand/photos/0/DSC08067.jpg" data-full="/img/0/l-8067.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/l-8067.webp" alt="Fotka z PROTO ROBOT #0" width="1800" height="1200"></div></a>
+    <a href="/brand/photos/0/DSC08074.jpg" data-full="/img/0/l-8074.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/l-8074.webp" alt="Fotka z PROTO ROBOT #0" width="1800" height="1200"></div></a>
+    <a href="/brand/photos/0/DSC08108.jpg" data-full="/img/0/l-8108.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/l-8108.webp" alt="Fotka z PROTO ROBOT #0" width="1800" height="1200"></div></a>
+    <a href="/brand/photos/0/DSC08116.jpg" data-full="/img/0/l-8116.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/l-8116.webp" alt="Fotka z PROTO ROBOT #0" width="1800" height="1200"></div></a>
+    <a class="m-full" href="/brand/photos/0/DSC08248.jpg" data-full="/img/0/l-8248.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/l-8248.webp" alt="Fotka z PROTO ROBOT #0" width="1800" height="1200"></div></a>
+    <a class="full" href="/brand/photos/0/DSC08264.jpg" data-full="/img/0/l-8264.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/l-8264.webp" alt="Fotka z PROTO ROBOT #0" width="1800" height="1200"></div></a>
+  </div>
 </section>
 
 <section class="mod rec" id="recordings">
@@ -672,37 +731,18 @@ html.lb-open{overflow:hidden}
   </div>
 </section>
 
-<section class="mod" id="photos">
-  <h2>Fotky</h2>
-  <div class="gal">
-    <a href="/brand/photos/0/DSC08035.jpg" data-full="/img/0/l-8035.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/g-8035.webp" alt="Fotka z PROTO ROBOT #0" width="900" height="600"></div></a>
-    <a href="/brand/photos/0/DSC08039.jpg" data-full="/img/0/l-8039.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/g-8039.webp" alt="Fotka z PROTO ROBOT #0" width="900" height="600"></div></a>
-    <a href="/brand/photos/0/DSC08064.jpg" data-full="/img/0/l-8064.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/g-8064.webp" alt="Fotka z PROTO ROBOT #0" width="900" height="600"></div></a>
-    <a href="/brand/photos/0/DSC08067.jpg" data-full="/img/0/l-8067.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/g-8067.webp" alt="Fotka z PROTO ROBOT #0" width="900" height="600"></div></a>
-    <a href="/brand/photos/0/DSC08071.jpg" data-full="/img/0/l-8071.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/g-8071.webp" alt="Fotka z PROTO ROBOT #0" width="900" height="600"></div></a>
-    <a href="/brand/photos/0/DSC08074.jpg" data-full="/img/0/l-8074.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/g-8074.webp" alt="Fotka z PROTO ROBOT #0" width="900" height="600"></div></a>
-    <a href="/brand/photos/0/DSC08108.jpg" data-full="/img/0/l-8108.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/g-8108.webp" alt="Fotka z PROTO ROBOT #0" width="900" height="600"></div></a>
-    <a href="/brand/photos/0/DSC08116.jpg" data-full="/img/0/l-8116.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/g-8116.webp" alt="Fotka z PROTO ROBOT #0" width="900" height="600"></div></a>
-    <a href="/brand/photos/0/DSC08129.jpg" data-full="/img/0/l-8129.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/g-8129.webp" alt="Fotka z PROTO ROBOT #0" width="900" height="600"></div></a>
-    <a href="/brand/photos/0/DSC08141.jpg" data-full="/img/0/l-8141.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/g-8141.webp" alt="Fotka z PROTO ROBOT #0" width="900" height="600"></div></a>
-    <a href="/brand/photos/0/DSC08156.jpg" data-full="/img/0/l-8156.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/g-8156.webp" alt="Fotka z PROTO ROBOT #0" width="900" height="600"></div></a>
-    <a href="/brand/photos/0/DSC08178.jpg" data-full="/img/0/l-8178.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/g-8178.webp" alt="Fotka z PROTO ROBOT #0" width="900" height="600"></div></a>
-    <a href="/brand/photos/0/DSC08186.jpg" data-full="/img/0/l-8186.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/g-8186.webp" alt="Fotka z PROTO ROBOT #0" width="900" height="600"></div></a>
-    <a href="/brand/photos/0/DSC08202.jpg" data-full="/img/0/l-8202.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/g-8202.webp" alt="Fotka z PROTO ROBOT #0" width="900" height="600"></div></a>
-    <a href="/brand/photos/0/DSC08214.jpg" data-full="/img/0/l-8214.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/g-8214.webp" alt="Fotka z PROTO ROBOT #0" width="900" height="600"></div></a>
-    <a href="/brand/photos/0/DSC08217.jpg" data-full="/img/0/l-8217.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/g-8217.webp" alt="Fotka z PROTO ROBOT #0" width="900" height="600"></div></a>
-    <a href="/brand/photos/0/DSC08230.jpg" data-full="/img/0/l-8230.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/g-8230.webp" alt="Fotka z PROTO ROBOT #0" width="900" height="600"></div></a>
-    <a href="/brand/photos/0/DSC08248.jpg" data-full="/img/0/l-8248.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/g-8248.webp" alt="Fotka z PROTO ROBOT #0" width="900" height="600"></div></a>
-    <a href="/brand/photos/0/DSC08264.jpg" data-full="/img/0/l-8264.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/g-8264.webp" alt="Fotka z PROTO ROBOT #0" width="900" height="600"></div></a>
-    <a href="/brand/photos/0/DSC08298.jpg" data-full="/img/0/l-8298.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/g-8298.webp" alt="Fotka z PROTO ROBOT #0" width="900" height="600"></div></a>
-    <a href="/brand/photos/0/DSC08308.jpg" data-full="/img/0/l-8308.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/g-8308.webp" alt="Fotka z PROTO ROBOT #0" width="900" height="600"></div></a>
-    <a href="/brand/photos/0/DSC08340.jpg" data-full="/img/0/l-8340.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/g-8340.webp" alt="Fotka z PROTO ROBOT #0" width="900" height="600"></div></a>
-    <a href="/brand/photos/0/DSC08353.jpg" data-full="/img/0/l-8353.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/g-8353.webp" alt="Fotka z PROTO ROBOT #0" width="900" height="600"></div></a>
-    <a href="/brand/photos/0/DSC08357.jpg" data-full="/img/0/l-8357.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/g-8357.webp" alt="Fotka z PROTO ROBOT #0" width="900" height="600"></div></a>
-    <a href="/brand/photos/0/DSC08370.jpg" data-full="/img/0/l-8370.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/g-8370.webp" alt="Fotka z PROTO ROBOT #0" width="900" height="600"></div></a>
-    <a href="/brand/photos/0/DSC08388.jpg" data-full="/img/0/l-8388.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/g-8388.webp" alt="Fotka z PROTO ROBOT #0" width="900" height="600"></div></a>
-    <a href="/brand/photos/0/DSC08397.jpg" data-full="/img/0/l-8397.webp"><div class="photo"><img loading="lazy" decoding="async" src="/img/0/g-8397.webp" alt="Fotka z PROTO ROBOT #0" width="900" height="600"></div></a>
-  </div>
+
+
+<section class="mod tix" id="next">
+  <h2>Další večer</h2>
+  <p class="lede">Další díly chystáme v&nbsp;Praze a&nbsp;v&nbsp;Brně, na jaře 2027 robotický hackathon <a href="/hackathon/">Build Season</a>. Sledujte nás na Lumě, ať vám pozvánka neuteče.</p>
+  <div class="cta-row"><a class="pill pill--orange pill--lg" href="https://luma.com/user/protorobot" target="_blank" rel="noopener">Sledovat na Lumě</a><a class="pill pill--dark pill--lg" href="/akce/">Co chystáme</a></div>
+</section>
+
+<section class="mod" id="more">
+  <h2>#1 Brno</h2>
+  <p class="lede">Jak proběhl první díl v&nbsp;Brně: fotky, prezentace, řečníci a&nbsp;program.</p>
+  <div class="cta-row"><a class="pill" href="/1/">#1: fotky a&nbsp;prezentace</a></div>
 </section>
 
 </main>

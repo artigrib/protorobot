@@ -41,8 +41,8 @@ T = {
     ),
 }
 
-SUB_0 = {"cs": [("#recordings", "Záznamy"), ("#photos", "Fotky")],
-         "en": [("#recordings", "Recordings"), ("#photos", "Photos")]}
+SUB_0 = {"cs": [("#photos", "Fotky"), ("#recordings", "Záznamy")],
+         "en": [("#photos", "Photos"), ("#recordings", "Recordings")]}
 SUB_1 = {"cs": [("#photos", "Fotky"), ("#slides", "Prezentace"), ("#speakers", "Řečníci"), ("#programme", "Program"), ("#where", "Kde")],
          "en": [("#photos", "Photos"), ("#slides", "Slides"), ("#speakers", "Speakers"), ("#programme", "Programme"), ("#where", "Where")]}
 
