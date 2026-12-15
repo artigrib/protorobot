@@ -278,12 +278,12 @@ h1 b{font-weight:700}
 <section class="sec" aria-labelledby="who-h">
   <h2 class="sec__h" id="who-h">Pro koho to je</h2>
   <ul class="who"><li><b>Studenti a&nbsp;výzkumníci</b>Postavte něco, co funguje i&nbsp;mimo laboratoř.</li><li><b>Inženýři a&nbsp;vývojáři</b>Pár hodin týdně pro vlastního robota.</li><li><b>Zakladatelé</b>Tým, zpětná vazba a&nbsp;první kontakty na zákazníky.</li></ul>
-  <p class="sec__p">Přijďte s&nbsp;týmem i&nbsp;sami. Přineste vlastní projekt, nebo si vyberte výzvu partnera.</p>
+  <p class="sec__p">Přijďte s&nbsp;týmem i&nbsp;sami. Přineste vlastní projekt, nebo si vyberte výzvu partnera. Stavět můžete fyzického robota, nebo robota v&nbsp;simulaci na dálku.</p>
 </section>
 
 <section class="sec" aria-labelledby="faq-h">
   <h2 class="sec__h" id="faq-h">Krátce</h2>
-  <dl class="faq"><div><dt>Musím mít tým?</dt><dd>Ne. Týmy vzniknou na přípravných workshopech a&nbsp;na úvodním víkendu.</dd></div><div><dt>Můžu přijít s&nbsp;vlastním projektem?</dt><dd>Ano. Vyberete si mezi vlastním projektem a&nbsp;výzvou partnera.</dd></div><div><dt>Kdy to bude?</dt><dd>V&nbsp;březnu a&nbsp;dubnu 2027. Přesné termíny upřesníme a&nbsp;předregistrovaným je pošleme e-mailem.</dd></div><div><dt>K&nbsp;čemu se předregistrací zavazuji?</dt><dd>K&nbsp;ničemu. Dáte nám vědět, že máte zájem, a&nbsp;my vás pozveme na workshopy a&nbsp;včas pošleme termíny.</dd></div></dl>
+  <dl class="faq"><div><dt>Musím mít tým?</dt><dd>Ne. Týmy vzniknou na přípravných workshopech a&nbsp;na úvodním víkendu.</dd></div><div><dt>Musím být celou dobu na místě?</dt><dd>Ne. Jsou dva treky: hardware a&nbsp;simulace. V&nbsp;simulačním treku pracujete na dálku a&nbsp;osobně přijedete jen na finále, pokud do něj postoupíte.</dd></div><div><dt>Můžu přijít s&nbsp;vlastním projektem?</dt><dd>Ano. Vyberete si mezi vlastním projektem a&nbsp;výzvou partnera.</dd></div><div><dt>Kdy to bude?</dt><dd>V&nbsp;březnu a&nbsp;dubnu 2027. Přesné termíny upřesníme a&nbsp;předregistrovaným je pošleme e-mailem.</dd></div><div><dt>K&nbsp;čemu se předregistrací zavazuji?</dt><dd>K&nbsp;ničemu. Dáte nám vědět, že máte zájem, a&nbsp;my vás pozveme na workshopy a&nbsp;včas pošleme termíny.</dd></div></dl>
 </section>
 
 <section class="partners" id="partners" aria-labelledby="par-h">
@@ -312,6 +312,9 @@ h1 b{font-weight:700}
     <div class="f__row"><label for="f-role">Kdo jste</label><select id="f-role" name="role" required><option value="">Vyberte</option><option value="student">Student</option><option value="engineer">Inženýr nebo vývojář</option><option value="researcher">Výzkumník</option><option value="founder">Zakladatel</option><option value="other">Jiné</option></select></div>
     <div class="f__row"><label for="f-city">Město</label><input id="f-city" name="city" type="text" autocomplete="address-level2" required></div>
     <fieldset class="f__row"><legend>S čím přijdete</legend><div class="opts"><label class="opt"><input type="radio" name="project" value="own" required><span>Vlastní projekt</span></label><label class="opt"><input type="radio" name="project" value="challenge" required><span>Výzva partnera</span></label><label class="opt"><input type="radio" name="project" value="unsure" required><span>Ještě nevím</span></label></div></fieldset>
+    <fieldset class="f__row"><legend>Kategorie</legend><div class="opts"><label class="opt"><input type="radio" name="track" value="hardware" required><span>Hardware: fyzický robot</span></label><label class="opt"><input type="radio" name="track" value="sim" required><span>Simulace: na dálku</span></label><label class="opt"><input type="radio" name="track" value="unsure" required><span>Ještě nevím</span></label></div></fieldset>
+    <fieldset class="f__row f__row--wide"><legend>Na čem stavíte nebo chcete stavět? (můžete vybrat víc, nepovinné)</legend><div class="opts"><label class="opt"><input type="checkbox" name="stack" value="ros2"><span>ROS 2</span></label><label class="opt"><input type="checkbox" name="stack" value="isaac"><span>NVIDIA Isaac Sim</span></label><label class="opt"><input type="checkbox" name="stack" value="jetson"><span>NVIDIA Jetson</span></label><label class="opt"><input type="checkbox" name="stack" value="gazebo-mujoco"><span>Gazebo, MuJoCo, Webots</span></label><label class="opt"><input type="checkbox" name="stack" value="lerobot"><span>LeRobot</span></label><label class="opt"><input type="checkbox" name="stack" value="mcu"><span>Arduino, ESP32</span></label><label class="opt"><input type="checkbox" name="stack" value="rpi"><span>Raspberry Pi</span></label><label class="opt"><input type="checkbox" name="stack" value="ml"><span>Python a ML (PyTorch)</span></label><label class="opt"><input type="checkbox" name="stack" value="cad"><span>CAD a 3D tisk</span></label><label class="opt"><input type="checkbox" name="stack" value="learning"><span>Zatím nic, chci se naučit</span></label></div></fieldset>
+    <div class="f__row"><label for="f-stack-other">Jiné (nepovinné)</label><input id="f-stack-other" name="stack_other" type="text" autocomplete="off"></div>
     <div class="f__row"><label for="f-hours">Kolik hodin týdně byste tomu mohli věnovat? (odhad, nepovinné)</label><select id="f-hours" name="hours_per_week"><option value="">Vyberte</option><option value="<5">Do 5</option><option value="5-10">5 až 10</option><option value="10-20">10 až 20</option><option value="20+">Více než 20</option></select></div>
     <label class="check f__row--wide"><input type="checkbox" name="captain" value="yes"><span>Chci být kapitánem týmu: dám dohromady lidi a&nbsp;povedu tým. Nepovinné.</span></label>
     <label class="check f__row--wide"><input type="checkbox" name="consent_partners" value="yes"><span>Souhlasím, aby PROTO ROBOT předal můj kontakt partnerům hackathonu, například kvůli výzvám, stážím nebo práci. Nepovinné.</span></label>
@@ -346,6 +349,7 @@ h1 b{font-weight:700}
       if(!C.endpoint){say(C.closed,'err');return}
       const d=Object.assign({},C.extra,Object.fromEntries(new FormData(f)));
       delete d.website; d.form=kind; d.lang=document.documentElement.lang;
+      if(f.elements.stack)d.stack=new FormData(f).getAll('stack').join(', ');
       ['captain','consent_partners'].forEach(n=>{if(f.elements[n])d[n]=f.elements[n].checked?'yes':'no'});
       btn.disabled=true;const l=btn.textContent;btn.textContent=C.sending;say('');
       try{

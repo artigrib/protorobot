@@ -129,9 +129,10 @@ T = {
   who=[("Studenti a&nbsp;výzkumníci", "Postavte něco, co funguje i&nbsp;mimo laboratoř."),
        ("Inženýři a&nbsp;vývojáři", "Pár hodin týdně pro vlastního robota."),
        ("Zakladatelé", "Tým, zpětná vazba a&nbsp;první kontakty na zákazníky.")],
-  who_p="Přijďte s&nbsp;týmem i&nbsp;sami. Přineste vlastní projekt, nebo si vyberte výzvu partnera.",
+  who_p="Přijďte s&nbsp;týmem i&nbsp;sami. Přineste vlastní projekt, nebo si vyberte výzvu partnera. Stavět můžete fyzického robota, nebo robota v&nbsp;simulaci na dálku.",
   faq_h="Krátce",
   faq=[("Musím mít tým?", "Ne. Týmy vzniknou na přípravných workshopech a&nbsp;na úvodním víkendu."),
+       ("Musím být celou dobu na místě?", "Ne. Jsou dva treky: hardware a&nbsp;simulace. V&nbsp;simulačním treku pracujete na dálku a&nbsp;osobně přijedete jen na finále, pokud do něj postoupíte."),
        ("Můžu přijít s&nbsp;vlastním projektem?", "Ano. Vyberete si mezi vlastním projektem a&nbsp;výzvou partnera."),
        ("Kdy to bude?", "V&nbsp;březnu a&nbsp;dubnu 2027. Přesné termíny upřesníme a&nbsp;předregistrovaným je pošleme e-mailem."),
        ("K&nbsp;čemu se předregistrací zavazuji?", "K&nbsp;ničemu. Dáte nám vědět, že máte zájem, a&nbsp;my vás pozveme na workshopy a&nbsp;včas pošleme termíny.")],
@@ -151,6 +152,8 @@ T = {
   form_p="Nezávazně. Pomůže nám nastavit kapacitu, města a&nbsp;výzvy. Ozveme se, jakmile budeme znát termíny.",
   f=dict(name="Jméno a příjmení", email="E-mail", role="Kdo jste", city="Město", hours="Kolik hodin týdně byste tomu mohli věnovat? (odhad, nepovinné)",
          what="S čím přijdete",
+         track="Kategorie", track_o=[("hardware", "Hardware: fyzický robot"), ("sim", "Simulace: na dálku"), ("unsure", "Ještě nevím")],
+         stack="Na čem stavíte nebo chcete stavět? (můžete vybrat víc, nepovinné)", stack_other="Jiné (nepovinné)", stack_o=[("ros2", "ROS 2"), ("isaac", "NVIDIA Isaac Sim"), ("jetson", "NVIDIA Jetson"), ("gazebo-mujoco", "Gazebo, MuJoCo, Webots"), ("lerobot", "LeRobot"), ("mcu", "Arduino, ESP32"), ("rpi", "Raspberry Pi"), ("ml", "Python a ML (PyTorch)"), ("cad", "CAD a 3D tisk"), ("learning", "Zatím nic, chci se naučit")],
          pick="Vyberte",
          roles=[("student", "Student"), ("engineer", "Inženýr nebo vývojář"), ("researcher", "Výzkumník"), ("founder", "Zakladatel"), ("other", "Jiné")],
          hours_o=[("<5", "Do 5"), ("5-10", "5 až 10"), ("10-20", "10 až 20"), ("20+", "Více než 20")],
@@ -193,9 +196,10 @@ T = {
   who=[("Students and researchers", "Build something that works outside the lab."),
        ("Engineers and developers", "A few hours a week for a robot of your own."),
        ("Founders", "A team, feedback and first customer contacts.")],
-  who_p="Come with a team or solo. Bring your own project or pick a partner challenge.",
+  who_p="Come with a team or solo. Bring your own project or pick a partner challenge. Build a physical robot, or a robot in simulation from anywhere.",
   faq_h="In short",
   faq=[("Do I need a team?", "No. Teams form at the warm-up workshops and at the opening weekend."),
+       ("Do I have to be there in person?", "No. There are two tracks: hardware and simulation. In the simulation track you work remotely and come in person only for the final, if you make it."),
        ("Can I bring my own project?", "Yes. You choose between your own project and a partner challenge."),
        ("When is it?", "March and April 2027. Exact dates are to be announced; everyone pre-registered gets them by e-mail."),
        ("What do I commit to by pre-registering?", "Nothing. You tell us you are interested; we invite you to the workshops and send the dates in time.")],
@@ -215,6 +219,8 @@ T = {
   form_p="No commitment. It helps us set capacity, cities and challenges. We will write as soon as we know the dates.",
   f=dict(name="Full name", email="E-mail", role="I am a…", city="City", hours="Hours per week you could spare (rough guess, optional)",
          what="What will you work on?",
+         track="Track", track_o=[("hardware", "Hardware: a physical robot"), ("sim", "Simulation: remote"), ("unsure", "Not sure yet")],
+         stack="What do you build with, or want to? (pick any, optional)", stack_other="Other (optional)", stack_o=[("ros2", "ROS 2"), ("isaac", "NVIDIA Isaac Sim"), ("jetson", "NVIDIA Jetson"), ("gazebo-mujoco", "Gazebo, MuJoCo, Webots"), ("lerobot", "LeRobot"), ("mcu", "Arduino, ESP32"), ("rpi", "Raspberry Pi"), ("ml", "Python and ML (PyTorch)"), ("cad", "CAD and 3D printing"), ("learning", "Nothing yet, I want to learn")],
          pick="Choose",
          roles=[("student", "Student"), ("engineer", "Engineer or developer"), ("researcher", "Researcher"), ("founder", "Founder"), ("other", "Other")],
          hours_o=[("<5", "Up to 5"), ("5-10", "5 to 10"), ("10-20", "10 to 20"), ("20+", "More than 20")],
@@ -243,6 +249,7 @@ JS = r"""
       if(!C.endpoint){say(C.closed,'err');return}
       const d=Object.assign({},C.extra,Object.fromEntries(new FormData(f)));
       delete d.website; d.form=kind; d.lang=document.documentElement.lang;
+      if(f.elements.stack)d.stack=new FormData(f).getAll('stack').join(', ');
       ['captain','consent_partners'].forEach(n=>{if(f.elements[n])d[n]=f.elements[n].checked?'yes':'no'});
       btn.disabled=true;const l=btn.textContent;btn.textContent=C.sending;say('');
       try{
@@ -263,9 +270,9 @@ JS = r"""
 })();
 """
 
-def opts(name, items, required=True):
+def opts(name, items, required=True, kind="radio"):
     return '<div class="opts">' + "".join(
-        f'<label class="opt"><input type="radio" name="{name}" value="{v}"{" required" if required else ""}><span>{l}</span></label>'
+        f'<label class="opt"><input type="{kind}" name="{name}" value="{v}"{" required" if required else ""}><span>{l}</span></label>'
         for v, l in items) + "</div>"
 
 def page(lang):
@@ -389,6 +396,9 @@ def page(lang):
     <div class="f__row"><label for="f-role">{f["role"]}</label><select id="f-role" name="role" required><option value="">{f["pick"]}</option>{roles}</select></div>
     <div class="f__row"><label for="f-city">{f["city"]}</label><input id="f-city" name="city" type="text" autocomplete="address-level2" required></div>
     <fieldset class="f__row"><legend>{f["what"]}</legend>{opts("project", f["what_o"])}</fieldset>
+    <fieldset class="f__row"><legend>{f["track"]}</legend>{opts("track", f["track_o"])}</fieldset>
+    <fieldset class="f__row f__row--wide"><legend>{f["stack"]}</legend>{opts("stack", f["stack_o"], required=False, kind="checkbox")}</fieldset>
+    <div class="f__row"><label for="f-stack-other">{f["stack_other"]}</label><input id="f-stack-other" name="stack_other" type="text" autocomplete="off"></div>
     <div class="f__row"><label for="f-hours">{f["hours"]}</label><select id="f-hours" name="hours_per_week"><option value="">{f["pick"]}</option>{hours}</select></div>
     <label class="check f__row--wide"><input type="checkbox" name="captain" value="yes"><span>{f["captain"]}</span></label>
     <label class="check f__row--wide"><input type="checkbox" name="consent_partners" value="yes"><span>{f["consent"]}</span></label>

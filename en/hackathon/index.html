@@ -278,12 +278,12 @@ h1 b{font-weight:700}
 <section class="sec" aria-labelledby="who-h">
   <h2 class="sec__h" id="who-h">Who it is for</h2>
   <ul class="who"><li><b>Students and researchers</b>Build something that works outside the lab.</li><li><b>Engineers and developers</b>A few hours a week for a robot of your own.</li><li><b>Founders</b>A team, feedback and first customer contacts.</li></ul>
-  <p class="sec__p">Come with a team or solo. Bring your own project or pick a partner challenge.</p>
+  <p class="sec__p">Come with a team or solo. Bring your own project or pick a partner challenge. Build a physical robot, or a robot in simulation from anywhere.</p>
 </section>
 
 <section class="sec" aria-labelledby="faq-h">
   <h2 class="sec__h" id="faq-h">In short</h2>
-  <dl class="faq"><div><dt>Do I need a team?</dt><dd>No. Teams form at the warm-up workshops and at the opening weekend.</dd></div><div><dt>Can I bring my own project?</dt><dd>Yes. You choose between your own project and a partner challenge.</dd></div><div><dt>When is it?</dt><dd>March and April 2027. Exact dates are to be announced; everyone pre-registered gets them by e-mail.</dd></div><div><dt>What do I commit to by pre-registering?</dt><dd>Nothing. You tell us you are interested; we invite you to the workshops and send the dates in time.</dd></div></dl>
+  <dl class="faq"><div><dt>Do I need a team?</dt><dd>No. Teams form at the warm-up workshops and at the opening weekend.</dd></div><div><dt>Do I have to be there in person?</dt><dd>No. There are two tracks: hardware and simulation. In the simulation track you work remotely and come in person only for the final, if you make it.</dd></div><div><dt>Can I bring my own project?</dt><dd>Yes. You choose between your own project and a partner challenge.</dd></div><div><dt>When is it?</dt><dd>March and April 2027. Exact dates are to be announced; everyone pre-registered gets them by e-mail.</dd></div><div><dt>What do I commit to by pre-registering?</dt><dd>Nothing. You tell us you are interested; we invite you to the workshops and send the dates in time.</dd></div></dl>
 </section>
 
 <section class="partners" id="partners" aria-labelledby="par-h">
@@ -312,6 +312,9 @@ h1 b{font-weight:700}
     <div class="f__row"><label for="f-role">I am a…</label><select id="f-role" name="role" required><option value="">Choose</option><option value="student">Student</option><option value="engineer">Engineer or developer</option><option value="researcher">Researcher</option><option value="founder">Founder</option><option value="other">Other</option></select></div>
     <div class="f__row"><label for="f-city">City</label><input id="f-city" name="city" type="text" autocomplete="address-level2" required></div>
     <fieldset class="f__row"><legend>What will you work on?</legend><div class="opts"><label class="opt"><input type="radio" name="project" value="own" required><span>My own project</span></label><label class="opt"><input type="radio" name="project" value="challenge" required><span>A partner challenge</span></label><label class="opt"><input type="radio" name="project" value="unsure" required><span>Not sure yet</span></label></div></fieldset>
+    <fieldset class="f__row"><legend>Track</legend><div class="opts"><label class="opt"><input type="radio" name="track" value="hardware" required><span>Hardware: a physical robot</span></label><label class="opt"><input type="radio" name="track" value="sim" required><span>Simulation: remote</span></label><label class="opt"><input type="radio" name="track" value="unsure" required><span>Not sure yet</span></label></div></fieldset>
+    <fieldset class="f__row f__row--wide"><legend>What do you build with, or want to? (pick any, optional)</legend><div class="opts"><label class="opt"><input type="checkbox" name="stack" value="ros2"><span>ROS 2</span></label><label class="opt"><input type="checkbox" name="stack" value="isaac"><span>NVIDIA Isaac Sim</span></label><label class="opt"><input type="checkbox" name="stack" value="jetson"><span>NVIDIA Jetson</span></label><label class="opt"><input type="checkbox" name="stack" value="gazebo-mujoco"><span>Gazebo, MuJoCo, Webots</span></label><label class="opt"><input type="checkbox" name="stack" value="lerobot"><span>LeRobot</span></label><label class="opt"><input type="checkbox" name="stack" value="mcu"><span>Arduino, ESP32</span></label><label class="opt"><input type="checkbox" name="stack" value="rpi"><span>Raspberry Pi</span></label><label class="opt"><input type="checkbox" name="stack" value="ml"><span>Python and ML (PyTorch)</span></label><label class="opt"><input type="checkbox" name="stack" value="cad"><span>CAD and 3D printing</span></label><label class="opt"><input type="checkbox" name="stack" value="learning"><span>Nothing yet, I want to learn</span></label></div></fieldset>
+    <div class="f__row"><label for="f-stack-other">Other (optional)</label><input id="f-stack-other" name="stack_other" type="text" autocomplete="off"></div>
     <div class="f__row"><label for="f-hours">Hours per week you could spare (rough guess, optional)</label><select id="f-hours" name="hours_per_week"><option value="">Choose</option><option value="<5">Up to 5</option><option value="5-10">5 to 10</option><option value="10-20">10 to 20</option><option value="20+">More than 20</option></select></div>
     <label class="check f__row--wide"><input type="checkbox" name="captain" value="yes"><span>I want to captain a team: I will bring people together and lead it. Optional.</span></label>
     <label class="check f__row--wide"><input type="checkbox" name="consent_partners" value="yes"><span>I agree that PROTO ROBOT may pass my contact to hackathon partners, for example about challenges, internships or jobs. Optional.</span></label>
@@ -346,6 +349,7 @@ h1 b{font-weight:700}
       if(!C.endpoint){say(C.closed,'err');return}
       const d=Object.assign({},C.extra,Object.fromEntries(new FormData(f)));
       delete d.website; d.form=kind; d.lang=document.documentElement.lang;
+      if(f.elements.stack)d.stack=new FormData(f).getAll('stack').join(', ');
       ['captain','consent_partners'].forEach(n=>{if(f.elements[n])d[n]=f.elements[n].checked?'yes':'no'});
       btn.disabled=true;const l=btn.textContent;btn.textContent=C.sending;say('');
       try{
