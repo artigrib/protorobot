@@ -349,7 +349,7 @@ h1 b{font-weight:700}
 <!--/chrome:footer-->
 <script>
 (function(){
-  const C={"endpoint": "https://script.google.com/macros/s/AKfycbwJWq9o-2YRp49qtWKb-DDzmlucXl18Btc84L94wF1v4FOMolc-6fiXIffTz6dmZRnP/exec", "extra": {}, "sending": "Odesílám…", "ok": {"participant": "Děkujeme, máme vás v seznamu. Pozveme vás na přípravné workshopy a ozveme se, jakmile budeme znát termíny.", "partner": "Děkujeme. Ozveme se vám a domluvíme krátký hovor."}, "err": "Odeslání se nepovedlo. Zkuste to prosím znovu.", "closed": "Předregistraci právě připravujeme. Zkuste to prosím za pár dní."};
+  const C={"endpoint": "https://script.google.com/macros/s/AKfycbwFy3PO_cQfhW1MYtOi1WIoxkcDV4cXZgOPuG9gF41PRlKwN-16hT5vGGTBKA70r4aR/exec", "extra": {}, "sending": "Odesílám…", "ok": {"participant": "Děkujeme, máme vás v seznamu. Pozveme vás na přípravné workshopy a ozveme se, jakmile budeme znát termíny.", "partner": "Děkujeme. Ozveme se vám a domluvíme krátký hovor."}, "err": "Odeslání se nepovedlo. Zkuste to prosím znovu.", "closed": "Předregistraci právě připravujeme. Zkuste to prosím za pár dní."};
   document.querySelectorAll('form.f').forEach(f=>{
     const msg=f.querySelector('.f__msg'),btn=f.querySelector('button'),kind=f.dataset.kind;
     const say=(t,k)=>{msg.textContent=t;msg.dataset.kind=k||''};
