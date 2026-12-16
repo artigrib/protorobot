@@ -4,7 +4,7 @@ Run from repo root: python3 tools/pages/gen_hackathon.py .
 
 Shared look (fonts, tokens, header, footer) is read from the live /akce/ page, so this page follows it.
 Texts live in T below, one dict per language. Facts only from claude/00-START-HERE.md:
-no dates beyond "spring 2027", no named hackerspaces, coworkings or residency hosts until they agree.
+no dates beyond "March–April 2027, exact dates TBA" (Arti 14 and 16 Dec), no named hackerspaces, coworkings or residency hosts until they agree.
 
 FORM_ENDPOINT: where the pre-registration form posts (JSON, CORS). While it is empty the page must NOT
 be published: the form only shows a notice instead of sending anything."""
@@ -103,14 +103,14 @@ PAGE_CSS = """
 T = {
  "cs": dict(
   path="hackathon/", other="/en/hackathon/", other_lang="en", other_label="EN", other_aria="English",
-  title="Build Season: robotický hackathon na jaře 2027 | PROTO ROBOT",
-  desc="Robotický hackathon, který neskončí v neděli večer: hardwarový víkend, několik týdnů stavění a demo den. Jaro 2027. Předregistrace je otevřená.",
-  skip="Přeskočit na obsah", kicker="Hackathon PROTO ROBOT · jaro 2027",
+  title="Build Season: robotický hackathon, březen–duben 2027 | PROTO ROBOT",
+  desc="Robotický hackathon, který neskončí v neděli večer: hardwarový víkend, několik týdnů stavění a demo den. Březen–duben 2027. Předregistrace je otevřená.",
+  skip="Přeskočit na obsah", kicker="Hackathon PROTO ROBOT · <span style=\"white-space:nowrap\">březen–duben 2027</span>",
   h1="<b>Build</b> Season",
   lede="Robotický hackathon, který neskončí v&nbsp;neděli večer. Hardwarový víkend, několik týdnů stavění, demo den před partnery a&nbsp;investory a&nbsp;pro nejlepší týmy rezidence u&nbsp;partnerů.",
   trust="Pořádá komunita PROTO ROBOT: 2&nbsp;večery v&nbsp;Praze a&nbsp;Brně, ~200&nbsp;lidí v&nbsp;sálech, 22&nbsp;partnerů.", trust_a="Jak vypadal poslední večer", trust_href="/1/",
   cta="Předregistrovat se", cta2="Jsem firma",
-  note="Nezávazně, zabere minutu. Jaro 2027, přesné termíny oznámíme měsíc předem.",
+  note="Nezávazně, zabere minutu. Březen–duben 2027, přesné termíny upřesníme.",
   firm="Firmy: zadejte týmům problém ze svého provozu.",
   note2="Ceny a hardware oznámíme spolu s termíny.",
   nav=[("/akce/", "Akce"), ("/dilny/", "Kde stavět"), ("/granty/", "Granty"), ("#partners", "Pro partnery")], here="Hackathon", follow="Sledovat",
@@ -133,7 +133,7 @@ T = {
   faq_h="Krátce",
   faq=[("Musím mít tým?", "Ne. Týmy vzniknou na přípravných workshopech a&nbsp;na úvodním víkendu."),
        ("Můžu přijít s&nbsp;vlastním projektem?", "Ano. Vyberete si mezi vlastním projektem a&nbsp;výzvou partnera."),
-       ("Kdy to bude?", "Na jaře 2027. Přesné termíny oznámíme měsíc předem, předregistrovaným e-mailem."),
+       ("Kdy to bude?", "V&nbsp;březnu a&nbsp;dubnu 2027. Přesné termíny upřesníme a&nbsp;předregistrovaným je pošleme e-mailem."),
        ("K&nbsp;čemu se předregistrací zavazuji?", "K&nbsp;ničemu. Dáte nám vědět, že máte zájem, a&nbsp;my vás pozveme na workshopy a&nbsp;včas pošleme termíny.")],
   sticky="Předregistrovat se",
   par_h="Pro průmyslové partnery",
@@ -167,14 +167,14 @@ T = {
  ),
  "en": dict(
   path="en/hackathon/", other="/hackathon/", other_lang="cs", other_label="CZ", other_aria="Česky",
-  title="Build Season: robotics hackathon, spring 2027 | PROTO ROBOT",
-  desc="A robotics hackathon that does not end on Sunday night: a hardware weekend, several weeks of building and a demo day. Spring 2027. Pre-registration is open.",
-  skip="Skip to content", kicker="PROTO ROBOT hackathon · spring 2027",
+  title="Build Season: robotics hackathon, March–April 2027 | PROTO ROBOT",
+  desc="A robotics hackathon that does not end on Sunday night: a hardware weekend, several weeks of building and a demo day. March–April 2027. Pre-registration is open.",
+  skip="Skip to content", kicker="PROTO ROBOT hackathon · <span style=\"white-space:nowrap\">March–April 2027</span>",
   h1="<b>Build</b> Season",
   lede="A robotics hackathon that does not end on Sunday night. A hardware weekend, several weeks of building, a demo day in front of partners and investors, and residencies with partners for the best teams.",
   trust="Run by the PROTO ROBOT community: 2&nbsp;evenings in Prague and Brno, ~200&nbsp;people in the room, 22&nbsp;partners.", trust_a="See the last evening", trust_href="/en/1/",
   cta="Pre-register", cta2="I'm a company",
-  note="No commitment, takes a minute. Spring 2027; final timing announced one month ahead.",
+  note="No commitment, takes a minute. March–April 2027, exact dates to be announced.",
   firm="Companies: give teams a problem from your operations.",
   note2="Prizes and hardware will be announced with the dates.",
   nav=[("/en/akce/", "Events"), ("/en/dilny/", "Where to build"), ("/en/granty/", "Grants"), ("#partners", "For partners")], here="Hackathon", follow="Follow",
@@ -197,7 +197,7 @@ T = {
   faq_h="In short",
   faq=[("Do I need a team?", "No. Teams form at the warm-up workshops and at the opening weekend."),
        ("Can I bring my own project?", "Yes. You choose between your own project and a partner challenge."),
-       ("When is it?", "Spring 2027. Final timing is announced one month ahead, by e-mail to everyone pre-registered."),
+       ("When is it?", "March and April 2027. Exact dates are to be announced; everyone pre-registered gets them by e-mail."),
        ("What do I commit to by pre-registering?", "Nothing. You tell us you are interested; we invite you to the workshops and send the dates in time.")],
   sticky="Pre-register",
   par_h="For industry partners",
