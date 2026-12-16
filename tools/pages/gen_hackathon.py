@@ -73,7 +73,7 @@ PAGE_CSS = """
 .f__row{display:flex;flex-direction:column;gap:8px}
 .f__row--wide{grid-column:1/-1}
 .f label,.f legend{font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:rgba(255,255,255,.8)}
-.f input[type=text],.f input[type=email],.f select,.f textarea{width:100%;min-height:52px;padding:12px 16px;border-radius:14px;border:2px solid rgba(255,255,255,.45);background:#161616;color:var(--white);font:inherit;font-size:18px}
+.f input[type=text],.f input[type=email],.f input[type=url],.f select,.f textarea{width:100%;min-height:52px;padding:12px 16px;border-radius:14px;border:2px solid rgba(255,255,255,.45);background:#161616;color:var(--white);font:inherit;font-size:18px}
 .f textarea{min-height:110px;resize:vertical}
 .f input:focus-visible,.f select:focus-visible,.f textarea:focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-color:var(--white)}
 .f fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
@@ -91,6 +91,8 @@ PAGE_CSS = """
 .f :focus-visible{outline-color:var(--white)}
 .f__msg{font-size:17px;line-height:1.4}
 .f__msg[data-kind=err]{color:#ffb199}
+.f__grp{margin-top:var(--s1);padding-top:var(--s2);border-top:2px solid rgba(255,255,255,.25)}
+.f__h{font-size:clamp(22px,2.2vw,28px);letter-spacing:-.01em;margin:0 0 6px}
 .f__small{font-size:14px;line-height:1.45;color:rgba(255,255,255,.7);max-width:44em}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .done{margin-top:var(--s2);font-size:clamp(22px,2.4vw,32px);line-height:1.2;letter-spacing:-.02em;max-width:26em}
@@ -150,16 +152,21 @@ T = {
           ok="Děkujeme. Ozveme se vám a&nbsp;domluvíme krátký hovor."),
   form_h="Předregistrace",
   form_p="Nezávazně. Pomůže nám nastavit kapacitu, města a&nbsp;výzvy. Ozveme se, jakmile budeme znát termíny.",
-  f=dict(name="Jméno a příjmení", email="E-mail", role="Kdo jste", city="Město", hours="Kolik hodin týdně byste tomu mohli věnovat? (odhad, nepovinné)",
+  f=dict(name="Jméno a příjmení", email="E-mail", role="Kdo jste", city="Město", school="Vysoká škola a fakulta (nepovinné)", hours="Kolik hodin týdně byste tomu mohli věnovat? (odhad, nepovinné)",
          what="S čím přijdete",
          track="Kategorie", track_o=[("hardware", "Hardware: fyzický robot"), ("sim", "Simulace: na dálku"), ("unsure", "Ještě nevím")],
-         stack="Na čem stavíte nebo chcete stavět? (můžete vybrat víc, nepovinné)", stack_other="Jiné (nepovinné)", stack_o=[("ros2", "ROS 2"), ("isaac", "NVIDIA Isaac Sim"), ("jetson", "NVIDIA Jetson"), ("gazebo-mujoco", "Gazebo, MuJoCo, Webots"), ("lerobot", "LeRobot"), ("mcu", "Arduino, ESP32"), ("rpi", "Raspberry Pi"), ("ml", "Python a ML (PyTorch)"), ("cad", "CAD a 3D tisk"), ("learning", "Zatím nic, chci se naučit")],
+         par_block="Pro partnery", par_block_p="Vše nepovinné. Podle odpovědí domluvíme s&nbsp;partnery hardware, software a&nbsp;workshopy.",
+         stack="Software a simulace, se kterými máte zkušenost", stack_o=[("ros2", "ROS 2"), ("isaac-sim", "NVIDIA Isaac Sim"), ("isaac-lab", "NVIDIA Isaac Lab"), ("omniverse", "NVIDIA Omniverse"), ("jetson", "NVIDIA Jetson"), ("gazebo-mujoco", "Gazebo, MuJoCo, Webots"), ("lerobot", "LeRobot"), ("ml", "Python a ML")],
+         sim="Zkušenost se simulací", sim_o=[("none", "Žádná"), ("basic", "Základy"), ("advanced", "Pokročilá")],
+         hw="Zkušenost s hardwarem", hw_o=[("electronics", "Elektronika a pájení"), ("motors", "Motory a pohony"), ("sensors", "Senzory a kamery"), ("embedded", "Embedded a firmware"), ("cad", "Mechanika a CAD"), ("3dprint", "3D tisk"), ("arms", "Robotické ruce"), ("mobile", "Mobilní roboti"), ("drones", "Drony")],
+         bring="Přinesete vlastní hardware?", bring_o=[("yes", "Ano"), ("maybe", "Možná"), ("no", "Ne")], bring_what="Pokud ano nebo možná, jaký", bring_what_o=[("3dprinter", "3D tiskárna"), ("arm", "Robotická ruka"), ("mobile", "Mobilní robot nebo podvozek"), ("motors", "Motory a serva"), ("sensors", "Senzory a kamery"), ("boards", "Desky: Arduino, ESP32, Raspberry Pi, Jetson"), ("tools", "Nářadí na elektroniku")], bring_other="Jiný hardware",
+         look="Co hledáte", look_o=[("job", "Práci"), ("internship", "Stáž"), ("cofounder", "Spoluzakladatele"), ("investment", "Investici"), ("build", "Jen si chci postavit robota")], profile="Odkaz na LinkedIn nebo GitHub",
          pick="Vyberte",
          roles=[("student", "Student"), ("engineer", "Inženýr nebo vývojář"), ("researcher", "Výzkumník"), ("founder", "Zakladatel"), ("other", "Jiné")],
          hours_o=[("<5", "Do 5"), ("5-10", "5 až 10"), ("10-20", "10 až 20"), ("20+", "Více než 20")],
          what_o=[("own", "Vlastní projekt"), ("challenge", "Výzva partnera"), ("unsure", "Ještě nevím")],
          captain="Chci být kapitánem týmu: dám dohromady lidi a&nbsp;povedu tým. Nepovinné.",
-         consent="Souhlasím, aby PROTO ROBOT předal můj kontakt partnerům hackathonu, například kvůli výzvám, stážím nebo práci. Nepovinné.",
+         consent="Souhlasím, aby PROTO ROBOT předal můj kontakt partnerům výzev a&nbsp;hardwaru. Nepovinné.", consent_hiring="Souhlasím, aby PROTO ROBOT předal můj kontakt firmám, které hledají lidi (práce, stáže). Nepovinné.",
          send="Odeslat předregistraci", sending="Odesílám…",
          small="Údaje použijeme k&nbsp;organizaci hackathonu a&nbsp;k&nbsp;pozvánkám na související akce. Partnerům je předáme jen s&nbsp;vaším souhlasem. Na požádání je smažeme.",
          ok="Děkujeme, máme vás v&nbsp;seznamu. Pozveme vás na přípravné workshopy a&nbsp;ozveme se, jakmile budeme znát termíny.",
@@ -217,16 +224,21 @@ T = {
           ok="Thank you. We will get back to you and set up a short call."),
   form_h="Pre-registration",
   form_p="No commitment. It helps us set capacity, cities and challenges. We will write as soon as we know the dates.",
-  f=dict(name="Full name", email="E-mail", role="I am a…", city="City", hours="Hours per week you could spare (rough guess, optional)",
+  f=dict(name="Full name", email="E-mail", role="I am a…", city="City", school="University and faculty (optional)", hours="Hours per week you could spare (rough guess, optional)",
          what="What will you work on?",
          track="Track", track_o=[("hardware", "Hardware: a physical robot"), ("sim", "Simulation: remote"), ("unsure", "Not sure yet")],
-         stack="What do you build with, or want to? (pick any, optional)", stack_other="Other (optional)", stack_o=[("ros2", "ROS 2"), ("isaac", "NVIDIA Isaac Sim"), ("jetson", "NVIDIA Jetson"), ("gazebo-mujoco", "Gazebo, MuJoCo, Webots"), ("lerobot", "LeRobot"), ("mcu", "Arduino, ESP32"), ("rpi", "Raspberry Pi"), ("ml", "Python and ML (PyTorch)"), ("cad", "CAD and 3D printing"), ("learning", "Nothing yet, I want to learn")],
+         par_block="For partners", par_block_p="All optional. Your answers help us arrange hardware, software and workshops with partners.",
+         stack="Software and simulation you have used", stack_o=[("ros2", "ROS 2"), ("isaac-sim", "NVIDIA Isaac Sim"), ("isaac-lab", "NVIDIA Isaac Lab"), ("omniverse", "NVIDIA Omniverse"), ("jetson", "NVIDIA Jetson"), ("gazebo-mujoco", "Gazebo, MuJoCo, Webots"), ("lerobot", "LeRobot"), ("ml", "Python and ML")],
+         sim="Simulation experience", sim_o=[("none", "None"), ("basic", "Basics"), ("advanced", "Advanced")],
+         hw="Hardware experience", hw_o=[("electronics", "Electronics and soldering"), ("motors", "Motors and drives"), ("sensors", "Sensors and cameras"), ("embedded", "Embedded and firmware"), ("cad", "Mechanics and CAD"), ("3dprint", "3D printing"), ("arms", "Robot arms"), ("mobile", "Mobile robots"), ("drones", "Drones")],
+         bring="Will you bring your own hardware?", bring_o=[("yes", "Yes"), ("maybe", "Maybe"), ("no", "No")], bring_what="If yes or maybe, what", bring_what_o=[("3dprinter", "3D printer"), ("arm", "Robot arm"), ("mobile", "Mobile robot or base"), ("motors", "Motors and servos"), ("sensors", "Sensors and cameras"), ("boards", "Boards: Arduino, ESP32, Raspberry Pi, Jetson"), ("tools", "Electronics tools")], bring_other="Other hardware",
+         look="What are you looking for", look_o=[("job", "A job"), ("internship", "An internship"), ("cofounder", "A co-founder"), ("investment", "Investment"), ("build", "Just want to build a robot")], profile="LinkedIn or GitHub link",
          pick="Choose",
          roles=[("student", "Student"), ("engineer", "Engineer or developer"), ("researcher", "Researcher"), ("founder", "Founder"), ("other", "Other")],
          hours_o=[("<5", "Up to 5"), ("5-10", "5 to 10"), ("10-20", "10 to 20"), ("20+", "More than 20")],
          what_o=[("own", "My own project"), ("challenge", "A partner challenge"), ("unsure", "Not sure yet")],
          captain="I want to captain a team: I will bring people together and lead it. Optional.",
-         consent="I agree that PROTO ROBOT may pass my contact to hackathon partners, for example about challenges, internships or jobs. Optional.",
+         consent="I agree that PROTO ROBOT may pass my contact to challenge and hardware partners. Optional.", consent_hiring="I agree that PROTO ROBOT may pass my contact to companies that are hiring (jobs, internships). Optional.",
          send="Send pre-registration", sending="Sending…",
          small="We use your data to organise the hackathon and to invite you to related events. Partners get it only with your consent. We delete it on request.",
          ok="Thank you, you are on the list. We will invite you to the warm-up workshops and write as soon as we know the dates.",
@@ -249,8 +261,8 @@ JS = r"""
       if(!C.endpoint){say(C.closed,'err');return}
       const d=Object.assign({},C.extra,Object.fromEntries(new FormData(f)));
       delete d.website; d.form=kind; d.lang=document.documentElement.lang;
-      if(f.elements.stack)d.stack=new FormData(f).getAll('stack').join(', ');
-      ['captain','consent_partners'].forEach(n=>{if(f.elements[n])d[n]=f.elements[n].checked?'yes':'no'});
+      const fd=new FormData(f);['stack','hw_experience','bring_hw_what','looking_for'].forEach(n=>{if(f.querySelector('[name="'+n+'"]'))d[n]=fd.getAll(n).join(', ')});
+      ['captain','consent_partners','consent_hiring'].forEach(n=>{if(f.elements[n])d[n]=f.elements[n].checked?'yes':'no'});
       btn.disabled=true;const l=btn.textContent;btn.textContent=C.sending;say('');
       try{
         const r=await fetch(C.endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});  // text/plain: no CORS preflight (Apps Script)
@@ -395,12 +407,20 @@ def page(lang):
     <div class="f__row"><label for="f-email">{f["email"]}</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
     <div class="f__row"><label for="f-role">{f["role"]}</label><select id="f-role" name="role" required><option value="">{f["pick"]}</option>{roles}</select></div>
     <div class="f__row"><label for="f-city">{f["city"]}</label><input id="f-city" name="city" type="text" autocomplete="address-level2" required></div>
+    <div class="f__row"><label for="f-school">{f["school"]}</label><input id="f-school" name="school" type="text" autocomplete="organization"></div>
     <fieldset class="f__row"><legend>{f["what"]}</legend>{opts("project", f["what_o"])}</fieldset>
     <fieldset class="f__row"><legend>{f["track"]}</legend>{opts("track", f["track_o"])}</fieldset>
+    <div class="f__grp f__row--wide"><h3 class="f__h">{f["par_block"]}</h3><p class="f__small">{f["par_block_p"]}</p></div>
     <fieldset class="f__row f__row--wide"><legend>{f["stack"]}</legend>{opts("stack", f["stack_o"], required=False, kind="checkbox")}</fieldset>
-    <div class="f__row"><label for="f-stack-other">{f["stack_other"]}</label><input id="f-stack-other" name="stack_other" type="text" autocomplete="off"></div>
-    <div class="f__row"><label for="f-hours">{f["hours"]}</label><select id="f-hours" name="hours_per_week"><option value="">{f["pick"]}</option>{hours}</select></div>
+    <fieldset class="f__row f__row--wide"><legend>{f["sim"]}</legend>{opts("sim_level", f["sim_o"], required=False)}</fieldset>
+    <fieldset class="f__row f__row--wide"><legend>{f["hw"]}</legend>{opts("hw_experience", f["hw_o"], required=False, kind="checkbox")}</fieldset>
+    <fieldset class="f__row f__row--wide"><legend>{f["bring"]}</legend>{opts("bring_hw", f["bring_o"], required=False)}</fieldset>
+    <fieldset class="f__row f__row--wide"><legend>{f["bring_what"]}</legend>{opts("bring_hw_what", f["bring_what_o"], required=False, kind="checkbox")}</fieldset>
+    <div class="f__row f__row--wide"><label for="f-bring-other">{f["bring_other"]}</label><input id="f-bring-other" name="bring_hw_other" type="text" autocomplete="off"></div>
+    <fieldset class="f__row f__row--wide"><legend>{f["look"]}</legend>{opts("looking_for", f["look_o"], required=False, kind="checkbox")}</fieldset>
+    <div class="f__row f__row--wide"><label for="f-profile">{f["profile"]}</label><input id="f-profile" name="profile_url" type="text" inputmode="url" autocomplete="url"></div>
     <label class="check f__row--wide"><input type="checkbox" name="captain" value="yes"><span>{f["captain"]}</span></label>
+    <label class="check f__row--wide"><input type="checkbox" name="consent_hiring" value="yes"><span>{f["consent_hiring"]}</span></label>
     <label class="check f__row--wide"><input type="checkbox" name="consent_partners" value="yes"><span>{f["consent"]}</span></label>
     <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
     <div class="f__send f__row--wide"><button type="submit">{f["send"]}</button><p class="f__msg" role="status" aria-live="polite"></p></div>

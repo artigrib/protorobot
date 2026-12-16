@@ -9,7 +9,7 @@
  */
 var NOTIFY = true;   // e-mail the sheet owner about every new row
 var TABS = {
-  participant: { name: 'Ucastnici', cols: ['name', 'email', 'role', 'city', 'project', 'hours_per_week', 'consent_partners', 'lang', 'captain', 'track', 'stack', 'stack_other'] },   // new columns go at the end: older rows stay aligned
+  participant: { name: 'Ucastnici', cols: ['name', 'email', 'role', 'city', 'project', 'hours_per_week', 'consent_partners', 'lang', 'captain', 'track', 'stack', 'stack_other', 'school', 'sim_level', 'hw_experience', 'bring_hw', 'bring_hw_what', 'bring_hw_other', 'looking_for', 'profile_url', 'consent_hiring'] },   // new columns go at the end: older rows stay aligned
   partner:     { name: 'Partneri',  cols: ['name', 'email', 'organisation', 'interest', 'lang'] }
 };
 
