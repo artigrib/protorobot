@@ -10,7 +10,7 @@ T = {
   kicker="Komunita PROTO ROBOT", h1a="Kde stavět", h1b="v Praze",
   lede="Hackerspacy, otevřené dílny a laby, kde se dá pájet, tisknout, řezat laserem nebo svařovat. Pro každého, kdo staví roboty a hardware.",
   checked="ověřeno 30. 10. 2026", active="aktivních míst",
-  hmap="Mapa", mapnote="Schéma, ne měřítko. Cestu najdete přes odkaz Mapy u každého místa.",
+  hmap="Mapa", mapnote="Schéma není v měřítku. Výběrem čísla přejdete na detail dílny. Odkaz Mapy ukáže cestu, pokud známe adresu.",
   hlist="Místa", of="z", hlore="Pražská maker scéna v čase",
   web="web", maps="Mapy", src="zdroje",
   acc={"public":"Pro veřejnost","members":"Členové a na přihlášku","students":"Studenti"},
@@ -34,7 +34,7 @@ T = {
   kicker="PROTO ROBOT community", h1a="Where to build", h1b="in Prague",
   lede="Hackerspaces, open workshops and labs where you can solder, 3D print, laser cut or weld. For anyone building robots and hardware.",
   checked="checked 30 Oct 2026", active="active places",
-  hmap="Map", mapnote="Schematic, not to scale. Use the Maps link on each place for directions.",
+  hmap="Map", mapnote="Select a number to see workshop details. The map is schematic. Use the Maps link for directions where an address is available.",
   hlist="Places", of="of", hlore="Prague's maker scene over time",
   web="website", maps="Maps", src="sources",
   acc={"public":"Open to the public","members":"Members or by application","students":"Students"},
@@ -108,16 +108,14 @@ P_BRNO = [
   src=[("Interreg DiSTT 2/2026","https://www.interreg-central.eu/?p=41904"),("Prototyp Brno","https://www.prototypbrno.cz/portfolio/strojlab/")],
   cs=dict(kind="univerzitní FabLab",area="Královo Pole, hlavní budova FSI, Technická 2896/2",who="Studenti a zaměstnanci VUT po vstupním školení. Veřejnosti není určen, kontakt přes vedoucího Davida Škaroupku.",gear=["3D tisk","pájení","prototypování","aditivní technologie"],lore="První univerzitní FabLab v Česku, studentům slouží skoro deset let. V únoru 2026 otevřel nový prostor v hlavní budově FSI při akci strojLAB DAY, s projektem DiSTT k digitálním dovednostem."),
   en=dict(kind="university FabLab",area="Královo Pole, FME main building, Technická 2896/2",who="VUT students and staff after an entry training. Not meant for the public; contact via the lead David Škaroupka.",gear=["3D printing","soldering","prototyping","additive technologies"],lore="The first university FabLab in Czechia, serving students for almost ten years. In February 2026 it opened a new space in the FME main building at strojLAB DAY, together with the DiSTT digital skills project.")),
- dict(n=5,name="Hobbylab",lat=None,lon=None,acc="members",q="Hobbylab, Rousínov",web="https://hobbylab.cz",mail="veronika@hobbylab.cz",
-  src=[("hobbylab.cz","https://hobbylab.cz/"),("Objev Brno 4/2026","https://www.objevbrno.cz/cs/article/kutilem-v-brne-objevte-mista-kde-vam-pujci-3-d-tiskarnu-truhlarske-stroje-i-sitotisk")],
-  cs=dict(kind="řemeslná dílna",area="Rousínov, 25 km od Brna, adresa na webu",who="Pro každého s vlastním projektem, po zaškolení a s členstvím. Čtvrtek až neděle 10 až 18. Spotřební materiál koupíte na místě, hlavní materiál si vezete.",gear=["truhlárna","zámečnická dílna","kovárna","formátovací pila","pásová pila","srovnávačka"],lore="Spolek z roku 2016, od 2019 v Rousínově. Přes 300 m² strojů na dřevo a kov s lektory po ruce. Pro roboty spíš rámy a konstrukce než elektronika."),
-  en=dict(kind="craft workshop",area="Rousínov, 25 km from Brno, address on the website",who="For anyone with their own project, after training and with membership. Thursday to Sunday 10:00 to 18:00. Consumables sold on site, bring your main material.",gear=["wood shop","metal shop","forge","panel saw","bandsaw","jointer-planer"],lore="A non-profit from 2016, in Rousínov since 2019. Over 300 m² of wood and metal machines with instructors at hand. For robots think frames and structures rather than electronics.")),
 ]
 
-PRAHA_GEO = dict(box=dict(lon0=14.372,lon1=14.498,lat0=50.054,lat1=50.122),
+# Offsets in SVG units separate nearby workshop buttons on these schematic maps.
+# Keep the actual coordinates and the direction links independent of the drawing.
+PRAHA_GEO = dict(offsets={2:[-53,-14],8:[57,-5]},box=dict(lon0=14.372,lon1=14.498,lat0=50.054,lat1=50.122),
   rivers=[dict(name="VLTAVA",lat=50.0745,lon=14.4065,rot=-80,pts=[[50.054,14.4165],[50.060,14.4160],[50.0665,14.4165],[50.0725,14.4135],[50.0790,14.4120],[50.0865,14.4115],[50.0910,14.4140],[50.0935,14.4200],[50.0948,14.4290],[50.0968,14.4375],[50.1010,14.4480],[50.1045,14.4605],[50.1090,14.4610],[50.1110,14.4520],[50.1135,14.4380],[50.1140,14.4240],[50.1125,14.4080],[50.1150,14.3960],[50.1220,14.3920]])],
-  dpos=[[50.1055,14.4300],[50.0985,14.3870],[50.0775,14.3880],[50.0905,14.4240],[50.0800,14.4600],[50.0725,14.4470],[50.0670,14.3990],[50.0590,14.4420],[50.0960,14.4600]])
-BRNO_GEO = dict(box=dict(lon0=16.540,lon1=16.650,lat0=49.170,lat1=49.245),
+  dpos=[[50.1055,14.4210],[50.0985,14.3900],[50.0740,14.3910],[50.0905,14.4240],[50.0800,14.4600],[50.0725,14.4470],[50.0670,14.3990],[50.0590,14.4420],[50.0960,14.4600]])
+BRNO_GEO = dict(offsets={1:[-72,20],4:[31,15]},box=dict(lon0=16.540,lon1=16.650,lat0=49.170,lat1=49.245),
   rivers=[dict(name="SVRATKA",lat=49.1880,lon=16.5870,rot=-55,pts=[[49.245,16.548],[49.236,16.552],[49.228,16.552],[49.219,16.558],[49.211,16.566],[49.204,16.572],[49.197,16.578],[49.191,16.585],[49.184,16.594],[49.178,16.604],[49.172,16.615],[49.170,16.625]]),
           dict(name="SVITAVA",lat=49.2160,lon=16.6285,rot=-85,pts=[[49.245,16.622],[49.236,16.626],[49.227,16.629],[49.218,16.629],[49.209,16.631],[49.200,16.632],[49.191,16.634],[49.182,16.636],[49.172,16.636]])],
   dpos=[[49.2320,16.5870],[49.2130,16.5690],[49.2040,16.5990],[49.2040,16.6180],[49.1870,16.6060],[49.2230,16.6130],[49.1950,16.5760],[49.2350,16.5640]])
@@ -126,8 +124,11 @@ CITIES = {
    cs=dict(districts=["Holešovice","Dejvice","Strahov","Staré Město","Žižkov","Vinohrady","Smíchov","Nusle","Karlín"], othercity="Brno", othercity_lede="Hledáte dílnu v Brně?"),
    en=dict(districts=["Holešovice","Dejvice","Strahov","Old Town","Žižkov","Vinohrady","Smíchov","Nusle","Karlín"], othercity="Brno", othercity_lede="Looking for a workshop in Brno?")),
  "brno": dict(P=P_BRNO, geo=BRNO_GEO, dir="dilny/brno", other="praha",
+   notice_id="m5", notice_url="https://stehovani.fablabbrno.cz/hobbylab/",
    cs=dict(title="Kde stavět v Brně: FabLab, hackerspace a dílny | PROTO ROBOT", desc="Mapa brněnských dílen, kde se dá tisknout, pájet, řezat laserem a stavět roboty: FabLab Brno, base48, makerspace v knihovně, strojLAB na VUT. Kdo tam smí a co tam je.",
-     h1b="v Brně", hlore="Brněnská maker scéna v čase", checked="ověřeno 13. 11. 2026",
+     h1b="v Brně", active="aktivní místa", hlore="Brněnská maker scéna v čase", checked="ověřeno 13. 11. 2026",
+     notice_title="Hobbylab se stěhuje", notice_link="Oznámení FabLabu Brno", notice_date="ověřeno 20. 12. 2026",
+     notice="Dílna v Rousínově ukončila provoz 18. prosince 2026. Stroje se přesouvají na brněnské výstaviště. Novou společnou dílnu tam FabLab Brno plánuje otevřít na jaře 2027.",
      districts=["Královo Pole","Žabovřesky","střed","Zábrdovice","Štýřice","Černá Pole","Pisárky","Medlánky"], othercity="Praha", othercity_lede="Hledáte dílnu v Praze?",
      timeline=[("2010","Vzniká base48, druhý český hackerspace. Spolek zapsán 6. srpna, jméno podle čísla domu, kde začínal.",""),
        ("2016","Vzniká Hobbylab, řemeslná dílna na dřevo a kov. Na FSI VUT se otevírá studentům strojLAB.",""),
@@ -136,6 +137,8 @@ CITIES = {
        ("2026","strojLAB otevírá nový prostor v hlavní budově FSI. Knihovna Jiřího Mahena provozuje makerspace v IN-centru na náměstí Svobody.","now")]),
    en=dict(title="Where to build in Brno: FabLab, hackerspace and workshops | PROTO ROBOT", desc="A map of Brno workshops where you can 3D print, solder, laser cut and build robots: FabLab Brno, base48, the library makerspace, strojLAB at VUT. Who can use them and what they have.",
      h1b="in Brno", hlore="Brno's maker scene over time", checked="checked 13 Nov 2026",
+     notice_title="Hobbylab is moving", notice_link="FabLab Brno announcement", notice_date="checked 20 Dec 2026",
+     notice="The Rousínov workshop closed on 18 December 2026. Its equipment is moving to the Brno Exhibition Centre, where FabLab Brno plans to open a shared workshop in spring 2027.",
      districts=["Královo Pole","Žabovřesky","centre","Zábrdovice","Štýřice","Černá Pole","Pisárky","Medlánky"], othercity="Prague", othercity_lede="Looking for a workshop in Prague?",
      timeline=[("2010","base48 opens, the second Czech hackerspace. Registered on 6 August, named after the house number where it started.",""),
        ("2016","Hobbylab opens, a craft workshop for wood and metal. strojLAB opens to students at FME VUT.",""),
@@ -159,6 +162,11 @@ for city, C in CITIES.items():
     rep = {k: v for k, v in t.items() if isinstance(v, str)}
     rep["lang"] = lang; rep["cs_url"] = cs_url; rep["en_url"] = en_url
     rep["datajson"] = json.dumps(dict(places=data, acc=t["acc"], districts=t["districts"], web=t["web"], maps=t["maps"], src=t["src"], of=t["of"], **C["geo"]), ensure_ascii=False)
+    rep["move_notice"] = ""
+    if "notice_url" in C:
+        rep["move_notice"] = (f'<aside class="notice" id="{C["notice_id"]}"><h3>{t["notice_title"]}</h3><p>{t["notice"]}</p>'
+                              f'<a href="{C["notice_url"]}" target="_blank" rel="noopener">{t["notice_link"]}</a>'
+                              f'<span>{t["notice_date"]}</span></aside>')
     rep["timeline"] = "".join(f'<div class="ev {c}"><b>{y}</b><span>{s}</span></div>' for y, s, c in t["timeline"])
     rep["footlinks"] = "".join(f'<a href="{h}">{l}</a>' for h, l in t["footlinks"])
     rep["homehref"] = "/" if lang == "cs" else "/en/"

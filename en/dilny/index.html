@@ -86,14 +86,15 @@ section{margin-top:var(--s4)}
 .district{font-size:13px;fill:var(--ghost);letter-spacing:.14em;text-transform:uppercase;font-family:var(--font)}
 .river{fill:none;stroke:var(--river);stroke-width:26;stroke-linecap:round;stroke-linejoin:round}
 .rivername{font-size:12px;fill:var(--grey-text);letter-spacing:.3em;font-family:var(--font)}
-.pin{cursor:pointer;outline:none}
+.pin{cursor:pointer;outline:none;scroll-margin-top:96px}
 .pin circle.dot{stroke:var(--white);stroke-width:3}
 .pin text{font-family:var(--font);font-weight:700;font-size:15px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
-.pin.dim{opacity:.18}
-.pin circle.halo{fill:none;stroke:var(--orange);stroke-width:3;opacity:0;transition:opacity .15s}
+.pin[aria-hidden="true"]{display:none}
+.pin circle.halo{fill:transparent;stroke:var(--orange);stroke-width:3;opacity:0;transition:opacity .15s}
 .pin.on circle.halo,.pin:focus-visible circle.halo{opacity:1}
 .mapnote{position:absolute;left:16px;bottom:12px;right:16px;font-size:12px;color:var(--grey-text)}
 @media (max-width:700px){.mapnote{position:static;padding:0 16px 14px}.pin{transform-box:fill-box;transform-origin:center;transform:scale(1.9)}.district{font-size:24px}.rivername{font-size:20px}}
+@media (max-width:380px){.pin{transform:scale(2.35)}}
 
 .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--s2)}
 .chip{font:400 15px/1 var(--font);height:44px;padding:0 18px;border:2px solid var(--black);border-radius:999px;background:transparent;color:var(--black);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.01em}
@@ -120,6 +121,11 @@ section{margin-top:var(--s4)}
 .links .mail{color:var(--grey-text);user-select:all;overflow-wrap:anywhere}
 .src{font-size:12px;color:var(--grey-text);margin-top:10px}
 .src a{text-decoration:underline;text-underline-offset:.15em}
+.notice{margin-top:var(--s2);padding:var(--s2);background:var(--white);border-radius:20px;scroll-margin-top:96px}
+.notice h3{font-size:22px;letter-spacing:-.02em}
+.notice p{max-width:60ch;margin-top:8px;font-size:16px}
+.notice a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;text-decoration:underline;text-underline-offset:.15em}
+.notice span{display:block;font-size:14px;color:var(--grey-text);white-space:nowrap}
 
 .timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1px solid var(--black)}
 .ev{padding:var(--s2) var(--s2) var(--s2) 0;border-bottom:1px solid var(--grey-line)}
@@ -194,14 +200,14 @@ section{margin-top:var(--s4)}
 <section aria-labelledby="h-map">
   <div class="sechead"><h2 id="h-map">Map</h2></div>
   <div class="mapbox">
-    <svg id="map" viewBox="0 0 1000 760" role="img" aria-labelledby="h-map"></svg>
-    <div class="mapnote">Schematic, not to scale. Use the Maps link on each place for directions.</div>
+    <svg id="map" viewBox="0 0 1000 760" role="group" aria-labelledby="h-map"></svg>
+    <div class="mapnote">Select a number to see workshop details. The map is schematic. Use the Maps link for directions where an address is available.</div>
   </div>
   <div class="legend" id="legend" role="group"></div>
 </section>
 
 <section aria-labelledby="h-list">
-  <div class="sechead"><h2 id="h-list">Places</h2><span class="note" id="shown"></span></div>
+  <div class="sechead"><h2 id="h-list">Places</h2><span class="note" id="shown" role="status"></span></div>
   <div class="cards" id="cards"></div>
 </section>
 
@@ -225,7 +231,7 @@ section{margin-top:var(--s4)}
 <!--/chrome:footer-->
 
 <script>
-const D={"places": [{"n": 1, "name": "brmlab", "lat": 50.0835, "lon": 14.4803, "acc": "members", "q": "Pod Kapličkou 3155/20, Praha", "web": "https://brmlab.cz", "mail": "brmlab@brmlab.cz", "src": [["mailing list 2026", "https://brmlab.cz/mailman3/hyperkitty/list/brmlab@brmlab.cz/latest?count=100"], ["Lupa 2018", "https://www.lupa.cz/clanky/jako-cukrarna-pro-geeky-a-kutily-v-praze-otevira-komunitni-dilna-futlab/"]], "kind": "hackerspace", "area": "Praha 3, Pod Kapličkou 3155/20", "who": "Membership CZK 1,000 a month, students CZK 250. Guests are welcome at talks and events.", "gear": ["3D printing", "PCB making", "electronics", "biolab"], "lore": "The first Czech hackerspace, opened in October 2010 at Bubenská 1. Home of BRMBOT, built for the RoboTour contest, a RepRap branch the community adopted as recommended, and a workshop with Mitch Altman. Moved to Žižkov in 2018 and turned 16 in October 2026."}, {"n": 2, "name": "Polytechnická dílna NTK", "lat": 50.1039, "lon": 14.3905, "acc": "public", "q": "Národní technická knihovna, Technická 6, Praha", "web": "https://www.techlib.cz/cs/84997-polytechnicka-dilna", "mail": "dilna@techlib.cz", "src": [["techlib.cz", "https://www.techlib.cz/cs/84997-polytechnicka-dilna"], ["fablabs.io", "https://fablabs.io/labs/ntk3dworkshop"]], "kind": "public library workshop", "area": "Praha 6, Technická 6, NTK ground floor", "who": "NTK registration and a Czech address, 18+. Online safety course and a certificate per machine, book ahead. Free, you pay for materials.", "gear": ["Prusa XL, MK4", "Epilog laser", "electronics", "wood and metal shop", "3D scanner", "welding"], "lore": "MIG/MAG, TIG and MMA welding once a month in the ČVUT mechanical engineering halls, since 2024. Also runs repair days open to anyone."}, {"n": 3, "name": "HW Lab Praha", "lat": 50.0629, "lon": 14.4285, "acc": "public", "q": "Kongresové centrum Praha, 5. května 65", "web": "https://hwlab.praha.eu", "mail": "hwlab@hwlabpraha.cz", "src": [["hwlab.praha.eu", "https://hwlab.praha.eu/otevrena-dilna"]], "kind": "city makerspace", "area": "Praha 4, Prague Congress Centre, entrance 11", "who": "Free during opening hours, you pay for materials. Register online first and get a QR code. Under 18 with a parent's signature.", "gear": ["Prusa, Formlabs, Bambu", "xTool 55 W laser", "soldering and hot air", "oscilloscope", "power tools", "CNC embroidery"], "lore": "Opened in June 2024 by Prague City Hall with the local tech community, run by DDM Praha 6. Open workshop Tue to Thu 16:30–20:00, electronics repair on Thursdays."}, {"n": 4, "name": "HYB4 Cirkulární dílna", "lat": 50.0874, "lon": 14.4317, "acc": "public", "q": "Kampus Hybernská, Hybernská 4, Praha", "web": "https://kampushybernska.cz/en/cirkularita/cirkularni-dilna-hyb4", "mail": "dilna@kampushybernska.cz", "src": [["kampushybernska.cz", "https://kampushybernska.cz/en/cirkularita/cirkularni-dilna-hyb4"]], "kind": "community workshop", "area": "Praha 1, Kampus Hybernská", "who": "Book by the hour, CZK 150 per person per hour, after training. Paid workshops CZK 650 to 1,800.", "gear": ["soldering", "drills", "saws", "milling machine", "grinder", "compressor"], "lore": "The workshop of Charles University's circularity programme at Kampus Hybernská. Good for metal and wood parts; no 3D printer or laser."}, {"n": 5, "name": "PrusaLab", "lat": 50.1063, "lon": 14.4405, "acc": "members", "q": "PrusaLab, Partyzánská 188/7a, Praha", "web": "https://prusalab.cz", "mail": "info@prusalab.cz", "src": [["prusalab.cz", "https://prusalab.cz/"], ["Prusa blog 2022", "https://blog.prusa3d.com/redefining-prusalab-from-makerspace-to-a-hi-tech-prototyping-center_67340"]], "kind": "prototyping centre", "area": "Praha 7, Partyzánská 188/7a", "who": "Not a public workshop. Contact the lab with a project; acceptance depends on capacity and works more like an accelerator. Also offers 3D printing on demand.", "gear": ["3D printing", "CNC milling", "laser", "PCB making", "vacuum casting"], "lore": "Josef Průša opened it on 6 June 2018 as a 350 m² community workshop with about a hundred regular members in two years. It closed to the public during Covid and launched a hardware startup accelerator in 2020. Hosts the Prague Hardware Meetup."}, {"n": 6, "name": "TAKT Praha", "lat": 50.0868, "lon": 14.4635, "acc": "members", "q": "Jeseniova 212, Praha", "web": "https://wiki.taktpraha.cz", "mail": "info@taktpraha.cz", "src": [["wiki.taktpraha.cz", "https://wiki.taktpraha.cz/"]], "kind": "hackerspace", "area": "Žižkov, Jeseniova 212", "who": "Members with 24/7 access. The last documented event is from March 2024; check it is active before you go.", "gear": ["3D printing", "electronics"], "lore": "Run by Takt z.s., described around 2020 as a new hackerspace. Its wiki lists Thursday electronics lessons."}, {"n": 7, "name": "MacGyver, bastlíři Silicon Hill", "lat": 50.081, "lon": 14.392, "acc": "students", "q": "Koleje Strahov blok 9, Praha", "web": "https://www.siliconhill.cz", "mail": "", "src": [["Silicon Hill 2024", "https://zapisy.sh.cvut.cz/prilohy/20250227-Vyrocni-zprava-SH-2024.pdf"]], "kind": "ČVUT student club", "area": "Praha 6, Strahov dorms, block 9", "who": "Silicon Hill club members only, mostly ČVUT students living at Strahov. Four evenings a week in term, no booking.", "gear": ["soldering stations", "ultrasonic cleaner", "PCB saw", "hand tools"], "lore": "The electronics room is nicknamed Mučírna (torture room), the mechanical one Mechadílna. The club has kept annual reports since 2009."}, {"n": 8, "name": "HWLab FIT ČVUT", "lat": 50.1052, "lon": 14.3935, "acc": "students", "q": "Thákurova 7, Praha", "web": "https://fit.cvut.cz/en/science-and-research/facilities/laboratories/12218-hardware-workshop-and-laboratory-hwlab", "mail": "", "src": [["fit.cvut.cz", "https://fit.cvut.cz/en/science-and-research/facilities/laboratories/12218-hardware-workshop-and-laboratory-hwlab"]], "kind": "university lab", "area": "Praha 6, Thákurova 7, building A, 10th floor", "who": "FIT staff and students and research labs. Not open to the public.", "gear": ["oscilloscopes", "logic analysers", "FPGA", "micro soldering", "PCB etching"], "lore": "The hardware workshop of the Faculty of Information Technology, for student projects and research."}, {"n": 9, "name": "Maker Institute", "lat": null, "lon": null, "acc": "public", "q": "", "web": "https://makerinstitute.cz", "mail": "info@makerinstitute.cz", "src": [["makerinstitute.cz", "https://makerinstitute.cz/"]], "kind": "education makerspace", "area": "Dejvice, lab address not published", "who": "Paid workshops, e.g. CZK 500 to 700 for 2 hours. Make-iton, a one-semester incubator for students.", "gear": ["workshops"], "lore": "Used to run fablabs on the Dejvice campus. Since 2023 it co-teaches the FEL ČVUT course How to Make (Almost) Anything."}], "acc": {"public": "Open to the public", "members": "Members or by application", "students": "Students"}, "districts": ["Holešovice", "Dejvice", "Strahov", "Old Town", "Žižkov", "Vinohrady", "Smíchov", "Nusle", "Karlín"], "web": "website", "maps": "Maps", "src": "sources", "of": "of", "box": {"lon0": 14.372, "lon1": 14.498, "lat0": 50.054, "lat1": 50.122}, "rivers": [{"name": "VLTAVA", "lat": 50.0745, "lon": 14.4065, "rot": -80, "pts": [[50.054, 14.4165], [50.06, 14.416], [50.0665, 14.4165], [50.0725, 14.4135], [50.079, 14.412], [50.0865, 14.4115], [50.091, 14.414], [50.0935, 14.42], [50.0948, 14.429], [50.0968, 14.4375], [50.101, 14.448], [50.1045, 14.4605], [50.109, 14.461], [50.111, 14.452], [50.1135, 14.438], [50.114, 14.424], [50.1125, 14.408], [50.115, 14.396], [50.122, 14.392]]}], "dpos": [[50.1055, 14.43], [50.0985, 14.387], [50.0775, 14.388], [50.0905, 14.424], [50.08, 14.46], [50.0725, 14.447], [50.067, 14.399], [50.059, 14.442], [50.096, 14.46]]};
+const D={"places": [{"n": 1, "name": "brmlab", "lat": 50.0835, "lon": 14.4803, "acc": "members", "q": "Pod Kapličkou 3155/20, Praha", "web": "https://brmlab.cz", "mail": "brmlab@brmlab.cz", "src": [["mailing list 2026", "https://brmlab.cz/mailman3/hyperkitty/list/brmlab@brmlab.cz/latest?count=100"], ["Lupa 2018", "https://www.lupa.cz/clanky/jako-cukrarna-pro-geeky-a-kutily-v-praze-otevira-komunitni-dilna-futlab/"]], "kind": "hackerspace", "area": "Praha 3, Pod Kapličkou 3155/20", "who": "Membership CZK 1,000 a month, students CZK 250. Guests are welcome at talks and events.", "gear": ["3D printing", "PCB making", "electronics", "biolab"], "lore": "The first Czech hackerspace, opened in October 2010 at Bubenská 1. Home of BRMBOT, built for the RoboTour contest, a RepRap branch the community adopted as recommended, and a workshop with Mitch Altman. Moved to Žižkov in 2018 and turned 16 in October 2026."}, {"n": 2, "name": "Polytechnická dílna NTK", "lat": 50.1039, "lon": 14.3905, "acc": "public", "q": "Národní technická knihovna, Technická 6, Praha", "web": "https://www.techlib.cz/cs/84997-polytechnicka-dilna", "mail": "dilna@techlib.cz", "src": [["techlib.cz", "https://www.techlib.cz/cs/84997-polytechnicka-dilna"], ["fablabs.io", "https://fablabs.io/labs/ntk3dworkshop"]], "kind": "public library workshop", "area": "Praha 6, Technická 6, NTK ground floor", "who": "NTK registration and a Czech address, 18+. Online safety course and a certificate per machine, book ahead. Free, you pay for materials.", "gear": ["Prusa XL, MK4", "Epilog laser", "electronics", "wood and metal shop", "3D scanner", "welding"], "lore": "MIG/MAG, TIG and MMA welding once a month in the ČVUT mechanical engineering halls, since 2024. Also runs repair days open to anyone."}, {"n": 3, "name": "HW Lab Praha", "lat": 50.0629, "lon": 14.4285, "acc": "public", "q": "Kongresové centrum Praha, 5. května 65", "web": "https://hwlab.praha.eu", "mail": "hwlab@hwlabpraha.cz", "src": [["hwlab.praha.eu", "https://hwlab.praha.eu/otevrena-dilna"]], "kind": "city makerspace", "area": "Praha 4, Prague Congress Centre, entrance 11", "who": "Free during opening hours, you pay for materials. Register online first and get a QR code. Under 18 with a parent's signature.", "gear": ["Prusa, Formlabs, Bambu", "xTool 55 W laser", "soldering and hot air", "oscilloscope", "power tools", "CNC embroidery"], "lore": "Opened in June 2024 by Prague City Hall with the local tech community, run by DDM Praha 6. Open workshop Tue to Thu 16:30–20:00, electronics repair on Thursdays."}, {"n": 4, "name": "HYB4 Cirkulární dílna", "lat": 50.0874, "lon": 14.4317, "acc": "public", "q": "Kampus Hybernská, Hybernská 4, Praha", "web": "https://kampushybernska.cz/en/cirkularita/cirkularni-dilna-hyb4", "mail": "dilna@kampushybernska.cz", "src": [["kampushybernska.cz", "https://kampushybernska.cz/en/cirkularita/cirkularni-dilna-hyb4"]], "kind": "community workshop", "area": "Praha 1, Kampus Hybernská", "who": "Book by the hour, CZK 150 per person per hour, after training. Paid workshops CZK 650 to 1,800.", "gear": ["soldering", "drills", "saws", "milling machine", "grinder", "compressor"], "lore": "The workshop of Charles University's circularity programme at Kampus Hybernská. Good for metal and wood parts; no 3D printer or laser."}, {"n": 5, "name": "PrusaLab", "lat": 50.1063, "lon": 14.4405, "acc": "members", "q": "PrusaLab, Partyzánská 188/7a, Praha", "web": "https://prusalab.cz", "mail": "info@prusalab.cz", "src": [["prusalab.cz", "https://prusalab.cz/"], ["Prusa blog 2022", "https://blog.prusa3d.com/redefining-prusalab-from-makerspace-to-a-hi-tech-prototyping-center_67340"]], "kind": "prototyping centre", "area": "Praha 7, Partyzánská 188/7a", "who": "Not a public workshop. Contact the lab with a project; acceptance depends on capacity and works more like an accelerator. Also offers 3D printing on demand.", "gear": ["3D printing", "CNC milling", "laser", "PCB making", "vacuum casting"], "lore": "Josef Průša opened it on 6 June 2018 as a 350 m² community workshop with about a hundred regular members in two years. It closed to the public during Covid and launched a hardware startup accelerator in 2020. Hosts the Prague Hardware Meetup."}, {"n": 6, "name": "TAKT Praha", "lat": 50.0868, "lon": 14.4635, "acc": "members", "q": "Jeseniova 212, Praha", "web": "https://wiki.taktpraha.cz", "mail": "info@taktpraha.cz", "src": [["wiki.taktpraha.cz", "https://wiki.taktpraha.cz/"]], "kind": "hackerspace", "area": "Žižkov, Jeseniova 212", "who": "Members with 24/7 access. The last documented event is from March 2024; check it is active before you go.", "gear": ["3D printing", "electronics"], "lore": "Run by Takt z.s., described around 2020 as a new hackerspace. Its wiki lists Thursday electronics lessons."}, {"n": 7, "name": "MacGyver, bastlíři Silicon Hill", "lat": 50.081, "lon": 14.392, "acc": "students", "q": "Koleje Strahov blok 9, Praha", "web": "https://www.siliconhill.cz", "mail": "", "src": [["Silicon Hill 2024", "https://zapisy.sh.cvut.cz/prilohy/20250227-Vyrocni-zprava-SH-2024.pdf"]], "kind": "ČVUT student club", "area": "Praha 6, Strahov dorms, block 9", "who": "Silicon Hill club members only, mostly ČVUT students living at Strahov. Four evenings a week in term, no booking.", "gear": ["soldering stations", "ultrasonic cleaner", "PCB saw", "hand tools"], "lore": "The electronics room is nicknamed Mučírna (torture room), the mechanical one Mechadílna. The club has kept annual reports since 2009."}, {"n": 8, "name": "HWLab FIT ČVUT", "lat": 50.1052, "lon": 14.3935, "acc": "students", "q": "Thákurova 7, Praha", "web": "https://fit.cvut.cz/en/science-and-research/facilities/laboratories/12218-hardware-workshop-and-laboratory-hwlab", "mail": "", "src": [["fit.cvut.cz", "https://fit.cvut.cz/en/science-and-research/facilities/laboratories/12218-hardware-workshop-and-laboratory-hwlab"]], "kind": "university lab", "area": "Praha 6, Thákurova 7, building A, 10th floor", "who": "FIT staff and students and research labs. Not open to the public.", "gear": ["oscilloscopes", "logic analysers", "FPGA", "micro soldering", "PCB etching"], "lore": "The hardware workshop of the Faculty of Information Technology, for student projects and research."}, {"n": 9, "name": "Maker Institute", "lat": null, "lon": null, "acc": "public", "q": "", "web": "https://makerinstitute.cz", "mail": "info@makerinstitute.cz", "src": [["makerinstitute.cz", "https://makerinstitute.cz/"]], "kind": "education makerspace", "area": "Dejvice, lab address not published", "who": "Paid workshops, e.g. CZK 500 to 700 for 2 hours. Make-iton, a one-semester incubator for students.", "gear": ["workshops"], "lore": "Used to run fablabs on the Dejvice campus. Since 2023 it co-teaches the FEL ČVUT course How to Make (Almost) Anything."}], "acc": {"public": "Open to the public", "members": "Members or by application", "students": "Students"}, "districts": ["Holešovice", "Dejvice", "Strahov", "Old Town", "Žižkov", "Vinohrady", "Smíchov", "Nusle", "Karlín"], "web": "website", "maps": "Maps", "src": "sources", "of": "of", "offsets": {"2": [-53, -14], "8": [57, -5]}, "box": {"lon0": 14.372, "lon1": 14.498, "lat0": 50.054, "lat1": 50.122}, "rivers": [{"name": "VLTAVA", "lat": 50.0745, "lon": 14.4065, "rot": -80, "pts": [[50.054, 14.4165], [50.06, 14.416], [50.0665, 14.4165], [50.0725, 14.4135], [50.079, 14.412], [50.0865, 14.4115], [50.091, 14.414], [50.0935, 14.42], [50.0948, 14.429], [50.0968, 14.4375], [50.101, 14.448], [50.1045, 14.4605], [50.109, 14.461], [50.111, 14.452], [50.1135, 14.438], [50.114, 14.424], [50.1125, 14.408], [50.115, 14.396], [50.122, 14.392]]}], "dpos": [[50.1055, 14.421], [50.0985, 14.39], [50.074, 14.391], [50.0905, 14.424], [50.08, 14.46], [50.0725, 14.447], [50.067, 14.399], [50.059, 14.442], [50.096, 14.46]]};
 const P=D.places;
 const BOX=Object.assign({w:1000,h:760},D.box);
 const X=lon=>(lon-BOX.lon0)/(BOX.lon1-BOX.lon0)*BOX.w;
@@ -245,14 +251,13 @@ rivers.forEach(r=>{el("path",{d:smooth(r.pts.map(([la,lo])=>[X(lo),Y(la)])),clas
 D.districts.forEach((n,i)=>{const [la,lo]=dpos[i];const t=el("text",{x:X(lo),y:Y(la),class:"district","text-anchor":"middle"});t.textContent=n});
 
 const pins={};
-const ord={closed:0,students:1,members:2,public:3};
-P.filter(p=>p.lat).sort((a,b)=>ord[a.acc]-ord[b.acc]).forEach(p=>{
+P.filter(p=>p.lat!=null&&p.lon!=null).forEach(p=>{
   const a=ACCESS[p.acc];
-  const g=el("g",{class:"pin",tabindex:"0",role:"button","aria-label":`${p.n}. ${p.name}`});
-  el("circle",{cx:X(p.lon),cy:Y(p.lat),r:25,class:"halo"},g);
-  const c=el("circle",{cx:X(p.lon),cy:Y(p.lat),r:18,class:"dot",fill:a.color},g);
-  if(p.acc==="closed")c.setAttribute("stroke-dasharray","4 3");
-  const t=el("text",{x:X(p.lon),y:Y(p.lat)+1,fill:a.ink},g);t.textContent=p.n;
+  const [dx,dy]=D.offsets[p.n]||[0,0],x=X(p.lon)+dx,y=Y(p.lat)+dy;
+  const g=el("g",{class:"pin",tabindex:"0",role:"button","aria-label":`${p.n}. ${p.name}`,"aria-controls":"m"+p.n});
+  el("circle",{cx:x,cy:y,r:25,class:"halo"},g);
+  el("circle",{cx:x,cy:y,r:18,class:"dot",fill:a.color},g);
+  const t=el("text",{x,y:y+1,fill:a.ink},g);t.textContent=p.n;
   g.addEventListener("click",()=>focusCard(p.n));
   g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();focusCard(p.n)}});
   pins[p.n]=g;
@@ -265,9 +270,9 @@ P.forEach(p=>{
   const d=document.createElement("article");
   d.className="card";d.id="m"+p.n;
   d.innerHTML=`<div class="num" style="background:${a.color};color:${a.ink}">${p.n}</div>
-   <div><h3>${esc(p.name)}</h3><div class="meta">${esc(p.kind)} · ${esc(p.area)}</div></div>
+   <div><h3 tabindex="-1">${esc(p.name)}</h3><div class="meta">${esc(p.kind)} · ${esc(p.area)}</div></div>
    <div class="body">
-     <span class="access" style="background:${a.bg};color:${a.fg};${p.acc==='closed'?'border:1px dashed var(--ghost)':''}">${esc(D.acc[p.acc])}</span>
+     <span class="access" style="background:${a.bg};color:${a.fg}">${esc(D.acc[p.acc])}</span>
      <p>${esc(p.who)}</p>
      <div class="tags">${p.gear.map(g=>`<span class="tag">${esc(g)}</span>`).join("")}</div>
      <p class="lore">${esc(p.lore)}</p>
@@ -278,9 +283,17 @@ P.forEach(p=>{
   cards.appendChild(d);
 });
 function hi(n,on){const g=pins[n];if(g)g.classList.toggle("on",on);document.getElementById("m"+n).classList.toggle("on",on)}
-function focusCard(n){document.querySelectorAll(".card.on,.pin.on").forEach(c=>c.classList.remove("on"));hi(n,true);document.getElementById("m"+n).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"})}
+function focusCard(n){
+  const card=document.getElementById("m"+n);
+  if(card.hidden)return;
+  document.querySelectorAll(".card.on,.pin.on").forEach(c=>c.classList.remove("on"));
+  hi(n,true);
+  const heading=card.querySelector("h3");
+  heading.focus({preventScroll:true});
+  heading.scrollIntoView({block:"center"});
+}
 
-const state={public:true,members:true,students:true,closed:true};
+const state={public:true,members:true,students:true};
 const legend=document.getElementById("legend");
 Object.keys(ACCESS).forEach(k=>{
   const b=document.createElement("button");b.className="chip";b.type="button";b.setAttribute("aria-pressed","true");
@@ -288,9 +301,21 @@ Object.keys(ACCESS).forEach(k=>{
   b.addEventListener("click",()=>{state[k]=!state[k];b.setAttribute("aria-pressed",String(state[k]));apply()});
   legend.appendChild(b);
 });
-function apply(){let n=0;P.forEach(p=>{const on=state[p.acc];document.getElementById("m"+p.n).hidden=!on;if(pins[p.n])pins[p.n].classList.toggle("dim",!on);if(on)n++});document.getElementById("shown").textContent=n+" "+D.of+" "+P.length}
+function apply(){
+  let n=0;
+  P.forEach(p=>{
+    const on=state[p.acc];
+    document.getElementById("m"+p.n).hidden=!on;
+    if(pins[p.n]){
+      pins[p.n].setAttribute("aria-hidden",String(!on));
+      pins[p.n].setAttribute("tabindex",on?"0":"-1");
+    }
+    if(on)n++;else hi(p.n,false);
+  });
+  document.getElementById("shown").textContent=n+" "+D.of+" "+P.length;
+}
 apply();
-document.getElementById("countOpen").textContent=P.filter(p=>p.acc!=="closed").length;
+document.getElementById("countOpen").textContent=P.length;
 </script>
 </body>
 </html>

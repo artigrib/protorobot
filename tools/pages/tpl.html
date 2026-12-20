@@ -86,14 +86,15 @@ section{margin-top:var(--s4)}
 .district{font-size:13px;fill:var(--ghost);letter-spacing:.14em;text-transform:uppercase;font-family:var(--font)}
 .river{fill:none;stroke:var(--river);stroke-width:26;stroke-linecap:round;stroke-linejoin:round}
 .rivername{font-size:12px;fill:var(--grey-text);letter-spacing:.3em;font-family:var(--font)}
-.pin{cursor:pointer;outline:none}
+.pin{cursor:pointer;outline:none;scroll-margin-top:96px}
 .pin circle.dot{stroke:var(--white);stroke-width:3}
 .pin text{font-family:var(--font);font-weight:700;font-size:15px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
-.pin.dim{opacity:.18}
-.pin circle.halo{fill:none;stroke:var(--orange);stroke-width:3;opacity:0;transition:opacity .15s}
+.pin[aria-hidden="true"]{display:none}
+.pin circle.halo{fill:transparent;stroke:var(--orange);stroke-width:3;opacity:0;transition:opacity .15s}
 .pin.on circle.halo,.pin:focus-visible circle.halo{opacity:1}
 .mapnote{position:absolute;left:16px;bottom:12px;right:16px;font-size:12px;color:var(--grey-text)}
 @media (max-width:700px){.mapnote{position:static;padding:0 16px 14px}.pin{transform-box:fill-box;transform-origin:center;transform:scale(1.9)}.district{font-size:24px}.rivername{font-size:20px}}
+@media (max-width:380px){.pin{transform:scale(2.35)}}
 
 .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--s2)}
 .chip{font:400 15px/1 var(--font);height:44px;padding:0 18px;border:2px solid var(--black);border-radius:999px;background:transparent;color:var(--black);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.01em}
@@ -120,6 +121,11 @@ section{margin-top:var(--s4)}
 .links .mail{color:var(--grey-text);user-select:all;overflow-wrap:anywhere}
 .src{font-size:12px;color:var(--grey-text);margin-top:10px}
 .src a{text-decoration:underline;text-underline-offset:.15em}
+.notice{margin-top:var(--s2);padding:var(--s2);background:var(--white);border-radius:20px;scroll-margin-top:96px}
+.notice h3{font-size:22px;letter-spacing:-.02em}
+.notice p{max-width:60ch;margin-top:8px;font-size:16px}
+.notice a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;text-decoration:underline;text-underline-offset:.15em}
+.notice span{display:block;font-size:14px;color:var(--grey-text);white-space:nowrap}
 
 .timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1px solid var(--black)}
 .ev{padding:var(--s2) var(--s2) var(--s2) 0;border-bottom:1px solid var(--grey-line)}
@@ -171,15 +177,15 @@ section{margin-top:var(--s4)}
 <section aria-labelledby="h-map">
   <div class="sechead"><h2 id="h-map">{{hmap}}</h2></div>
   <div class="mapbox">
-    <svg id="map" viewBox="0 0 1000 760" role="img" aria-labelledby="h-map"></svg>
+    <svg id="map" viewBox="0 0 1000 760" role="group" aria-labelledby="h-map"></svg>
     <div class="mapnote">{{mapnote}}</div>
   </div>
   <div class="legend" id="legend" role="group"></div>
 </section>
 
 <section aria-labelledby="h-list">
-  <div class="sechead"><h2 id="h-list">{{hlist}}</h2><span class="note" id="shown"></span></div>
-  <div class="cards" id="cards"></div>
+  <div class="sechead"><h2 id="h-list">{{hlist}}</h2><span class="note" id="shown" role="status"></span></div>
+  <div class="cards" id="cards"></div>{{move_notice}}
 </section>
 
 <section aria-labelledby="h-lore">
@@ -217,14 +223,13 @@ rivers.forEach(r=>{el("path",{d:smooth(r.pts.map(([la,lo])=>[X(lo),Y(la)])),clas
 D.districts.forEach((n,i)=>{const [la,lo]=dpos[i];const t=el("text",{x:X(lo),y:Y(la),class:"district","text-anchor":"middle"});t.textContent=n});
 
 const pins={};
-const ord={closed:0,students:1,members:2,public:3};
-P.filter(p=>p.lat).sort((a,b)=>ord[a.acc]-ord[b.acc]).forEach(p=>{
+P.filter(p=>p.lat!=null&&p.lon!=null).forEach(p=>{
   const a=ACCESS[p.acc];
-  const g=el("g",{class:"pin",tabindex:"0",role:"button","aria-label":`${p.n}. ${p.name}`});
-  el("circle",{cx:X(p.lon),cy:Y(p.lat),r:25,class:"halo"},g);
-  const c=el("circle",{cx:X(p.lon),cy:Y(p.lat),r:18,class:"dot",fill:a.color},g);
-  if(p.acc==="closed")c.setAttribute("stroke-dasharray","4 3");
-  const t=el("text",{x:X(p.lon),y:Y(p.lat)+1,fill:a.ink},g);t.textContent=p.n;
+  const [dx,dy]=D.offsets[p.n]||[0,0],x=X(p.lon)+dx,y=Y(p.lat)+dy;
+  const g=el("g",{class:"pin",tabindex:"0",role:"button","aria-label":`${p.n}. ${p.name}`,"aria-controls":"m"+p.n});
+  el("circle",{cx:x,cy:y,r:25,class:"halo"},g);
+  el("circle",{cx:x,cy:y,r:18,class:"dot",fill:a.color},g);
+  const t=el("text",{x,y:y+1,fill:a.ink},g);t.textContent=p.n;
   g.addEventListener("click",()=>focusCard(p.n));
   g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();focusCard(p.n)}});
   pins[p.n]=g;
@@ -237,9 +242,9 @@ P.forEach(p=>{
   const d=document.createElement("article");
   d.className="card";d.id="m"+p.n;
   d.innerHTML=`<div class="num" style="background:${a.color};color:${a.ink}">${p.n}</div>
-   <div><h3>${esc(p.name)}</h3><div class="meta">${esc(p.kind)} · ${esc(p.area)}</div></div>
+   <div><h3 tabindex="-1">${esc(p.name)}</h3><div class="meta">${esc(p.kind)} · ${esc(p.area)}</div></div>
    <div class="body">
-     <span class="access" style="background:${a.bg};color:${a.fg};${p.acc==='closed'?'border:1px dashed var(--ghost)':''}">${esc(D.acc[p.acc])}</span>
+     <span class="access" style="background:${a.bg};color:${a.fg}">${esc(D.acc[p.acc])}</span>
      <p>${esc(p.who)}</p>
      <div class="tags">${p.gear.map(g=>`<span class="tag">${esc(g)}</span>`).join("")}</div>
      <p class="lore">${esc(p.lore)}</p>
@@ -250,9 +255,17 @@ P.forEach(p=>{
   cards.appendChild(d);
 });
 function hi(n,on){const g=pins[n];if(g)g.classList.toggle("on",on);document.getElementById("m"+n).classList.toggle("on",on)}
-function focusCard(n){document.querySelectorAll(".card.on,.pin.on").forEach(c=>c.classList.remove("on"));hi(n,true);document.getElementById("m"+n).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"})}
+function focusCard(n){
+  const card=document.getElementById("m"+n);
+  if(card.hidden)return;
+  document.querySelectorAll(".card.on,.pin.on").forEach(c=>c.classList.remove("on"));
+  hi(n,true);
+  const heading=card.querySelector("h3");
+  heading.focus({preventScroll:true});
+  heading.scrollIntoView({block:"center"});
+}
 
-const state={public:true,members:true,students:true,closed:true};
+const state={public:true,members:true,students:true};
 const legend=document.getElementById("legend");
 Object.keys(ACCESS).forEach(k=>{
   const b=document.createElement("button");b.className="chip";b.type="button";b.setAttribute("aria-pressed","true");
@@ -260,9 +273,21 @@ Object.keys(ACCESS).forEach(k=>{
   b.addEventListener("click",()=>{state[k]=!state[k];b.setAttribute("aria-pressed",String(state[k]));apply()});
   legend.appendChild(b);
 });
-function apply(){let n=0;P.forEach(p=>{const on=state[p.acc];document.getElementById("m"+p.n).hidden=!on;if(pins[p.n])pins[p.n].classList.toggle("dim",!on);if(on)n++});document.getElementById("shown").textContent=n+" "+D.of+" "+P.length}
+function apply(){
+  let n=0;
+  P.forEach(p=>{
+    const on=state[p.acc];
+    document.getElementById("m"+p.n).hidden=!on;
+    if(pins[p.n]){
+      pins[p.n].setAttribute("aria-hidden",String(!on));
+      pins[p.n].setAttribute("tabindex",on?"0":"-1");
+    }
+    if(on)n++;else hi(p.n,false);
+  });
+  document.getElementById("shown").textContent=n+" "+D.of+" "+P.length;
+}
 apply();
-document.getElementById("countOpen").textContent=P.filter(p=>p.acc!=="closed").length;
+document.getElementById("countOpen").textContent=P.length;
 </script>
 </body>
 </html>

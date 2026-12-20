@@ -19,7 +19,8 @@ T = {
   foot="© 2026 PROTO ROBOT. Máme toho hodně. A&nbsp;proto robot.",
   footlinks=[("/","Domů"),("/1/","#1"),("/0/","#0"),("/dilny/","Kde stavět"),("/akce/","Co chystáme")],
   t=dict(close="uzávěrka", open="otevírá se", end="konec programu", past="uplynulo", when="termín", today="dnes", all="Vše",
-         none="V příštích 90 dnech nekončí žádná známá uzávěrka.", showpast="Ukázat uzavřené", hidepast="Skrýt uzavřené"),
+         batch="plné žádosti", brussels="Brusel", checked="Ověřeno", status="Stav", opened="otevřeno od",
+         none="V příštích 90 dnech nejsou známé žádné termíny.", showpast="Ukázat uzavřené", hidepast="Skrýt uzavřené"),
   cats=[("cz","České dotace a granty"),("support","Podpora a služby"),("eu","Evropská unie"),("cascade","Kaskádové výzvy EU"),
         ("accel","Akcelerátory a soutěže"),("compute","Výpočetní kapacita a kredity"),("hw","Hardware a výroba"),("school","Školy a neziskovky")],
  ),
@@ -39,13 +40,15 @@ T = {
   foot='© 2026 PROTO ROBOT. <span lang="cs">Máme toho hodně. A&nbsp;proto robot.</span>',
   footlinks=[("/en/","Home"),("/en/1/","#1"),("/en/0/","#0"),("/en/dilny/","Where to build"),("/en/akce/","What's next")],
   t=dict(close="closes", open="opens", end="programme ends", past="passed", when="timing", today="today", all="All",
-         none="No known deadline in the next 90 days.", showpast="Show closed", hidepast="Hide closed"),
+         batch="full proposals", brussels="Brussels", checked="Checked", status="Status", opened="open since",
+         none="No known dates in the next 90 days.", showpast="Show closed", hidepast="Hide closed"),
   cats=[("cz","Czech grants"),("support","Support and services"),("eu","European Union"),("cascade","EU cascade calls"),
         ("accel","Accelerators and competitions"),("compute","Compute and credits"),("hw","Hardware and manufacturing"),("school","Schools and non-profits")],
  ),
 }
 
-# name, cat, url, dates[(iso, kind)], amount(cs,en), text(cs,en), when-if-no-date(cs,en)
+# name, cat, url, dates[(iso, kind[, Brussels time])], amount(cs,en), text(cs,en),
+# timing when there's no upcoming date (cs,en), optional status and date checked
 I = [
  ("CzechInvest: Technologická inkubace","cz","https://czechinvest.gov.cz/cz/Homepage/Novinky/Listopad-cs/Dalsich-100-milionu-pro-inovace-Technologicka-inkubace-rozsiruje-podporu-ceskym-startupum",[],
   ("až 5 mil. Kč","up to CZK 5M"),
@@ -72,10 +75,11 @@ I = [
   ("3 až 50 mil. Kč, 25 až 80 %","CZK 3M to 50M, 25% to 80%"),
   ("Průmyslový výzkum a vývoj v mezinárodní spolupráci, podíl dotace podle velikosti firmy. Projekt mimo Prahu, příjem do 16:00.",
    "Industrial R&D in international cooperation, grant rate by company size. Project outside Prague, applications until 16:00."),None),
- ("NRB: Expanze úvěry","cz","https://www.nrb.cz/podnikatele/zaruky/",[("2029-06-30","close")],
+ ("NRB: Expanze úvěry","cz","https://www.nrb.cz/produkt/bezurocny-uver-expanze/",[],
   ("bezúročný úvěr 1 až 100 mil. Kč","interest-free loan CZK 1M to 100M"),
-  ("Úvěry z OP TAK pro malé a střední podniky, průběžně. Projekt mimo Prahu. Záruka Garant InvestEU (až 70 % úvěru) se pro firmy chystá na 4. čtvrtletí 2026.",
-   "OP TAK loans for SMEs, rolling. Project outside Prague. The Garant InvestEU guarantee (up to 70% of a loan) is planned for firms from Q4 2026."),None),
+  ("NRB od 10. 8. 2026 nepřijímá nové žádosti. Celá částka je rezervovaná pro již podané žádosti. Změny oznámí NRB na stránce programu.",
+   "NRB paused new applications on 10 Aug 2026. Existing applications account for the full budget. Check the programme page for updates."),
+  ("Příjem pozastaven","Applications paused"), dict(status="paused",checked="2026-12-20")),
 
  ("EDIH CTU (CIIRC ČVUT)","support","https://www.edihctu.eu/realizace-sluzeb/",[],
   ("služby se slevou","discounted services"),
@@ -90,10 +94,12 @@ I = [
   ("Inkubátor ve dvou fázích: validace (2 až 6 měsíců) a vstup na trh (1 až 2 roky). Vstup po prezentaci projektu.",
    "Incubator in two phases: validation (2 to 6 months) and go-to-market (1 to 2 years). Entry by pitching the project."),("průběžně","rolling")),
 
- ("EIC Accelerator","eu","https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",[("2026-11-04","close")],
-  ("grant do 2,5 mil. € + investice 1 až 10 mil. €","grant under €2.5M + €1M to 10M investment"),
-  ("Krátké žádosti kdykoli, hodnotí se jednou měsíčně. Uvedená uzávěrka je poslední pro plné žádosti v roce 2026, termíny 2027 zatím nejsou zveřejněny.",
-   "Short proposals any time, assessed monthly. The date shown is the last 2026 cut-off for full proposals; 2027 dates are not published yet."),None),
+ ("EIC Accelerator","eu","https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+  [(date,"batch","17:00") for date in ("2027-01-20","2027-03-17","2027-09-01","2027-11-04")],
+  ("grant až 2,5 mil. € · investice 1 až 10 mil. €","grant up to €2.5M · investment €1M to €10M"),
+  ("Krátkou žádost můžete podat kdykoli. Po jejím schválení můžete podat plnou žádost. Uvedené termíny určují, kdy EIC zařadí plné žádosti do hodnocení.",
+   "Submit a short proposal at any time. Once approved, you can submit a full proposal. The dates show when EIC groups full proposals for evaluation."),
+  ("Krátké žádosti kdykoli","Short proposals any time"), dict(status="rolling",checked="2026-12-20")),
  ("Horizon Europe: AI-Driven Robotics for Industry","eu","https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/horizon-cl4-2027-04-digital-emerging-05",[("2026-11-17","open"),("2027-03-18","close")],
   ("rozpočet tématu 18 mil. €","topic budget €18M"),
   ("Inovační akce partnerství AI, Data and Robotics (HORIZON-CL4-2027-04-DIGITAL-EMERGING-05) pro konsorcia: integrace a nasazení AI robotiky v průmyslu.",
@@ -101,7 +107,7 @@ I = [
  ("EIT AI Entrepreneurs Lab","eu","https://www.eit.europa.eu/our-activities/opportunities/ai-entrepreneurs-lab",[],
   ("až 5 cen po 10 000 €","up to five €10k prizes"),
   ("Pětidenní bootcamp pro studenty a absolventy magisterského a doktorského studia s nápadem v AI nebo robotice, jednotlivci nebo dvojice.",
-   "A five-day bootcamp for Master's and PhD students and graduates with an AI or robotics idea, solo or in pairs."),("kolo 2026 uzavřeno, sledujte další","2026 round closed, watch for the next")),
+   "A five-day bootcamp for Master's and PhD students and graduates with an AI or robotics idea, solo or in pairs."),("kolo 2026 uzavřeno, sledujte další","2026 round closed, watch for the next"), dict(status="closed")),
  ("EIT Manufacturing","eu","https://www.eitmanufacturing.eu/",[],None,
   ("Komunita EIT pro výrobu, mezi prioritami průmyslová AI a robotika. Aktuálně bez otevřené výzvy pro startupy.",
    "The EIT community for manufacturing, with industrial AI and robotics among its priorities. No open startup call right now."),("sledujte výzvy","watch for calls")),
@@ -202,12 +208,16 @@ I = [
    "For legal entities based in Czechia, for public-benefit projects including education and science. No set maximum."),None),
 ]
 
+def localise(k, name, cat, url, dates, amount, text, when, details=None):
+    return dict(name=name, cat=cat, url=url, dates=dates, amount=amount[k] if amount else "",
+                text=text[k], when=when[k] if when else "", **(details or {}))
+
 TPL = open(os.path.join(HERE, "tpl_granty.html"), encoding="utf-8").read()
 base = open(os.path.join(HERE, "tpl.html"), encoding="utf-8").read()
 base = base[base.rindex("<style>", 0, base.index("/* page */"))+7:base.index("/* page */")]
 for lang, t in T.items():
     k = 0 if lang == "cs" else 1
-    items = [dict(name=n, cat=c, url=u, dates=d, amount=(a[k] if a else ""), text=x[k], when=(w[k] if w else "")) for n,c,u,d,a,x,w in I]
+    items = [localise(k, *item) for item in I]
     rep = {kk: v for kk, v in t.items() if isinstance(v, str)}
     rep.update(lang=lang, basecss=base, homehref=("/" if lang=="cs" else "/en/"), selfhref=("/granty/" if lang=="cs" else "/en/granty/"),
                footlinks="".join(f'<a href="{h}">{l}</a>' for h,l in t["footlinks"]),

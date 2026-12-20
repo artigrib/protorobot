@@ -90,20 +90,22 @@ section{margin-top:var(--s4)}
 .sechead .note{font-size:14px;color:var(--grey-text);text-transform:uppercase;letter-spacing:.03em}
 
 .soon{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:10px}
-.dl{background:var(--white);border-radius:24px;padding:var(--s2);display:flex;flex-direction:column;gap:6px;min-height:170px;transition:background .18s,color .18s}
+.dl{background:var(--white);border-radius:24px;padding:var(--s2);display:flex;flex-direction:column;gap:6px;min-height:170px;overflow-wrap:anywhere;transition:background .18s,color .18s}
 .dl:hover{background:var(--orange)}
 .dl .d{font-size:clamp(40px,4vw,56px);font-weight:700;letter-spacing:-.05em;line-height:.9}
-.dl .in{font-size:14px;text-transform:uppercase;color:var(--grey-text)}
+.dl .in{font-size:14px;text-transform:uppercase;color:var(--grey-text);text-wrap:balance}
 .dl:hover .in{color:var(--black)}
 .dl .n{margin-top:auto;font-size:18px;font-weight:600;letter-spacing:-.015em;line-height:1.15}
-.dl .k{font-size:14px;color:var(--grey-text)}
+.dl .k{font-size:14px;color:var(--grey-text);text-wrap:balance}
 .dl:hover .k{color:var(--black)}
-@media (max-width:640px){.soon{grid-template-columns:1fr 1fr}.dl{min-height:0;padding:16px;border-radius:18px}.dl .d{font-size:34px}.dl .n{font-size:16px;margin-top:6px}.dl .in{font-size:12px}}
-.empty{font-size:18px;color:var(--grey-text)}
+@media (max-width:640px){.soon{grid-template-columns:repeat(2,minmax(0,1fr))}.dl{min-height:0;padding:16px;border-radius:18px}.dl .d{font-size:34px}.dl .n{font-size:16px;margin-top:6px}.dl .in{font-size:12px}}
+@media (max-width:359px){.soon{grid-template-columns:1fr}}
+.empty{grid-column:1/-1;font-size:18px;color:var(--grey-text)}
 
 .legend{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font:400 15px/1 var(--font);height:44px;padding:0 18px;border:2px solid var(--black);border-radius:999px;background:transparent;color:var(--black);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.01em}
+.chip{font:400 15px/1.1 var(--font);min-height:44px;max-width:100%;padding:5px 18px;border:2px solid var(--black);border-radius:999px;background:transparent;color:var(--black);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.01em}
 .chip[aria-pressed="true"]{background:var(--black);color:var(--white)}
+.chip[hidden]{display:none}
 .chip .c{opacity:.6}
 .filters{position:sticky;top:calc(var(--pill-h) + 2*var(--g));z-index:5;background:var(--grey);padding:var(--s1) 0;margin-top:var(--s4)}
 
@@ -114,11 +116,14 @@ section{margin-top:var(--s4)}
 .row h3{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
 .row h3 a{text-decoration:underline;text-decoration-color:transparent;text-underline-offset:.15em;transition:color .18s,text-decoration-color .18s}
 .row h3 a:hover,.row h3 a:focus-visible{color:var(--orange);text-decoration-color:currentColor}
-.row h3 a::after{content:" ↗";font-weight:300;font-size:.8em;color:var(--grey-text)}
+.row h3 a::after{content:" ↗︎";font-weight:300;font-size:.8em;color:var(--grey-text)}
 .amt{display:inline-flex;align-items:center;min-height:28px;margin-top:8px;padding:2px 12px;border-radius:999px;background:var(--white);font-size:14px;line-height:1.2}
 .row p{font-size:16px;line-height:1.4}
 .when{text-align:right;font-size:15px;line-height:1.3}
 .when b{display:block;font-size:22px;font-weight:700;letter-spacing:-.03em}
+.when .label{font-size:17px;font-weight:500;letter-spacing:normal}
+.when small,.row .checked{display:block;font-size:14px;color:var(--grey-text)}
+.row .checked{margin-top:5px}
 .when.live b{color:var(--orange)}
 .when.past{color:var(--grey-text)}
 .when.past b{text-decoration:line-through;color:var(--grey-text)}
@@ -131,9 +136,10 @@ section{margin-top:var(--s4)}
 .foot :focus-visible{outline-color:var(--white)}
 .foot__meta{width:100%;color:rgba(255,255,255,.7);font-size:14px;padding-top:var(--s1)}
 html{scroll-padding-top:200px}
-@media (max-width:820px){.filters{position:static}html{scroll-padding-top:90px}.row{grid-template-columns:1fr auto}.row p{grid-column:1/-1;grid-row:2}.when{grid-column:2;grid-row:1}}
-@media (max-width:480px){.row{grid-template-columns:1fr}.when{grid-column:1;grid-row:auto;text-align:left}.when b{display:inline}.when span{margin-right:8px}}
-.pastbtn{margin-top:var(--s3);min-height:44px;padding:0 22px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;font:inherit;font-size:15px;cursor:pointer}
+@media (min-width:821px) and (max-width:1250px){html{scroll-padding-top:250px}}
+@media (max-width:820px){.filters{position:static}html{scroll-padding-top:90px}.row{grid-template-columns:minmax(0,1fr) minmax(0,38%)}.row p{grid-column:1/-1;grid-row:2}.when{grid-column:2;grid-row:1}}
+@media (max-width:480px){.row{grid-template-columns:minmax(0,1fr)}.when{grid-column:1;grid-row:auto;text-align:left}.when b{display:inline}.when span{margin-right:8px}.when small{display:inline;margin-left:8px}}
+.pastbtn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-size:15px;cursor:pointer}
 .pastbtn:hover{background:var(--black,#000);color:#fff;border-color:var(--black,#000)}
 .row.closed{display:none}
 .showpast .row.closed{display:grid}
@@ -201,9 +207,10 @@ html{scroll-padding-top:200px}
   <div class="soon" id="soon"></div>
 </section>
 
-<div class="filters"><div class="legend" id="legend" role="group" aria-label="Filter by type"></div></div>
+<div class="filters"><div class="legend" id="legend" role="group" aria-label="Filter by type">
+  <button class="pastbtn" id="pastbtn" type="button" aria-controls="list" aria-expanded="false" hidden></button>
+</div></div>
 <div id="list"></div>
-<button class="pastbtn" id="pastbtn" type="button" aria-controls="list" aria-expanded="false" hidden></button>
 <p class="missing">Missing a programme, or something is off? Message us on Luma or LinkedIn.</p>
 </main>
 
@@ -220,51 +227,103 @@ html{scroll-padding-top:200px}
 <!--/chrome:footer-->
 
 <script>
-const D={"lang": "en", "t": {"close": "closes", "open": "opens", "end": "programme ends", "past": "passed", "when": "timing", "today": "today", "all": "All", "none": "No known deadline in the next 90 days.", "showpast": "Show closed", "hidepast": "Hide closed"}, "cats": [["cz", "Czech grants"], ["support", "Support and services"], ["eu", "European Union"], ["cascade", "EU cascade calls"], ["accel", "Accelerators and competitions"], ["compute", "Compute and credits"], ["hw", "Hardware and manufacturing"], ["school", "Schools and non-profits"]], "items": [{"name": "CzechInvest: Technologická inkubace", "cat": "cz", "url": "https://czechinvest.gov.cz/cz/Homepage/Novinky/Listopad-cs/Dalsich-100-milionu-pro-inovace-Technologicka-inkubace-rozsiruje-podporu-ceskym-startupum", "dates": [], "amount": "up to CZK 5M", "text": "Incubation PLUS for 18 or 24 months. The last call closed on 14 Jan 2026; the project was extended and incubation can run until 2028.", "when": "next call not announced"}, {"name": "TA ČR: SIGMA", "cat": "cz", "url": "https://tacr.gov.cz/en/sigma-programme/", "dates": [["2026-10-27", "close"]], "amount": "up to CZK 730k, 70%", "text": "Sub-objective 1 funds commercialisation of deep tech by small firms heading for the EIC Accelerator. TA ČR also funds projects with an EIC Seal of Excellence.", "when": ""}, {"name": "ESA BIC Czech Republic", "cat": "cz", "url": "https://esa-bic.cz/", "dates": [], "amount": "up to €180k, no equity", "text": "For Czech companies using space technology outside the space sector, or the reverse.", "when": "next deadline around the turn of the year"}, {"name": "OP TAK: Inovační vouchery", "cat": "cz", "url": "https://apiagentura.gov.cz/podporovane-aktivity-optak/inovacni-vouchery-optak/inovacni-vouchery-vyzva-iv/", "dates": [["2027-04-30", "close"]], "amount": "75%, costs CZK 100k to 2M", "text": "Services from research organisations for SMEs with at least 2 closed tax periods. Project outside Prague.", "when": ""}, {"name": "OP TAK: Ochrana průmyslového vlastnictví", "cat": "cz", "url": "https://apiagentura.gov.cz/podporovane-aktivity-optak/inovacni-vouchery-optak/inovacni-vouchery-ochrana-prav-prumysloveho-vlastnictvi-vyzva-iii/", "dates": [["2027-12-31", "close"]], "amount": "75%, CZK 50k to 500k", "text": "Patent applications, utility models, designs and trademarks for SMEs. Project outside Prague.", "when": ""}, {"name": "OP TAK: Aplikace, mezinárodní spolupráce", "cat": "cz", "url": "https://apiagentura.gov.cz/podporovane-aktivity-optak/aplikace-optak/aplikace-mezinarodni-spoluprace/", "dates": [["2026-11-30", "close"]], "amount": "CZK 3M to 50M, 25% to 80%", "text": "Industrial R&D in international cooperation, grant rate by company size. Project outside Prague, applications until 16:00.", "when": ""}, {"name": "NRB: Expanze úvěry", "cat": "cz", "url": "https://www.nrb.cz/podnikatele/zaruky/", "dates": [["2029-06-30", "close"]], "amount": "interest-free loan CZK 1M to 100M", "text": "OP TAK loans for SMEs, rolling. Project outside Prague. The Garant InvestEU guarantee (up to 70% of a loan) is planned for firms from Q4 2026.", "when": ""}, {"name": "EDIH CTU (CIIRC ČVUT)", "cat": "support", "url": "https://www.edihctu.eu/realizace-sluzeb/", "dates": [], "amount": "discounted services", "text": "Test before Invest, the RICAIP testbed at CIIRC, CTU robotics labs and an AI helpdesk for SMEs.", "when": "rolling"}, {"name": "ČVUT InQbay", "cat": "support", "url": "https://www.inqbay.cvut.cz/", "dates": [], "amount": "", "text": "The CTU incubator for students, researchers and early-stage companies.", "when": "rolling"}, {"name": "Pražský inovační institut", "cat": "support", "url": "https://www.prazskyinovacniinstitut.cz/", "dates": [], "amount": "", "text": "Run by the City of Prague: startup consultations, a startup studio, training and the Prague Smart Accelerator.", "when": "rolling"}, {"name": "JIC Brno: JICbooster", "cat": "support", "url": "https://www.jic.cz/early-stage-startups", "dates": [], "amount": "", "text": "Incubator in two phases: validation (2 to 6 months) and go-to-market (1 to 2 years). Entry by pitching the project.", "when": "rolling"}, {"name": "EIC Accelerator", "cat": "eu", "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en", "dates": [["2026-11-04", "close"]], "amount": "grant under €2.5M + €1M to 10M investment", "text": "Short proposals any time, assessed monthly. The date shown is the last 2026 cut-off for full proposals; 2027 dates are not published yet.", "when": ""}, {"name": "Horizon Europe: AI-Driven Robotics for Industry", "cat": "eu", "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/horizon-cl4-2027-04-digital-emerging-05", "dates": [["2026-11-17", "open"], ["2027-03-18", "close"]], "amount": "topic budget €18M", "text": "Innovation Action of the AI, Data and Robotics partnership (HORIZON-CL4-2027-04-DIGITAL-EMERGING-05) for consortia: integrating and deploying AI robotics in industry.", "when": ""}, {"name": "EIT AI Entrepreneurs Lab", "cat": "eu", "url": "https://www.eit.europa.eu/our-activities/opportunities/ai-entrepreneurs-lab", "dates": [], "amount": "up to five €10k prizes", "text": "A five-day bootcamp for Master's and PhD students and graduates with an AI or robotics idea, solo or in pairs.", "when": "2026 round closed, watch for the next"}, {"name": "EIT Manufacturing", "cat": "eu", "url": "https://www.eitmanufacturing.eu/", "dates": [], "amount": "", "text": "The EIT community for manufacturing, with industrial AI and robotics among its priorities. No open startup call right now.", "when": "watch for calls"}, {"name": "Erasmus pro mladé podnikatele", "cat": "eu", "url": "https://www.erasmus-entrepreneurs.eu/", "dates": [], "amount": "travel and living allowance", "text": "Up to 6 months with an experienced entrepreneur in another country. For people planning a business or running one for up to 3 years.", "when": "rolling"}, {"name": "Erasmus+ KA210: malá partnerství", "cat": "eu", "url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/small-scale-partnerships", "dates": [], "amount": "€30k or €60k", "text": "Lump sum for a partnership of at least two organisations from two countries; public or private organisations can apply.", "when": "deadline usually early March"}, {"name": "ROB4GREEN", "cat": "cascade", "url": "https://rob4green-project.eu/open-calls/", "dates": [], "amount": "up to €200k (round 2)", "text": "AI robotics pilots for greener manufacturing, up to 3 partners per project.", "when": "round 2 planned for Q2 2027"}, {"name": "Cascade Funding Hub", "cat": "cascade", "url": "https://cascadefunding.eu/", "dates": [], "amount": "", "text": "A private aggregator of EU cascade (FSTP) calls, useful for tracking robotics open calls.", "when": "rolling"}, {"name": "Y Combinator", "cat": "accel", "url": "https://www.ycombinator.com/apply", "dates": [["2026-11-02", "close"]], "amount": "$500k", "text": "$125k for 7% plus $375k on a SAFE. Accepts solo founders. The deadline is for the Winter 2027 batch.", "when": ""}, {"name": "a16z speedrun", "cat": "accel", "url": "https://speedrun.a16z.com/", "dates": [["2026-11-01", "close"]], "amount": "up to $1M", "text": "$500k for 10% and up to $500k in the next round. The deadline is for SR008 (Feb 2027); SR009 starts in late July 2027.", "when": ""}, {"name": "Techstars London", "cat": "accel", "url": "https://www.techstars.com/accelerators/london", "dates": [["2026-11-18", "close"]], "amount": "$220k", "text": "Programme starts 8 Mar 2027, Demo Day 3 Jun 2027. The amount is Techstars' standard deal.", "when": ""}, {"name": "Hello Tomorrow Global Challenge", "cat": "accel", "url": "https://hello-tomorrow.org/global-challenge/", "dates": [["2026-11-30", "close"]], "amount": "", "text": "Deep-tech competition with an Industrial AI & Novel Robotics track. Teams of at least 2, startups up to Series B, finals in June 2027 in Amsterdam.", "when": ""}, {"name": "StartupYard", "cat": "accel", "url": "https://startupyard.com/", "dates": [], "amount": "up to €70k", "text": "Three-month programme from Prague, now fully remote. €25k cash and €45k in services, typically for about 5%.", "when": "next cohort date unknown"}, {"name": "HAX (SOSV)", "cat": "accel", "url": "https://hax.co/", "dates": [], "amount": "up to $550k", "text": "Pre-seed investment in hardware companies only. First cheque per the FAQ is $250k.", "when": "rolling"}, {"name": "Antler", "cat": "accel", "url": "https://www.antler.co/", "dates": [], "amount": "up to €500k in Europe", "text": "A residency where you find a co-founder. Cohorts start in March and September; the nearest locations are outside Czechia.", "when": "rolling"}, {"name": "Entrepreneur First", "cat": "accel", "url": "https://www.joinef.com/", "dates": [], "amount": "up to $250k", "text": "Programme for individuals with co-founder matching, in London, Bangalore and San Francisco.", "when": "rolling"}, {"name": "EuroHPC AI Factories", "cat": "compute", "url": "https://eurohpc-ju.europa.eu/ai-factories/ai-factories-access-calls_en", "dates": [], "amount": "Fast Lane up to 50,000 GPU hours", "text": "Access for startups and SMEs: Playground to start and Fast Lane for 1 to 3 months with approval within 4 working days.", "when": "rolling"}, {"name": "Czech AI Factory", "cat": "compute", "url": "https://www.ciirc.cvut.cz/en/czech-ai-factory-launches-czech-republic-offers-its-own-ai-services-and-supercomputing-capacity/", "dates": [], "amount": "", "text": "IT4Innovations and CIIRC CTU consortium: compute, data, expert support and AI testing for companies and startups.", "when": "rolling"}, {"name": "NVIDIA Inception", "cat": "compute", "url": "https://www.nvidia.com/en-us/startups/", "dates": [], "amount": "free, no equity", "text": "DLI courses, preferred pricing on selected hardware and cloud credits from NVIDIA and partners.", "when": "rolling"}, {"name": "AWS Activate", "cat": "compute", "url": "https://aws.amazon.com/startups/credits", "dates": [], "amount": "up to $5k, up to $200k via an investor", "text": "AWS credits for pre-Series B companies founded in the last 10 years.", "when": "rolling"}, {"name": "Google for Startups Cloud", "cat": "compute", "url": "https://cloud.google.com/startup", "dates": [], "amount": "$2k, AI startups up to $350k", "text": "Start tier for everyone, larger credits for startups funded from pre-seed to Series A.", "when": "rolling"}, {"name": "OVHcloud Startup Program", "cat": "compute", "url": "https://startup.ovhcloud.com/en/", "dates": [], "amount": "€10k in credits", "text": "Credits for 12 months; scaleups up to €100k.", "when": "rolling"}, {"name": "Scaleway Startup Program", "cat": "compute", "url": "https://www.scaleway.com/en/startup-program/", "dates": [], "amount": "€1k to €36k in credits", "text": "Founders, Early Stage and Growth tiers; applications reviewed monthly.", "when": "rolling"}, {"name": "JLC Hardware Accelerator", "cat": "hw", "url": "https://jlc3dp.com/hardware-accelerator", "dates": [["2026-12-31", "end"]], "amount": "coupons up to $1,600", "text": "PCB, assembly, 3D printing and CNC in two stages. For teams of up to 5 with a working prototype preparing a Kickstarter or Indiegogo campaign.", "when": ""}, {"name": "Bambu Lab Let's Make It Fund", "cat": "hw", "url": "https://blog.bambulab.com/lets-make-it-fund-program-for-makers-who-want-to-achieve-the-impossible", "dates": [], "amount": "up to $300k per project", "text": "Grants for ambitious maker projects, 2 to 5 picked each quarter. A Bambu Lab printer is not required.", "when": "rolling"}, {"name": "PCBWay Sponsorship", "cat": "hw", "url": "https://www.pcbway.com/project/sponsor/learnsponsor.aspx", "dates": [], "amount": "PCB coupons", "text": "Sponsored PCB fabrication after project approval, for students, teachers and other makers. You pay shipping.", "when": "rolling"}, {"name": "Autodesk Fusion for Startups", "cat": "hw", "url": "https://www.autodesk.com/products/fusion-360/startups", "dates": [], "amount": "discounted for 3 years", "text": "Up to 10 users for registered companies designing physical products.", "when": "rolling"}, {"name": "Onshape for Startups", "cat": "hw", "url": "https://onshape.com/en/startups/faq", "dates": [], "amount": "1 year free", "text": "5 Professional seats for new customers; you can reapply.", "when": "rolling"}, {"name": "Nadace ČEZ: Podpora regionů", "cat": "school", "url": "https://www.nadacecez.cz/cs/vyhlasovana-grantova-rizeni/podpora-regionu-110046", "dates": [["2026-11-12", "close"], ["2027-01-04", "open"]], "amount": "", "text": "For legal entities based in Czechia, for public-benefit projects including education and science. No set maximum.", "when": ""}]};
+const D={"lang": "en", "t": {"close": "closes", "open": "opens", "end": "programme ends", "past": "passed", "when": "timing", "today": "today", "all": "All", "batch": "full proposals", "brussels": "Brussels", "checked": "Checked", "status": "Status", "opened": "open since", "none": "No known dates in the next 90 days.", "showpast": "Show closed", "hidepast": "Hide closed"}, "cats": [["cz", "Czech grants"], ["support", "Support and services"], ["eu", "European Union"], ["cascade", "EU cascade calls"], ["accel", "Accelerators and competitions"], ["compute", "Compute and credits"], ["hw", "Hardware and manufacturing"], ["school", "Schools and non-profits"]], "items": [{"name": "CzechInvest: Technologická inkubace", "cat": "cz", "url": "https://czechinvest.gov.cz/cz/Homepage/Novinky/Listopad-cs/Dalsich-100-milionu-pro-inovace-Technologicka-inkubace-rozsiruje-podporu-ceskym-startupum", "dates": [], "amount": "up to CZK 5M", "text": "Incubation PLUS for 18 or 24 months. The last call closed on 14 Jan 2026; the project was extended and incubation can run until 2028.", "when": "next call not announced"}, {"name": "TA ČR: SIGMA", "cat": "cz", "url": "https://tacr.gov.cz/en/sigma-programme/", "dates": [["2026-10-27", "close"]], "amount": "up to CZK 730k, 70%", "text": "Sub-objective 1 funds commercialisation of deep tech by small firms heading for the EIC Accelerator. TA ČR also funds projects with an EIC Seal of Excellence.", "when": ""}, {"name": "ESA BIC Czech Republic", "cat": "cz", "url": "https://esa-bic.cz/", "dates": [], "amount": "up to €180k, no equity", "text": "For Czech companies using space technology outside the space sector, or the reverse.", "when": "next deadline around the turn of the year"}, {"name": "OP TAK: Inovační vouchery", "cat": "cz", "url": "https://apiagentura.gov.cz/podporovane-aktivity-optak/inovacni-vouchery-optak/inovacni-vouchery-vyzva-iv/", "dates": [["2027-04-30", "close"]], "amount": "75%, costs CZK 100k to 2M", "text": "Services from research organisations for SMEs with at least 2 closed tax periods. Project outside Prague.", "when": ""}, {"name": "OP TAK: Ochrana průmyslového vlastnictví", "cat": "cz", "url": "https://apiagentura.gov.cz/podporovane-aktivity-optak/inovacni-vouchery-optak/inovacni-vouchery-ochrana-prav-prumysloveho-vlastnictvi-vyzva-iii/", "dates": [["2027-12-31", "close"]], "amount": "75%, CZK 50k to 500k", "text": "Patent applications, utility models, designs and trademarks for SMEs. Project outside Prague.", "when": ""}, {"name": "OP TAK: Aplikace, mezinárodní spolupráce", "cat": "cz", "url": "https://apiagentura.gov.cz/podporovane-aktivity-optak/aplikace-optak/aplikace-mezinarodni-spoluprace/", "dates": [["2026-11-30", "close"]], "amount": "CZK 3M to 50M, 25% to 80%", "text": "Industrial R&D in international cooperation, grant rate by company size. Project outside Prague, applications until 16:00.", "when": ""}, {"name": "NRB: Expanze úvěry", "cat": "cz", "url": "https://www.nrb.cz/produkt/bezurocny-uver-expanze/", "dates": [], "amount": "interest-free loan CZK 1M to 100M", "text": "NRB paused new applications on 10 Aug 2026. Existing applications account for the full budget. Check the programme page for updates.", "when": "Applications paused", "status": "paused", "checked": "2026-12-20"}, {"name": "EDIH CTU (CIIRC ČVUT)", "cat": "support", "url": "https://www.edihctu.eu/realizace-sluzeb/", "dates": [], "amount": "discounted services", "text": "Test before Invest, the RICAIP testbed at CIIRC, CTU robotics labs and an AI helpdesk for SMEs.", "when": "rolling"}, {"name": "ČVUT InQbay", "cat": "support", "url": "https://www.inqbay.cvut.cz/", "dates": [], "amount": "", "text": "The CTU incubator for students, researchers and early-stage companies.", "when": "rolling"}, {"name": "Pražský inovační institut", "cat": "support", "url": "https://www.prazskyinovacniinstitut.cz/", "dates": [], "amount": "", "text": "Run by the City of Prague: startup consultations, a startup studio, training and the Prague Smart Accelerator.", "when": "rolling"}, {"name": "JIC Brno: JICbooster", "cat": "support", "url": "https://www.jic.cz/early-stage-startups", "dates": [], "amount": "", "text": "Incubator in two phases: validation (2 to 6 months) and go-to-market (1 to 2 years). Entry by pitching the project.", "when": "rolling"}, {"name": "EIC Accelerator", "cat": "eu", "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en", "dates": [["2027-01-20", "batch", "17:00"], ["2027-03-17", "batch", "17:00"], ["2027-09-01", "batch", "17:00"], ["2027-11-04", "batch", "17:00"]], "amount": "grant up to €2.5M · investment €1M to €10M", "text": "Submit a short proposal at any time. Once approved, you can submit a full proposal. The dates show when EIC groups full proposals for evaluation.", "when": "Short proposals any time", "status": "rolling", "checked": "2026-12-20"}, {"name": "Horizon Europe: AI-Driven Robotics for Industry", "cat": "eu", "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/horizon-cl4-2027-04-digital-emerging-05", "dates": [["2026-11-17", "open"], ["2027-03-18", "close"]], "amount": "topic budget €18M", "text": "Innovation Action of the AI, Data and Robotics partnership (HORIZON-CL4-2027-04-DIGITAL-EMERGING-05) for consortia: integrating and deploying AI robotics in industry.", "when": ""}, {"name": "EIT AI Entrepreneurs Lab", "cat": "eu", "url": "https://www.eit.europa.eu/our-activities/opportunities/ai-entrepreneurs-lab", "dates": [], "amount": "up to five €10k prizes", "text": "A five-day bootcamp for Master's and PhD students and graduates with an AI or robotics idea, solo or in pairs.", "when": "2026 round closed, watch for the next", "status": "closed"}, {"name": "EIT Manufacturing", "cat": "eu", "url": "https://www.eitmanufacturing.eu/", "dates": [], "amount": "", "text": "The EIT community for manufacturing, with industrial AI and robotics among its priorities. No open startup call right now.", "when": "watch for calls"}, {"name": "Erasmus pro mladé podnikatele", "cat": "eu", "url": "https://www.erasmus-entrepreneurs.eu/", "dates": [], "amount": "travel and living allowance", "text": "Up to 6 months with an experienced entrepreneur in another country. For people planning a business or running one for up to 3 years.", "when": "rolling"}, {"name": "Erasmus+ KA210: malá partnerství", "cat": "eu", "url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/small-scale-partnerships", "dates": [], "amount": "€30k or €60k", "text": "Lump sum for a partnership of at least two organisations from two countries; public or private organisations can apply.", "when": "deadline usually early March"}, {"name": "ROB4GREEN", "cat": "cascade", "url": "https://rob4green-project.eu/open-calls/", "dates": [], "amount": "up to €200k (round 2)", "text": "AI robotics pilots for greener manufacturing, up to 3 partners per project.", "when": "round 2 planned for Q2 2027"}, {"name": "Cascade Funding Hub", "cat": "cascade", "url": "https://cascadefunding.eu/", "dates": [], "amount": "", "text": "A private aggregator of EU cascade (FSTP) calls, useful for tracking robotics open calls.", "when": "rolling"}, {"name": "Y Combinator", "cat": "accel", "url": "https://www.ycombinator.com/apply", "dates": [["2026-11-02", "close"]], "amount": "$500k", "text": "$125k for 7% plus $375k on a SAFE. Accepts solo founders. The deadline is for the Winter 2027 batch.", "when": ""}, {"name": "a16z speedrun", "cat": "accel", "url": "https://speedrun.a16z.com/", "dates": [["2026-11-01", "close"]], "amount": "up to $1M", "text": "$500k for 10% and up to $500k in the next round. The deadline is for SR008 (Feb 2027); SR009 starts in late July 2027.", "when": ""}, {"name": "Techstars London", "cat": "accel", "url": "https://www.techstars.com/accelerators/london", "dates": [["2026-11-18", "close"]], "amount": "$220k", "text": "Programme starts 8 Mar 2027, Demo Day 3 Jun 2027. The amount is Techstars' standard deal.", "when": ""}, {"name": "Hello Tomorrow Global Challenge", "cat": "accel", "url": "https://hello-tomorrow.org/global-challenge/", "dates": [["2026-11-30", "close"]], "amount": "", "text": "Deep-tech competition with an Industrial AI & Novel Robotics track. Teams of at least 2, startups up to Series B, finals in June 2027 in Amsterdam.", "when": ""}, {"name": "StartupYard", "cat": "accel", "url": "https://startupyard.com/", "dates": [], "amount": "up to €70k", "text": "Three-month programme from Prague, now fully remote. €25k cash and €45k in services, typically for about 5%.", "when": "next cohort date unknown"}, {"name": "HAX (SOSV)", "cat": "accel", "url": "https://hax.co/", "dates": [], "amount": "up to $550k", "text": "Pre-seed investment in hardware companies only. First cheque per the FAQ is $250k.", "when": "rolling"}, {"name": "Antler", "cat": "accel", "url": "https://www.antler.co/", "dates": [], "amount": "up to €500k in Europe", "text": "A residency where you find a co-founder. Cohorts start in March and September; the nearest locations are outside Czechia.", "when": "rolling"}, {"name": "Entrepreneur First", "cat": "accel", "url": "https://www.joinef.com/", "dates": [], "amount": "up to $250k", "text": "Programme for individuals with co-founder matching, in London, Bangalore and San Francisco.", "when": "rolling"}, {"name": "EuroHPC AI Factories", "cat": "compute", "url": "https://eurohpc-ju.europa.eu/ai-factories/ai-factories-access-calls_en", "dates": [], "amount": "Fast Lane up to 50,000 GPU hours", "text": "Access for startups and SMEs: Playground to start and Fast Lane for 1 to 3 months with approval within 4 working days.", "when": "rolling"}, {"name": "Czech AI Factory", "cat": "compute", "url": "https://www.ciirc.cvut.cz/en/czech-ai-factory-launches-czech-republic-offers-its-own-ai-services-and-supercomputing-capacity/", "dates": [], "amount": "", "text": "IT4Innovations and CIIRC CTU consortium: compute, data, expert support and AI testing for companies and startups.", "when": "rolling"}, {"name": "NVIDIA Inception", "cat": "compute", "url": "https://www.nvidia.com/en-us/startups/", "dates": [], "amount": "free, no equity", "text": "DLI courses, preferred pricing on selected hardware and cloud credits from NVIDIA and partners.", "when": "rolling"}, {"name": "AWS Activate", "cat": "compute", "url": "https://aws.amazon.com/startups/credits", "dates": [], "amount": "up to $5k, up to $200k via an investor", "text": "AWS credits for pre-Series B companies founded in the last 10 years.", "when": "rolling"}, {"name": "Google for Startups Cloud", "cat": "compute", "url": "https://cloud.google.com/startup", "dates": [], "amount": "$2k, AI startups up to $350k", "text": "Start tier for everyone, larger credits for startups funded from pre-seed to Series A.", "when": "rolling"}, {"name": "OVHcloud Startup Program", "cat": "compute", "url": "https://startup.ovhcloud.com/en/", "dates": [], "amount": "€10k in credits", "text": "Credits for 12 months; scaleups up to €100k.", "when": "rolling"}, {"name": "Scaleway Startup Program", "cat": "compute", "url": "https://www.scaleway.com/en/startup-program/", "dates": [], "amount": "€1k to €36k in credits", "text": "Founders, Early Stage and Growth tiers; applications reviewed monthly.", "when": "rolling"}, {"name": "JLC Hardware Accelerator", "cat": "hw", "url": "https://jlc3dp.com/hardware-accelerator", "dates": [["2026-12-31", "end"]], "amount": "coupons up to $1,600", "text": "PCB, assembly, 3D printing and CNC in two stages. For teams of up to 5 with a working prototype preparing a Kickstarter or Indiegogo campaign.", "when": ""}, {"name": "Bambu Lab Let's Make It Fund", "cat": "hw", "url": "https://blog.bambulab.com/lets-make-it-fund-program-for-makers-who-want-to-achieve-the-impossible", "dates": [], "amount": "up to $300k per project", "text": "Grants for ambitious maker projects, 2 to 5 picked each quarter. A Bambu Lab printer is not required.", "when": "rolling"}, {"name": "PCBWay Sponsorship", "cat": "hw", "url": "https://www.pcbway.com/project/sponsor/learnsponsor.aspx", "dates": [], "amount": "PCB coupons", "text": "Sponsored PCB fabrication after project approval, for students, teachers and other makers. You pay shipping.", "when": "rolling"}, {"name": "Autodesk Fusion for Startups", "cat": "hw", "url": "https://www.autodesk.com/products/fusion-360/startups", "dates": [], "amount": "discounted for 3 years", "text": "Up to 10 users for registered companies designing physical products.", "when": "rolling"}, {"name": "Onshape for Startups", "cat": "hw", "url": "https://onshape.com/en/startups/faq", "dates": [], "amount": "1 year free", "text": "5 Professional seats for new customers; you can reapply.", "when": "rolling"}, {"name": "Nadace ČEZ: Podpora regionů", "cat": "school", "url": "https://www.nadacecez.cz/cs/vyhlasovana-grantova-rizeni/podpora-regionu-110046", "dates": [["2026-11-12", "close"], ["2027-01-04", "open"]], "amount": "", "text": "For legal entities based in Czechia, for public-benefit projects including education and science. No set maximum.", "when": ""}]};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const today=new Date();today.setHours(0,0,0,0);
-const day=iso=>{const [y,m,d]=iso.split("-").map(Number);return new Date(y,m-1,d)};
-const fmt=iso=>{const t=day(iso);return D.lang==="cs"?`${t.getDate()}. ${t.getMonth()+1}.`:t.toLocaleDateString("en-GB",{day:"numeric",month:"short"})};
-const fmtY=iso=>{const t=day(iso);return fmt(iso)+(t.getFullYear()!==today.getFullYear()?" "+t.getFullYear():"")};
-const daysTo=iso=>Math.round((day(iso)-today)/864e5);
+// All cut-offs use Brussels time, which matches Prague even when the visitor is abroad.
+const clock=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Brussels",year:"numeric",month:"2-digit",
+  day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+const now=Object.fromEntries(clock.formatToParts(new Date()).map(p=>[p.type,p.value]));
+const today=now.year+"-"+now.month+"-"+now.day;
+const daysTo=iso=>(Date.parse(iso)-Date.parse(today))/864e5;
+const fmt=(iso,alwaysYear=false)=>{
+  const [year,month,day]=iso.split("-");
+  const date=D.lang==="cs"?Number(day)+". "+Number(month)+".":new Date(iso).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
+  return date+(alwaysYear||year!==now.year?" "+year:"");
+};
 const inDays=n=>n===0?D.t.today:(D.lang==="cs"?(n===1?"zítra":`za ${n} ${n<5?"dny":"dní"}`):(n===1?"tomorrow":`in ${n} days`));
-const G=D.items;
-// each item may carry several dates: show the next one ahead, or the last one if all have passed
-G.forEach(g=>{if(!g.dates||!g.dates.length)return;const s=g.dates.slice().sort((a,b)=>a[0].localeCompare(b[0]));const nx=s.find(d=>daysTo(d[0])>=0)||s[s.length-1];g.date=nx[0];g.dkind=nx[1]});
-// closed = every known date is behind us: hidden by default, shown by the button under the list
-G.forEach(g=>{g.closed=!!g.date&&daysTo(g.date)<0});
-const OPEN=G.filter(g=>!g.closed);
-document.getElementById("count").textContent=OPEN.length;
+const G=D.items,soon=[];
+for(const g of G){
+  // Availability and scheduled events are independent. A rolling application can have review rounds.
+  g.closed=g.status==="closed";
+  if(g.closed||g.status==="paused"||!g.dates.length)continue;
+  const events=g.dates.slice().sort((a,b)=>a[0].localeCompare(b[0]));
+  const upcoming=events.filter(([date,,time])=>date>today||(date===today&&(!time||time>now.hour+":"+now.minute)));
+  for(const [date,kind,time] of upcoming){
+    if(daysTo(date)<=90)soon.push({g,date,kind,time});
+  }
+  g.next=upcoming[0];
+  if(!g.next&&g.status!=="rolling"){
+    const [date,kind]=events[events.length-1];
+    g.closed=kind==="close"||kind==="end";
+    g.next=[date,g.closed?"past":"opened"];
+  }
+}
+const listed=G.filter(g=>!g.closed);
+document.getElementById("count").textContent=listed.length;
 
-// deadlines in the next 90 days, closing dates first
-const soon=G.filter(g=>g.date&&daysTo(g.date)>=0&&daysTo(g.date)<=90).sort((a,b)=>a.date.localeCompare(b.date));
 const sb=document.getElementById("soon");
 if(!soon.length)sb.innerHTML=`<p class="empty">${D.t.none}</p>`;
-soon.forEach(g=>{const a=document.createElement("a");a.className="dl";a.href=g.url;a.target="_blank";a.rel="noopener";
-  a.innerHTML=`<span class="d">${fmtY(g.date)}</span><span class="in">${D.t[g.dkind]} · ${inDays(daysTo(g.date))}</span><span class="n">${esc(g.name)}</span><span class="k">${esc(g.amount||"")}</span>`;sb.appendChild(a)});
+soon.sort((a,b)=>a.date.localeCompare(b.date));
+for(const {g,date,kind,time} of soon){
+  const a=document.createElement("a");
+  a.className="dl";a.href=g.url;a.target="_blank";a.rel="noopener";
+  a.innerHTML=`<time class="d" datetime="${date}">${fmt(date)}</time>
+    <span class="in">${D.t[kind]} · ${inDays(daysTo(date))}${time?`<br>${time} ${D.t.brussels}`:""}</span>
+    <span class="n">${esc(g.name)}</span>${g.amount?`<span class="k">${esc(g.amount)}</span>`:""}`;
+  sb.appendChild(a);
+}
 
+function timing(g){
+  if(!g.next)return `<div class="when"><span>${g.status?D.t.status:D.t.when}</span><b class="label">${esc(g.when)}</b></div>`;
+  const [date,kind,time]=g.next;
+  const cls=g.closed?"past":(kind!=="opened"&&daysTo(date)<=30?"live":"");
+  return `<div class="when ${cls}"><span>${D.t[kind]}</span><b><time datetime="${date}">${fmt(date)}</time></b>${time?`<small>${time} ${D.t.brussels}</small>`:""}</div>`;
+}
 const list=document.getElementById("list");
 D.cats.forEach(([k,label])=>{
   const items=G.filter(g=>g.cat===k);if(!items.length)return;
   const s=document.createElement("section");s.className="grp";s.dataset.cat=k;s.setAttribute("aria-label",label);
   if(items.every(g=>g.closed))s.classList.add("allclosed");
   s.innerHTML=`<h2>${esc(label)}</h2>`+items.map(g=>{
-    let w;
-    if(g.date){const n=daysTo(g.date);const cls=n<0?"past":(n<=30?"live":"");w=`<div class="when ${cls}"><span>${n<0?D.t.past:D.t[g.dkind]}</span><b>${fmtY(g.date)}</b></div>`}
-    else w=`<div class="when"><span>${D.t.when}</span><b style="font-size:17px;font-weight:500">${esc(g.when)}</b></div>`;
-    return `<div class="row${g.closed?" closed":""}"><div><h3><a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.name)}</a></h3>${g.amount?`<span class="amt">${esc(g.amount)}</span>`:""}</div><p>${esc(g.text)}</p>${w}</div>`}).join("");
+    const checked=g.checked?`<small class="checked">${D.t.checked} <time datetime="${g.checked}">${fmt(g.checked,true)}</time></small>`:"";
+    return `<div class="row${g.closed?" closed":""}"><div><h3><a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.name)}</a></h3>${g.amount?`<span class="amt">${esc(g.amount)}</span>`:""}</div><p>${esc(g.text)}${checked}</p>${timing(g)}</div>`}).join("");
   list.appendChild(s)});
 
-const lg=document.getElementById("legend");let cur="all";
-const chips=[["all",D.t.all,OPEN.length]].concat(D.cats.map(([k,l])=>[k,l,OPEN.filter(g=>g.cat===k).length]).filter(c=>c[2]));
-chips.forEach(([k,l,n])=>{const b=document.createElement("button");b.className="chip";b.type="button";b.setAttribute("aria-pressed",String(k==="all"));
-  b.innerHTML=`${esc(l)} <span class="c">${n}</span>`;
-  b.addEventListener("click",()=>{cur=k;lg.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");
-    document.querySelectorAll(".grp").forEach(s=>s.hidden=!(k==="all"||s.dataset.cat===k));const L=document.getElementById("list");if(L&&L.getBoundingClientRect().top<0)L.scrollIntoView()});lg.appendChild(b)});
-// toggle for closed items
-const nClosed=G.length-OPEN.length,pb=document.getElementById("pastbtn");
-if(nClosed){pb.hidden=false;const lab=()=>{const on=list.classList.contains("showpast");pb.textContent=`${on?D.t.hidepast:D.t.showpast} (${nClosed})`;pb.setAttribute("aria-expanded",String(on))};lab();
-  pb.addEventListener("click",()=>{list.classList.toggle("showpast");lab()})}
+const lg=document.getElementById("legend"),pb=document.getElementById("pastbtn");
+const chips=[["all",D.t.all],...D.cats].map(([key,label])=>{
+  const items=G.filter(g=>key==="all"||g.cat===key);
+  const closed=items.filter(g=>g.closed).length;
+  const button=document.createElement("button");
+  button.className="chip";button.type="button";button.setAttribute("aria-controls","list");
+  button.innerHTML=`${esc(label)} <span class="c"></span>`;
+  button.addEventListener("click",()=>filter(key,list.classList.contains("showpast")));
+  lg.insertBefore(button,pb);
+  return {key,button,closed,total:items.length};
+});
+let cur="all";
+function filter(key,expanded){
+  const count=chips.find(c=>c.key===key).closed;
+  if(!count)expanded=false;
+  cur=key;
+  for(const c of chips){
+    const visible=c.total-(expanded?0:c.closed);
+    c.button.hidden=!visible;
+    c.button.setAttribute("aria-pressed",String(c.key===key));
+    c.button.querySelector(".c").textContent=visible;
+  }
+  list.classList.toggle("showpast",expanded);
+  list.querySelectorAll(".grp").forEach(s=>s.hidden=key!=="all"&&s.dataset.cat!==key);
+  pb.hidden=!count;
+  pb.textContent=`${expanded?D.t.hidepast:D.t.showpast} (${count})`;
+  pb.setAttribute("aria-expanded",String(expanded));
+  if(list.getBoundingClientRect().top<lg.getBoundingClientRect().bottom)list.scrollIntoView();
+}
+pb.addEventListener("click",()=>{
+  const selected=chips.find(c=>c.key===cur);
+  const collapse=list.classList.contains("showpast");
+  filter(collapse&&selected.closed===selected.total?"all":cur,!collapse);
+});
+filter("all",false);
 </script>
 </body>
 </html>
