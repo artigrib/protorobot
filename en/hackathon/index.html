@@ -139,7 +139,9 @@ h1 b{font-weight:700}
 .faq dt{font-weight:600;font-size:22px;letter-spacing:-.02em;line-height:1.15}
 .faq dd{margin:6px 0 0;font-size:18px;line-height:1.4;max-width:30em}
 .step p a{text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:.2em;white-space:nowrap}
-.kicker{font-size:16px;font-weight:500}
+.kicker{font-size:16px;font-weight:500;flex-wrap:wrap;row-gap:5px}
+.kicker svg{flex:none}
+@media (max-width:560px){.kicker{font-size:14px}.kicker span{width:100%;padding-left:66px}}
 .pf__h{margin-top:var(--s3);font-weight:600;font-size:clamp(22px,2.2vw,32px);letter-spacing:-.03em}
 .partners .f--light label,.partners .f--light legend{color:var(--black)}
 .partners .f--light input[type=text],.partners .f--light input[type=email]{background:var(--white);color:var(--black);border-color:var(--black)}
@@ -150,15 +152,19 @@ h1 b{font-weight:700}
 .partners .f--light .f__small{color:var(--black)}
 .partners .f--light .f__msg[data-kind=err]{color:var(--black);font-weight:600}
 .partners .done{color:var(--black)}
-.sticky{display:none}
-@media (max-width:820px){.sticky{display:inline-flex;position:fixed;z-index:40;left:var(--g);right:var(--g);bottom:calc(var(--g) + env(safe-area-inset-bottom));height:56px;font-size:17px;box-shadow:0 6px 24px rgba(0,0,0,.28);transition:transform .25s,opacity .25s}.sticky.is-off{transform:translateY(140%);opacity:0;pointer-events:none}.faq{grid-template-columns:minmax(0,1fr)}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sticky{transition:none}}
+.sticky,.sticky[hidden],.f[hidden],.f [hidden],.sh--open ~ .sticky{display:none}
+.fallback{margin-top:var(--s2);font-size:17px}
+.fallback a,.f__small a{text-decoration:underline;text-underline-offset:.2em}
+.fallback a:focus-visible,.f__small a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.f :is(input,summary,select,button){scroll-margin-block:96px 24px}
+@media (max-width:820px){.sticky{display:inline-flex;position:fixed;z-index:40;left:var(--g);right:var(--g);bottom:calc(var(--g) + env(safe-area-inset-bottom));height:56px;font-size:17px;box-shadow:0 6px 24px rgba(0,0,0,.28);}.faq{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .partners{margin-top:var(--s4);background:var(--orange);color:var(--black);border-radius:24px;padding:var(--s3);scroll-margin-top:110px}
 .partners .who li{border-color:var(--black)}
 .form{margin-top:var(--s4);background:var(--black);color:var(--white);border-radius:24px;padding:var(--s3);scroll-margin-top:110px}
 .form .sec__p{color:rgba(255,255,255,.8)}
 .f{margin-top:var(--s2);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px var(--s2);max-width:980px}
-.f__row{display:flex;flex-direction:column;gap:8px}
+.f__row{min-width:0;display:flex;flex-direction:column;gap:8px}
 .f__row--wide{grid-column:1/-1}
 .f label,.f legend{font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:rgba(255,255,255,.8)}
 .f input[type=text],.f input[type=email],.f input[type=url],.f select,.f textarea{width:100%;min-height:52px;padding:12px 16px;border-radius:14px;border:2px solid rgba(255,255,255,.45);background:#161616;color:var(--white);font:inherit;font-size:18px}
@@ -166,27 +172,38 @@ h1 b{font-weight:700}
 .f input:focus-visible,.f select:focus-visible,.f textarea:focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-color:var(--white)}
 .f fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
-.opt{position:relative}
+.f .opt{position:relative;max-width:100%;text-transform:none;letter-spacing:0}
 .opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.opt span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid rgba(255,255,255,.45);font-size:16px}
-.opt input:checked+span{background:var(--orange);border-color:var(--orange);color:var(--black)}
+.opt span{display:inline-flex;align-items:center;min-height:44px;gap:9px;padding:8px 14px;border-radius:999px;border:2px solid rgba(255,255,255,.5);font-size:16px;line-height:1.2}
+.opt span::before{content:"";flex:none;width:15px;height:15px;border:1.5px solid currentColor;border-radius:50%}
+.opt input:checked+span{background:var(--white);border-color:var(--white);color:var(--black)}
+.opt input:checked+span::before{border-width:5px}
+.opt input[type=checkbox]+span::before{border-radius:3px}
+.opt input[type=checkbox]:checked+span::before{border-width:0 2px 2px 0;border-radius:0;width:8px;height:14px;margin:0 4px 3px 3px;transform:rotate(45deg)}
 .opt input:focus-visible+span{outline:3px solid var(--white);outline-offset:2px}
 .f .check{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;font-size:16px;line-height:1.4;text-transform:none;letter-spacing:0;color:var(--white);min-height:44px}
 .check input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--orange)}
-.f__send{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1) var(--s2)}
-.f button{height:60px;padding:0 34px;border-radius:999px;border:0;background:var(--orange);color:var(--black);font:inherit;font-size:19px;text-transform:uppercase;letter-spacing:.01em;cursor:pointer}
+.f__send{display:flex;flex-wrap:wrap;align-items:center}
+.f button{min-height:56px;padding:10px 24px;border-radius:999px;border:0;background:var(--orange);color:var(--black);font:inherit;font-weight:600;cursor:pointer}
 .f button:disabled{opacity:.6;cursor:default}
 .f :focus-visible{outline-color:var(--white)}
-.f__msg{font-size:17px;line-height:1.4}
+.f__msg{flex-basis:100%;font-size:17px;line-height:1.4}
 .f__msg[data-kind=err]{color:#ffb199}
-.f__grp{margin-top:var(--s1);padding-top:var(--s2);border-top:2px solid rgba(255,255,255,.25)}
-.f__h{font-size:clamp(22px,2.2vw,28px);letter-spacing:-.01em;margin:0 0 6px}
-.f__small{font-size:14px;line-height:1.45;color:rgba(255,255,255,.7);max-width:44em}
+.f__grp{min-width:0;border-block:1px solid #777}
+.f__grp summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;cursor:pointer;list-style:none;font-size:18px;font-weight:600}
+.f__grp summary::-webkit-details-marker{display:none}
+.f__grp summary::after{content:"+";font-size:26px;color:var(--orange)}
+.f__grp[open] summary::after{content:"−"}
+.f__grp small{display:block;color:#bbb;font-weight:400;margin-top:3px}
+.f__profile,.f__hardware{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.f__profile{padding:0 0 18px}
+.f__small{font-size:16px;line-height:1.4;color:#ddd;max-width:44em}
+.f__msg:not(:empty){margin-top:12px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .done{margin-top:var(--s2);font-size:clamp(22px,2.4vw,32px);line-height:1.2;letter-spacing:-.02em;max-width:26em}
 @media (hover:hover){.f button:hover:not(:disabled){background:var(--white);color:var(--black)}}
 @media (max-width:820px){.who{grid-template-columns:minmax(0,1fr)}.why{grid-template-columns:minmax(0,1fr)}.step{grid-template-columns:minmax(0,1fr) auto;padding:var(--s2)}.step__n{grid-column:1}.step .tag{grid-column:2;grid-row:1;justify-self:end}.step>div:nth-child(2){grid-column:1/-1}.partners,.form{padding:var(--s2)}.why>div{padding:var(--s2)}}
-@media (max-width:640px){.f{grid-template-columns:minmax(0,1fr)}.f button{width:100%}}
+@media (max-width:640px){.f{grid-template-columns:minmax(0,1fr)}.f button{width:100%}#prereg>.f__row .opts{display:grid;grid-template-columns:minmax(0,1fr)}#prereg>.f__row .opt span{display:flex}}
 @media (max-width:480px){.step .tag{white-space:normal;height:auto;min-height:30px;padding:4px 12px;text-align:right}}
 </style>
 <link rel="stylesheet" href="/site.css?v=3">
@@ -231,11 +248,11 @@ h1 b{font-weight:700}
 
 <main id="main">
 <div class="hero">
-  <div class="kicker"><svg viewBox="0 0 560 140" aria-hidden="true"><rect x="0" y="58" width="372" height="24" fill="#FF5A00"/><circle cx="442" cy="70" r="70" fill="#FF5A00"/></svg>PROTO ROBOT hackathon · <span style="white-space:nowrap">March–April 2027</span></div>
+  <div class="kicker"><svg viewBox="0 0 560 140" aria-hidden="true"><rect x="0" y="58" width="372" height="24" fill="#FF5A00"/><circle cx="442" cy="70" r="70" fill="#FF5A00"/></svg>PROTO ROBOT hackathon <span style="white-space:nowrap">March–April 2027</span></div>
   <h1><b>Build</b> Season</h1>
   <p class="lede">A robotics hackathon that does not end on Sunday night. A hardware weekend, several weeks of building, a demo day in front of partners and investors, and residencies with partners for the best teams.</p>
   <div class="acts"><a class="pill pill--orange" href="#prereg-sec">Pre-register</a><a class="pill" href="#partners">I'm a company</a></div>
-  <p class="note">No commitment, takes a minute. March–April 2027, exact dates to be announced.</p>
+  <p class="note">No commitment. You can join without a team. Exact dates to be announced.</p>
   <p class="note">Companies: give teams a problem from your operations.</p>
   <p class="note trust">Run by the PROTO ROBOT community: 2&nbsp;evenings in Prague and Brno, ~200&nbsp;people in the room, 22&nbsp;partners. <a href="/en/1/">See the last evening</a></p>
 </div>
@@ -294,47 +311,56 @@ h1 b{font-weight:700}
   <ul class="who"><li><b>Set a challenge</b>A problem from your operations that teams work on for several weeks, not 48 hours.</li><li><b>Give teams your technology</b>Hardware, software or data. Teams work with your technology for several weeks and you get their feedback.</li><li><b>Host a team</b>A short residency after demo day: try the solution in your own environment.</li></ul>
   <p class="sec__p">In the survey before the Brno evening, about a quarter of those registered wanted a contact for a pilot project.</p>
   <h3 class="pf__h">Get in touch</h3>
-  <form class="f f--light" id="partner" data-kind="partner">
+  <p class="fallback">The form is unavailable. <a href="https://www.linkedin.com/company/protorobot/">Message us on LinkedIn</a>.</p>
+  <form class="f f--light" id="partner" method="post" data-kind="partner" hidden>
     <div class="f__row"><label for="p-name">Full name</label><input id="p-name" name="name" type="text" autocomplete="name" required></div>
     <div class="f__row"><label for="p-email">Work e-mail</label><input id="p-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
     <div class="f__row"><label for="p-org">Company</label><input id="p-org" name="organisation" type="text" autocomplete="organization" required></div>
     <fieldset class="f__row"><legend>What interests you</legend><div class="opts"><label class="opt"><input type="radio" name="interest" value="challenge" required><span>Challenge</span></label><label class="opt"><input type="radio" name="interest" value="technology" required><span>Technology</span></label><label class="opt"><input type="radio" name="interest" value="residency" required><span>Residency</span></label><label class="opt"><input type="radio" name="interest" value="unsure" required><span>Not sure yet</span></label></div></fieldset>
     <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <p class="f__small f__row--wide">We will get back to you and set up a short call. <a href="/en/privacy/" target="_blank" rel="noopener">Privacy policy</a></p>
     <div class="f__send f__row--wide"><button type="submit">Send</button><p class="f__msg" role="status" aria-live="polite"></p></div>
-    <p class="f__small f__row--wide">We will get back to you and set up a short call.</p>
   </form>
 </section>
 
 <section class="form" id="prereg-sec" aria-labelledby="form-h">
   <h2 class="sec__h" id="form-h">Pre-registration</h2>
   <p class="sec__p">No commitment. It helps us set capacity, cities and challenges. We will write as soon as we know the dates.</p>
-  <form class="f" id="prereg" data-kind="participant">
+  <p class="fallback">The form is unavailable. <a href="https://www.linkedin.com/company/protorobot/">Message us on LinkedIn</a>.</p>
+  <form class="f" id="prereg" method="post" data-kind="participant" hidden>
     <div class="f__row"><label for="f-name">Full name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
     <div class="f__row"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
     <div class="f__row"><label for="f-role">I am a…</label><select id="f-role" name="role" required><option value="">Choose</option><option value="student">Student</option><option value="engineer">Engineer or developer</option><option value="researcher">Researcher</option><option value="founder">Founder</option><option value="other">Other</option></select></div>
     <div class="f__row"><label for="f-city">City</label><input id="f-city" name="city" type="text" autocomplete="address-level2" required></div>
-    <div class="f__row"><label for="f-school">University and faculty (optional)</label><input id="f-school" name="school" type="text" autocomplete="organization"></div>
     <fieldset class="f__row"><legend>What will you work on?</legend><div class="opts"><label class="opt"><input type="radio" name="project" value="own" required><span>My own project</span></label><label class="opt"><input type="radio" name="project" value="challenge" required><span>A partner challenge</span></label><label class="opt"><input type="radio" name="project" value="unsure" required><span>Not sure yet</span></label></div></fieldset>
     <fieldset class="f__row"><legend>Track</legend><div class="opts"><label class="opt"><input type="radio" name="track" value="hardware" required><span>Hardware: a physical robot</span></label><label class="opt"><input type="radio" name="track" value="sim" required><span>Simulation: remote</span></label><label class="opt"><input type="radio" name="track" value="unsure" required><span>Not sure yet</span></label></div></fieldset>
-    <div class="f__grp f__row--wide"><h3 class="f__h">For partners</h3><p class="f__small">All optional. Your answers help us arrange hardware, software and workshops with partners.</p></div>
-    <fieldset class="f__row f__row--wide"><legend>Software and simulation you have used</legend><div class="opts"><label class="opt"><input type="checkbox" name="stack" value="ros2"><span>ROS 2</span></label><label class="opt"><input type="checkbox" name="stack" value="isaac-sim"><span>NVIDIA Isaac Sim</span></label><label class="opt"><input type="checkbox" name="stack" value="isaac-lab"><span>NVIDIA Isaac Lab</span></label><label class="opt"><input type="checkbox" name="stack" value="omniverse"><span>NVIDIA Omniverse</span></label><label class="opt"><input type="checkbox" name="stack" value="jetson"><span>NVIDIA Jetson</span></label><label class="opt"><input type="checkbox" name="stack" value="gazebo-mujoco"><span>Gazebo, MuJoCo, Webots</span></label><label class="opt"><input type="checkbox" name="stack" value="lerobot"><span>LeRobot</span></label><label class="opt"><input type="checkbox" name="stack" value="ml"><span>Python and ML</span></label></div></fieldset>
-    <fieldset class="f__row f__row--wide"><legend>Simulation experience</legend><div class="opts"><label class="opt"><input type="radio" name="sim_level" value="none"><span>None</span></label><label class="opt"><input type="radio" name="sim_level" value="basic"><span>Basics</span></label><label class="opt"><input type="radio" name="sim_level" value="advanced"><span>Advanced</span></label></div></fieldset>
-    <fieldset class="f__row f__row--wide"><legend>Hardware experience</legend><div class="opts"><label class="opt"><input type="checkbox" name="hw_experience" value="electronics"><span>Electronics and soldering</span></label><label class="opt"><input type="checkbox" name="hw_experience" value="motors"><span>Motors and drives</span></label><label class="opt"><input type="checkbox" name="hw_experience" value="sensors"><span>Sensors and cameras</span></label><label class="opt"><input type="checkbox" name="hw_experience" value="embedded"><span>Embedded and firmware</span></label><label class="opt"><input type="checkbox" name="hw_experience" value="cad"><span>Mechanics and CAD</span></label><label class="opt"><input type="checkbox" name="hw_experience" value="3dprint"><span>3D printing</span></label><label class="opt"><input type="checkbox" name="hw_experience" value="arms"><span>Robot arms</span></label><label class="opt"><input type="checkbox" name="hw_experience" value="mobile"><span>Mobile robots</span></label><label class="opt"><input type="checkbox" name="hw_experience" value="drones"><span>Drones</span></label></div></fieldset>
-    <fieldset class="f__row f__row--wide"><legend>Will you bring your own hardware?</legend><div class="opts"><label class="opt"><input type="radio" name="bring_hw" value="yes"><span>Yes</span></label><label class="opt"><input type="radio" name="bring_hw" value="maybe"><span>Maybe</span></label><label class="opt"><input type="radio" name="bring_hw" value="no"><span>No</span></label></div></fieldset>
-    <fieldset class="f__row f__row--wide"><legend>If yes or maybe, what</legend><div class="opts"><label class="opt"><input type="checkbox" name="bring_hw_what" value="3dprinter"><span>3D printer</span></label><label class="opt"><input type="checkbox" name="bring_hw_what" value="arm"><span>Robot arm</span></label><label class="opt"><input type="checkbox" name="bring_hw_what" value="mobile"><span>Mobile robot or base</span></label><label class="opt"><input type="checkbox" name="bring_hw_what" value="motors"><span>Motors and servos</span></label><label class="opt"><input type="checkbox" name="bring_hw_what" value="sensors"><span>Sensors and cameras</span></label><label class="opt"><input type="checkbox" name="bring_hw_what" value="boards"><span>Boards: Arduino, ESP32, Raspberry Pi, Jetson</span></label><label class="opt"><input type="checkbox" name="bring_hw_what" value="tools"><span>Electronics tools</span></label></div></fieldset>
-    <div class="f__row f__row--wide"><label for="f-bring-other">Other hardware</label><input id="f-bring-other" name="bring_hw_other" type="text" autocomplete="off"></div>
-    <fieldset class="f__row f__row--wide"><legend>What are you looking for</legend><div class="opts"><label class="opt"><input type="checkbox" name="looking_for" value="job"><span>A job</span></label><label class="opt"><input type="checkbox" name="looking_for" value="internship"><span>An internship</span></label><label class="opt"><input type="checkbox" name="looking_for" value="cofounder"><span>A co-founder</span></label><label class="opt"><input type="checkbox" name="looking_for" value="investment"><span>Investment</span></label><label class="opt"><input type="checkbox" name="looking_for" value="build"><span>Just want to build a robot</span></label></div></fieldset>
-    <div class="f__row f__row--wide"><label for="f-profile">LinkedIn or GitHub link</label><input id="f-profile" name="profile_url" type="text" inputmode="url" autocomplete="url"></div>
-    <label class="check f__row--wide"><input type="checkbox" name="captain" value="yes"><span>I want to captain a team: I will bring people together and lead it. Optional.</span></label>
-    <label class="check f__row--wide"><input type="checkbox" name="consent_hiring" value="yes"><span>I agree that PROTO ROBOT may pass my contact to companies that are hiring (jobs, internships). Optional.</span></label>
-    <label class="check f__row--wide"><input type="checkbox" name="consent_partners" value="yes"><span>I agree that PROTO ROBOT may pass my contact to challenge and hardware partners. Optional.</span></label>
+    <details class="f__grp f__row--wide">
+      <summary><span>Profile and contact sharing<small>Optional · skip if you like</small></span></summary>
+      <div class="f__profile">
+        <p class="f__small">Your answers help us plan equipment and workshops. You choose who can receive your contact details.</p>
+        <div class="f__row"><label for="f-school">University and faculty (optional)</label><input id="f-school" name="school" type="text" autocomplete="organization"></div>
+        <fieldset class="f__row"><legend>Software and simulation you have used</legend><div class="opts"><label class="opt"><input type="checkbox" name="stack" value="ros2"><span>ROS 2</span></label><label class="opt"><input type="checkbox" name="stack" value="isaac-sim"><span>NVIDIA Isaac Sim</span></label><label class="opt"><input type="checkbox" name="stack" value="isaac-lab"><span>NVIDIA Isaac Lab</span></label><label class="opt"><input type="checkbox" name="stack" value="omniverse"><span>NVIDIA Omniverse</span></label><label class="opt"><input type="checkbox" name="stack" value="jetson"><span>NVIDIA Jetson</span></label><label class="opt"><input type="checkbox" name="stack" value="gazebo-mujoco"><span>Gazebo, MuJoCo, Webots</span></label><label class="opt"><input type="checkbox" name="stack" value="lerobot"><span>LeRobot</span></label><label class="opt"><input type="checkbox" name="stack" value="ml"><span>Python and ML</span></label></div></fieldset>
+        <fieldset class="f__row"><legend>Simulation experience</legend><div class="opts"><label class="opt"><input type="radio" name="sim_level" value="none"><span>None</span></label><label class="opt"><input type="radio" name="sim_level" value="basic"><span>Basics</span></label><label class="opt"><input type="radio" name="sim_level" value="advanced"><span>Advanced</span></label></div></fieldset>
+        <fieldset class="f__row"><legend>Hardware experience</legend><div class="opts"><label class="opt"><input type="checkbox" name="hw_experience" value="electronics"><span>Electronics and soldering</span></label><label class="opt"><input type="checkbox" name="hw_experience" value="motors"><span>Motors and drives</span></label><label class="opt"><input type="checkbox" name="hw_experience" value="sensors"><span>Sensors and cameras</span></label><label class="opt"><input type="checkbox" name="hw_experience" value="embedded"><span>Embedded and firmware</span></label><label class="opt"><input type="checkbox" name="hw_experience" value="cad"><span>Mechanics and CAD</span></label><label class="opt"><input type="checkbox" name="hw_experience" value="3dprint"><span>3D printing</span></label><label class="opt"><input type="checkbox" name="hw_experience" value="arms"><span>Robot arms</span></label><label class="opt"><input type="checkbox" name="hw_experience" value="mobile"><span>Mobile robots</span></label><label class="opt"><input type="checkbox" name="hw_experience" value="drones"><span>Drones</span></label></div></fieldset>
+        <fieldset class="f__row"><legend>Will you bring your own hardware?</legend><div class="opts"><label class="opt"><input type="radio" name="bring_hw" value="yes"><span>Yes</span></label><label class="opt"><input type="radio" name="bring_hw" value="maybe"><span>Maybe</span></label><label class="opt"><input type="radio" name="bring_hw" value="no"><span>No</span></label></div></fieldset>
+        <div class="f__hardware" hidden>
+          <fieldset class="f__row"><legend>If yes or maybe, what</legend><div class="opts"><label class="opt"><input type="checkbox" name="bring_hw_what" value="3dprinter"><span>3D printer</span></label><label class="opt"><input type="checkbox" name="bring_hw_what" value="arm"><span>Robot arm</span></label><label class="opt"><input type="checkbox" name="bring_hw_what" value="mobile"><span>Mobile robot or base</span></label><label class="opt"><input type="checkbox" name="bring_hw_what" value="motors"><span>Motors and servos</span></label><label class="opt"><input type="checkbox" name="bring_hw_what" value="sensors"><span>Sensors and cameras</span></label><label class="opt"><input type="checkbox" name="bring_hw_what" value="boards"><span>Boards: Arduino, ESP32, Raspberry Pi, Jetson</span></label><label class="opt"><input type="checkbox" name="bring_hw_what" value="tools"><span>Electronics tools</span></label></div></fieldset>
+          <div class="f__row"><label for="f-bring-other">Other hardware</label><input id="f-bring-other" name="bring_hw_other" type="text" autocomplete="off"></div>
+        </div>
+        <fieldset class="f__row"><legend>What are you looking for</legend><div class="opts"><label class="opt"><input type="checkbox" name="looking_for" value="job"><span>A job</span></label><label class="opt"><input type="checkbox" name="looking_for" value="internship"><span>An internship</span></label><label class="opt"><input type="checkbox" name="looking_for" value="cofounder"><span>A co-founder</span></label><label class="opt"><input type="checkbox" name="looking_for" value="investment"><span>Investment</span></label><label class="opt"><input type="checkbox" name="looking_for" value="build"><span>Just want to build a robot</span></label></div></fieldset>
+        <div class="f__row"><label for="f-profile">LinkedIn or GitHub link</label><input id="f-profile" name="profile_url" type="text" inputmode="url" autocomplete="url"></div>
+        <label class="check"><input type="checkbox" name="captain" value="yes"><span>I want to captain a team: I will bring people together and lead it. Optional.</span></label>
+        <label class="check"><input type="checkbox" name="consent_hiring" value="yes"><span>I agree that PROTO ROBOT may pass my contact to companies that are hiring (jobs, internships). Optional.</span></label>
+        <label class="check"><input type="checkbox" name="consent_partners" value="yes"><span>I agree that PROTO ROBOT may pass my contact to challenge and hardware partners. Optional.</span></label>
+      </div>
+    </details>
     <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <p class="f__small f__row--wide">We’ll email you Build Season dates and workshop invites. We share your contact only with your consent. <a href="/en/privacy/" target="_blank" rel="noopener">Privacy policy</a></p>
     <div class="f__send f__row--wide"><button type="submit">Send pre-registration</button><p class="f__msg" role="status" aria-live="polite"></p></div>
-    <p class="f__small f__row--wide">We use your data to organise the hackathon and to invite you to related events. Partners get it only with your consent. We delete it on request.</p>
   </form>
 </section>
 </main>
-<a class="sticky pill pill--orange" id="sticky" href="#prereg-sec">Pre-register</a>
+<a class="sticky pill pill--orange" id="sticky" hidden href="#prereg-sec">Pre-register</a>
 
 <!--chrome:footer-->
 <footer class="sf">
@@ -349,33 +375,79 @@ h1 b{font-weight:700}
 <!--/chrome:footer-->
 <script>
 (function(){
-  const C={"endpoint": "https://script.google.com/macros/s/AKfycbwFy3PO_cQfhW1MYtOi1WIoxkcDV4cXZgOPuG9gF41PRlKwN-16hT5vGGTBKA70r4aR/exec", "extra": {}, "sending": "Sending…", "ok": {"participant": "Thank you, you are on the list. We will invite you to the warm-up workshops and write as soon as we know the dates.", "partner": "Thank you. We will get back to you and set up a short call."}, "err": "Sending failed. Please try again.", "closed": "Pre-registration is being prepared. Please try again in a few days."};
+  const C={"endpoint": "https://script.google.com/macros/s/AKfycbwFy3PO_cQfhW1MYtOi1WIoxkcDV4cXZgOPuG9gF41PRlKwN-16hT5vGGTBKA70r4aR/exec", "extra": {}, "sending": "Sending…", "ok": {"participant": "Thank you, you are on the list. We will invite you to the warm-up workshops and write as soon as we know the dates.", "partner": "Thank you. We will get back to you and set up a short call."}, "err": "We couldn’t confirm your submission. Your answers are still here. Please try again.", "fields": "Check your name and email address.", "closed": "Pre-registration is being prepared. Please try again in a few days."}, sticky=document.getElementById('sticky');
+  const prereg=document.getElementById('prereg');
+  const hardware=prereg.querySelector('.f__hardware');
+  function syncHardware(){
+    const show=['yes','maybe'].includes(prereg.elements.bring_hw.value);
+    hardware.hidden=!show;
+    hardware.querySelectorAll('input').forEach(input=>{input.disabled=!show});
+  }
+  prereg.addEventListener('change',e=>{if(e.target.name==='bring_hw')syncHardware()});
+  syncHardware();
+  window.addEventListener('pageshow',syncHardware);
+
   document.querySelectorAll('form.f').forEach(f=>{
     const msg=f.querySelector('.f__msg'),btn=f.querySelector('button'),kind=f.dataset.kind;
     const say=(t,k)=>{msg.textContent=t;msg.dataset.kind=k||''};
+    // Keep retries of the same answers together, only for this form and page load.
+    let previous,requestId;
     f.addEventListener('submit',async e=>{
       e.preventDefault();
-      if(f.elements.website.value)return;            // honeypot
+      if(btn.disabled||f.elements.website.value)return;
       if(!C.endpoint){say(C.closed,'err');return}
-      const d=Object.assign({},C.extra,Object.fromEntries(new FormData(f)));
+      if(f===prereg)syncHardware();
+      const fd=new FormData(f);
+      const d=Object.assign({},C.extra,Object.fromEntries(fd));
       delete d.website; d.form=kind; d.lang=document.documentElement.lang;
-      const fd=new FormData(f);['stack','hw_experience','bring_hw_what','looking_for'].forEach(n=>{if(f.querySelector('[name="'+n+'"]'))d[n]=fd.getAll(n).join(', ')});
-      ['captain','consent_partners','consent_hiring'].forEach(n=>{if(f.elements[n])d[n]=f.elements[n].checked?'yes':'no'});
-      btn.disabled=true;const l=btn.textContent;btn.textContent=C.sending;say('');
+      for(const field of ['stack','hw_experience','bring_hw_what','looking_for']){
+        if(fd.has(field))d[field]=fd.getAll(field).join(', ');
+      }
+      for(const field of ['captain','consent_partners','consent_hiring']){
+        if(f.elements[field])d[field]=f.elements[field].checked?'yes':'no';
+      }
+      const payload=JSON.stringify(d);
+      if(previous!==payload){
+        previous=payload;
+        requestId=window.crypto?.randomUUID?.();
+      }
+      if(requestId)d.request_id=requestId;
+      btn.disabled=true;
+      const label=btn.textContent;
+      btn.textContent=C.sending;say('');
+      const controller=new AbortController();
+      const timer=setTimeout(()=>controller.abort(),30000);
       try{
-        const r=await fetch(C.endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});  // text/plain: no CORS preflight (Apps Script)
+        const r=await fetch(C.endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d),signal:controller.signal});
         if(!r.ok)throw new Error(r.status);
-        const j=await r.json().catch(()=>null);if(!j||j.ok!==true)throw new Error('rejected');
-        const p=document.createElement('p');p.className='done';p.setAttribute('role','status');p.tabIndex=-1;p.textContent=C.ok[kind];f.replaceWith(p);p.focus();
-      }catch(_){btn.disabled=false;btn.textContent=l;say(C.err,'err')}
+        const j=await r.json();
+        if(j?.error==='fields'){say(C.fields,'err');return}
+        if(j?.ok!==true)throw new Error('rejected');
+        const p=document.createElement('p');
+        p.className='done';p.setAttribute('role','status');p.tabIndex=-1;p.textContent=C.ok[kind];
+        if(f===prereg)sticky.remove();
+        f.replaceWith(p);p.focus();
+      }catch(_){
+        say(C.err,'err');
+      }finally{
+        clearTimeout(timer);
+        btn.disabled=false;btn.textContent=label;
+      }
     });
+    // Until the handler is attached only the contact fallback is available.
+    if(C.endpoint){
+      f.previousElementSibling.hidden=true;
+      f.hidden=false;
+    }
   });
-  // phone: a fixed "pre-register" button until either form is on screen
-  const st=document.getElementById('sticky');
-  if(st&&'IntersectionObserver' in window){
+  if(C.endpoint&&'IntersectionObserver' in window){
     const seen=new Set();
-    const io=new IntersectionObserver(es=>{es.forEach(x=>x.isIntersecting?seen.add(x.target):seen.delete(x.target));st.classList.toggle('is-off',seen.size>0)},{rootMargin:'0px 0px -80px 0px'});
-    document.querySelectorAll('#prereg-sec,#partners,.hero .acts,.foot').forEach(el=>io.observe(el));
+    const io=new IntersectionObserver(entries=>{
+      if(!sticky.isConnected){io.disconnect();return}
+      for(const x of entries)x.isIntersecting?seen.add(x.target):seen.delete(x.target);
+      sticky.hidden=seen.size>0;
+    });
+    document.querySelectorAll('#prereg-sec,#partners,.hero .acts,.sf').forEach(el=>io.observe(el));
   }
 })();
 </script>

@@ -22,26 +22,40 @@ function doPost(e) {
     if (d.website) return out({ ok: true });                       // honeypot: pretend success
     var email = clean(d.email);
     if (!clean(d.name) || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return out({ ok: false, error: 'fields' });
+    // Older clients omit the UUID. Never deduplicate by email or by a blank ID.
+    var id = d.request_id == null ? '' : String(d.request_id).toLowerCase();
+    if (id && !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(id)) return out({ ok: false, error: 'fields' });
+    var columns = tab.cols.concat('request_id');
+    var answers = tab.cols.filter(function (k) {
+      return d.bring_hw !== 'no' || (k !== 'bring_hw_what' && k !== 'bring_hw_other');
+    });
 
     lock.waitLock(20000);
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     var sh = ss.getSheetByName(tab.name);
     if (!sh) {
       sh = ss.insertSheet(tab.name);
-      sh.appendRow(['received'].concat(tab.cols));
+      sh.appendRow(['received'].concat(columns));
       sh.setFrozenRows(1);
-      sh.getRange(1, 1, 1, tab.cols.length + 1).setFontWeight('bold');
+      sh.getRange(1, 1, 1, columns.length + 1).setFontWeight('bold');
     }
     // Write by header name, and add any column the tab does not have yet, so the code and an older tab never drift.
     var head = sh.getRange(1, 1, 1, Math.max(sh.getLastColumn(), 1)).getValues()[0].map(String);
-    tab.cols.forEach(function (k) {
+    columns.forEach(function (k) {
       if (head.indexOf(k) < 0) { head.push(k); sh.getRange(1, head.length).setValue(k).setFontWeight('bold'); }
     });
+    // Check and write under the same lock. A retry acknowledges the original row without sending mail again.
+    if (id && sh.getLastRow() > 1) {
+      var ids = sh.getRange(2, head.indexOf('request_id') + 1, sh.getLastRow() - 1, 1);
+      if (ids.createTextFinder(id).matchEntireCell(true).findNext()) return out({ ok: true });
+    }
     var row = head.map(function (k) {
       if (k === 'received') return new Date();
-      return tab.cols.indexOf(k) < 0 ? '' : clean(d[k]);
+      if (k === 'request_id') return id;
+      return answers.indexOf(k) < 0 ? '' : clean(d[k]);
     });
     sh.appendRow(row);
+    SpreadsheetApp.flush();
 
     if (NOTIFY) {
       try {
@@ -49,7 +63,7 @@ function doPost(e) {
           to: Session.getEffectiveUser().getEmail(),
           replyTo: email,
           subject: 'Build Season: ' + (d.form === 'partner' ? 'partner' : 'predregistrace') + ' / ' + clean(d.name),
-          body: tab.cols.map(function (k) { return k + ': ' + String(d[k] == null ? '' : d[k]).slice(0, 2000); }).join('\n') + '\n\n' + ss.getUrl()
+          body: answers.map(function (k) { return k + ': ' + String(d[k] == null ? '' : d[k]).slice(0, 2000); }).join('\n') + '\n\n' + ss.getUrl()
         });
       } catch (mailErr) { /* the row is saved; a failed e-mail must not fail the form */ }
     }

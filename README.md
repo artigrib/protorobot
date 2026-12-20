@@ -122,7 +122,7 @@ Some pages are written by scripts in tools/pages. Edit the script or template, t
     python3 tools/pages/gen_granty.py .   /granty/ and /en/granty/ (template tpl_granty.html, base CSS from tpl.html)
     python3 tools/pages/gen_akce.py .     /akce/ and /en/akce/ (reads CSS from the generated granty and dilny pages, so run it last)
     python3 tools/pages/gen_hackathon.py .   /hackathon/ and /en/hackathon/ (Build Season concept, partner form, pre-registration; reads CSS from /akce/, so run it after gen_akce.py)
-                                          FORM_ENDPOINT at the top must be set before publishing: while it is empty the forms send nothing
+                                          FORM_ENDPOINT at the top must be set before publishing: without it only the contact fallback is shown
 
 Header and footer are shared by every page. Their markup lives in tools/pages/chrome.py, their styles in /site.css and their
 behaviour in /site.js. The three generators call chrome.py themselves; after editing a hand-made page's header or footer, or the
@@ -135,3 +135,18 @@ A new page gets the shared header by adding it to PAGES with an old-style `<head
 
 As of 9 Dec 2026 these three reproduce the published pages exactly. The home page, /0/, /1/ and /vyzkum/ are edited by hand:
 gen_1.py and redesign_0.py are old one-off scripts and would overwrite the current pages.
+
+## Build Season forms
+
+The two forms on /hackathon/ are hidden until their submit handlers are ready. If JavaScript
+is unavailable, visitors can contact PROTO ROBOT via LinkedIn. The signup covers Build Season
+dates and its preparation workshops. It does not collect a general newsletter opt-in.
+
+When deploying changes to tools/forms/preregistration.gs, update the existing Google Apps
+Script web app to a new version while keeping its /exec URL. Publishing GitHub Pages alone
+does not update the handler. Old clients can still submit without a request_id. With the new
+handler, supported browsers retry unchanged answers in the same form with the same request_id,
+so a lost response does not trigger a second row or notification. Reloading starts a new form.
+
+Run the offline handler tests from the project root with `node --test tools/forms/preregistration.test.js`.
+They use in-memory sheet and email substitutes.

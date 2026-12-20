@@ -51,7 +51,9 @@ PAGE_CSS = """
 .faq dt{font-weight:600;font-size:22px;letter-spacing:-.02em;line-height:1.15}
 .faq dd{margin:6px 0 0;font-size:18px;line-height:1.4;max-width:30em}
 .step p a{text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:.2em;white-space:nowrap}
-.kicker{font-size:16px;font-weight:500}
+.kicker{font-size:16px;font-weight:500;flex-wrap:wrap;row-gap:5px}
+.kicker svg{flex:none}
+@media (max-width:560px){.kicker{font-size:14px}.kicker span{width:100%;padding-left:66px}}
 .pf__h{margin-top:var(--s3);font-weight:600;font-size:clamp(22px,2.2vw,32px);letter-spacing:-.03em}
 .partners .f--light label,.partners .f--light legend{color:var(--black)}
 .partners .f--light input[type=text],.partners .f--light input[type=email]{background:var(--white);color:var(--black);border-color:var(--black)}
@@ -62,15 +64,19 @@ PAGE_CSS = """
 .partners .f--light .f__small{color:var(--black)}
 .partners .f--light .f__msg[data-kind=err]{color:var(--black);font-weight:600}
 .partners .done{color:var(--black)}
-.sticky{display:none}
-@media (max-width:820px){.sticky{display:inline-flex;position:fixed;z-index:40;left:var(--g);right:var(--g);bottom:calc(var(--g) + env(safe-area-inset-bottom));height:56px;font-size:17px;box-shadow:0 6px 24px rgba(0,0,0,.28);transition:transform .25s,opacity .25s}.sticky.is-off{transform:translateY(140%);opacity:0;pointer-events:none}.faq{grid-template-columns:minmax(0,1fr)}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sticky{transition:none}}
+.sticky,.sticky[hidden],.f[hidden],.f [hidden],.sh--open ~ .sticky{display:none}
+.fallback{margin-top:var(--s2);font-size:17px}
+.fallback a,.f__small a{text-decoration:underline;text-underline-offset:.2em}
+.fallback a:focus-visible,.f__small a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.f :is(input,summary,select,button){scroll-margin-block:96px 24px}
+@media (max-width:820px){.sticky{display:inline-flex;position:fixed;z-index:40;left:var(--g);right:var(--g);bottom:calc(var(--g) + env(safe-area-inset-bottom));height:56px;font-size:17px;box-shadow:0 6px 24px rgba(0,0,0,.28);}.faq{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .partners{margin-top:var(--s4);background:var(--orange);color:var(--black);border-radius:24px;padding:var(--s3);scroll-margin-top:110px}
 .partners .who li{border-color:var(--black)}
 .form{margin-top:var(--s4);background:var(--black);color:var(--white);border-radius:24px;padding:var(--s3);scroll-margin-top:110px}
 .form .sec__p{color:rgba(255,255,255,.8)}
 .f{margin-top:var(--s2);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px var(--s2);max-width:980px}
-.f__row{display:flex;flex-direction:column;gap:8px}
+.f__row{min-width:0;display:flex;flex-direction:column;gap:8px}
 .f__row--wide{grid-column:1/-1}
 .f label,.f legend{font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:rgba(255,255,255,.8)}
 .f input[type=text],.f input[type=email],.f input[type=url],.f select,.f textarea{width:100%;min-height:52px;padding:12px 16px;border-radius:14px;border:2px solid rgba(255,255,255,.45);background:#161616;color:var(--white);font:inherit;font-size:18px}
@@ -78,27 +84,38 @@ PAGE_CSS = """
 .f input:focus-visible,.f select:focus-visible,.f textarea:focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-color:var(--white)}
 .f fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
-.opt{position:relative}
+.f .opt{position:relative;max-width:100%;text-transform:none;letter-spacing:0}
 .opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.opt span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid rgba(255,255,255,.45);font-size:16px}
-.opt input:checked+span{background:var(--orange);border-color:var(--orange);color:var(--black)}
+.opt span{display:inline-flex;align-items:center;min-height:44px;gap:9px;padding:8px 14px;border-radius:999px;border:2px solid rgba(255,255,255,.5);font-size:16px;line-height:1.2}
+.opt span::before{content:"";flex:none;width:15px;height:15px;border:1.5px solid currentColor;border-radius:50%}
+.opt input:checked+span{background:var(--white);border-color:var(--white);color:var(--black)}
+.opt input:checked+span::before{border-width:5px}
+.opt input[type=checkbox]+span::before{border-radius:3px}
+.opt input[type=checkbox]:checked+span::before{border-width:0 2px 2px 0;border-radius:0;width:8px;height:14px;margin:0 4px 3px 3px;transform:rotate(45deg)}
 .opt input:focus-visible+span{outline:3px solid var(--white);outline-offset:2px}
 .f .check{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;font-size:16px;line-height:1.4;text-transform:none;letter-spacing:0;color:var(--white);min-height:44px}
 .check input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--orange)}
-.f__send{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1) var(--s2)}
-.f button{height:60px;padding:0 34px;border-radius:999px;border:0;background:var(--orange);color:var(--black);font:inherit;font-size:19px;text-transform:uppercase;letter-spacing:.01em;cursor:pointer}
+.f__send{display:flex;flex-wrap:wrap;align-items:center}
+.f button{min-height:56px;padding:10px 24px;border-radius:999px;border:0;background:var(--orange);color:var(--black);font:inherit;font-weight:600;cursor:pointer}
 .f button:disabled{opacity:.6;cursor:default}
 .f :focus-visible{outline-color:var(--white)}
-.f__msg{font-size:17px;line-height:1.4}
+.f__msg{flex-basis:100%;font-size:17px;line-height:1.4}
 .f__msg[data-kind=err]{color:#ffb199}
-.f__grp{margin-top:var(--s1);padding-top:var(--s2);border-top:2px solid rgba(255,255,255,.25)}
-.f__h{font-size:clamp(22px,2.2vw,28px);letter-spacing:-.01em;margin:0 0 6px}
-.f__small{font-size:14px;line-height:1.45;color:rgba(255,255,255,.7);max-width:44em}
+.f__grp{min-width:0;border-block:1px solid #777}
+.f__grp summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;cursor:pointer;list-style:none;font-size:18px;font-weight:600}
+.f__grp summary::-webkit-details-marker{display:none}
+.f__grp summary::after{content:"+";font-size:26px;color:var(--orange)}
+.f__grp[open] summary::after{content:"−"}
+.f__grp small{display:block;color:#bbb;font-weight:400;margin-top:3px}
+.f__profile,.f__hardware{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.f__profile{padding:0 0 18px}
+.f__small{font-size:16px;line-height:1.4;color:#ddd;max-width:44em}
+.f__msg:not(:empty){margin-top:12px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .done{margin-top:var(--s2);font-size:clamp(22px,2.4vw,32px);line-height:1.2;letter-spacing:-.02em;max-width:26em}
 @media (hover:hover){.f button:hover:not(:disabled){background:var(--white);color:var(--black)}}
 @media (max-width:820px){.who{grid-template-columns:minmax(0,1fr)}.why{grid-template-columns:minmax(0,1fr)}.step{grid-template-columns:minmax(0,1fr) auto;padding:var(--s2)}.step__n{grid-column:1}.step .tag{grid-column:2;grid-row:1;justify-self:end}.step>div:nth-child(2){grid-column:1/-1}.partners,.form{padding:var(--s2)}.why>div{padding:var(--s2)}}
-@media (max-width:640px){.f{grid-template-columns:minmax(0,1fr)}.f button{width:100%}}
+@media (max-width:640px){.f{grid-template-columns:minmax(0,1fr)}.f button{width:100%}#prereg>.f__row .opts{display:grid;grid-template-columns:minmax(0,1fr)}#prereg>.f__row .opt span{display:flex}}
 @media (max-width:480px){.step .tag{white-space:normal;height:auto;min-height:30px;padding:4px 12px;text-align:right}}
 """
 
@@ -107,12 +124,12 @@ T = {
   path="hackathon/", other="/en/hackathon/", other_lang="en", other_label="EN", other_aria="English",
   title="Build Season: robotický hackathon, březen–duben 2027 | PROTO ROBOT",
   desc="Robotický hackathon, který neskončí v neděli večer: hardwarový víkend, několik týdnů stavění a demo den. Březen–duben 2027. Předregistrace je otevřená.",
-  skip="Přeskočit na obsah", kicker="Hackathon PROTO ROBOT · <span style=\"white-space:nowrap\">březen–duben 2027</span>",
+  skip="Přeskočit na obsah", kicker="Hackathon PROTO ROBOT <span style=\"white-space:nowrap\">březen–duben 2027</span>",
   h1="<b>Build</b> Season",
   lede="Robotický hackathon, který neskončí v&nbsp;neděli večer. Hardwarový víkend, několik týdnů stavění, demo den před partnery a&nbsp;investory a&nbsp;pro nejlepší týmy rezidence u&nbsp;partnerů.",
   trust="Pořádá komunita PROTO ROBOT: 2&nbsp;večery v&nbsp;Praze a&nbsp;Brně, ~200&nbsp;lidí v&nbsp;sálech, 22&nbsp;partnerů.", trust_a="Jak vypadal poslední večer", trust_href="/1/",
   cta="Předregistrovat se", cta2="Jsem firma",
-  note="Nezávazně, zabere minutu. Březen–duben 2027, přesné termíny upřesníme.",
+  note="Předregistrace je nezávazná. Přihlásit se můžete i&nbsp;bez týmu. Přesné termíny upřesníme.",
   firm="Firmy: zadejte týmům problém ze svého provozu.",
   note2="Ceny a hardware oznámíme spolu s termíny.",
   nav=[("/akce/", "Akce"), ("/dilny/", "Kde stavět"), ("/granty/", "Granty"), ("#partners", "Pro partnery")], here="Hackathon", follow="Sledovat",
@@ -139,6 +156,8 @@ T = {
        ("Kdy to bude?", "V&nbsp;březnu a&nbsp;dubnu 2027. Přesné termíny upřesníme a&nbsp;předregistrovaným je pošleme e-mailem."),
        ("K&nbsp;čemu se předregistrací zavazuji?", "K&nbsp;ničemu. Dáte nám vědět, že máte zájem, a&nbsp;my vás pozveme na workshopy a&nbsp;včas pošleme termíny.")],
   sticky="Předregistrovat se",
+  privacy='<a href="/soukromi/" target="_blank" rel="noopener">Ochrana osobních údajů</a>',
+  fallback='Formulář není dostupný. <a href="https://www.linkedin.com/company/protorobot/">Napište nám na LinkedInu</a>.',
   par_h="Pro průmyslové partnery",
   par_p="Hledáme firmy, které dají týmům reálný problém a&nbsp;umožní jim vyzkoušet řešení na svých technologiích, ty nejlepší i&nbsp;přímo v&nbsp;provozu.",
   par_proof="V&nbsp;anketě před večerem v&nbsp;Brně chtěla zhruba čtvrtina registrovaných kontakt na pilotní projekt.",
@@ -155,7 +174,8 @@ T = {
   f=dict(name="Jméno a příjmení", email="E-mail", role="Kdo jste", city="Město", school="Vysoká škola a fakulta (nepovinné)", hours="Kolik hodin týdně byste tomu mohli věnovat? (odhad, nepovinné)",
          what="S čím přijdete",
          track="Kategorie", track_o=[("hardware", "Hardware: fyzický robot"), ("sim", "Simulace: na dálku"), ("unsure", "Ještě nevím")],
-         par_block="Pro partnery", par_block_p="Vše nepovinné. Podle odpovědí domluvíme s&nbsp;partnery hardware, software a&nbsp;workshopy.",
+         par_block="Profil a sdílení kontaktu", optional="Nepovinné · lze přeskočit",
+         par_block_p="Vaše odpovědi nám pomohou připravit vybavení a&nbsp;workshopy. Sami rozhodnete, s&nbsp;kým můžeme sdílet váš kontakt.",
          stack="Software a simulace, se kterými máte zkušenost", stack_o=[("ros2", "ROS 2"), ("isaac-sim", "NVIDIA Isaac Sim"), ("isaac-lab", "NVIDIA Isaac Lab"), ("omniverse", "NVIDIA Omniverse"), ("jetson", "NVIDIA Jetson"), ("gazebo-mujoco", "Gazebo, MuJoCo, Webots"), ("lerobot", "LeRobot"), ("ml", "Python a ML")],
          sim="Zkušenost se simulací", sim_o=[("none", "Žádná"), ("basic", "Základy"), ("advanced", "Pokročilá")],
          hw="Zkušenost s hardwarem", hw_o=[("electronics", "Elektronika a pájení"), ("motors", "Motory a pohony"), ("sensors", "Senzory a kamery"), ("embedded", "Embedded a firmware"), ("cad", "Mechanika a CAD"), ("3dprint", "3D tisk"), ("arms", "Robotické ruce"), ("mobile", "Mobilní roboti"), ("drones", "Drony")],
@@ -168,9 +188,10 @@ T = {
          captain="Chci být kapitánem týmu: dám dohromady lidi a&nbsp;povedu tým. Nepovinné.",
          consent="Souhlasím, aby PROTO ROBOT předal můj kontakt partnerům výzev a&nbsp;hardwaru. Nepovinné.", consent_hiring="Souhlasím, aby PROTO ROBOT předal můj kontakt firmám, které hledají lidi (práce, stáže). Nepovinné.",
          send="Odeslat předregistraci", sending="Odesílám…",
-         small="Údaje použijeme k&nbsp;organizaci hackathonu a&nbsp;k&nbsp;pozvánkám na související akce. Partnerům je předáme jen s&nbsp;vaším souhlasem. Na požádání je smažeme.",
+         small="Pošleme vám termíny a&nbsp;pozvánky na workshopy Build Season. Kontakt sdílíme jen s&nbsp;vaším souhlasem.",
          ok="Děkujeme, máme vás v&nbsp;seznamu. Pozveme vás na přípravné workshopy a&nbsp;ozveme se, jakmile budeme znát termíny.",
-         err="Odeslání se nepovedlo. Zkuste to prosím znovu.",
+         err="Odeslání se nepodařilo potvrdit. Vaše odpovědi zůstaly ve formuláři. Zkuste to znovu.",
+         fields="Zkontrolujte prosím jméno a e-mailovou adresu.",
          closed="Předregistraci právě připravujeme. Zkuste to prosím za pár dní."),
   foot=[("/", "Domů"), ("/1/", "#1"), ("/0/", "#0"), ("/akce/", "Co chystáme"), ("/dilny/", "Kde stavět"), ("/granty/", "Granty")],
   foot_other="English", meta="© 2026 PROTO ROBOT. Máme toho hodně. A&nbsp;proto robot.",
@@ -179,12 +200,12 @@ T = {
   path="en/hackathon/", other="/hackathon/", other_lang="cs", other_label="CZ", other_aria="Česky",
   title="Build Season: robotics hackathon, March–April 2027 | PROTO ROBOT",
   desc="A robotics hackathon that does not end on Sunday night: a hardware weekend, several weeks of building and a demo day. March–April 2027. Pre-registration is open.",
-  skip="Skip to content", kicker="PROTO ROBOT hackathon · <span style=\"white-space:nowrap\">March–April 2027</span>",
+  skip="Skip to content", kicker="PROTO ROBOT hackathon <span style=\"white-space:nowrap\">March–April 2027</span>",
   h1="<b>Build</b> Season",
   lede="A robotics hackathon that does not end on Sunday night. A hardware weekend, several weeks of building, a demo day in front of partners and investors, and residencies with partners for the best teams.",
   trust="Run by the PROTO ROBOT community: 2&nbsp;evenings in Prague and Brno, ~200&nbsp;people in the room, 22&nbsp;partners.", trust_a="See the last evening", trust_href="/en/1/",
   cta="Pre-register", cta2="I'm a company",
-  note="No commitment, takes a minute. March–April 2027, exact dates to be announced.",
+  note="No commitment. You can join without a team. Exact dates to be announced.",
   firm="Companies: give teams a problem from your operations.",
   note2="Prizes and hardware will be announced with the dates.",
   nav=[("/en/akce/", "Events"), ("/en/dilny/", "Where to build"), ("/en/granty/", "Grants"), ("#partners", "For partners")], here="Hackathon", follow="Follow",
@@ -211,6 +232,8 @@ T = {
        ("When is it?", "March and April 2027. Exact dates are to be announced; everyone pre-registered gets them by e-mail."),
        ("What do I commit to by pre-registering?", "Nothing. You tell us you are interested; we invite you to the workshops and send the dates in time.")],
   sticky="Pre-register",
+  privacy='<a href="/en/privacy/" target="_blank" rel="noopener">Privacy policy</a>',
+  fallback='The form is unavailable. <a href="https://www.linkedin.com/company/protorobot/">Message us on LinkedIn</a>.',
   par_h="For industry partners",
   par_p="We are looking for companies that give teams a real problem and let them test their solutions on your technology, the best ones at your site.",
   par_proof="In the survey before the Brno evening, about a quarter of those registered wanted a contact for a pilot project.",
@@ -227,7 +250,8 @@ T = {
   f=dict(name="Full name", email="E-mail", role="I am a…", city="City", school="University and faculty (optional)", hours="Hours per week you could spare (rough guess, optional)",
          what="What will you work on?",
          track="Track", track_o=[("hardware", "Hardware: a physical robot"), ("sim", "Simulation: remote"), ("unsure", "Not sure yet")],
-         par_block="For partners", par_block_p="All optional. Your answers help us arrange hardware, software and workshops with partners.",
+         par_block="Profile and contact sharing", optional="Optional · skip if you like",
+         par_block_p="Your answers help us plan equipment and workshops. You choose who can receive your contact details.",
          stack="Software and simulation you have used", stack_o=[("ros2", "ROS 2"), ("isaac-sim", "NVIDIA Isaac Sim"), ("isaac-lab", "NVIDIA Isaac Lab"), ("omniverse", "NVIDIA Omniverse"), ("jetson", "NVIDIA Jetson"), ("gazebo-mujoco", "Gazebo, MuJoCo, Webots"), ("lerobot", "LeRobot"), ("ml", "Python and ML")],
          sim="Simulation experience", sim_o=[("none", "None"), ("basic", "Basics"), ("advanced", "Advanced")],
          hw="Hardware experience", hw_o=[("electronics", "Electronics and soldering"), ("motors", "Motors and drives"), ("sensors", "Sensors and cameras"), ("embedded", "Embedded and firmware"), ("cad", "Mechanics and CAD"), ("3dprint", "3D printing"), ("arms", "Robot arms"), ("mobile", "Mobile robots"), ("drones", "Drones")],
@@ -240,9 +264,10 @@ T = {
          captain="I want to captain a team: I will bring people together and lead it. Optional.",
          consent="I agree that PROTO ROBOT may pass my contact to challenge and hardware partners. Optional.", consent_hiring="I agree that PROTO ROBOT may pass my contact to companies that are hiring (jobs, internships). Optional.",
          send="Send pre-registration", sending="Sending…",
-         small="We use your data to organise the hackathon and to invite you to related events. Partners get it only with your consent. We delete it on request.",
+         small="We’ll email you Build Season dates and workshop invites. We share your contact only with your consent.",
          ok="Thank you, you are on the list. We will invite you to the warm-up workshops and write as soon as we know the dates.",
-         err="Sending failed. Please try again.",
+         err="We couldn’t confirm your submission. Your answers are still here. Please try again.",
+         fields="Check your name and email address.",
          closed="Pre-registration is being prepared. Please try again in a few days."),
   foot=[("/en/", "Home"), ("/en/1/", "#1"), ("/en/0/", "#0"), ("/en/akce/", "What's next"), ("/en/dilny/", "Where to build"), ("/en/granty/", "Grants")],
   foot_other="Česky", meta='© 2026 PROTO ROBOT. <span lang="cs">Máme toho hodně. A&nbsp;proto robot.</span>',
@@ -251,33 +276,79 @@ T = {
 
 JS = r"""
 (function(){
-  const C=__CFG__;
+  const C=__CFG__, sticky=document.getElementById('sticky');
+  const prereg=document.getElementById('prereg');
+  const hardware=prereg.querySelector('.f__hardware');
+  function syncHardware(){
+    const show=['yes','maybe'].includes(prereg.elements.bring_hw.value);
+    hardware.hidden=!show;
+    hardware.querySelectorAll('input').forEach(input=>{input.disabled=!show});
+  }
+  prereg.addEventListener('change',e=>{if(e.target.name==='bring_hw')syncHardware()});
+  syncHardware();
+  window.addEventListener('pageshow',syncHardware);
+
   document.querySelectorAll('form.f').forEach(f=>{
     const msg=f.querySelector('.f__msg'),btn=f.querySelector('button'),kind=f.dataset.kind;
     const say=(t,k)=>{msg.textContent=t;msg.dataset.kind=k||''};
+    // Keep retries of the same answers together, only for this form and page load.
+    let previous,requestId;
     f.addEventListener('submit',async e=>{
       e.preventDefault();
-      if(f.elements.website.value)return;            // honeypot
+      if(btn.disabled||f.elements.website.value)return;
       if(!C.endpoint){say(C.closed,'err');return}
-      const d=Object.assign({},C.extra,Object.fromEntries(new FormData(f)));
+      if(f===prereg)syncHardware();
+      const fd=new FormData(f);
+      const d=Object.assign({},C.extra,Object.fromEntries(fd));
       delete d.website; d.form=kind; d.lang=document.documentElement.lang;
-      const fd=new FormData(f);['stack','hw_experience','bring_hw_what','looking_for'].forEach(n=>{if(f.querySelector('[name="'+n+'"]'))d[n]=fd.getAll(n).join(', ')});
-      ['captain','consent_partners','consent_hiring'].forEach(n=>{if(f.elements[n])d[n]=f.elements[n].checked?'yes':'no'});
-      btn.disabled=true;const l=btn.textContent;btn.textContent=C.sending;say('');
+      for(const field of ['stack','hw_experience','bring_hw_what','looking_for']){
+        if(fd.has(field))d[field]=fd.getAll(field).join(', ');
+      }
+      for(const field of ['captain','consent_partners','consent_hiring']){
+        if(f.elements[field])d[field]=f.elements[field].checked?'yes':'no';
+      }
+      const payload=JSON.stringify(d);
+      if(previous!==payload){
+        previous=payload;
+        requestId=window.crypto?.randomUUID?.();
+      }
+      if(requestId)d.request_id=requestId;
+      btn.disabled=true;
+      const label=btn.textContent;
+      btn.textContent=C.sending;say('');
+      const controller=new AbortController();
+      const timer=setTimeout(()=>controller.abort(),30000);
       try{
-        const r=await fetch(C.endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});  // text/plain: no CORS preflight (Apps Script)
+        const r=await fetch(C.endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d),signal:controller.signal});
         if(!r.ok)throw new Error(r.status);
-        const j=await r.json().catch(()=>null);if(!j||j.ok!==true)throw new Error('rejected');
-        const p=document.createElement('p');p.className='done';p.setAttribute('role','status');p.tabIndex=-1;p.textContent=C.ok[kind];f.replaceWith(p);p.focus();
-      }catch(_){btn.disabled=false;btn.textContent=l;say(C.err,'err')}
+        const j=await r.json();
+        if(j?.error==='fields'){say(C.fields,'err');return}
+        if(j?.ok!==true)throw new Error('rejected');
+        const p=document.createElement('p');
+        p.className='done';p.setAttribute('role','status');p.tabIndex=-1;p.textContent=C.ok[kind];
+        if(f===prereg)sticky.remove();
+        f.replaceWith(p);p.focus();
+      }catch(_){
+        say(C.err,'err');
+      }finally{
+        clearTimeout(timer);
+        btn.disabled=false;btn.textContent=label;
+      }
     });
+    // Until the handler is attached only the contact fallback is available.
+    if(C.endpoint){
+      f.previousElementSibling.hidden=true;
+      f.hidden=false;
+    }
   });
-  // phone: a fixed "pre-register" button until either form is on screen
-  const st=document.getElementById('sticky');
-  if(st&&'IntersectionObserver' in window){
+  if(C.endpoint&&'IntersectionObserver' in window){
     const seen=new Set();
-    const io=new IntersectionObserver(es=>{es.forEach(x=>x.isIntersecting?seen.add(x.target):seen.delete(x.target));st.classList.toggle('is-off',seen.size>0)},{rootMargin:'0px 0px -80px 0px'});
-    document.querySelectorAll('#prereg-sec,#partners,.hero .acts,.foot').forEach(el=>io.observe(el));
+    const io=new IntersectionObserver(entries=>{
+      if(!sticky.isConnected){io.disconnect();return}
+      for(const x of entries)x.isIntersecting?seen.add(x.target):seen.delete(x.target);
+      sticky.hidden=seen.size>0;
+    });
+    document.querySelectorAll('#prereg-sec,#partners,.hero .acts,.sf').forEach(el=>io.observe(el));
   }
 })();
 """
@@ -308,7 +379,7 @@ def page(lang):
     unent = lambda s: html.unescape(s)
     cfg = json.dumps(dict(endpoint=FORM_ENDPOINT, extra=FORM_EXTRA, sending=f["sending"],
                           ok=dict(participant=unent(f["ok"]), partner=unent(pf["ok"])),
-                          err=unent(f["err"]), closed=unent(f["closed"])), ensure_ascii=False)
+                          err=unent(f["err"]), fields=f["fields"], closed=unent(f["closed"])), ensure_ascii=False)
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -388,47 +459,56 @@ def page(lang):
   <ul class="who">{par}</ul>
   <p class="sec__p">{t["par_proof"]}</p>
   <h3 class="pf__h">{pf["h"]}</h3>
-  <form class="f f--light" id="partner" data-kind="partner">
+  <p class="fallback">{t["fallback"]}</p>
+  <form class="f f--light" id="partner" method="post" data-kind="partner" hidden>
     <div class="f__row"><label for="p-name">{pf["name"]}</label><input id="p-name" name="name" type="text" autocomplete="name" required></div>
     <div class="f__row"><label for="p-email">{pf["email"]}</label><input id="p-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
     <div class="f__row"><label for="p-org">{pf["org"]}</label><input id="p-org" name="organisation" type="text" autocomplete="organization" required></div>
     <fieldset class="f__row"><legend>{pf["what"]}</legend>{opts("interest", pf["what_o"])}</fieldset>
     <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <p class="f__small f__row--wide">{pf["small"]} {t["privacy"]}</p>
     <div class="f__send f__row--wide"><button type="submit">{pf["send"]}</button><p class="f__msg" role="status" aria-live="polite"></p></div>
-    <p class="f__small f__row--wide">{pf["small"]}</p>
   </form>
 </section>
 
 <section class="form" id="prereg-sec" aria-labelledby="form-h">
   <h2 class="sec__h" id="form-h">{t["form_h"]}</h2>
   <p class="sec__p">{t["form_p"]}</p>
-  <form class="f" id="prereg" data-kind="participant">
+  <p class="fallback">{t["fallback"]}</p>
+  <form class="f" id="prereg" method="post" data-kind="participant" hidden>
     <div class="f__row"><label for="f-name">{f["name"]}</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
     <div class="f__row"><label for="f-email">{f["email"]}</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
     <div class="f__row"><label for="f-role">{f["role"]}</label><select id="f-role" name="role" required><option value="">{f["pick"]}</option>{roles}</select></div>
     <div class="f__row"><label for="f-city">{f["city"]}</label><input id="f-city" name="city" type="text" autocomplete="address-level2" required></div>
-    <div class="f__row"><label for="f-school">{f["school"]}</label><input id="f-school" name="school" type="text" autocomplete="organization"></div>
     <fieldset class="f__row"><legend>{f["what"]}</legend>{opts("project", f["what_o"])}</fieldset>
     <fieldset class="f__row"><legend>{f["track"]}</legend>{opts("track", f["track_o"])}</fieldset>
-    <div class="f__grp f__row--wide"><h3 class="f__h">{f["par_block"]}</h3><p class="f__small">{f["par_block_p"]}</p></div>
-    <fieldset class="f__row f__row--wide"><legend>{f["stack"]}</legend>{opts("stack", f["stack_o"], required=False, kind="checkbox")}</fieldset>
-    <fieldset class="f__row f__row--wide"><legend>{f["sim"]}</legend>{opts("sim_level", f["sim_o"], required=False)}</fieldset>
-    <fieldset class="f__row f__row--wide"><legend>{f["hw"]}</legend>{opts("hw_experience", f["hw_o"], required=False, kind="checkbox")}</fieldset>
-    <fieldset class="f__row f__row--wide"><legend>{f["bring"]}</legend>{opts("bring_hw", f["bring_o"], required=False)}</fieldset>
-    <fieldset class="f__row f__row--wide"><legend>{f["bring_what"]}</legend>{opts("bring_hw_what", f["bring_what_o"], required=False, kind="checkbox")}</fieldset>
-    <div class="f__row f__row--wide"><label for="f-bring-other">{f["bring_other"]}</label><input id="f-bring-other" name="bring_hw_other" type="text" autocomplete="off"></div>
-    <fieldset class="f__row f__row--wide"><legend>{f["look"]}</legend>{opts("looking_for", f["look_o"], required=False, kind="checkbox")}</fieldset>
-    <div class="f__row f__row--wide"><label for="f-profile">{f["profile"]}</label><input id="f-profile" name="profile_url" type="text" inputmode="url" autocomplete="url"></div>
-    <label class="check f__row--wide"><input type="checkbox" name="captain" value="yes"><span>{f["captain"]}</span></label>
-    <label class="check f__row--wide"><input type="checkbox" name="consent_hiring" value="yes"><span>{f["consent_hiring"]}</span></label>
-    <label class="check f__row--wide"><input type="checkbox" name="consent_partners" value="yes"><span>{f["consent"]}</span></label>
+    <details class="f__grp f__row--wide">
+      <summary><span>{f["par_block"]}<small>{f["optional"]}</small></span></summary>
+      <div class="f__profile">
+        <p class="f__small">{f["par_block_p"]}</p>
+        <div class="f__row"><label for="f-school">{f["school"]}</label><input id="f-school" name="school" type="text" autocomplete="organization"></div>
+        <fieldset class="f__row"><legend>{f["stack"]}</legend>{opts("stack", f["stack_o"], required=False, kind="checkbox")}</fieldset>
+        <fieldset class="f__row"><legend>{f["sim"]}</legend>{opts("sim_level", f["sim_o"], required=False)}</fieldset>
+        <fieldset class="f__row"><legend>{f["hw"]}</legend>{opts("hw_experience", f["hw_o"], required=False, kind="checkbox")}</fieldset>
+        <fieldset class="f__row"><legend>{f["bring"]}</legend>{opts("bring_hw", f["bring_o"], required=False)}</fieldset>
+        <div class="f__hardware" hidden>
+          <fieldset class="f__row"><legend>{f["bring_what"]}</legend>{opts("bring_hw_what", f["bring_what_o"], required=False, kind="checkbox")}</fieldset>
+          <div class="f__row"><label for="f-bring-other">{f["bring_other"]}</label><input id="f-bring-other" name="bring_hw_other" type="text" autocomplete="off"></div>
+        </div>
+        <fieldset class="f__row"><legend>{f["look"]}</legend>{opts("looking_for", f["look_o"], required=False, kind="checkbox")}</fieldset>
+        <div class="f__row"><label for="f-profile">{f["profile"]}</label><input id="f-profile" name="profile_url" type="text" inputmode="url" autocomplete="url"></div>
+        <label class="check"><input type="checkbox" name="captain" value="yes"><span>{f["captain"]}</span></label>
+        <label class="check"><input type="checkbox" name="consent_hiring" value="yes"><span>{f["consent_hiring"]}</span></label>
+        <label class="check"><input type="checkbox" name="consent_partners" value="yes"><span>{f["consent"]}</span></label>
+      </div>
+    </details>
     <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <p class="f__small f__row--wide">{f["small"]} {t["privacy"]}</p>
     <div class="f__send f__row--wide"><button type="submit">{f["send"]}</button><p class="f__msg" role="status" aria-live="polite"></p></div>
-    <p class="f__small f__row--wide">{f["small"]}</p>
   </form>
 </section>
 </main>
-<a class="sticky pill pill--orange" id="sticky" href="#prereg-sec">{t["sticky"]}</a>
+<a class="sticky pill pill--orange" id="sticky" hidden href="#prereg-sec">{t["sticky"]}</a>
 
 <footer class="foot">
   {foot}
