@@ -285,7 +285,6 @@ ul,ol{list-style:none}
   .stats{grid-template-columns:repeat(4,auto);justify-content:space-between;column-gap:12px;margin-top:var(--s2)}
   .stat__n{font-size:32px}
   .stat__l{font-size:11px;max-width:7.5em}
-  .hero__side .pill--lg{flex:1 1 auto}
 }
 @media (orientation:portrait){.hero__bg::after{background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,.1) 18%,rgba(0,0,0,.55) 40%,rgba(0,0,0,.85) 62%,rgba(0,0,0,.94) 100%)}}
 @media (max-width:340px){.stats{column-gap:6px}.stat__n{font-size:28px}.stat__l{font-size:10px}}
@@ -296,11 +295,10 @@ ul,ol{list-style:none}
 @media (min-width:1101px) and (orientation:landscape){
   .hero{justify-content:flex-start;text-align:center}
   .hero__in,.hero__grid{display:contents}
-  .hero__mark{order:1;display:flex;justify-content:center;gap:.2em;font-size:10vw;margin:calc(var(--header-h) + var(--s3)) var(--gt) var(--s2)}
-  .hero__side{order:2;max-width:none;padding:0 var(--gt) var(--s3);display:flex;flex-direction:column;align-items:center}
-  .hero__line{max-width:30em}
-  .hero__side .cta-row{justify-content:center}
-  .hero__bg{order:3;position:relative;inset:auto;z-index:0;flex:1 1 0;min-height:44svh;margin-top:-9svh;overflow:hidden;container-type:size}
+  .hero__mark{order:1;display:flex;justify-content:center;gap:.2em;font-size:10vw;margin:calc(var(--header-h) + 22px) var(--gt) var(--s2)}
+  .hero__side{order:2;max-width:none;padding:0 var(--gt) 18px;display:flex;flex-direction:column;align-items:center}
+  .hero__line{max-width:32em}
+  .hero__bg{order:3;position:relative;inset:auto;z-index:0;flex:1 1 0;min-height:36svh;margin-top:-5svh;overflow:hidden;container-type:size}
   .hero__side{position:relative;z-index:1}
   /* the photo and its arched fade share one box, pinned to the top of the frame: however tall the window is,
      the fade sits in the same place over the photo and only the front rows at the bottom get cropped */
@@ -365,7 +363,7 @@ ul,ol{list-style:none}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08);transition:transform .9s var(--ease-out)}
 
 /* ---------- timeline ---------- */
-.tl{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--g)}
+.tl{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g)}
 .tl::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--grey-line)}
 /* the rail is black where the evening already happened */
 .tl__item--past::before{content:"";position:absolute;left:0;right:calc(-1 * var(--g));top:7px;height:2px;background:var(--black)}
@@ -436,6 +434,59 @@ ul,ol{list-style:none}
   .hero__bg img{position:absolute;left:0;bottom:0;width:100%;height:150%;object-position:50% 100%;transform-origin:50% 100%}
   .hero__bg::after{background:linear-gradient(180deg,rgba(0,0,0,.5) 0,rgba(0,0,0,.05) 20%,rgba(0,0,0,.1) 55%,rgba(0,0,0,.7) 85%,var(--ink-2) 100%)}
 }
+/* Current call for participants and next event */
+.season{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:950px;text-align:left}
+.season__event{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:0 36px}
+.season__event+.season__event{border-left:1px solid #676767}
+.season__when{display:flex;align-items:center;gap:7px;color:#ff8645;font-size:14px;letter-spacing:.045em;font-weight:600;line-height:1.3;text-transform:uppercase}
+.season__when::before{content:"";flex:none;width:8px;height:8px;background:var(--orange);border-radius:50%}
+.season h2{font-weight:650;font-size:clamp(26px,2.1vw,34px);line-height:1.1;letter-spacing:-.03em}
+.season__info{font-size:16px;line-height:1.35;color:#ddd;margin-bottom:8px}
+.season .pill{min-height:50px;height:auto;padding:10px 24px;gap:10px;white-space:normal;text-align:center;text-transform:none;font-weight:600;font-size:17px;margin-top:auto}
+.season .pill--orange:hover{background:#fff;color:#111}
+.hero__links{display:flex;align-items:center;gap:32px;margin-top:8px}
+.hero__links a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;text-decoration:underline;text-underline-offset:.22em}
+.hero__links a:hover{color:#ff8645}
+@media (max-width:1100px),(orientation:portrait){
+  .hero__side{max-width:none}
+  .hero__grid{grid-template-columns:minmax(0,1fr)}
+  .hero__line{max-width:34em}
+  .season__event{padding-inline:0 20px}
+  .season__event+.season__event{padding-inline:20px 0}
+}
+@media (max-width:700px){
+  .hero__in{padding-top:clamp(120px,24svh,260px);padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+  .hero__grid{gap:16px}
+  .hero__line{font-size:clamp(17px,4.7vw,20px)}
+  .season{grid-template-columns:minmax(0,1fr);gap:18px}
+  .season__event,.season__event+.season__event{padding:0}
+  .season__event+.season__event{border:0;border-top:1px solid #626262;padding-top:16px}
+  .season h2{font-size:27px}
+  .season .pill{width:100%;min-height:52px;padding:10px 14px}
+  .season__event+.season__event h2{font-size:21px}
+  .season__event+.season__event .season__info{font-size:15px;margin:0}
+  .season__event+.season__event .pill{padding:0;text-align:left;justify-content:flex-start;box-shadow:none;background:none;color:white;text-decoration:underline;text-underline-offset:.23em;min-height:44px;font-size:16px}
+  .hero__links{justify-content:space-between;gap:12px;margin:0}
+  .hero__links a{font-size:15px}
+  .stats{margin-top:8px}
+}
+@media (max-width:700px) and (orientation:portrait){
+  .hero__bg{height:52%}
+  .hero__bg::after{background:linear-gradient(180deg,rgba(0,0,0,.4),transparent 25%,rgba(0,0,0,.73) 60%,var(--ink-2) 89%)}
+}
+@media (max-width:1100px) and (orientation:landscape){
+  .hero__bg{height:60%;overflow:hidden}
+  .hero__bg img{object-position:center 73%}
+  .hero__bg::after{background:linear-gradient(180deg,rgba(0,0,0,.4),rgba(0,0,0,.17) 22%,rgba(0,0,0,.75) 53%,var(--ink-2) 85%)}
+  .hero__in{padding-top:calc(var(--header-h) + 44px)}
+}
+@media (min-width:701px) and (max-width:1100px) and (orientation:landscape){
+  .hero__mark{display:flex;gap:.2em;font-size:min(10vw,16svh)}
+}
+@media (min-width:901px) and (orientation:portrait){
+  .hero__bg::after{background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 16%,rgba(0,0,0,.75) 55%,var(--ink-2) 77%)}
+}
+.join .pill{height:auto;min-height:54px;padding:12px 20px;white-space:normal;text-align:center}
 /* pause control: invisible until reached by keyboard; hover and touch never stop the strip */
 .wall__head{position:relative}
 .wall__toggle:not(:focus-visible){position:absolute;right:var(--gt);bottom:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -541,10 +592,24 @@ section[id],[id="main"]>[id]{scroll-margin-top:calc(var(--pill-h) + 2 * var(--g)
     <div class="hero__grid">
       <h1 class="hero__mark"><span>PROTO</span> <span>ROBOT</span></h1>
       <div class="hero__side">
-        <p class="hero__line"><!--c:hero.line-->Otevřené večery o&nbsp;robotice a&nbsp;physical AI pro ty, kdo roboty staví, nasazují nebo do nich investují.</p>
-        <div class="cta-row">
-          <a class="pill pill--orange pill--lg" href="https://luma.com/user/protorobot" target="_blank" rel="noopener"><!--c:cta.luma-->Sledovat na Lumě</a>
-          <a class="pill pill--ghost pill--lg" href="#join"><!--c:cta.partners-->Chci být partnerem</a>
+        <p class="hero__line"><!--c:hero.line-->Robotika a&nbsp;physical AI v&nbsp;Praze a&nbsp;Brně. Otevřené večery, workshopy a&nbsp;hackathon.</p>
+        <div class="season">
+          <div class="season__event">
+            <p class="season__when">Březen–duben 2027</p>
+            <h2>Build Season</h2>
+            <p class="season__info">Robotický hackathon. Přijďte i&nbsp;bez týmu.</p>
+            <a class="pill pill--orange" href="/hackathon/">Podrobnosti a&nbsp;předregistrace<span aria-hidden="true">→</span></a>
+          </div>
+          <div class="season__event">
+            <time class="season__when" datetime="2027-01-12T17:00:00+01:00">12. 1. 2027 · Praha · 17:00</time>
+            <h2>Venture workshop</h2>
+            <p class="season__info">Pro zakladatele. Registraci otevřeme na Lumě.</p>
+            <a class="pill pill--ghost" href="/akce/">Více o&nbsp;workshopu<span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="hero__links">
+          <a href="https://luma.com/user/protorobot" target="_blank" rel="noopener"><!--c:cta.luma-->Sledovat na Lumě</a>
+          <a href="#join"><!--c:cta.partners-->Pro partnery</a>
         </div>
       </div>
     </div>
@@ -578,7 +643,7 @@ section[id],[id="main"]>[id]{scroll-margin-top:calc(var(--pill-h) + 2 * var(--g)
   <ol class="pillars">
     <li class="pillar"><span class="pillar__n" aria-hidden="true">01</span><h3 class="pillar__h"><!--c:about.p1.h-->Večery: přednášky, panel a&nbsp;demo stoly</h3><p class="pillar__p"><!--c:about.p1.p-->Lidé z&nbsp;firem, laboratoří, nemocnic a&nbsp;univerzit ukazují, na čem pracují. Po programu se mluví u&nbsp;robotů. Vstup zdarma.</p></li>
     <li class="pillar"><span class="pillar__n" aria-hidden="true">02</span><h3 class="pillar__h"><!--c:about.p2.h-->Dílny a&nbsp;workshopy</h3><p class="pillar__p"><!--c:about.p2.p-->Menší formáty, kde se pracuje: open-source robotický stack, venture workshop pro zakladatele, mapa dílen, kde stavět.</p></li>
-    <li class="pillar"><span class="pillar__n" aria-hidden="true">03</span><h3 class="pillar__h"><!--c:about.p3.h-->Hackathon Build Season, březen–duben 2027</h3><p class="pillar__p"><!--c:about.p3.p-->Hardwarový víkend, pět týdnů stavění a&nbsp;demo den před partnery a&nbsp;investory. Předregistrace je otevřená.</p><a class="pillar__a" href="/hackathon/"><!--c:about.p3.more-->Jak to proběhne a&nbsp;předregistrace<span aria-hidden="true"> →</span></a></li>
+    <li class="pillar"><span class="pillar__n" aria-hidden="true">03</span><h3 class="pillar__h"><!--c:about.p3.h-->Hackathon Build Season, březen–duben 2027</h3><p class="pillar__p"><!--c:about.p3.p-->Hardwarový víkend, několik týdnů stavění a&nbsp;demo den před partnery a&nbsp;investory. Předregistrace je otevřená.</p><a class="pillar__a" href="/hackathon/"><!--c:about.p3.more-->Jak to proběhne a&nbsp;předregistrace<span aria-hidden="true"> →</span></a></li>
   </ol>
 </section>
 
@@ -635,7 +700,7 @@ section[id],[id="main"]>[id]{scroll-margin-top:calc(var(--pill-h) + 2 * var(--g)
         <span class="tl__body">
           <span class="tl__meta"><span class="tl__status">Chystáme</span> <span><!--c:events.e5.when-->Březen–duben 2027</span></span>
           <span class="tl__title"><!--c:events.e5.title-->Build Season</span>
-          <span class="tl__sub"><!--c:events.e5.sub-->Hardwarový víkend, pět týdnů stavění, demo den</span>
+          <span class="tl__sub"><!--c:events.e5.sub-->Hardwarový víkend, několik týdnů stavění, demo den</span>
           <span class="tl__place"><!--c:events.e5.place-->Místo upřesníme</span>
           <span class="tl__stats"><!--c:events.e5.stats-->Přesné termíny upřesníme</span>
           <span class="tl__link"><!--c:events.e5.link-->Předregistrace<span aria-hidden="true"> →</span></span>
@@ -683,14 +748,13 @@ section[id],[id="main"]>[id]{scroll-margin-top:calc(var(--pill-h) + 2 * var(--g)
 <section class="join" id="join" aria-labelledby="join-h">
   <div class="join__in">
     <p class="eyebrow eyebrow--ink"><!--c:join.eyebrow-->Pro partnery</p>
-    <h2 class="join__h" id="join-h"><!--c:join.h-->Chcete být u&nbsp;dalšího večera?</h2>
+    <h2 class="join__h" id="join-h"><!--c:join.h-->Chcete se stát partnerem?</h2>
     <div class="join__side">
-      <p class="join__p"><!--c:join.p-->Na večery chodí inženýři, výzkumníci, lékaři, sestry, fyzioterapeuti, studenti a&nbsp;zakladatelé. Partneři #1 Brno měli logo na webu, vlastní demo stůl nebo místo v&nbsp;programu. Hledáme partnery pro další večery, workshopy a&nbsp;jarní hackathon Build Season.</p>
+      <p class="join__p"><!--c:join.p-->Chcete týmům nabídnout výzvu nebo vybavení pro Build Season? Vyplňte formulář pro partnery. Kvůli přednášce nebo demo stolu nám napište na Lumě. Na posledním večeru v&nbsp;Brně bylo kolem 100 lidí a&nbsp;6 demo stolů.</p>
       <div class="cta-row">
-        <!-- join.cta: no PROTO ROBOT LinkedIn page is linked anywhere on the site yet; this points to Luma, where people can message us. Swap href + label once the LinkedIn URL is confirmed. -->
-        <a class="pill pill--dark pill--lg" href="https://luma.com/user/protorobot" target="_blank" rel="noopener"><!--c:join.cta-->Domluvit partnerství</a>
+        <a class="pill pill--dark pill--lg" href="/hackathon/#partners"><!--c:join.hack-->Partnerství Build Season</a>
+        <a class="pill pill--line pill--lg" href="https://luma.com/user/protorobot" target="_blank" rel="noopener"><!--c:join.cta-->Napsat na Lumě</a>
         <a class="pill pill--line pill--lg" href="/1/"><!--c:join.cta2-->Jak vypadal #1</a>
-        <a class="pill pill--line pill--lg" href="/hackathon/#partners"><!--c:join.hack-->Hackathon pro partnery</a>
       </div>
     </div>
   </div>
