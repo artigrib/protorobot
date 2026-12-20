@@ -28,3 +28,20 @@ The participant form precedes the company section. Both form anchors remain usab
 Regenerate both pages twice. Verify the same files on the second pass. Follow the links from both homepages and event calendars. Exercise narrow portrait and landscape screens, desktop, keyboard, enlarged text, disabled scripts, late responses, errors and retries. Intercept every submission locally. No live spreadsheet writes, email or backend deployment are needed.
 
 For a moderated check, ask a solo visitor to choose a remote project and describe any travel, a job seeker to express interest without sharing contact details, and a company to offer equipment. Ask what email they expect, which dates are confirmed and who can receive their details. Record wrong turns and misunderstandings before discussing the design. Distinguish a confirmed form response from a click and deduplicate unchanged retries in any future measurement.
+
+## Implementation review
+
+The page source is `tools/pages/gen_hackathon.py`. Run `python3 tools/pages/gen_hackathon.py .` from the repository root. Repeating the generation and applying the header generator left the checked output unchanged.
+
+| Browser observation | Czech | English |
+| --- | --- | --- |
+| First sharing checkbox below its own disclosure at 320 × 640 | 71 px | 71 px |
+| Same measurement at 390 × 844 | 71 px | 71 px |
+| Submit button top relative to the 320 × 640 viewport after opening #prereg-sec, optional groups closed | 1,214 px | 1,214 px |
+| Same measurement before the change | 1,280 px | 1,282 px |
+
+These are layout distances in CSS pixels. The shorter path to the sharing controls comes from making them independently expandable. The form still requires scrolling on phones.
+
+The Chromium pass covered 25 viewport sizes per language. Additional checks at five sizes doubled content text. The three track choices and all four recipient combinations were exercised at widths of 320, 390 and 1,440 px. After revoking consent, the next simulated submission carried the updated flags and a new request ID. Retrying identical answers kept the ID. The optional profile can be left closed in every case.
+
+The reproducible static checks run with `python3 -m unittest discover -s tools/pages -p 'test_*.py'`. The separate Apps Script checks run with `node --test tools/forms/preregistration.test.js`. Browsers used simulated network responses. Live delivery and conversion rates were not measured.
