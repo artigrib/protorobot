@@ -654,6 +654,8 @@ html.lb-open{overflow:hidden}
 .chap time{font-variant-numeric:tabular-nums;font-size:15px;letter-spacing:.04em;color:var(--orange)}
 .chap h3{font-weight:400;font-size:clamp(24px,2.6vw,36px);letter-spacing:-.02em;line-height:1}
 .chap p{grid-column:2;margin-top:.5em;opacity:.8}
+.deck-link{display:inline-flex;align-items:center;min-height:44px;font-size:15px;line-height:1.3;text-decoration:underline;text-underline-offset:4px}
+.deck-link:hover,.deck-link:focus-visible{text-decoration-color:var(--orange);text-decoration-thickness:2px}
 .decks{list-style:none;display:grid;gap:var(--s1)}
 .decks a{display:flex;flex-direction:column;gap:4px;padding:var(--s2);border-radius:18px;background:var(--white);text-decoration:none;color:inherit;transition:background .18s}
 .decks a:hover,.decks a:focus-visible{background:var(--orange)}
@@ -678,8 +680,8 @@ html.lb-open{overflow:hidden}
 .quote__tr{font-size:13px;color:var(--grey-text);margin-top:calc(var(--s2)*-1)}
 @media (pointer:coarse){.quotes__partners a,.quote__link,.links a,.src a,.foot a,.row h3 a,.chapters a{display:inline-flex;align-items:center;min-height:44px}}
 </style>
-<link rel="stylesheet" href="/site.css?v=3">
-<script src="/site.js?v=3" defer></script>
+<link rel="stylesheet" href="/site.css?v=4">
+<script src="/site.js?v=4" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -698,7 +700,7 @@ html.lb-open{overflow:hidden}
     </nav>
     <div class="sh__right">
       <a class="sh__p sh__lang" href="/1/" hreflang="cs" lang="cs" aria-label="Česky">CZ</a>
-      <a class="sh__p sh__cta" href="https://luma.com/user/protorobot" target="_blank" rel="noopener"><span class="sh__cta-l">Follow on Luma</span><span class="sh__cta-s" aria-hidden="true">Follow</span></a>
+      <a class="sh__p sh__cta" href="https://luma.com/user/protorobot" aria-label="Follow on Luma" target="_blank" rel="noopener"><span class="sh__cta-l">Follow on Luma</span><span class="sh__cta-s" aria-hidden="true">Follow</span></a>
       <button class="sh__burger" type="button" aria-controls="shMenu" aria-expanded="false" aria-label="Menu"><span aria-hidden="true"></span></button>
     </div>
   </div>
@@ -794,10 +796,10 @@ html.lb-open{overflow:hidden}
 <section class="mod" id="slides">
   <h2>Slides</h2>
   <ul class="decks">
-    <li><a href="/1/prezentace/opentube2-vut.pdf" target="_blank" rel="noopener"><b>A robot in the lab: the openTube2 system from Brno University of Technology</b><span>prof. Ing. Radomil Matoušek, Ph.D., FEKT VUT · PDF, in Czech</span></a></li>
-    <li><a href="/1/prezentace/davinci-fnusa.pdf" target="_blank" rel="noopener"><b lang="cs">Robotická chirurgie v&nbsp;praxi: da Vinci ve FNUSA</b><span>Dr Petr Filipenský, St. Anne’s University Hospital Brno · PDF, in Czech</span></a></li>
-    <li><a href="/1/prezentace/versius-promedica.pdf" target="_blank" rel="noopener"><b lang="cs">Jak se chirurgický robot dostane do nemocnice: Versius</b><span>Kamil Bořek, Promedica Praha Group · PDF, in Czech</span></a></li>
-    <li><a href="/1/prezentace/exoskelety-dnes.pdf" target="_blank" rel="noopener"><b lang="cs">Exoskelet v&nbsp;péči: výzkum s&nbsp;Mendelovou univerzitou</b><span>Barbora Křížová, Exoskelets · PDF, in Czech</span></a></li>
+    <li><a href="/1/prezentace/opentube2-vut.pdf" target="_blank" rel="noopener"><b>A robot in the lab: the openTube2 system from BUT</b><span>prof. Ing. Radomil Matoušek, Ph.D., FEKT VUT · PDF, in Czech</span></a></li>
+    <li><a href="/1/prezentace/davinci-fnusa.pdf" target="_blank" rel="noopener"><b>Robotic surgery in practice: da Vinci at FNUSA</b><span>Dr Petr Filipenský, St. Anne’s University Hospital Brno · PDF, in Czech</span></a></li>
+    <li><a href="/1/prezentace/versius-promedica.pdf" target="_blank" rel="noopener"><b>How a surgical robot gets into a hospital: Versius</b><span>Kamil Bořek, Promedica Praha Group · PDF, in Czech</span></a></li>
+    <li><a href="/1/prezentace/exoskelety-dnes.pdf" target="_blank" rel="noopener"><b>Exoskeletons in care: research with Mendel University</b><span>Barbora Křížová, Exoskelets · PDF, in Czech</span></a></li>
     <li><a href="/1/prezentace/brno-mars-rover.pdf" target="_blank" rel="noopener"><b>Lightning talk: Brno Mars Rover</b><span>VUT student team · PDF, in Czech</span></a></li>
   </ul>
   <p class="note">More slides will follow once the speakers release them.</p>
@@ -817,6 +819,7 @@ html.lb-open{overflow:hidden}
       <h3 class="spk__name">Radomil Matoušek</h3>
       <p class="spk__org">Brno University of Technology, FEEC</p>
       <p class="spk__talk">A robot in the lab: the openTube2 system from BUT</p>
+      <a class="deck-link" href="/1/prezentace/opentube2-vut.pdf" hreflang="cs" target="_blank" rel="noopener" aria-label="Slides · PDF in Czech · A robot in the lab: the openTube2 system from BUT">Slides · PDF in Czech</a>
       <p class="spk__note">Professor of applied computer science, AI ambassador of FEEC BUT and head of R&amp;D of the openTube2 system.</p>
     </article>
     <article class="spk">
@@ -824,6 +827,7 @@ html.lb-open{overflow:hidden}
       <h3 class="spk__name">Petr Filipenský</h3>
       <p class="spk__org">St. Anne's University Hospital Brno</p>
       <p class="spk__talk">Robotic surgery in practice: da Vinci at FNUSA</p>
+      <a class="deck-link" href="/1/prezentace/davinci-fnusa.pdf" hreflang="cs" target="_blank" rel="noopener" aria-label="Slides · PDF in Czech · Robotic surgery in practice: da Vinci at FNUSA">Slides · PDF in Czech</a>
       <p class="spk__note">Head of department. FNUSA has operated with a da Vinci robot since 2023, about 269 procedures in 2025.</p>
     </article>
     <article class="spk">
@@ -831,6 +835,7 @@ html.lb-open{overflow:hidden}
       <h3 class="spk__name">Kamil Bořek</h3>
       <p class="spk__org">Promedica Praha Group</p>
       <p class="spk__talk">How a surgical robot gets into a hospital: Versius</p>
+      <a class="deck-link" href="/1/prezentace/versius-promedica.pdf" hreflang="cs" target="_blank" rel="noopener" aria-label="Slides · PDF in Czech · How a surgical robot gets into a hospital: Versius">Slides · PDF in Czech</a>
       <p class="spk__note">Sales and project manager for high-tech. Promedica represents the Versius surgical system by CMR Surgical in Czechia, the robot FN Brno operates with.</p>
     </article>
     <article class="spk">
@@ -838,6 +843,7 @@ html.lb-open{overflow:hidden}
       <h3 class="spk__name">Barbora Křížová</h3>
       <p class="spk__org">Exoskelets</p>
       <p class="spk__talk">Exoskeletons in care: research with Mendel University</p>
+      <a class="deck-link" href="/1/prezentace/exoskelety-dnes.pdf" hreflang="cs" target="_blank" rel="noopener" aria-label="Slides · PDF in Czech · Exoskeletons in care: research with Mendel University">Slides · PDF in Czech</a>
       <p class="spk__note">Exoskeleton research with Mendel University that Technologie Zdraví presented to physiotherapists at University Hospital Brno.</p>
     </article>
     <article class="spk">
@@ -877,12 +883,12 @@ html.lb-open{overflow:hidden}
   <ol class="tl">
     <li><time datetime="2026-11-26T18:30+01:00">18:30</time><div><b>Doors</b><span>Demo tables and refreshments by aula C33</span></div></li>
     <li><time datetime="2026-11-26T19:30+01:00">19:30</time><div><b>Opening</b><span>PROTO ROBOT #1 Brno</span></div></li>
-    <li><time datetime="2026-11-26T19:35+01:00">19:35</time><div><b>A robot in the lab: the openTube2 system from BUT</b><span>Prof. Radomil Matoušek, Department of Control and Instrumentation, FEEC BUT</span></div></li>
-    <li><time datetime="2026-11-26T19:45+01:00">19:45</time><div><b>Robotic surgery in practice: da Vinci at FNUSA</b><span>Petr Filipenský, MD, head of department, St. Anne's University Hospital Brno</span></div></li>
-    <li><time datetime="2026-11-26T20:00+01:00">20:00</time><div><b>How a surgical robot gets into a hospital: Versius</b><span>Kamil Bořek, Promedica Praha Group</span></div></li>
-    <li><time datetime="2026-11-26T20:15+01:00">20:15</time><div><b>Exoskeletons in care: research with Mendel University</b><span>Barbora Křížová, Exoskelets</span></div></li>
+    <li><time datetime="2026-11-26T19:35+01:00">19:35</time><div><b>A robot in the lab: the openTube2 system from BUT</b><span>Prof. Radomil Matoušek, Department of Control and Instrumentation, FEEC BUT</span><a class="deck-link" href="/1/prezentace/opentube2-vut.pdf" hreflang="cs" target="_blank" rel="noopener" aria-label="Slides · PDF in Czech · A robot in the lab: the openTube2 system from BUT">Slides · PDF in Czech</a></div></li>
+    <li><time datetime="2026-11-26T19:45+01:00">19:45</time><div><b>Robotic surgery in practice: da Vinci at FNUSA</b><span>Petr Filipenský, MD, head of department, St. Anne's University Hospital Brno</span><a class="deck-link" href="/1/prezentace/davinci-fnusa.pdf" hreflang="cs" target="_blank" rel="noopener" aria-label="Slides · PDF in Czech · Robotic surgery in practice: da Vinci at FNUSA">Slides · PDF in Czech</a></div></li>
+    <li><time datetime="2026-11-26T20:00+01:00">20:00</time><div><b>How a surgical robot gets into a hospital: Versius</b><span>Kamil Bořek, Promedica Praha Group</span><a class="deck-link" href="/1/prezentace/versius-promedica.pdf" hreflang="cs" target="_blank" rel="noopener" aria-label="Slides · PDF in Czech · How a surgical robot gets into a hospital: Versius">Slides · PDF in Czech</a></div></li>
+    <li><time datetime="2026-11-26T20:15+01:00">20:15</time><div><b>Exoskeletons in care: research with Mendel University</b><span>Barbora Křížová, Exoskelets</span><a class="deck-link" href="/1/prezentace/exoskelety-dnes.pdf" hreflang="cs" target="_blank" rel="noopener" aria-label="Slides · PDF in Czech · Exoskeletons in care: research with Mendel University">Slides · PDF in Czech</a></div></li>
     <li><time datetime="2026-11-26T20:25+01:00">20:25</time><div><b>Panel: Robots in care. Who accepts them, and what is ethical?</b><span>Lucie Vidovićová (FSS MU), David Černý (Institute of Computer Science, CAS), Jana Mikešová (Rehabilitation Clinic, FN Brno), Zhenya Orlova (REVEL Robotics). Moderated by Arti</span></div></li>
-    <li><time datetime="2026-11-26T20:55+01:00">20:55</time><div><b>Lightning: show your project</b><span>Teams, 2 minutes each, sign up at registration</span></div></li>
+    <li><time datetime="2026-11-26T20:55+01:00">20:55</time><div><b>Lightning: show your project</b><span>Teams, 2 minutes each, sign up at registration</span><a class="deck-link" href="/1/prezentace/brno-mars-rover.pdf" hreflang="cs" target="_blank" rel="noopener" aria-label="Brno Mars Rover · Slides · PDF in Czech · Brno Mars Rover">Brno Mars Rover · Slides · PDF in Czech</a></div></li>
     <li><time datetime="2026-11-26T21:10+01:00">21:10</time><div><b>Networking and demo tables</b><span>Until 21:40. VR simulator of a surgical robot, a lifting exoskeleton, a robot hand that mirrors yours, a humanoid robot from KVANT Robotics, Bratislava, a Mars rover by BUT students, the TROPIC01 secure chip by Tropic Square</span></div></li>
   </ol>
   <p class="note">The programme runs without a break; questions are for the networking. Talks in Czech, demo tables also in English.</p>
@@ -949,7 +955,7 @@ html.lb-open{overflow:hidden}
     <div class="sf__about"><a class="sf__brand" href="/en/">PROTO ROBOT</a><p class="sf__line">Open evenings on robotics and physical AI for people who build robots, put them to work or invest in them.</p></div>
     <div class="sf__col"><h2 class="sf__h">Events</h2><ul><li><a href="/en/akce/">What&rsquo;s next</a></li><li><a href="/en/hackathon/">Hackathon</a></li><li><a href="/en/1/">#1 Brno</a></li><li><a href="/en/0/">#0 Prague</a></li></ul></div>
     <div class="sf__col"><h2 class="sf__h">For builders</h2><ul><li><a href="/en/dilny/">Where to build: Prague</a></li><li><a href="/en/dilny/brno/">Where to build: Brno</a></li><li><a href="/en/granty/">Grants</a></li></ul></div>
-    <div class="sf__col"><h2 class="sf__h">Community</h2><ul><li><a href="/en/#about">About</a></li><li><a href="/en/#join">For partners</a></li><li><a href="https://luma.com/user/protorobot" target="_blank" rel="noopener">Follow on Luma</a></li><li><a href="/1/" hreflang="cs" lang="cs">Česky</a></li></ul></div>
+    <div class="sf__col"><h2 class="sf__h">Community</h2><ul><li><a href="/en/#about">About</a></li><li><a href="/en/#join">For partners</a></li><li><a href="https://luma.com/user/protorobot" target="_blank" rel="noopener">Follow on Luma</a></li><li><a href="/en/privacy/">Privacy policy</a></li><li><a href="/1/" hreflang="cs" lang="cs">Česky</a></li></ul></div>
   </div>
   <div class="sf__meta">© 2026 PROTO ROBOT. We have a lot on our hands. Hence the robot.</div>
 </footer>

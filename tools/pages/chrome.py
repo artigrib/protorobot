@@ -14,7 +14,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 LUMA = "https://luma.com/user/protorobot"
-VERSION = "3"
+VERSION = "4"
 
 T = {
     "cs": dict(
@@ -26,7 +26,7 @@ T = {
         line="Otevřené večery o&nbsp;robotice a&nbsp;physical AI pro ty, kdo roboty staví, nasazují nebo do nich investují.",
         cols=[("Akce", [("/akce/", "Co chystáme"), ("/hackathon/", "Hackathon"), ("/1/", "#1 Brno"), ("/0/", "#0 Praha")]),
               ("Pro stavitele", [("/dilny/", "Kde stavět: Praha"), ("/dilny/brno/", "Kde stavět: Brno"), ("/granty/", "Granty")]),
-              ("Komunita", [("/#about", "O&nbsp;nás"), ("/#join", "Pro partnery"), (LUMA, "Sledovat na Lumě")])],
+              ("Komunita", [("/#about", "O&nbsp;nás"), ("/#join", "Pro partnery"), (LUMA, "Sledovat na Lumě"), ("/soukromi/", "Ochrana osobních údajů")])],
     ),
     "en": dict(
         home="/en/", menu="Menu", on_page="On this page",
@@ -37,7 +37,7 @@ T = {
         line="Open evenings on robotics and physical AI for people who build robots, put them to work or invest in them.",
         cols=[("Events", [("/en/akce/", "What&rsquo;s next"), ("/en/hackathon/", "Hackathon"), ("/en/1/", "#1 Brno"), ("/en/0/", "#0 Prague")]),
               ("For builders", [("/en/dilny/", "Where to build: Prague"), ("/en/dilny/brno/", "Where to build: Brno"), ("/en/granty/", "Grants")]),
-              ("Community", [("/en/#about", "About"), ("/en/#join", "For partners"), (LUMA, "Follow on Luma")])],
+              ("Community", [("/en/#about", "About"), ("/en/#join", "For partners"), (LUMA, "Follow on Luma"), ("/en/privacy/", "Privacy policy")])],
     ),
 }
 
@@ -102,7 +102,7 @@ def header(lang, current, twin, over, home, sub, join=None):
     <nav class="sh__nav" aria-label="{t["menu"]}">{bar}
     </nav>
     <div class="sh__right">{lang_pill}
-      <a class="sh__p sh__cta" href="{LUMA}" target="_blank" rel="noopener"><span class="sh__cta-l">{t["follow"]}</span><span class="sh__cta-s" aria-hidden="true">{t["follow_s"]}</span></a>
+      <a class="sh__p sh__cta" href="{LUMA}" aria-label="{t["follow"]}" target="_blank" rel="noopener"><span class="sh__cta-l">{t["follow"]}</span><span class="sh__cta-s" aria-hidden="true">{t["follow_s"]}</span></a>
       <button class="sh__burger" type="button" aria-controls="shMenu" aria-expanded="false" aria-label="{t["menu"]}"><span aria-hidden="true"></span></button>
     </div>
   </div>{sub_row}

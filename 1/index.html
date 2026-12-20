@@ -654,6 +654,8 @@ html.lb-open{overflow:hidden}
 .chap time{font-variant-numeric:tabular-nums;font-size:15px;letter-spacing:.04em;color:var(--orange)}
 .chap h3{font-weight:400;font-size:clamp(24px,2.6vw,36px);letter-spacing:-.02em;line-height:1}
 .chap p{grid-column:2;margin-top:.5em;opacity:.8}
+.deck-link{display:inline-flex;align-items:center;min-height:44px;font-size:15px;line-height:1.3;text-decoration:underline;text-underline-offset:4px}
+.deck-link:hover,.deck-link:focus-visible{text-decoration-color:var(--orange);text-decoration-thickness:2px}
 .decks{list-style:none;display:grid;gap:var(--s1)}
 .decks a{display:flex;flex-direction:column;gap:4px;padding:var(--s2);border-radius:18px;background:var(--white);text-decoration:none;color:inherit;transition:background .18s}
 .decks a:hover,.decks a:focus-visible{background:var(--orange)}
@@ -678,8 +680,8 @@ html.lb-open{overflow:hidden}
 .quote__tr{font-size:13px;color:var(--grey-text);margin-top:calc(var(--s2)*-1)}
 @media (pointer:coarse){.quotes__partners a,.quote__link,.links a,.src a,.foot a,.row h3 a,.chapters a{display:inline-flex;align-items:center;min-height:44px}}
 </style>
-<link rel="stylesheet" href="/site.css?v=3">
-<script src="/site.js?v=3" defer></script>
+<link rel="stylesheet" href="/site.css?v=4">
+<script src="/site.js?v=4" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Přeskočit na obsah</a>
@@ -698,7 +700,7 @@ html.lb-open{overflow:hidden}
     </nav>
     <div class="sh__right">
       <a class="sh__p sh__lang" href="/en/1/" hreflang="en" lang="en" aria-label="English">EN</a>
-      <a class="sh__p sh__cta" href="https://luma.com/user/protorobot" target="_blank" rel="noopener"><span class="sh__cta-l">Sledovat na Lumě</span><span class="sh__cta-s" aria-hidden="true">Sledovat</span></a>
+      <a class="sh__p sh__cta" href="https://luma.com/user/protorobot" aria-label="Sledovat na Lumě" target="_blank" rel="noopener"><span class="sh__cta-l">Sledovat na Lumě</span><span class="sh__cta-s" aria-hidden="true">Sledovat</span></a>
       <button class="sh__burger" type="button" aria-controls="shMenu" aria-expanded="false" aria-label="Menu"><span aria-hidden="true"></span></button>
     </div>
   </div>
@@ -817,6 +819,7 @@ html.lb-open{overflow:hidden}
       <h3 class="spk__name">Radomil Matoušek</h3>
       <p class="spk__org">Vysoké učení technické v&nbsp;Brně, FEKT</p>
       <p class="spk__talk">Robot v&nbsp;laboratoři: systém openTube2 z&nbsp;VUT</p>
+      <a class="deck-link" href="/1/prezentace/opentube2-vut.pdf" hreflang="cs" target="_blank" rel="noopener" aria-label="Prezentace · PDF česky · Robot v&nbsp;laboratoři: systém openTube2 z&nbsp;VUT">Prezentace · PDF česky</a>
       <p class="spk__note">Profesor aplikované informatiky, AI ambasador FEKT VUT a&nbsp;vedoucí R&amp;D systému openTube2.</p>
     </article>
     <article class="spk">
@@ -824,6 +827,7 @@ html.lb-open{overflow:hidden}
       <h3 class="spk__name">Petr Filipenský</h3>
       <p class="spk__org">Fakultní nemocnice u sv. Anny v Brně</p>
       <p class="spk__talk">Robotická chirurgie v praxi: da Vinci ve FNUSA</p>
+      <a class="deck-link" href="/1/prezentace/davinci-fnusa.pdf" hreflang="cs" target="_blank" rel="noopener" aria-label="Prezentace · PDF česky · Robotická chirurgie v praxi: da Vinci ve FNUSA">Prezentace · PDF česky</a>
       <p class="spk__note">Primář. FNUSA operuje na robotu da Vinci od roku 2023, v&nbsp;roce 2025 to bylo kolem 269 výkonů.</p>
     </article>
     <article class="spk">
@@ -831,6 +835,7 @@ html.lb-open{overflow:hidden}
       <h3 class="spk__name">Kamil Bořek</h3>
       <p class="spk__org">Promedica Praha Group</p>
       <p class="spk__talk">Jak se chirurgický robot dostane do nemocnice: Versius</p>
+      <a class="deck-link" href="/1/prezentace/versius-promedica.pdf" hreflang="cs" target="_blank" rel="noopener" aria-label="Prezentace · PDF česky · Jak se chirurgický robot dostane do nemocnice: Versius">Prezentace · PDF česky</a>
       <p class="spk__note">Obchodní a&nbsp;projektový manažer pro high-tech. Promedica zastupuje v&nbsp;Česku chirurgický systém Versius od CMR Surgical, na kterém operuje FN Brno.</p>
     </article>
     <article class="spk">
@@ -838,6 +843,7 @@ html.lb-open{overflow:hidden}
       <h3 class="spk__name">Barbora Křížová</h3>
       <p class="spk__org">Exoskelets</p>
       <p class="spk__talk">Exoskelet v&nbsp;péči: výzkum s&nbsp;Mendelovou univerzitou</p>
+      <a class="deck-link" href="/1/prezentace/exoskelety-dnes.pdf" hreflang="cs" target="_blank" rel="noopener" aria-label="Prezentace · PDF česky · Exoskelet v&nbsp;péči: výzkum s&nbsp;Mendelovou univerzitou">Prezentace · PDF česky</a>
       <p class="spk__note">Výzkum exoskeletu s&nbsp;Mendelovou univerzitou, který Technologie Zdraví představily fyzioterapeutům ve FN Brno.</p>
     </article>
     <article class="spk">
@@ -877,12 +883,12 @@ html.lb-open{overflow:hidden}
   <ol class="tl">
     <li><time datetime="2026-11-26T18:30+01:00">18:30</time><div><b>Vstup</b><span>Demo stoly a&nbsp;občerstvení u&nbsp;auly C33</span></div></li>
     <li><time datetime="2026-11-26T19:30+01:00">19:30</time><div><b>Úvod</b><span>PROTO ROBOT #1 Brno</span></div></li>
-    <li><time datetime="2026-11-26T19:35+01:00">19:35</time><div><b>Robot v&nbsp;laboratoři: systém openTube2 z&nbsp;VUT</b><span>prof. Ing. Radomil Matoušek, Ph.D., Ústav automatizace a&nbsp;měřicí techniky FEKT VUT</span></div></li>
-    <li><time datetime="2026-11-26T19:45+01:00">19:45</time><div><b>Robotická chirurgie v praxi: da Vinci ve FNUSA</b><span>prim. MUDr. Petr Filipenský, Fakultní nemocnice u&nbsp;sv. Anny</span></div></li>
-    <li><time datetime="2026-11-26T20:00+01:00">20:00</time><div><b>Jak se chirurgický robot dostane do nemocnice: Versius</b><span>Kamil Bořek, Promedica Praha Group</span></div></li>
-    <li><time datetime="2026-11-26T20:15+01:00">20:15</time><div><b>Exoskelet v&nbsp;péči: výzkum s&nbsp;Mendelovou univerzitou</b><span>Barbora Křížová, Exoskelets</span></div></li>
+    <li><time datetime="2026-11-26T19:35+01:00">19:35</time><div><b>Robot v&nbsp;laboratoři: systém openTube2 z&nbsp;VUT</b><span>prof. Ing. Radomil Matoušek, Ph.D., Ústav automatizace a&nbsp;měřicí techniky FEKT VUT</span><a class="deck-link" href="/1/prezentace/opentube2-vut.pdf" hreflang="cs" target="_blank" rel="noopener" aria-label="Prezentace · PDF česky · Robot v&nbsp;laboratoři: systém openTube2 z&nbsp;VUT">Prezentace · PDF česky</a></div></li>
+    <li><time datetime="2026-11-26T19:45+01:00">19:45</time><div><b>Robotická chirurgie v praxi: da Vinci ve FNUSA</b><span>prim. MUDr. Petr Filipenský, Fakultní nemocnice u&nbsp;sv. Anny</span><a class="deck-link" href="/1/prezentace/davinci-fnusa.pdf" hreflang="cs" target="_blank" rel="noopener" aria-label="Prezentace · PDF česky · Robotická chirurgie v praxi: da Vinci ve FNUSA">Prezentace · PDF česky</a></div></li>
+    <li><time datetime="2026-11-26T20:00+01:00">20:00</time><div><b>Jak se chirurgický robot dostane do nemocnice: Versius</b><span>Kamil Bořek, Promedica Praha Group</span><a class="deck-link" href="/1/prezentace/versius-promedica.pdf" hreflang="cs" target="_blank" rel="noopener" aria-label="Prezentace · PDF česky · Jak se chirurgický robot dostane do nemocnice: Versius">Prezentace · PDF česky</a></div></li>
+    <li><time datetime="2026-11-26T20:15+01:00">20:15</time><div><b>Exoskelet v&nbsp;péči: výzkum s&nbsp;Mendelovou univerzitou</b><span>Barbora Křížová, Exoskelets</span><a class="deck-link" href="/1/prezentace/exoskelety-dnes.pdf" hreflang="cs" target="_blank" rel="noopener" aria-label="Prezentace · PDF česky · Exoskelet v&nbsp;péči: výzkum s&nbsp;Mendelovou univerzitou">Prezentace · PDF česky</a></div></li>
     <li><time datetime="2026-11-26T20:25+01:00">20:25</time><div><b>Panel: Roboti v péči. Kdo je přijme a co je etické?</b><span>Lucie Vidovićová (FSS MU), David Černý (ÚI AV ČR), Jana Mikešová (Rehabilitační klinika FN Brno), Zhenya Orlova (REVEL Robotics). Moderuje Arti</span></div></li>
-    <li><time datetime="2026-11-26T20:55+01:00">20:55</time><div><b>Lightning: ukaž svůj projekt</b><span>Týmy po 2&nbsp;minutách, přihlášky v&nbsp;registraci</span></div></li>
+    <li><time datetime="2026-11-26T20:55+01:00">20:55</time><div><b>Lightning: ukaž svůj projekt</b><span>Týmy po 2&nbsp;minutách, přihlášky v&nbsp;registraci</span><a class="deck-link" href="/1/prezentace/brno-mars-rover.pdf" hreflang="cs" target="_blank" rel="noopener" aria-label="Brno Mars Rover · Prezentace · PDF česky · Brno Mars Rover">Brno Mars Rover · Prezentace · PDF česky</a></div></li>
     <li><time datetime="2026-11-26T21:10+01:00">21:10</time><div><b>Networking a demo stoly</b><span>Do 21:40. VR simulátor chirurgického robota, exoskelet pro zvedání břemen, robotická ruka, která opakuje pohyb té vaší, humanoidní robot KVANT z Bratislavy, marsovský rover studentů VUT, bezpečnostní čip TROPIC01 od Tropic Square</span></div></li>
   </ol>
   <p class="note">Program běží bez přestávky, na otázky je prostor při networkingu. Přednášky česky, demo i&nbsp;anglicky.</p>
@@ -949,7 +955,7 @@ html.lb-open{overflow:hidden}
     <div class="sf__about"><a class="sf__brand" href="/">PROTO ROBOT</a><p class="sf__line">Otevřené večery o&nbsp;robotice a&nbsp;physical AI pro ty, kdo roboty staví, nasazují nebo do nich investují.</p></div>
     <div class="sf__col"><h2 class="sf__h">Akce</h2><ul><li><a href="/akce/">Co chystáme</a></li><li><a href="/hackathon/">Hackathon</a></li><li><a href="/1/">#1 Brno</a></li><li><a href="/0/">#0 Praha</a></li></ul></div>
     <div class="sf__col"><h2 class="sf__h">Pro stavitele</h2><ul><li><a href="/dilny/">Kde stavět: Praha</a></li><li><a href="/dilny/brno/">Kde stavět: Brno</a></li><li><a href="/granty/">Granty</a></li></ul></div>
-    <div class="sf__col"><h2 class="sf__h">Komunita</h2><ul><li><a href="/#about">O&nbsp;nás</a></li><li><a href="/#join">Pro partnery</a></li><li><a href="https://luma.com/user/protorobot" target="_blank" rel="noopener">Sledovat na Lumě</a></li><li><a href="/en/1/" hreflang="en" lang="en">English</a></li></ul></div>
+    <div class="sf__col"><h2 class="sf__h">Komunita</h2><ul><li><a href="/#about">O&nbsp;nás</a></li><li><a href="/#join">Pro partnery</a></li><li><a href="https://luma.com/user/protorobot" target="_blank" rel="noopener">Sledovat na Lumě</a></li><li><a href="/soukromi/">Ochrana osobních údajů</a></li><li><a href="/en/1/" hreflang="en" lang="en">English</a></li></ul></div>
   </div>
   <div class="sf__meta">© 2026 PROTO ROBOT. Máme toho hodně. A&nbsp;proto robot.</div>
 </footer>

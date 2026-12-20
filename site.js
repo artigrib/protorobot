@@ -9,6 +9,20 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   if (sh.querySelector('.sh__sub')) root.classList.add('sh-has-sub');
 
+  // Keep the section or recording when switching languages. Some pages use
+  // replaceState, so also refresh the destination at the time of activation.
+  for (const link of document.querySelectorAll('.sh__lang, .sf a[hreflang]')) {
+    const path = link.getAttribute('href');
+    const syncSection = () => {
+      const id = location.hash.slice(1);
+      const known = id && (document.getElementById(id) || document.getElementById('rec-' + id));
+      link.setAttribute('href', path + (known ? location.hash : ''));
+    };
+    syncSection();
+    addEventListener('hashchange', syncSection);
+    for (const event of ['focus', 'pointerdown', 'click']) link.addEventListener(event, syncSection);
+  }
+
   /* ---------- the menu behind the burger ---------- */
   const isOpen = () => sh.classList.contains('sh--open');
   const setOpen = open => {
@@ -19,6 +33,7 @@
     document.querySelectorAll('main, footer, .wrap').forEach(el => { el.inert = open; });
     if (open) sh.classList.remove('sh--away');
   };
+  sh.addEventListener('focusin', () => sh.classList.remove('sh--away'));
   btn.addEventListener('click', () => setOpen(!isOpen()));
   menu.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) { setOpen(false); btn.focus(); } });

@@ -474,7 +474,7 @@ html.lb-open{overflow:hidden}
 .vp__big:hover,.vp__big:focus-visible{background:var(--black);color:var(--white)}
 .vp.is-playing .vp__big,.vp.has-played .vp__big{display:none}
 .vp__bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:8px;padding:10px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:var(--white)}
-.vp.is-playing.is-idle .vp__bar{opacity:0}
+.vp.is-playing.is-idle .vp__bar:not(:focus-within){opacity:0}
 .vp__btn{flex:none;height:36px;min-width:36px;padding:0 10px;border:0;border-radius:999px;background:rgba(255,255,255,.14);color:var(--white);font:600 14px var(--font);cursor:pointer;display:grid;place-items:center}
 .vp__btn:hover,.vp__btn:focus-visible{background:var(--orange);color:var(--black)}
 .vp__btn svg{width:20px;height:20px;fill:currentColor;stroke:currentColor;stroke-width:0}
@@ -541,8 +541,8 @@ html.lb-open{overflow:hidden}
 @media (max-width:640px){.gal .big,.gal .big--r{grid-column:1/-1;grid-row:auto}.gal .big .photo{aspect-ratio:3/2;height:auto}.gal .full .photo{aspect-ratio:3/2}.chap{grid-template-columns:1fr}.chap p{grid-column:1}.gal .m-full{grid-column:1/-1}}
 @media (pointer:coarse){.quote__link,.links a,.src a,.foot a,.row h3 a,.chapters a{display:inline-flex;align-items:center;min-height:44px}}
 </style>
-<link rel="stylesheet" href="/site.css?v=3">
-<script src="/site.js?v=3" defer></script>
+<link rel="stylesheet" href="/site.css?v=4">
+<script src="/site.js?v=4" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -561,7 +561,7 @@ html.lb-open{overflow:hidden}
     </nav>
     <div class="sh__right">
       <a class="sh__p sh__lang" href="/0/" hreflang="cs" lang="cs" aria-label="Česky">CZ</a>
-      <a class="sh__p sh__cta" href="https://luma.com/user/protorobot" target="_blank" rel="noopener"><span class="sh__cta-l">Follow on Luma</span><span class="sh__cta-s" aria-hidden="true">Follow</span></a>
+      <a class="sh__p sh__cta" href="https://luma.com/user/protorobot" aria-label="Follow on Luma" target="_blank" rel="noopener"><span class="sh__cta-l">Follow on Luma</span><span class="sh__cta-s" aria-hidden="true">Follow</span></a>
       <button class="sh__burger" type="button" aria-controls="shMenu" aria-expanded="false" aria-label="Menu"><span aria-hidden="true"></span></button>
     </div>
   </div>
@@ -753,7 +753,7 @@ html.lb-open{overflow:hidden}
     <div class="sf__about"><a class="sf__brand" href="/en/">PROTO ROBOT</a><p class="sf__line">Open evenings on robotics and physical AI for people who build robots, put them to work or invest in them.</p></div>
     <div class="sf__col"><h2 class="sf__h">Events</h2><ul><li><a href="/en/akce/">What&rsquo;s next</a></li><li><a href="/en/hackathon/">Hackathon</a></li><li><a href="/en/1/">#1 Brno</a></li><li><a href="/en/0/">#0 Prague</a></li></ul></div>
     <div class="sf__col"><h2 class="sf__h">For builders</h2><ul><li><a href="/en/dilny/">Where to build: Prague</a></li><li><a href="/en/dilny/brno/">Where to build: Brno</a></li><li><a href="/en/granty/">Grants</a></li></ul></div>
-    <div class="sf__col"><h2 class="sf__h">Community</h2><ul><li><a href="/en/#about">About</a></li><li><a href="/en/#join">For partners</a></li><li><a href="https://luma.com/user/protorobot" target="_blank" rel="noopener">Follow on Luma</a></li><li><a href="/0/" hreflang="cs" lang="cs">Česky</a></li></ul></div>
+    <div class="sf__col"><h2 class="sf__h">Community</h2><ul><li><a href="/en/#about">About</a></li><li><a href="/en/#join">For partners</a></li><li><a href="https://luma.com/user/protorobot" target="_blank" rel="noopener">Follow on Luma</a></li><li><a href="/en/privacy/">Privacy policy</a></li><li><a href="/0/" hreflang="cs" lang="cs">Česky</a></li></ul></div>
   </div>
   <div class="sf__meta">© 2026 PROTO ROBOT. <span lang="cs">Máme toho hodně. A proto robot.</span></div>
 </footer>
@@ -1072,7 +1072,11 @@ window.PR_I18N = {"h": "Recordings", "lede": "All four talks from PROTO ROBOT #0
   const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
 
   cards.forEach((c, i) => {
-    c.querySelector('.rec__play').addEventListener('click', () => { load(i, 0, true); root.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    c.querySelector('.rec__play').addEventListener('click', () => {
+      load(i, 0, true);
+      q('.vp__play').focus({ preventScroll: true });
+      root.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
+    });
   });
 
   function load(i, t = 0, play = false) {
@@ -1094,7 +1098,9 @@ window.PR_I18N = {"h": "Recordings", "lede": "All four talks from PROTO ROBOT #0
   const toggle = () => v.paused ? v.play().catch(() => {}) : v.pause();
 
   q('.vp__big').onclick = toggle; q('.vp__play').onclick = toggle; v.onclick = toggle;
-  v.addEventListener('play', () => { root.classList.add('is-playing', 'has-played'); q('.vp__play').setAttribute('aria-label', S.pause); });
+  v.addEventListener('play', () => {
+    if (document.activeElement === q('.vp__big')) q('.vp__play').focus({ preventScroll: true });
+    root.classList.add('is-playing', 'has-played'); q('.vp__play').setAttribute('aria-label', S.pause); });
   v.addEventListener('pause', () => { root.classList.remove('is-playing'); q('.vp__play').setAttribute('aria-label', S.play); });
   v.addEventListener('timeupdate', () => {
     const d = v.duration || 0;
