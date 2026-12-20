@@ -21,7 +21,7 @@ T = {
         home="/", menu="Menu", on_page="Na této stránce",
         nav=[("akce", "/akce/", "Akce"), ("hackathon", "/hackathon/", "Hackathon"), ("dilny", "/dilny/", "Kde stavět"), ("granty", "/granty/", "Granty"),
              ("about", "/#about", "O&nbsp;nás"), ("join", "/#join", "Pro partnery")],
-        follow="Sledovat na Lumě", follow_s="Sledovat", partner="Chci být partnerem",
+        follow="Sledovat na Lumě", follow_s="Sledovat", partner="Chci být partnerem", partner_form="Formulář pro partnery",
         other_lang="en", other_label="EN", other_aria="English", other_name="English",
         line="Otevřené večery o&nbsp;robotice a&nbsp;physical AI pro ty, kdo roboty staví, nasazují nebo do nich investují.",
         cols=[("Akce", [("/akce/", "Co chystáme"), ("/hackathon/", "Hackathon"), ("/1/", "#1 Brno"), ("/0/", "#0 Praha")]),
@@ -32,7 +32,7 @@ T = {
         home="/en/", menu="Menu", on_page="On this page",
         nav=[("akce", "/en/akce/", "Events"), ("hackathon", "/en/hackathon/", "Hackathon"), ("dilny", "/en/dilny/", "Where to build"), ("granty", "/en/granty/", "Grants"),
              ("about", "/en/#about", "About"), ("join", "/en/#join", "For partners")],
-        follow="Follow on Luma", follow_s="Follow", partner="Become a partner",
+        follow="Follow on Luma", follow_s="Follow", partner="Become a partner", partner_form="Partner form",
         other_lang="cs", other_label="CZ", other_aria="Česky", other_name="Česky",
         line="Open evenings on robotics and physical AI for people who build robots, put them to work or invest in them.",
         cols=[("Events", [("/en/akce/", "What&rsquo;s next"), ("/en/hackathon/", "Hackathon"), ("/en/1/", "#1 Brno"), ("/en/0/", "#0 Prague")]),
@@ -86,6 +86,8 @@ def header(lang, current, twin, over, home, sub, join=None):
         return ' aria-current="page"' if key == current else ""
 
     cls = "sh" + (" sh--over" if over else " sh--solid") + (" sh--home sh--overhero" if home else "")
+    # On the homepage the navigation already links to the partnership overview.
+    contact = t["home"] + "hackathon/#partner-contact" if home else href(t["home"] + "#join")
     bar = "".join(f'\n      <a class="sh__p" href="{href(h)}"{cur(k)}>{l}</a>' for k, h, l in t["nav"])
     big = "".join(f'\n      <a href="{href(h)}"{cur(k)}>{l}</a>' for k, h, l in t["nav"])
     lang_pill = (f'\n      <a class="sh__p sh__lang" href="{twin}" hreflang="{t["other_lang"]}" lang="{t["other_lang"]}" '
@@ -111,7 +113,7 @@ def header(lang, current, twin, over, home, sub, join=None):
     </nav>{sub_menu}
     <div class="sh__menu-cta">
       <a href="{LUMA}" target="_blank" rel="noopener">{t["follow"]}</a>
-      <a href="{href(t["home"] + "#join")}">{t["partner"]}</a>
+      <a href="{contact}">{t["partner_form"] if home else t["partner"]}</a>
     </div>
   </div>
 </header>

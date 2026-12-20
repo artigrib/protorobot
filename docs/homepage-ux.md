@@ -44,3 +44,19 @@ Recruit people with each of the four needs in both languages. First show the hom
 Treat a mistaken booking or a partner entering the participant form as a critical failure. Review the wording and destination together if the same misunderstanding recurs. Keep mobile and desktop findings separate.
 
 If measurement is later enabled, count unique homepage sessions reaching the intended destination divided by eligible homepage sessions. For form completion, divide confirmed successes by distinct started forms and count retries once. Separate workshop detail views, Luma exits and actual bookings. Compare matching periods and traffic sources within a locale and device category. Do not collect field values, names or email addresses. No tracking is part of this change.
+
+## Implementation check
+
+The two HTML files share `/home.css`. The hero links are ordinary anchors. The workshop row is a single link, and its visible text explains when registration will open. A static logo grid replaces the two animated tracks. The membership of the list and the published figure of 22 partners are unchanged.
+
+The table gives the vertical bounds in CSS pixels from the top of the viewport, rounded to the nearest pixel. The new positions match across the two languages. Measurements use locally served files in Chromium at default text size.
+
+| Viewport | Original workshop link start, CS / EN | New workshop link, top to bottom | New pre-registration button bottom |
+| --- | --- | --- | --- |
+| 320 × 640 | 637 / 658 | 422–544 | 406 |
+| 375 × 667 | 623 / 644 | 433–556 | 417 |
+| 390 × 844 | 672 / 672 | 510–640 | 488 |
+
+On a short 568 × 320 screen the single-line wordmark brings the registration button into view at y = 277. The workshop continues below the fold there. The run covered keyboard navigation, the return path through browser history, switching languages at the city selector, a blocked photo and fonts, enlarged content text and JavaScript disabled. These browser checks do not replace testing with visitors or on physical devices.
+
+Run `python3 tools/pages/test_home.py` from the repository root to verify the routes, fragments, headings and image preload. Run `python3 tools/pages/chrome.py` after changing the menu. A second generation should leave the HTML unchanged. The form script has separate offline tests under `node --test tools/forms/preregistration.test.js`.
