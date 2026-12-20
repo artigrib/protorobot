@@ -85,6 +85,11 @@ h1 b{font-weight:700}
 .ev{list-style:none;margin-top:var(--s3);display:grid;gap:10px}
 .e{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr) auto;gap:var(--s1) var(--s3);align-items:start;background:var(--white);border-radius:24px;padding:var(--s3)}
 .e--now{background:var(--black);color:var(--white)}
+.e[id]{scroll-margin-top:88px}
+.e .acts .pill{white-space:normal;height:auto;min-height:var(--pill-h);max-width:100%;padding-block:10px;text-align:center;line-height:1.2}
+.e .status{font-size:16px}
+.e--now .status{color:#ddd}
+.e--now :focus-visible{outline-color:var(--white)}
 .pasth{margin:var(--s4) 0 var(--s2);font-weight:400}
 .e--past{background:transparent;border:2px solid var(--grey-line,#d0d0d0)}.e--past .tag{color:var(--grey-text)}
 .when{font-size:clamp(28px,3vw,44px);font-weight:700;letter-spacing:-.04em;line-height:.95}
@@ -99,7 +104,7 @@ h1 b{font-weight:700}
 @media (max-width:480px){.acts .pill{white-space:normal;height:auto;min-height:var(--pill-h);padding-top:8px;padding-bottom:8px;text-align:center;line-height:1.15}}
 .e--now .pill{background:var(--white);color:var(--black)} .e--now .pill:hover{background:var(--grey-pill)}
 .e--now .pill--orange{background:var(--orange)} .e--now .pill--orange:hover{background:var(--white)}
-@media (max-width:820px){.e{grid-template-columns:1fr auto;padding:var(--s2)}.e>div:nth-child(2){grid-column:1/-1;grid-row:2}.tag{grid-column:2;grid-row:1;justify-self:end}}
+@media (max-width:1024px){.e{grid-template-columns:minmax(0,1fr) auto;padding:var(--s2)}.e>div:nth-child(2){grid-column:1/-1;grid-row:2}.tag{grid-column:2;grid-row:1;justify-self:end}}
 @media (max-width:480px){.e{grid-template-columns:minmax(0,1fr)}.e>div:nth-child(2){grid-column:1;grid-row:auto}.tag{grid-column:1;grid-row:auto;order:-1;justify-self:start;white-space:normal;height:auto;min-height:30px;padding:4px 12px}}
 .join{margin-top:var(--s4);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s2);align-items:end;border-top:2px solid var(--black);padding-top:var(--s2)}
 .join p{font-size:clamp(20px,2vw,28px);line-height:1.25;letter-spacing:-.015em;max-width:30em}
@@ -142,7 +147,7 @@ h1 b{font-weight:700}
 .kicker{font-size:16px;font-weight:500;flex-wrap:wrap;row-gap:5px}
 .kicker svg{flex:none}
 @media (max-width:560px){.kicker{font-size:14px}.kicker span{width:100%;padding-left:66px}}
-.pf__h{margin-top:var(--s3);font-weight:600;font-size:clamp(22px,2.2vw,32px);letter-spacing:-.03em}
+.pf__h{scroll-margin-top:94px;margin-top:var(--s3);font-weight:600;font-size:clamp(22px,2.2vw,32px);letter-spacing:-.03em}
 .partners .f--light label,.partners .f--light legend{color:var(--black)}
 .partners .f--light input[type=text],.partners .f--light input[type=email]{background:var(--white);color:var(--black);border-color:var(--black)}
 .partners .f--light .opt span{border-color:var(--black)}
@@ -150,7 +155,7 @@ h1 b{font-weight:700}
 .partners .f--light .opt input:focus-visible+span,.partners .f--light input:focus-visible{outline-color:var(--black)}
 .partners .f--light button{background:var(--black);color:var(--white)}
 .partners .f--light .f__small{color:var(--black)}
-.partners .f--light .f__msg[data-kind=err]{color:var(--black);font-weight:600}
+.partners .f--light .f__msg[data-kind=err],.partners .f__error{color:var(--black);font-weight:600}
 .partners .done{color:var(--black)}
 .sticky,.sticky[hidden],.f[hidden],.f [hidden],.sh--open ~ .sticky{display:none}
 .fallback{margin-top:var(--s2);font-size:17px}
@@ -188,7 +193,8 @@ h1 b{font-weight:700}
 .f button:disabled{opacity:.6;cursor:default}
 .f :focus-visible{outline-color:var(--white)}
 .f__msg{flex-basis:100%;font-size:17px;line-height:1.4}
-.f__msg[data-kind=err]{color:#ffb199}
+.f__error{font-size:16px;line-height:1.35}
+.f__msg[data-kind=err],.f__error{color:#ffb199}
 .f__grp{min-width:0;border-block:1px solid #777}
 .f__grp summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;cursor:pointer;list-style:none;font-size:18px;font-weight:600}
 .f__grp summary::-webkit-details-marker{display:none}
@@ -267,7 +273,7 @@ h1 b{font-weight:700}
   <ol class="steps">
   <li class="step">
     <span class="step__n" aria-hidden="true">01</span>
-    <div><h3>Přípravné workshopy</h3><p>Workshopy v&nbsp;lednu a&nbsp;únoru. První je venture workshop pro zakladatele 12.&nbsp;ledna v&nbsp;Praze, další přidáme. Poznáte lidi do týmu a&nbsp;vyzkoušíte si nástroje. Tým mít nemusíte, vznikne na workshopech nebo na úvodním víkendu. <a href="/akce/">Co chystáme</a></p></div>
+    <div><h3>Přípravné workshopy</h3><p>Workshopy v&nbsp;lednu a&nbsp;únoru. První je venture workshop pro zakladatele 12.&nbsp;ledna v&nbsp;Praze, další přidáme. Poznáte lidi do týmu a&nbsp;vyzkoušíte si nástroje. Tým mít nemusíte, vznikne na workshopech nebo na úvodním víkendu. <a href="/akce/#venture-workshop">Více o&nbsp;workshopu</a></p></div>
     <span class="tag">Před startem</span>
   </li>
   <li class="step step--key">
@@ -310,9 +316,9 @@ h1 b{font-weight:700}
   <p class="sec__p">Hledáme firmy, které dají týmům reálný problém a&nbsp;umožní jim vyzkoušet řešení na svých technologiích, ty nejlepší i&nbsp;přímo v&nbsp;provozu.</p>
   <ul class="who"><li><b>Zadejte výzvu</b>Problém z&nbsp;vašeho provozu, na kterém týmy pracují několik týdnů, ne 48 hodin.</li><li><b>Dejte týmům technologii</b>Hardware, software nebo data. Týmy s&nbsp;vaší technologií pracují několik týdnů a&nbsp;vy dostanete zpětnou vazbu.</li><li><b>Pozvěte tým k&nbsp;sobě</b>Krátká rezidence po demo dni: řešení si vyzkoušíte ve svém prostředí.</li></ul>
   <p class="sec__p">V&nbsp;anketě před večerem v&nbsp;Brně chtěla zhruba čtvrtina registrovaných kontakt na pilotní projekt.</p>
-  <h3 class="pf__h">Ozvěte se nám</h3>
+  <h3 class="pf__h" id="partner-contact" tabindex="-1">Partnerství Build Season</h3>
   <p class="fallback">Formulář není dostupný. <a href="https://www.linkedin.com/company/protorobot/">Napište nám na LinkedInu</a>.</p>
-  <form class="f f--light" id="partner" method="post" data-kind="partner" hidden>
+  <form class="f f--light" id="partner" aria-labelledby="partner-contact" method="post" data-kind="partner" hidden>
     <div class="f__row"><label for="p-name">Jméno a příjmení</label><input id="p-name" name="name" type="text" autocomplete="name" required></div>
     <div class="f__row"><label for="p-email">Pracovní e-mail</label><input id="p-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
     <div class="f__row"><label for="p-org">Firma</label><input id="p-org" name="organisation" type="text" autocomplete="organization" required></div>
@@ -323,11 +329,11 @@ h1 b{font-weight:700}
   </form>
 </section>
 
-<section class="form" id="prereg-sec" aria-labelledby="form-h">
+<section class="form" id="prereg-sec" tabindex="-1" aria-labelledby="form-h">
   <h2 class="sec__h" id="form-h">Předregistrace</h2>
   <p class="sec__p">Nezávazně. Pomůže nám nastavit kapacitu, města a&nbsp;výzvy. Ozveme se, jakmile budeme znát termíny.</p>
   <p class="fallback">Formulář není dostupný. <a href="https://www.linkedin.com/company/protorobot/">Napište nám na LinkedInu</a>.</p>
-  <form class="f" id="prereg" method="post" data-kind="participant" hidden>
+  <form class="f" id="prereg" aria-labelledby="form-h" method="post" data-kind="participant" hidden>
     <div class="f__row"><label for="f-name">Jméno a příjmení</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
     <div class="f__row"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
     <div class="f__row"><label for="f-role">Kdo jste</label><select id="f-role" name="role" required><option value="">Vyberte</option><option value="student">Student</option><option value="engineer">Inženýr nebo vývojář</option><option value="researcher">Výzkumník</option><option value="founder">Zakladatel</option><option value="other">Jiné</option></select></div>
@@ -375,10 +381,11 @@ h1 b{font-weight:700}
 <!--/chrome:footer-->
 <script>
 (function(){
-  const C={"endpoint": "https://script.google.com/macros/s/AKfycbwFy3PO_cQfhW1MYtOi1WIoxkcDV4cXZgOPuG9gF41PRlKwN-16hT5vGGTBKA70r4aR/exec", "extra": {}, "sending": "Odesílám…", "ok": {"participant": "Děkujeme, máme vás v seznamu. Pozveme vás na přípravné workshopy a ozveme se, jakmile budeme znát termíny.", "partner": "Děkujeme. Ozveme se vám a domluvíme krátký hovor."}, "err": "Odeslání se nepodařilo potvrdit. Vaše odpovědi zůstaly ve formuláři. Zkuste to znovu.", "fields": "Zkontrolujte prosím jméno a e-mailovou adresu.", "closed": "Předregistraci právě připravujeme. Zkuste to prosím za pár dní."}, sticky=document.getElementById('sticky');
+  const C={"endpoint": "https://script.google.com/macros/s/AKfycbwFy3PO_cQfhW1MYtOi1WIoxkcDV4cXZgOPuG9gF41PRlKwN-16hT5vGGTBKA70r4aR/exec", "extra": {}, "sending": "Odesílám…", "ok": {"participant": "Děkujeme, máme vás v seznamu. Pozveme vás na přípravné workshopy a ozveme se, jakmile budeme znát termíny.", "partner": "Děkujeme. Ozveme se vám a domluvíme krátký hovor."}, "err": "Odeslání se nepodařilo potvrdit. Vaše odpovědi zůstaly ve formuláři. Zkuste to znovu.", "fields": "Zkontrolujte prosím vyplněné údaje a zkuste to znovu.", "validation": {"name": "Vyplňte jméno a příjmení.", "email": "Zadejte e-mail ve tvaru jmeno@example.cz.", "city": "Vyplňte město.", "organisation": "Vyplňte název firmy."}, "closed": "Předregistraci právě připravujeme. Zkuste to prosím za pár dní."}, sticky=document.getElementById('sticky');
   const prereg=document.getElementById('prereg');
   const hardware=prereg.querySelector('.f__hardware');
   function syncHardware(){
+    if(prereg.hasAttribute('aria-busy'))return;
     const show=['yes','maybe'].includes(prereg.elements.bring_hw.value);
     hardware.hidden=!show;
     hardware.querySelectorAll('input').forEach(input=>{input.disabled=!show});
@@ -390,6 +397,31 @@ h1 b{font-weight:700}
   document.querySelectorAll('form.f').forEach(f=>{
     const msg=f.querySelector('.f__msg'),btn=f.querySelector('button'),kind=f.dataset.kind;
     const say=(t,k)=>{msg.textContent=t;msg.dataset.kind=k||''};
+    const canReturnFocus=()=>document.activeElement===document.body||f.contains(document.activeElement);
+    msg.id=f.id+'-status';
+    btn.setAttribute('aria-describedby',msg.id);
+    f.addEventListener('input',()=>{if(msg.textContent)say('')});
+    for(const input of f.querySelectorAll('input[type=text][required],input[type=email][required]')){
+      input.pattern=input.type==='email'?'.+@.+\\..+':'.*\\S.*';
+      const hint=document.createElement('span');
+      hint.id=input.id+'-error';
+      hint.className='f__error';
+      hint.textContent=C.validation[input.name];
+      hint.hidden=true;
+      input.after(hint);
+      input.addEventListener('invalid',()=>{
+        hint.hidden=false;
+        input.setAttribute('aria-invalid','true');
+        input.setAttribute('aria-describedby',hint.id);
+        input.setCustomValidity(hint.textContent);
+      });
+      input.addEventListener('input',()=>{
+        hint.hidden=true;
+        input.removeAttribute('aria-invalid');
+        input.removeAttribute('aria-describedby');
+        input.setCustomValidity('');
+      });
+    }
     // Keep retries of the same answers together, only for this form and page load.
     let previous,requestId;
     f.addEventListener('submit',async e=>{
@@ -412,6 +444,10 @@ h1 b{font-weight:700}
         requestId=window.crypto?.randomUUID?.();
       }
       if(requestId)d.request_id=requestId;
+      // Only lock fields included in this attempt. Hidden equipment stays disabled on retry.
+      const controls=f.querySelectorAll('input:enabled,select:enabled,textarea:enabled');
+      f.setAttribute('aria-busy','true');
+      controls.forEach(el=>{el.disabled=true});
       btn.disabled=true;
       const label=btn.textContent;
       btn.textContent=C.sending;say('');
@@ -426,12 +462,20 @@ h1 b{font-weight:700}
         const p=document.createElement('p');
         p.className='done';p.setAttribute('role','status');p.tabIndex=-1;p.textContent=C.ok[kind];
         if(f===prereg)sticky.remove();
-        f.replaceWith(p);p.focus();
+        const focusConfirmation=canReturnFocus();
+        f.replaceWith(p);
+        if(focusConfirmation)p.focus();
       }catch(_){
         say(C.err,'err');
       }finally{
         clearTimeout(timer);
+        controls.forEach(el=>{el.disabled=false});
         btn.disabled=false;btn.textContent=label;
+        f.removeAttribute('aria-busy');
+        if(f.isConnected&&msg.dataset.kind==='err'&&canReturnFocus()){
+          btn.focus({preventScroll:true});
+          btn.parentElement.scrollIntoView({block:'center',behavior:'instant'});
+        }
       }
     });
     // Until the handler is attached only the contact fallback is available.

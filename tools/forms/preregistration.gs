@@ -22,6 +22,9 @@ function doPost(e) {
     if (d.website) return out({ ok: true });                       // honeypot: pretend success
     var email = clean(d.email);
     if (!clean(d.name) || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return out({ ok: false, error: 'fields' });
+    // Older clients may omit this field. Reject a supplied value that trims to nothing.
+    var requiredField = d.form === 'partner' ? 'organisation' : 'city';
+    if (requiredField in d && !clean(d[requiredField])) return out({ ok: false, error: 'fields' });
     // Older clients omit the UUID. Never deduplicate by email or by a blank ID.
     var id = d.request_id == null ? '' : String(d.request_id).toLowerCase();
     if (id && !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(id)) return out({ ok: false, error: 'fields' });

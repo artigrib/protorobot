@@ -25,6 +25,11 @@ h1 b{font-weight:700}
 .ev{list-style:none;margin-top:var(--s3);display:grid;gap:10px}
 .e{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr) auto;gap:var(--s1) var(--s3);align-items:start;background:var(--white);border-radius:24px;padding:var(--s3)}
 .e--now{background:var(--black);color:var(--white)}
+.e[id]{scroll-margin-top:88px}
+.e .acts .pill{white-space:normal;height:auto;min-height:var(--pill-h);max-width:100%;padding-block:10px;text-align:center;line-height:1.2}
+.e .status{font-size:16px}
+.e--now .status{color:#ddd}
+.e--now :focus-visible{outline-color:var(--white)}
 .pasth{margin:var(--s4) 0 var(--s2);font-weight:400}
 .e--past{background:transparent;border:2px solid var(--grey-line,#d0d0d0)}.e--past .tag{color:var(--grey-text)}
 .when{font-size:clamp(28px,3vw,44px);font-weight:700;letter-spacing:-.04em;line-height:.95}
@@ -39,7 +44,7 @@ h1 b{font-weight:700}
 @media (max-width:480px){.acts .pill{white-space:normal;height:auto;min-height:var(--pill-h);padding-top:8px;padding-bottom:8px;text-align:center;line-height:1.15}}
 .e--now .pill{background:var(--white);color:var(--black)} .e--now .pill:hover{background:var(--grey-pill)}
 .e--now .pill--orange{background:var(--orange)} .e--now .pill--orange:hover{background:var(--white)}
-@media (max-width:820px){.e{grid-template-columns:1fr auto;padding:var(--s2)}.e>div:nth-child(2){grid-column:1/-1;grid-row:2}.tag{grid-column:2;grid-row:1;justify-self:end}}
+@media (max-width:1024px){.e{grid-template-columns:minmax(0,1fr) auto;padding:var(--s2)}.e>div:nth-child(2){grid-column:1/-1;grid-row:2}.tag{grid-column:2;grid-row:1;justify-self:end}}
 @media (max-width:480px){.e{grid-template-columns:minmax(0,1fr)}.e>div:nth-child(2){grid-column:1;grid-row:auto}.tag{grid-column:1;grid-row:auto;order:-1;justify-self:start;white-space:normal;height:auto;min-height:30px;padding:4px 12px}}
 .join{margin-top:var(--s4);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s2);align-items:end;border-top:2px solid var(--black);padding-top:var(--s2)}
 .join p{font-size:clamp(20px,2vw,28px);line-height:1.25;letter-spacing:-.015em;max-width:30em}
@@ -57,7 +62,7 @@ T = {
   desc="Další setkání PROTO ROBOT: 12. ledna 2027 venture workshop pro zakladatele, v březnu a dubnu 2027 robotický hackathon Build Season.",
   skip="Přeskočit na obsah", kicker="Komunita PROTO ROBOT",
   h1="<b>Co</b> chystáme",
-  lede="Otevřená setkání lidí z&nbsp;robotiky v&nbsp;Praze a&nbsp;Brně. Vstup zdarma, přesné termíny a&nbsp;registrace vždy nejdřív na Lumě.",
+  lede="Otevřená setkání lidí z&nbsp;robotiky v&nbsp;Praze a&nbsp;Brně. Vstup je zdarma. U každé akce najdete informace o&nbsp;registraci.",
   nav=[("/#about", "O&nbsp;nás"), ("/dilny/", "Kde stavět"), ("/granty/", "Granty"), ("/#join", "Pro partnery")], here="Akce", follow="Sledovat",
   events=[
    dict(past=True, when="23.&nbsp;10.", city="Praha · Pracovna", tag="Proběhlo",
@@ -69,17 +74,19 @@ T = {
         text="Robotická chirurgie z&nbsp;praxe, laboratorní robot openTube2, panel o&nbsp;robotech v&nbsp;péči a&nbsp;demo stoly. Kolem 100 lidí v&nbsp;sále.",
         acts=[("/1/", "Fotky a&nbsp;prezentace", False, False)]),
    # December open-source stack workshop: taken off on 9 Dec until a venue is confirmed (Arti)
-   dict(now=True, when="12.&nbsp;1. 2027", city="Praha · 17:00–20:00", tag="Potvrzeno",
+   dict(anchor="venture-workshop", now=True, when="12.&nbsp;1. 2027", city="Praha · 17:00–20:00", tag="Termín potvrzen",
         name="Venture workshop pro robotické zakladatele",
-        text="Jak získat první peníze na hardware a&nbsp;robotiku: co investoři sledují, jak vypadá dobrý pitch a&nbsp;kde hledat podporu. Panel pro všechny, potom workshop u&nbsp;stolů. Místo a&nbsp;registraci zveřejníme na Lumě.",
+        text="Jak získat první peníze na hardware a&nbsp;robotiku? Panel pro všechny o&nbsp;tom, co investory zajímá, jak projekt představit a&nbsp;kde hledat podporu. Poté workshop u&nbsp;stolů.",
+        status="Místo a&nbsp;registraci zveřejníme na Lumě. Sledováním profilu si místo nerezervujete.",
         acts=[(LUMA_CAL, "Sledovat na Lumě", True, True)]),
-   dict(when="Březen–duben 2027", city="Přesné termíny upřesníme", tag="Plánujeme",
+   dict(anchor="build-season", when="Březen–duben 2027", city="Přesné termíny upřesníme", tag="Předregistrace otevřena",
         name="Build Season: robotický hackathon",
         text="Hardwarový víkend, několik týdnů stavění a&nbsp;demo den před partnery a&nbsp;investory.",
-        acts=[("/hackathon/", "Jak to proběhne a&nbsp;předregistrace", True, False)]),
+        acts=[("/hackathon/#prereg-sec", "Předregistrovat se", True, False),
+              ("/hackathon/", "Jak to proběhne", False, False)]),
   ],
-  join="Chcete se zapojit jako řečník, mentor, partner nebo tým na <a href=\"/hackathon/\">hackathon</a>? Sledujte nás na Lumě a&nbsp;napište nám tam nebo na LinkedInu.",
-  join_btn="Sledovat na Lumě",
+  join=f'Chcete nabídnout výzvu nebo vybavení pro Build Season? Vyplňte krátký formulář. Pokud chcete vystoupit nebo mentorovat, <a href="{LUMA_CAL}">napište nám na Lumě</a>.',
+  join_btn="Formulář pro partnery", join_href="/hackathon/#partner-contact",
   foot=[("/", "Domů"), ("/1/", "#1"), ("/0/", "#0"), ("/dilny/", "Kde stavět"), ("/granty/", "Granty")],
   foot_other="English", meta="© 2026 PROTO ROBOT. Máme toho hodně. A&nbsp;proto robot.",
  ),
@@ -90,7 +97,7 @@ T = {
   desc="Next PROTO ROBOT events: a venture workshop for founders on 12 January 2027 and the Build Season robotics hackathon in March and April 2027.",
   skip="Skip to content", kicker="PROTO ROBOT community",
   h1="<b>What's</b> next",
-  lede="Open meetups for people in robotics in Prague and Brno. Free entry; exact dates and registration always land on Luma first.",
+  lede="Open meetups for people in robotics in Prague and Brno. Entry is free. See each event for registration details.",
   nav=[("/en/#about", "About"), ("/en/dilny/", "Where to build"), ("/en/granty/", "Grants"), ("/en/#join", "For partners")], here="Events", follow="Follow",
   events=[
    dict(past=True, when="23&nbsp;Oct", city="Prague · Pracovna", tag="Took place",
@@ -101,17 +108,19 @@ T = {
         name="#1 Robots in labs and hospitals",
         text="Robotic surgery in practice, the openTube2 lab robot, a panel on robots in care and demo tables. About 100 people in the room.",
         acts=[("/en/1/", "Photos and slides", False, False)]),
-   dict(now=True, when="12&nbsp;Jan 2027", city="Prague · 17:00–20:00", tag="Confirmed",
+   dict(anchor="venture-workshop", now=True, when="12&nbsp;Jan 2027", city="Prague · 17:00–20:00", tag="Date confirmed",
         name="Venture workshop for robotics founders",
-        text="How to raise your first money for hardware and robotics: what investors look for, what a good pitch looks like and where to find support. A panel open to all, then a workshop at tables. Venue and registration will appear on Luma.",
+        text="Learn how to fund a first hardware project, pitch it to investors and find support. An open panel is followed by a hands-on workshop.",
+        status="Venue and registration will be announced on Luma. Following the profile does not reserve a place.",
         acts=[(LUMA_CAL, "Follow on Luma", True, True)]),
-   dict(when="March–April 2027", city="Exact dates to be announced", tag="Planned",
+   dict(anchor="build-season", when="March–April 2027", city="Exact dates to be announced", tag="Pre-registration open",
         name="Build Season: robotics hackathon",
         text="A hardware weekend, several weeks of building and a demo day in front of partners and investors.",
-        acts=[("/en/hackathon/", "How it works and pre-registration", True, False)]),
+        acts=[("/en/hackathon/#prereg-sec", "Pre-register", True, False),
+              ("/en/hackathon/", "How it works", False, False)]),
   ],
-  join="Want to join as a speaker, mentor, partner or <a href=\"/en/hackathon/\">hackathon</a> team? Follow us on Luma and message us there or on LinkedIn.",
-  join_btn="Follow on Luma",
+  join=f'Have a challenge or equipment for Build Season? Use the partner form. To speak or mentor, <a href="{LUMA_CAL}">message us on Luma</a>.',
+  join_btn="Partner form", join_href="/en/hackathon/#partner-contact",
   foot=[("/en/", "Home"), ("/en/1/", "#1"), ("/en/0/", "#0"), ("/en/dilny/", "Where to build"), ("/en/granty/", "Grants")],
   foot_other="Česky", meta='© 2026 PROTO ROBOT. <span lang="cs">Máme toho hodně. A&nbsp;proto robot.</span>',
  ),
@@ -125,14 +134,16 @@ def page(lang):
     # upcoming first (in date order), past below (newest first): a visitor comes for what is next
     evs, past = [], []
     for e in t["events"]:
+        anchor = f' id="{e["anchor"]}" tabindex="-1"' if e.get("anchor") else ""
+        status = f'<p class="status">{e["status"]}</p>' if e.get("status") else ""
         acts = ""
         if e.get("acts"):
             acts = '<div class="acts">' + "".join(
                 f'<a class="pill{" pill--orange" if o else ""}" href="{h}"{" target=\"_blank\" rel=\"noopener\"" if ext else ""}>{l}</a>'
                 for h, l, o, ext in e["acts"]) + "</div>"
-        (past if e.get("past") else evs).append(f'''  <li class="e{" e--now" if e.get("now") else ""}{" e--past" if e.get("past") else ""}">
+        (past if e.get("past") else evs).append(f'''  <li{anchor} class="e{" e--now" if e.get("now") else ""}{" e--past" if e.get("past") else ""}">
     <div><div class="when">{e["when"]}</div><span class="city">{e["city"]}</span></div>
-    <div><h2>{e["name"]}</h2><p>{e["text"]}</p>{acts}</div>
+    <div><h2>{e["name"]}</h2><p>{e["text"]}</p>{status}{acts}</div>
     <span class="tag">{e["tag"]}</span>
   </li>''')
     foot = "".join(f'<a href="{h}">{l}</a>' for h, l in t["foot"])
@@ -196,7 +207,7 @@ def page(lang):
 {chr(10).join(reversed(past))}
 </ol>
 
-<div class="join"><p>{t["join"]}</p><a class="pill pill--orange" href="{LUMA_CAL}" target="_blank" rel="noopener">{t["join_btn"]}</a></div>
+<div class="join"><p>{t["join"]}</p><a class="pill pill--orange" href="{t["join_href"]}">{t["join_btn"]}</a></div>
 </main>
 
 <footer class="foot">

@@ -54,7 +54,7 @@ PAGE_CSS = """
 .kicker{font-size:16px;font-weight:500;flex-wrap:wrap;row-gap:5px}
 .kicker svg{flex:none}
 @media (max-width:560px){.kicker{font-size:14px}.kicker span{width:100%;padding-left:66px}}
-.pf__h{margin-top:var(--s3);font-weight:600;font-size:clamp(22px,2.2vw,32px);letter-spacing:-.03em}
+.pf__h{scroll-margin-top:94px;margin-top:var(--s3);font-weight:600;font-size:clamp(22px,2.2vw,32px);letter-spacing:-.03em}
 .partners .f--light label,.partners .f--light legend{color:var(--black)}
 .partners .f--light input[type=text],.partners .f--light input[type=email]{background:var(--white);color:var(--black);border-color:var(--black)}
 .partners .f--light .opt span{border-color:var(--black)}
@@ -62,7 +62,7 @@ PAGE_CSS = """
 .partners .f--light .opt input:focus-visible+span,.partners .f--light input:focus-visible{outline-color:var(--black)}
 .partners .f--light button{background:var(--black);color:var(--white)}
 .partners .f--light .f__small{color:var(--black)}
-.partners .f--light .f__msg[data-kind=err]{color:var(--black);font-weight:600}
+.partners .f--light .f__msg[data-kind=err],.partners .f__error{color:var(--black);font-weight:600}
 .partners .done{color:var(--black)}
 .sticky,.sticky[hidden],.f[hidden],.f [hidden],.sh--open ~ .sticky{display:none}
 .fallback{margin-top:var(--s2);font-size:17px}
@@ -100,7 +100,8 @@ PAGE_CSS = """
 .f button:disabled{opacity:.6;cursor:default}
 .f :focus-visible{outline-color:var(--white)}
 .f__msg{flex-basis:100%;font-size:17px;line-height:1.4}
-.f__msg[data-kind=err]{color:#ffb199}
+.f__error{font-size:16px;line-height:1.35}
+.f__msg[data-kind=err],.f__error{color:#ffb199}
 .f__grp{min-width:0;border-block:1px solid #777}
 .f__grp summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;cursor:pointer;list-style:none;font-size:18px;font-weight:600}
 .f__grp summary::-webkit-details-marker{display:none}
@@ -138,7 +139,7 @@ T = {
        ("Několik týdnů", "stačí na prototyp, který ukážete zákazníkovi nebo investorovi.")],
   steps_h="Jak to proběhne",
   steps=[
-   ("01", "Přípravné workshopy", "Workshopy v&nbsp;lednu a&nbsp;únoru. První je venture workshop pro zakladatele 12.&nbsp;ledna v&nbsp;Praze, další přidáme. Poznáte lidi do týmu a&nbsp;vyzkoušíte si nástroje. Tým mít nemusíte, vznikne na workshopech nebo na úvodním víkendu. <a href=\"/akce/\">Co chystáme</a>", "Před startem", False),
+   ("01", "Přípravné workshopy", "Workshopy v&nbsp;lednu a&nbsp;únoru. První je venture workshop pro zakladatele 12.&nbsp;ledna v&nbsp;Praze, další přidáme. Poznáte lidi do týmu a&nbsp;vyzkoušíte si nástroje. Tým mít nemusíte, vznikne na workshopech nebo na úvodním víkendu. <a href=\"/akce/#venture-workshop\">Více o&nbsp;workshopu</a>", "Před startem", False),
    ("02", "Hardwarový víkend", "Firmy představí výzvy z&nbsp;praxe, vzniknou týmy a&nbsp;začne se stavět.", "Start", True),
    ("03", "Několik týdnů stavění", "Týmy pokračují vlastním tempem. Domlouváme pro ně přístup do <a href=\"/dilny/\">hackerspaců a&nbsp;fablabů</a> a&nbsp;partnerských coworkingů, k&nbsp;tomu mentory a&nbsp;workshopy partnerů.", "Několik týdnů", False),
    ("04", "Demo den", "Živá dema před partnery a&nbsp;investory.", "Finále", True),
@@ -165,7 +166,7 @@ T = {
        ("Dejte týmům technologii", "Hardware, software nebo data. Týmy s&nbsp;vaší technologií pracují několik týdnů a&nbsp;vy dostanete zpětnou vazbu."),
        ("Pozvěte tým k&nbsp;sobě", "Krátká rezidence po demo dni: řešení si vyzkoušíte ve svém prostředí.")],
   par_btn="Ozvat se jako partner",
-  pf=dict(h="Ozvěte se nám", name="Jméno a příjmení", email="Pracovní e-mail", org="Firma", what="Co vás zajímá",
+  pf=dict(h="Partnerství Build Season", name="Jméno a příjmení", email="Pracovní e-mail", org="Firma", what="Co vás zajímá",
           what_o=[("challenge", "Výzva"), ("technology", "Technologie"), ("residency", "Rezidence"), ("unsure", "Zatím nevím")],
           send="Odeslat", small="Ozveme se vám a&nbsp;domluvíme krátký hovor.",
           ok="Děkujeme. Ozveme se vám a&nbsp;domluvíme krátký hovor."),
@@ -191,7 +192,9 @@ T = {
          small="Pošleme vám termíny a&nbsp;pozvánky na workshopy Build Season. Kontakt sdílíme jen s&nbsp;vaším souhlasem.",
          ok="Děkujeme, máme vás v&nbsp;seznamu. Pozveme vás na přípravné workshopy a&nbsp;ozveme se, jakmile budeme znát termíny.",
          err="Odeslání se nepodařilo potvrdit. Vaše odpovědi zůstaly ve formuláři. Zkuste to znovu.",
-         fields="Zkontrolujte prosím jméno a e-mailovou adresu.",
+         fields="Zkontrolujte prosím vyplněné údaje a zkuste to znovu.",
+         validation=dict(name="Vyplňte jméno a příjmení.", email="Zadejte e-mail ve tvaru jmeno@example.cz.",
+                         city="Vyplňte město.", organisation="Vyplňte název firmy."),
          closed="Předregistraci právě připravujeme. Zkuste to prosím za pár dní."),
   foot=[("/", "Domů"), ("/1/", "#1"), ("/0/", "#0"), ("/akce/", "Co chystáme"), ("/dilny/", "Kde stavět"), ("/granty/", "Granty")],
   foot_other="English", meta="© 2026 PROTO ROBOT. Máme toho hodně. A&nbsp;proto robot.",
@@ -214,7 +217,7 @@ T = {
        ("Several weeks", "gets you a prototype you can show to a customer or an investor.")],
   steps_h="How it works",
   steps=[
-   ("01", "Warm-up workshops", "Workshops in January and February. The first is a venture workshop for founders on 12&nbsp;January in Prague, more to come. Meet future teammates and try the tools. No team needed: teams form at the workshops or at the opening weekend. <a href=\"/en/akce/\">What's next</a>", "Before the start", False),
+   ("01", "Warm-up workshops", "Workshops in January and February. The first is a venture workshop for founders on 12&nbsp;January in Prague, more to come. Meet future teammates and try the tools. No team needed: teams form at the workshops or at the opening weekend. <a href=\"/en/akce/#venture-workshop\">Workshop details</a>", "Before the start", False),
    ("02", "Hardware weekend", "Companies present real challenges, teams form and building starts.", "Start", True),
    ("03", "Several weeks of building", "Teams keep going at their own pace. We are arranging access to <a href=\"/en/dilny/\">hackerspaces and fablabs</a> and partner coworking spaces, plus mentors and partner workshops.", "Several weeks", False),
    ("04", "Demo day", "Live demos in front of partners and investors.", "Finale", True),
@@ -241,7 +244,7 @@ T = {
        ("Give teams your technology", "Hardware, software or data. Teams work with your technology for several weeks and you get their feedback."),
        ("Host a team", "A short residency after demo day: try the solution in your own environment.")],
   par_btn="Get in touch as a partner",
-  pf=dict(h="Get in touch", name="Full name", email="Work e-mail", org="Company", what="What interests you",
+  pf=dict(h="Partner with Build Season", name="Full name", email="Work e-mail", org="Company", what="What interests you",
           what_o=[("challenge", "Challenge"), ("technology", "Technology"), ("residency", "Residency"), ("unsure", "Not sure yet")],
           send="Send", small="We will get back to you and set up a short call.",
           ok="Thank you. We will get back to you and set up a short call."),
@@ -267,7 +270,9 @@ T = {
          small="We’ll email you Build Season dates and workshop invites. We share your contact only with your consent.",
          ok="Thank you, you are on the list. We will invite you to the warm-up workshops and write as soon as we know the dates.",
          err="We couldn’t confirm your submission. Your answers are still here. Please try again.",
-         fields="Check your name and email address.",
+         fields="Check your details and try again.",
+         validation=dict(name="Enter your full name.", email="Enter an email address like name@example.com.",
+                         city="Enter your city.", organisation="Enter your company name."),
          closed="Pre-registration is being prepared. Please try again in a few days."),
   foot=[("/en/", "Home"), ("/en/1/", "#1"), ("/en/0/", "#0"), ("/en/akce/", "What's next"), ("/en/dilny/", "Where to build"), ("/en/granty/", "Grants")],
   foot_other="Česky", meta='© 2026 PROTO ROBOT. <span lang="cs">Máme toho hodně. A&nbsp;proto robot.</span>',
@@ -280,6 +285,7 @@ JS = r"""
   const prereg=document.getElementById('prereg');
   const hardware=prereg.querySelector('.f__hardware');
   function syncHardware(){
+    if(prereg.hasAttribute('aria-busy'))return;
     const show=['yes','maybe'].includes(prereg.elements.bring_hw.value);
     hardware.hidden=!show;
     hardware.querySelectorAll('input').forEach(input=>{input.disabled=!show});
@@ -291,6 +297,31 @@ JS = r"""
   document.querySelectorAll('form.f').forEach(f=>{
     const msg=f.querySelector('.f__msg'),btn=f.querySelector('button'),kind=f.dataset.kind;
     const say=(t,k)=>{msg.textContent=t;msg.dataset.kind=k||''};
+    const canReturnFocus=()=>document.activeElement===document.body||f.contains(document.activeElement);
+    msg.id=f.id+'-status';
+    btn.setAttribute('aria-describedby',msg.id);
+    f.addEventListener('input',()=>{if(msg.textContent)say('')});
+    for(const input of f.querySelectorAll('input[type=text][required],input[type=email][required]')){
+      input.pattern=input.type==='email'?'.+@.+\\..+':'.*\\S.*';
+      const hint=document.createElement('span');
+      hint.id=input.id+'-error';
+      hint.className='f__error';
+      hint.textContent=C.validation[input.name];
+      hint.hidden=true;
+      input.after(hint);
+      input.addEventListener('invalid',()=>{
+        hint.hidden=false;
+        input.setAttribute('aria-invalid','true');
+        input.setAttribute('aria-describedby',hint.id);
+        input.setCustomValidity(hint.textContent);
+      });
+      input.addEventListener('input',()=>{
+        hint.hidden=true;
+        input.removeAttribute('aria-invalid');
+        input.removeAttribute('aria-describedby');
+        input.setCustomValidity('');
+      });
+    }
     // Keep retries of the same answers together, only for this form and page load.
     let previous,requestId;
     f.addEventListener('submit',async e=>{
@@ -313,6 +344,10 @@ JS = r"""
         requestId=window.crypto?.randomUUID?.();
       }
       if(requestId)d.request_id=requestId;
+      // Only lock fields included in this attempt. Hidden equipment stays disabled on retry.
+      const controls=f.querySelectorAll('input:enabled,select:enabled,textarea:enabled');
+      f.setAttribute('aria-busy','true');
+      controls.forEach(el=>{el.disabled=true});
       btn.disabled=true;
       const label=btn.textContent;
       btn.textContent=C.sending;say('');
@@ -327,12 +362,20 @@ JS = r"""
         const p=document.createElement('p');
         p.className='done';p.setAttribute('role','status');p.tabIndex=-1;p.textContent=C.ok[kind];
         if(f===prereg)sticky.remove();
-        f.replaceWith(p);p.focus();
+        const focusConfirmation=canReturnFocus();
+        f.replaceWith(p);
+        if(focusConfirmation)p.focus();
       }catch(_){
         say(C.err,'err');
       }finally{
         clearTimeout(timer);
+        controls.forEach(el=>{el.disabled=false});
         btn.disabled=false;btn.textContent=label;
+        f.removeAttribute('aria-busy');
+        if(f.isConnected&&msg.dataset.kind==='err'&&canReturnFocus()){
+          btn.focus({preventScroll:true});
+          btn.parentElement.scrollIntoView({block:'center',behavior:'instant'});
+        }
       }
     });
     // Until the handler is attached only the contact fallback is available.
@@ -379,7 +422,8 @@ def page(lang):
     unent = lambda s: html.unescape(s)
     cfg = json.dumps(dict(endpoint=FORM_ENDPOINT, extra=FORM_EXTRA, sending=f["sending"],
                           ok=dict(participant=unent(f["ok"]), partner=unent(pf["ok"])),
-                          err=unent(f["err"]), fields=f["fields"], closed=unent(f["closed"])), ensure_ascii=False)
+                          err=unent(f["err"]), fields=f["fields"], validation=f["validation"],
+                          closed=unent(f["closed"])), ensure_ascii=False)
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -458,9 +502,9 @@ def page(lang):
   <p class="sec__p">{t["par_p"]}</p>
   <ul class="who">{par}</ul>
   <p class="sec__p">{t["par_proof"]}</p>
-  <h3 class="pf__h">{pf["h"]}</h3>
+  <h3 class="pf__h" id="partner-contact" tabindex="-1">{pf["h"]}</h3>
   <p class="fallback">{t["fallback"]}</p>
-  <form class="f f--light" id="partner" method="post" data-kind="partner" hidden>
+  <form class="f f--light" id="partner" aria-labelledby="partner-contact" method="post" data-kind="partner" hidden>
     <div class="f__row"><label for="p-name">{pf["name"]}</label><input id="p-name" name="name" type="text" autocomplete="name" required></div>
     <div class="f__row"><label for="p-email">{pf["email"]}</label><input id="p-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
     <div class="f__row"><label for="p-org">{pf["org"]}</label><input id="p-org" name="organisation" type="text" autocomplete="organization" required></div>
@@ -471,11 +515,11 @@ def page(lang):
   </form>
 </section>
 
-<section class="form" id="prereg-sec" aria-labelledby="form-h">
+<section class="form" id="prereg-sec" tabindex="-1" aria-labelledby="form-h">
   <h2 class="sec__h" id="form-h">{t["form_h"]}</h2>
   <p class="sec__p">{t["form_p"]}</p>
   <p class="fallback">{t["fallback"]}</p>
-  <form class="f" id="prereg" method="post" data-kind="participant" hidden>
+  <form class="f" id="prereg" aria-labelledby="form-h" method="post" data-kind="participant" hidden>
     <div class="f__row"><label for="f-name">{f["name"]}</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
     <div class="f__row"><label for="f-email">{f["email"]}</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
     <div class="f__row"><label for="f-role">{f["role"]}</label><select id="f-role" name="role" required><option value="">{f["pick"]}</option>{roles}</select></div>

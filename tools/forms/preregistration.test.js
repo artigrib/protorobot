@@ -85,6 +85,18 @@ test('older clients and reordered columns work before and after the ID column is
   assert.equal(mail.length, 3);
 });
 
+test('blank contact details and incomplete email domains never reach the sheet or mail', () => {
+  const { sheets, mail, post } = fixture();
+  for (const data of [{ name: '  ' }, { email: 'name@localhost' }, { city: ' \t ' },
+                      { form: 'partner', organisation: '   ' }]) {
+    assert.deepEqual(post(data), { ok: false, error: 'fields' });
+  }
+  assert.deepEqual(sheets, {});
+  assert.equal(mail.length, 0);
+  assert.ok(post({ city: 'Praha' }).ok);
+  assert.ok(post({ form: 'partner', organisation: 'Test' }).ok);
+});
+
 test('malformed ID is rejected without creating a tab or sending mail', () => {
   const { sheets, mail, post } = fixture();
   assert.deepEqual(post({ request_id: 'invalid' }), { ok: false, error: 'fields' });
