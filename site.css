@@ -46,10 +46,12 @@
 html.sh-has-sub [id]{scroll-margin-top:136px}
 
 /* the menu behind the burger */
-.sh__menu{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:flex-end;gap:20px;overflow-y:auto;overscroll-behavior:contain;
-  padding:calc(var(--sh-pill) + 2*var(--sh-g) + 16px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));background:var(--sh-ink);color:#fff}
+.sh__menu{position:fixed;inset:calc(var(--sh-pill) + 2*var(--sh-g) + env(safe-area-inset-top)) 0 0;z-index:1;display:flex;flex-direction:column;justify-content:flex-start;gap:20px;overflow-y:auto;overscroll-behavior:contain;
+  padding:16px 16px calc(20px + env(safe-area-inset-bottom));scroll-padding-block:16px calc(20px + env(safe-area-inset-bottom));background:var(--sh-ink);color:#fff}
 .sh__menu[hidden]{display:none}
-.sh__menu-main{display:flex;flex-direction:column}
+/* Bottom-align when there is room; overflow must start at the first link. */
+.sh__menu > *{flex:none}
+.sh__menu-main{display:flex;flex-direction:column;margin-block-start:auto}
 .sh__menu-main a{display:flex;align-items:center;min-height:60px;font-size:28px;font-weight:300;letter-spacing:-.02em;border-bottom:1px solid rgba(255,255,255,.16)}
 .sh__menu-main a[aria-current]{color:var(--sh-orange)}
 .sh__menu-sub{display:flex;flex-wrap:wrap;gap:8px}
@@ -58,7 +60,7 @@ html.sh-has-sub [id]{scroll-margin-top:136px}
 .sh__menu-cta a{display:flex;align-items:center;justify-content:center;height:56px;border-radius:999px;font-size:17px;text-transform:uppercase;letter-spacing:.01em}
 .sh__menu-cta a:first-child{background:var(--sh-orange);color:#000}
 .sh__menu-cta a + a{box-shadow:inset 0 0 0 2px rgba(255,255,255,.85)}
-.sh--open .sh__bar{background:transparent;box-shadow:none}
+.sh.sh--open .sh__bar{background:var(--sh-ink);box-shadow:none}
 .sh--open .sh__brand,.sh--open .sh__burger,.sh--open .sh__lang{background:rgba(255,255,255,.12);color:#fff}
 html.sh-lock{overflow:hidden}
 
