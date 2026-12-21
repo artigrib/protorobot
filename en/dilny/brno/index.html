@@ -97,7 +97,7 @@ h1 b{font-weight:700}
 .sw{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--dot);flex:none}
 [data-access="public"]{--dot:var(--orange);--ink:black;--badge:var(--orange)}
 [data-access="members"]{--dot:black;--ink:white;--badge:black}
-[data-access="students"]{--dot:var(--grey-text);--ink:white;--badge:var(--grey-pill)}
+[data-access="students"]{--dot:var(--grey-text);--ink:white;--badge:var(--grey-pill);--badge-ink:black}
 .actions{grid-column:1/-1;justify-content:space-between;gap:0 12px}
 .summary{font-size:16px;gap:0 18px;font-variant-numeric:tabular-nums}
 .text-action{display:inline-flex;align-items:center;min-height:44px;font:inherit;font-size:15px;color:inherit;cursor:pointer;background:none;border:none;text-decoration:underline;text-underline-offset:.2em}
@@ -152,7 +152,7 @@ section{margin-top:var(--s4)}
 .card h3{overflow-wrap:anywhere;font-size:24px;font-weight:600;letter-spacing:-.025em;line-height:1.1;margin-top:3px}
 .meta{font-size:14px;color:var(--grey-text);margin-top:4px}
 .body{grid-column:2;min-width:0}
-.access{background:var(--badge);color:var(--ink);display:inline-flex;align-items:center;margin-top:12px;min-height:28px;padding:4px 12px;border-radius:999px;font-size:13px;text-transform:uppercase;letter-spacing:.02em}
+.access{background:var(--badge);color:var(--badge-ink,var(--ink));display:inline-flex;align-items:center;margin-top:12px;min-height:28px;padding:4px 12px;border-radius:999px;font-size:13px;text-transform:uppercase;letter-spacing:.02em}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .tag{font-size:13px;min-height:26px;display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:var(--white)}
 .card p{margin-top:12px;font-size:16px;line-height:1.4}
@@ -160,6 +160,8 @@ section{margin-top:var(--s4)}
 .links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:14px;font-size:15px}
 .links a{text-transform:uppercase;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
 .links a:hover{color:var(--orange)}
+.links .map-action{font:inherit;color:inherit;background:none;border:0;text-transform:uppercase;text-decoration:underline;text-underline-offset:.2em;min-height:44px;cursor:pointer;text-align:left}
+.links .map-action:hover{color:var(--grey-text)}
 .links .mail{color:var(--grey-text);user-select:all;overflow-wrap:anywhere}
 .src{overflow-wrap:anywhere;font-size:13px;color:var(--grey-text);margin-top:10px}
 .src a{text-decoration:underline;text-underline-offset:.15em}
@@ -274,13 +276,13 @@ section{margin-top:var(--s4)}
       <svg id="map" viewBox="0 0 1000 760" role="group" aria-labelledby="h-map"></svg>
       <div class="mapnote">Select a number to see workshop details. The map is schematic. Use the Maps link for directions where an address is available.</div>
     </div>
-    <p id="unmapped" hidden>The list includes a workshop with no published address.</p>
   </section>
-  <section id="places" aria-labelledby="h-list">
+  <section id="places" aria-labelledby="h-list" data-map-action="Show on map">
     <div class="sechead">
       <h2 id="h-list" tabindex="-1">Places</h2>
       <a class="text-action" href="#workshop-search" hidden>Edit filters</a>
     </div>
+    <p id="unmapped" hidden>The list includes a workshop with no published address.</p>
     <div class="cards" id="cards"><article class="card" id="m1" data-access="members">
   <div class="num">1</div>
   <div><h3 tabindex="-1">FabLab Brno</h3><div class="meta">open digital workshop (JIC) · Královo Pole, Technology Park, Purkyňova 649/127</div></div>
@@ -412,7 +414,7 @@ function fold(value){
 
 const entries=P.map(p=>{
   const raw=normalize(p.search);
-  return {card:document.getElementById("m"+p.n),pin:pins[p.n],access:p.acc,keywords:raw+" "+fold(raw)};
+  return {card:document.getElementById("m"+p.n),pin:pins[p.n],name:p.name,access:p.acc,keywords:raw+" "+fold(raw)};
 });
 function highlight(entry,on){
   entry.card.classList.toggle("on",on);
@@ -421,9 +423,26 @@ function highlight(entry,on){
 entries.forEach(entry=>{
   const card=entry.card;
   card.addEventListener("mouseenter",()=>highlight(entry,true));
-  card.addEventListener("mouseleave",()=>highlight(entry,card.contains(document.activeElement)));
+  card.addEventListener("mouseleave",()=>highlight(entry,card.contains(document.activeElement)||document.activeElement===entry.pin));
   card.addEventListener("focusin",()=>highlight(entry,true));
-  card.addEventListener("focusout",e=>{if(!card.contains(e.relatedTarget))highlight(entry,false)});
+  card.addEventListener("focusout",e=>{if(!card.contains(e.relatedTarget)&&e.relatedTarget!==entry.pin)highlight(entry,false)});
+  if(entry.pin){
+    const button=document.createElement("button");
+    button.type="button";
+    button.className="map-action";
+    button.textContent=list.dataset.mapAction;
+    button.setAttribute("aria-label",list.dataset.mapAction+": "+entry.name);
+    button.addEventListener("click",()=>{
+      if(entry.card.hidden||mapPanel.hidden)return;
+      entry.pin.focus({preventScroll:true});
+      entry.pin.scrollIntoView({block:"nearest",inline:"nearest"});
+    });
+    card.querySelector(".links").appendChild(button);
+    entry.pin.addEventListener("focus",()=>highlight(entry,true));
+    entry.pin.addEventListener("blur",e=>{
+      if(!card.contains(e.relatedTarget)&&!card.matches(":hover"))highlight(entry,false);
+    });
+  }
 });
 function focusCard(n){
   const card=document.getElementById("m"+n);

@@ -86,13 +86,14 @@ The generator writes workshop cards into HTML so visitors can read them without 
 Search uses names, areas, workshop types and equipment in both languages. Keep equipment labels explicit.
 Historical notes and access descriptions can mention tools a workshop does not have.
 
-The map uses approximate positions. A workshop without a published address stays in the list without a pin.
+The map uses approximate positions. A workshop without a published address stays in the list without a pin; the note stays visible even if the whole map is hidden. Cards with pins offer a Show on map button when JavaScript is available, returning keyboard focus to the corresponding pin.
 Selecting several access categories shows their union. Clearing them includes all categories.
 The city switch carries the current filters in a URL fragment.
 
 Check both languages after editing the data. A public laser search in Prague should find NTK and HW Lab.
 Public 3D printing in Brno should find KJM. Check that clearing filters restores the full list and that
 the Brno relocation notice at `#m5` remains separate from the results.
+Run `node --test tools/pages/workshop_navigation.test.js` for the map/list navigation regression tests (DOM substitutes; not a browser layout test).
 
 ## Editing tips
 
