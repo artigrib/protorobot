@@ -7,9 +7,10 @@ const {resolve} = require("node:path");
 function catalogue(page, instant = "2026-12-21T11:00:00Z") {
   const html = readFileSync(resolve(__dirname, "../..", page), "utf8");
   const source = html.match(/<script>\s*([\s\S]*?)\/\/ Render catalogue/)[1];
+  const current = () => typeof instant === "function" ? instant() : instant;
   class Clock extends Date {
-    constructor(...args) { super(...(args.length ? args : [instant])); }
-    static now() { return Date.parse(instant); }
+    constructor(...args) { super(...(args.length ? args : [current()])); }
+    static now() { return Date.parse(current()); }
   }
   const {selectGrants, D} = new Function("Date", source + "\nreturn {selectGrants,D};")(Clock);
   return (query = "", category = "all", status = "listed") =>
@@ -65,3 +66,26 @@ test("equivalent searches work in either language without Czech accents", () => 
     assert.equal(find("zzyyxx").items.length, 0);
   }
 });
+
+for (const page of ["granty/index.html", "en/granty/index.html"]) {
+  test(page + " refreshes dates and status in the same page instance", () => {
+    let time = "2026-12-31T22:59:00Z";
+    const find = catalogue(page, () => time);
+    assert.deepEqual(find("JLC", "hw", "dated").dates.map(d => d.date), ["2026-12-31"]);
+    time = "2026-12-31T23:00:00Z";
+    assert.equal(find("JLC").items.length, 0);
+    assert.equal(find("JLC", "hw", "closed").items.length, 1);
+    time = "2027-01-20T15:59:00Z";
+    assert.deepEqual(find("EIC Accelerator", "eu", "rolling").dates.map(d => d.date), ["2027-01-20", "2027-03-17"]);
+    time = "2027-01-20T16:00:00Z";
+    assert.deepEqual(find("EIC Accelerator", "eu", "rolling").dates.map(d => d.date), ["2027-03-17"]);
+    time = "2027-11-04T16:00:00Z";
+    const rolling = find("EIC Accelerator", "eu", "rolling");
+    assert.equal(rolling.items.length, 1);
+    assert.equal(rolling.items[0].next, undefined);
+    assert.equal(rolling.dates.length, 0);
+    time = "2026-12-31T22:59:00Z";
+    assert.equal(find("JLC", "hw", "dated").items.length, 1);
+    assert.equal(find("NRB", "cz", "paused").items.length, 1);
+  });
+}

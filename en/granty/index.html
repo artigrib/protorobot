@@ -237,8 +237,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 // All cut-offs use Brussels time, which matches Prague even when the visitor is abroad.
 const clock=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Brussels",year:"numeric",month:"2-digit",
   day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
-const now=Object.fromEntries(clock.formatToParts(new Date()).map(p=>[p.type,p.value]));
-const today=now.year+"-"+now.month+"-"+now.day;
+let now,today;
 const daysTo=iso=>(Date.parse(iso)-Date.parse(today))/864e5;
 const fmt=(iso,alwaysYear=false)=>{
   const [year,month,day]=iso.split("-");
@@ -254,27 +253,37 @@ function normalize(value){
 const categories=new Map(D.cats);
 for(const g of D.items){
   g.search=normalize([g.name,categories.get(g.cat),g.amount,g.text,g.alternate].join(" "));
-  g.availability=g.status||"watch";
-  g.closed=g.status==="closed";
-  g.events=[];
-  if(g.closed||g.status==="paused"||!g.dates.length)continue;
-  const events=g.dates.slice().sort((a,b)=>a[0].localeCompare(b[0]));
-  const upcoming=events.filter(([date,,time])=>date>today||(date===today&&(!time||time>now.hour+":"+now.minute)));
-  g.events=upcoming.filter(([date])=>daysTo(date)<=90);
-  g.next=upcoming[0];
-  // Rolling applications can have dated reviews without a closing date.
-  if(g.status==="rolling")continue;
-  if(g.next){
-    g.availability=g.next[1]==="open"?"upcoming":"dated";
-  }else{
-    const [date,kind]=events[events.length-1];
-    g.closed=kind==="close"||kind==="end";
-    g.availability=g.closed?"closed":"watch";
-    g.next=[date,g.closed?"past":"opened"];
+}
+
+// Recompute on every render, including a history restore after a cut-off.
+function refreshTiming(programmes){
+  now=Object.fromEntries(clock.formatToParts(new Date()).map(p=>[p.type,p.value]));
+  today=now.year+"-"+now.month+"-"+now.day;
+  for(const g of programmes){
+    g.next=undefined;
+    g.availability=g.status||"watch";
+    g.closed=g.status==="closed";
+    g.events=[];
+    if(g.closed||g.status==="paused"||!g.dates.length)continue;
+    const events=g.dates.slice().sort((a,b)=>a[0].localeCompare(b[0]));
+    const upcoming=events.filter(([date,,time])=>date>today||(date===today&&(!time||time>now.hour+":"+now.minute)));
+    g.events=upcoming.filter(([date])=>daysTo(date)<=90);
+    g.next=upcoming[0];
+    // Rolling applications can have dated reviews without a closing date.
+    if(g.status==="rolling")continue;
+    if(g.next){
+      g.availability=g.next[1]==="open"?"upcoming":"dated";
+    }else{
+      const [date,kind]=events[events.length-1];
+      g.closed=kind==="close"||kind==="end";
+      g.availability=g.closed?"closed":"watch";
+      g.next=[date,g.closed?"past":"opened"];
+    }
   }
 }
 
 function selectGrants(programmes,query,category,availability){
+  refreshTiming(programmes);
   const words=normalize(query).split(" ").filter(Boolean);
   const items=programmes.filter(g=>
     (category==="all"||g.cat===category) &&
