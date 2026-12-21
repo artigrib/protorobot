@@ -65,16 +65,48 @@ a{color:inherit;text-decoration:none}
 @media (max-width:400px){.top .pill{padding:0 7px;font-size:11px;height:32px}.top__lang{padding:0 8px}.top nav,.top__right{gap:4px}}
 
 /* page */
+[hidden]{display:none!important}
 main{padding:var(--s3) var(--gt) var(--s5)}
-.hero{display:grid;grid-template-columns:1fr auto;gap:var(--s2);align-items:end;padding-bottom:var(--s2);border-bottom:2px solid var(--black)}
-.kicker{font-size:14px;text-transform:uppercase;letter-spacing:.04em;display:flex;align-items:center;gap:10px}
-.kicker svg{width:56px;height:14px}
-h1{font-weight:300;font-size:clamp(48px,9vw,140px);line-height:.88;letter-spacing:-.05em;margin-top:var(--s2);text-wrap:balance}
+.hero{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:var(--s2);padding-bottom:var(--s2);border-bottom:2px solid}
+.kicker{font-size:14px;display:flex;align-items:center;gap:10px;color:var(--grey-text)}
+.kicker svg{width:44px;height:12px;flex:none}
+.kicker b{font-weight:600;color:var(--black)}
+h1{font-weight:300;font-size:clamp(46px,6.6vw,112px);line-height:.95;letter-spacing:-.05em;margin-top:16px;text-wrap:balance}
 h1 b{font-weight:700}
-.lede{font-size:clamp(20px,2vw,28px);line-height:1.25;letter-spacing:-.015em;max-width:34em;margin-top:var(--s2);text-wrap:pretty}
-.stamp{text-align:right;font-size:14px;color:var(--grey-text);white-space:nowrap}
-.stamp b{display:block;font-size:clamp(56px,7vw,96px);line-height:.9;font-weight:700;letter-spacing:-.05em;color:var(--orange)}
-@media (max-width:700px){.hero{grid-template-columns:1fr}.stamp{text-align:left}}
+.cities{display:flex;gap:6px}
+.cities a,.jump{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:99px;border:1.5px solid var(--black);font-size:15px;text-transform:uppercase}
+.cities a[aria-current]{background:var(--black);color:var(--white)}
+.cities a:not([aria-current]):hover,.jump{background:var(--orange);border-color:var(--orange)}
+.jump:hover{background:var(--black);color:var(--white);border-color:var(--black)}
+@media(max-width:700px){.hero{align-items:start;flex-direction:column}.kicker{gap:7px;font-size:13px}.kicker svg{width:32px}}
+.finder{margin:var(--s2) 0 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px var(--s3);align-items:end}
+.finder fieldset{border:0;min-width:0}
+.finder legend,.query-label{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
+.query{display:flex;align-items:center;gap:12px;background:white;border-radius:30px;padding:0 16px;box-shadow:inset 0 0 0 1.5px}
+.query input{min-width:0;width:100%;height:48px;color:inherit;font:inherit;font-size:17px;border:none;background:none;outline:none}
+.query input::placeholder{color:var(--grey-text);opacity:1}
+.query svg{flex:none}
+.query:focus-within,.choice:has(:focus-visible){outline:3px solid var(--black);outline-offset:3px}
+.legend,.actions,.summary{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.choice{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 16px;border-radius:30px;box-shadow:inset 0 0 0 1.5px var(--grey-text);font-size:16px;cursor:pointer}
+.choice input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.choice:has(:checked){background:var(--black);color:white;box-shadow:none}
+.choice:has(:checked)::before{content:"";position:absolute;left:19px;width:7px;height:12px;border:solid white;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.choice:has(:checked) .sw{visibility:hidden}
+.choice:hover{box-shadow:inset 0 0 0 2px var(--black)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--dot);flex:none}
+[data-access="public"]{--dot:var(--orange);--ink:black;--badge:var(--orange)}
+[data-access="members"]{--dot:black;--ink:white;--badge:black}
+[data-access="students"]{--dot:var(--grey-text);--ink:white;--badge:var(--grey-pill)}
+.actions{grid-column:1/-1;justify-content:space-between;gap:0 12px}
+.summary{font-size:16px;gap:0 18px;font-variant-numeric:tabular-nums}
+.text-action{display:inline-flex;align-items:center;min-height:44px;font:inherit;font-size:15px;color:inherit;cursor:pointer;background:none;border:none;text-decoration:underline;text-underline-offset:.2em}
+.empty{grid-column:1/-1;font-size:20px;max-width:48ch}
+.jump{gap:12px}
+@media(max-width:1000px){.finder{grid-template-columns:1fr}.choice{padding:0 13px;font-size:15px;min-height:44px}.choice:has(:checked)::before{left:16px}}
+@media(max-width:520px){.choice{font-size:14px}.summary{gap:0 12px;flex:1;font-size:15px}.jump{padding:0 14px;font-size:14px}.query input{font-size:16px}.actions{gap:6px;min-height:44px}}
+@media(max-width:365px){.summary{gap:0 9px}.summary,.summary button{font-size:14px}.jump{padding:0 10px;gap:6px;font-size:13px}}
+@media(forced-colors:active){.choice,.query{border:1px solid}.choice input{position:static;width:18px;height:18px;opacity:1}.sw,.choice::before{display:none}}
 
 section{margin-top:var(--s4)}
 .sechead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--black);padding-bottom:var(--s1);margin-bottom:var(--s2)}
@@ -92,34 +124,44 @@ section{margin-top:var(--s4)}
 .pin[aria-hidden="true"]{display:none}
 .pin circle.halo{fill:transparent;stroke:var(--orange);stroke-width:3;opacity:0;transition:opacity .15s}
 .pin.on circle.halo,.pin:focus-visible circle.halo{opacity:1}
-.mapnote{position:absolute;left:16px;bottom:12px;right:16px;font-size:12px;color:var(--grey-text)}
-@media (max-width:700px){.mapnote{position:static;padding:0 16px 14px}.pin{transform-box:fill-box;transform-origin:center;transform:scale(1.9)}.district{font-size:24px}.rivername{font-size:20px}}
-@media (max-width:380px){.pin{transform:scale(2.35)}}
+.mapnote{padding:0 16px 16px;font-size:14px;color:var(--grey-text)}
+#unmapped{font-size:14px;color:var(--grey-text);margin-top:10px}
+.results{display:grid;align-items:start;gap:var(--s3);margin-top:var(--s3)}
+.results section{min-width:0;margin:0}
+.results .sechead{align-items:center;min-height:55px;margin-bottom:var(--s1)}
+.results .sechead h2{font-size:clamp(32px,3vw,48px)}
+#h-list,#workshop-search,.card,.finder{scroll-margin-top:96px}
+@media(min-width:940px){
+  .results:has(.map-panel:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}
+  .map-panel{position:sticky;top:88px}
+  .mapbox svg{max-height:calc(100svh - 295px)}
+}
+@media(min-width:940px) and (max-height:660px){.map-panel{position:static}.mapbox svg{max-height:none}}
+@media(max-width:939px){.mapbox{max-width:700px;margin-inline:auto}}
+.pin{transform-box:fill-box;transform-origin:center;transform:scale(1.7)}
+.district{font-size:18px;fill:var(--grey-text)}
+.rivername{font-size:16px}
+@media(max-width:520px){.pin{transform:scale(2.1)}.district{font-size:23px}.rivername{font-size:20px}}
+@media(max-width:380px){.pin{transform:scale(2.35)}}
 
-.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--s2)}
-.chip{font:400 15px/1 var(--font);height:44px;padding:0 18px;border:2px solid var(--black);border-radius:999px;background:transparent;color:var(--black);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.01em}
-.chip[aria-pressed="false"]{opacity:.35}
-.chip .c{color:var(--grey-text)}
-.sw{width:12px;height:12px;border-radius:50%;display:inline-block}
-
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));column-gap:var(--s2);border-top:1px solid var(--grey-line)}
-.card{padding:var(--s2) 0;border-bottom:1px solid var(--grey-line);display:grid;align-content:start;grid-template-columns:44px 1fr;gap:4px 14px;min-width:0;transition:background .15s}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));column-gap:var(--s2)}
+.card{padding:var(--s2) 0;border-bottom:1px solid var(--grey-line);display:grid;align-content:start;grid-template-columns:36px minmax(0,1fr);gap:4px 14px;min-width:0;transition:background .15s}
 .card.on{background:var(--white);box-shadow:-10px 0 0 var(--white),10px 0 0 var(--white)}
 .card[hidden]{display:none!important}
-.num{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px}
-.card h3{font-size:24px;font-weight:600;letter-spacing:-.025em;line-height:1.1;margin-top:3px}
+.num{background:var(--dot);color:var(--ink);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px}
+.card h3{overflow-wrap:anywhere;font-size:24px;font-weight:600;letter-spacing:-.025em;line-height:1.1;margin-top:3px}
 .meta{font-size:14px;color:var(--grey-text);margin-top:4px}
 .body{grid-column:2;min-width:0}
-.access{display:inline-flex;align-items:center;margin-top:12px;height:28px;padding:0 12px;border-radius:999px;font-size:13px;text-transform:uppercase;letter-spacing:.02em}
+.access{background:var(--badge);color:var(--ink);display:inline-flex;align-items:center;margin-top:12px;min-height:28px;padding:4px 12px;border-radius:999px;font-size:13px;text-transform:uppercase;letter-spacing:.02em}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.tag{font-size:13px;height:26px;display:inline-flex;align-items:center;padding:0 10px;border-radius:999px;background:var(--white)}
+.tag{font-size:13px;min-height:26px;display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:var(--white)}
 .card p{margin-top:12px;font-size:16px;line-height:1.4}
 .lore{color:var(--grey-text)}
 .links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:14px;font-size:15px}
 .links a{text-transform:uppercase;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
 .links a:hover{color:var(--orange)}
 .links .mail{color:var(--grey-text);user-select:all;overflow-wrap:anywhere}
-.src{font-size:12px;color:var(--grey-text);margin-top:10px}
+.src{overflow-wrap:anywhere;font-size:13px;color:var(--grey-text);margin-top:10px}
 .src a{text-decoration:underline;text-underline-offset:.15em}
 .notice{margin-top:var(--s2);padding:var(--s2);background:var(--white);border-radius:20px;scroll-margin-top:96px}
 .notice h3{font-size:22px;letter-spacing:-.02em}
@@ -134,7 +176,7 @@ section{margin-top:var(--s4)}
 .ev.end b{color:var(--ghost)}
 .ev.now b{color:var(--orange)}
 .missing{margin-top:var(--s4);font-size:clamp(20px,2vw,28px);line-height:1.25;letter-spacing:-.015em;max-width:34em}
-.lede a,.missing a{text-decoration:underline;text-underline-offset:.15em;text-decoration-thickness:1px}
+.missing a{text-decoration:underline;text-underline-offset:.15em;text-decoration-thickness:1px}
 
 .foot{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s1) var(--s3);padding:var(--s3) var(--gt) calc(var(--s3) + env(safe-area-inset-bottom));background:var(--black);color:var(--white)}
 .foot a{font-size:16px;text-transform:uppercase;letter-spacing:.02em;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:.25em;transition:text-decoration-color .2s,color .2s}
@@ -167,26 +209,59 @@ section{margin-top:var(--s4)}
 <main id="main">
 <div class="hero">
   <div>
-    <div class="kicker"><svg viewBox="0 0 560 140" aria-hidden="true"><rect x="0" y="58" width="372" height="24" fill="#FF5A00"/><circle cx="442" cy="70" r="70" fill="#FF5A00"/></svg>{{kicker}}</div>
+    <div class="kicker"><svg viewBox="0 0 560 140" aria-hidden="true"><rect x="0" y="58" width="372" height="24" fill="#FF5A00"/><circle cx="442" cy="70" r="70" fill="#FF5A00"/></svg><b>{{total}} {{active}}</b> · {{checked}}</div>
     <h1><b>{{h1a}}</b> {{h1b}}</h1>
-    <p class="lede">{{lede}} <a href="{{othercity_href}}">{{othercity_lede}}</a></p>
   </div>
-  <div class="stamp"><b id="countOpen"></b>{{active}}<br>{{checked}}</div>
+  <nav class="cities" aria-label="{{cities}}">
+    <a href="{{homehref}}dilny/"{{prague_current}}>{{prague}}</a>
+    <a href="{{homehref}}dilny/brno/"{{brno_current}}>Brno</a>
+  </nav>
 </div>
 
-<section aria-labelledby="h-map">
-  <div class="sechead"><h2 id="h-map">{{hmap}}</h2></div>
-  <div class="mapbox">
-    <svg id="map" viewBox="0 0 1000 760" role="group" aria-labelledby="h-map"></svg>
-    <div class="mapnote">{{mapnote}}</div>
+<form id="finder" class="finder" role="search" aria-label="{{find}}" hidden>
+  <div>
+    <label class="query-label" for="workshop-search">{{search_label}}</label>
+    <div class="query">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>
+      <input id="workshop-search" type="search" placeholder="{{example}}" autocomplete="off" enterkeyhint="search">
+    </div>
   </div>
-  <div class="legend" id="legend" role="group"></div>
-</section>
+  <fieldset>
+    <legend>{{access_label}}</legend>
+    <div class="legend">
+      <label class="choice" data-access="public"><input type="checkbox" name="access" value="public"><span class="sw"></span>{{public_label}}</label>
+      <label class="choice" data-access="members"><input type="checkbox" name="access" value="members"><span class="sw"></span>{{members_label}}</label>
+      <label class="choice" data-access="students"><input type="checkbox" name="access" value="students"><span class="sw"></span>{{students_label}}</label>
+    </div>
+  </fieldset>
+  <div class="actions">
+    <div class="summary">
+      <span id="shown" role="status" aria-atomic="true">{{results}} <b id="match-count"></b></span>
+      <button class="text-action" type="reset" hidden>{{reset}}</button>
+    </div>
+    <a class="jump" href="#h-list">{{show_list}} <span aria-hidden="true">↓</span></a>
+  </div>
+  <p class="empty" role="status" hidden>{{empty}}</p>
+</form>
 
-<section aria-labelledby="h-list">
-  <div class="sechead"><h2 id="h-list">{{hlist}}</h2><span class="note" id="shown" role="status"></span></div>
-  <div class="cards" id="cards"></div>{{move_notice}}
-</section>
+<div class="results">
+  <section class="map-panel" aria-labelledby="h-map" hidden>
+    <div class="sechead"><h2 id="h-map">{{hmap}}</h2></div>
+    <div class="mapbox">
+      <svg id="map" viewBox="0 0 1000 760" role="group" aria-labelledby="h-map"></svg>
+      <div class="mapnote">{{mapnote}}</div>
+    </div>
+    <p id="unmapped" hidden>{{unmapped}}</p>
+  </section>
+  <section id="places" aria-labelledby="h-list">
+    <div class="sechead">
+      <h2 id="h-list" tabindex="-1">{{hlist}}</h2>
+      <a class="text-action" href="#workshop-search" hidden>{{edit}}</a>
+    </div>
+    <div class="cards" id="cards">{{cards}}</div>
+  </section>
+</div>
+{{move_notice}}
 
 <section aria-labelledby="h-lore">
   <div class="sechead"><h2 id="h-lore">{{hlore}}</h2></div>
@@ -209,11 +284,10 @@ const BOX=Object.assign({w:1000,h:760},D.box);
 const X=lon=>(lon-BOX.lon0)/(BOX.lon1-BOX.lon0)*BOX.w;
 const Y=lat=>(BOX.lat1-lat)/(BOX.lat1-BOX.lat0)*BOX.h;
 const ACCESS={
-  public:{color:"var(--orange)",ink:"var(--black)",bg:"var(--orange)",fg:"var(--black)"},
-  members:{color:"var(--black)",ink:"var(--white)",bg:"var(--black)",fg:"var(--white)"},
-  students:{color:"var(--grey-text)",ink:"var(--white)",bg:"var(--grey-pill)",fg:"var(--black)"}
+  public:{color:"var(--orange)",ink:"var(--black)"},
+  members:{color:"var(--black)",ink:"var(--white)"},
+  students:{color:"var(--grey-text)",ink:"var(--white)"}
 };
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const rivers=D.rivers;
 const dpos=D.dpos;
 const NS="http://www.w3.org/2000/svg",svg=document.getElementById("map");
@@ -235,59 +309,102 @@ P.filter(p=>p.lat!=null&&p.lon!=null).forEach(p=>{
   pins[p.n]=g;
 });
 
-const cards=document.getElementById("cards");
-const gmap=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
-P.forEach(p=>{
-  const a=ACCESS[p.acc];
-  const d=document.createElement("article");
-  d.className="card";d.id="m"+p.n;
-  d.innerHTML=`<div class="num" style="background:${a.color};color:${a.ink}">${p.n}</div>
-   <div><h3 tabindex="-1">${esc(p.name)}</h3><div class="meta">${esc(p.kind)} · ${esc(p.area)}</div></div>
-   <div class="body">
-     <span class="access" style="background:${a.bg};color:${a.fg}">${esc(D.acc[p.acc])}</span>
-     <p>${esc(p.who)}</p>
-     <div class="tags">${p.gear.map(g=>`<span class="tag">${esc(g)}</span>`).join("")}</div>
-     <p class="lore">${esc(p.lore)}</p>
-     <div class="links">${p.web?`<a href="${esc(p.web)}" target="_blank" rel="noopener">${D.web}</a>`:""}${p.q?`<a href="${gmap(p.q)}" target="_blank" rel="noopener">${D.maps}</a>`:""}${p.mail?`<span class="mail">${esc(p.mail)}</span>`:""}</div>
-     <div class="src">${D.src}: ${p.src.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")}</div>
-   </div>`;
-  d.addEventListener("mouseenter",()=>hi(p.n,true));d.addEventListener("mouseleave",()=>hi(p.n,false));
-  cards.appendChild(d);
+const finder=document.getElementById("finder");
+const search=document.getElementById("workshop-search");
+const choices=[...finder.querySelectorAll('[name="access"]')];
+const jump=finder.querySelector(".jump");
+const reset=finder.querySelector('[type="reset"]');
+const list=document.getElementById("places");
+const results=document.querySelector(".results");
+const mapPanel=document.querySelector(".map-panel");
+const otherCity=document.querySelector(".cities a:not([aria-current])");
+const cityPath=otherCity.getAttribute("href");
+
+// Match both languages without accents. Fold common task names and machine names
+// together, but don't treat a 3D scanner or embroidery machine as a printer or mill.
+function normalize(value){
+  return value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9]+/g," ").trim();
+}
+function fold(value){
+  return value
+    .replace(/\b3\s*d\s*(?=print|tisk)/g,"3d ")
+    .replace(/\b(?:printers?|printing|tiskar[a-z]*|tisknout|tisk)\b/g,"print")
+    .replace(/\b(?:pajeci|pajeni|pajet|soldering|mikropajeni)\b/g,"solder")
+    .replace(/\b(?:svarovani|svarovat|welding)\b/g,"weld")
+    .replace(/\b(?:laserem|laserove|laser)\s+(?:cutting|cut|rezani)\b|\b(?:rezat|rezani) laserem\b/g,"laser");
+}
+
+const entries=P.map(p=>{
+  const raw=normalize(p.search);
+  return {card:document.getElementById("m"+p.n),pin:pins[p.n],access:p.acc,keywords:raw+" "+fold(raw)};
 });
-function hi(n,on){const g=pins[n];if(g)g.classList.toggle("on",on);document.getElementById("m"+n).classList.toggle("on",on)}
+function highlight(entry,on){
+  entry.card.classList.toggle("on",on);
+  entry.pin?.classList.toggle("on",on);
+}
+entries.forEach(entry=>{
+  const card=entry.card;
+  card.addEventListener("mouseenter",()=>highlight(entry,true));
+  card.addEventListener("mouseleave",()=>highlight(entry,card.contains(document.activeElement)));
+  card.addEventListener("focusin",()=>highlight(entry,true));
+  card.addEventListener("focusout",e=>{if(!card.contains(e.relatedTarget))highlight(entry,false)});
+});
 function focusCard(n){
   const card=document.getElementById("m"+n);
   if(card.hidden)return;
-  document.querySelectorAll(".card.on,.pin.on").forEach(c=>c.classList.remove("on"));
-  hi(n,true);
-  const heading=card.querySelector("h3");
-  heading.focus({preventScroll:true});
-  heading.scrollIntoView({block:"center"});
+  card.querySelector("h3").focus({preventScroll:true});
+  card.scrollIntoView({block:"start"});
 }
 
-const state={public:true,members:true,students:true};
-const legend=document.getElementById("legend");
-Object.keys(ACCESS).forEach(k=>{
-  const b=document.createElement("button");b.className="chip";b.type="button";b.setAttribute("aria-pressed","true");
-  b.innerHTML=`<span class="sw" style="background:${ACCESS[k].color}"></span>${esc(D.acc[k])} <span class="c">${P.filter(p=>p.acc===k).length}</span>`;
-  b.addEventListener("click",()=>{state[k]=!state[k];b.setAttribute("aria-pressed",String(state[k]));apply()});
-  legend.appendChild(b);
-});
 function apply(){
-  let n=0;
-  P.forEach(p=>{
-    const on=state[p.acc];
-    document.getElementById("m"+p.n).hidden=!on;
-    if(pins[p.n]){
-      pins[p.n].setAttribute("aria-hidden",String(!on));
-      pins[p.n].setAttribute("tabindex",on?"0":"-1");
+  const terms=fold(normalize(search.value)).split(" ").filter(Boolean);
+  const selected=choices.filter(input=>input.checked).map(input=>input.value);
+  let count=0,mapped=0;
+  for(const entry of entries){
+    const show=(!selected.length||selected.includes(entry.access)) &&
+      terms.every(term=>entry.keywords.includes(term));
+    entry.card.hidden=!show;
+    if(entry.pin){
+      entry.pin.setAttribute("aria-hidden",String(!show));
+      entry.pin.setAttribute("tabindex",show?"0":"-1");
+      if(show)mapped++;
     }
-    if(on)n++;else hi(p.n,false);
-  });
-  document.getElementById("shown").textContent=n+" "+D.of+" "+P.length;
+    if(show)count++;
+    else highlight(entry,false);
+  }
+  document.getElementById("match-count").textContent=count+" "+D.of+" "+entries.length;
+  reset.hidden=!search.value&&!selected.length;
+  jump.hidden=count===0;
+  results.hidden=count===0;
+  mapPanel.hidden=mapped===0;
+  document.getElementById("unmapped").hidden=mapped===count;
+  finder.querySelector(".empty").hidden=count>0;
+
+  // Carry filters only to the other city's page. Fragments stay in the browser.
+  const params=new URLSearchParams();
+  if(search.value.trim())params.set("q",search.value.trim());
+  for(const access of selected)params.append("access",access);
+  otherCity.href=cityPath+(params.toString()?"#find?"+params:"");
 }
+if(location.hash.startsWith("#find?")){
+  const params=new URLSearchParams(location.hash.slice(6));
+  search.value=params.get("q")||"";
+  for(const input of choices)input.checked=params.getAll("access").includes(input.value);
+  history.replaceState(history.state,"",location.pathname+location.search);
+}
+finder.addEventListener("input",apply);
+finder.addEventListener("reset",()=>{
+  requestAnimationFrame(()=>{apply();search.focus()});
+});
+finder.addEventListener("submit",e=>{
+  e.preventDefault();
+  if(!results.hidden)jump.click();
+});
+finder.hidden=false;
+list.querySelector(".text-action").hidden=false;
 apply();
-document.getElementById("countOpen").textContent=P.length;
+window.addEventListener("pageshow",apply);
 </script>
 </body>
 </html>

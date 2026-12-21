@@ -79,13 +79,20 @@ the series on Luma. When #1 has a date, rebuild the homepage as its landing page
 and add /1/ after it happens. Talk recordings go into the program list on /0/ (placeholder line there).
 Old hero photos from other events (img/card-*, h-*, v-*) are no longer used.
 
-## Makerspace map (since 30 Oct 2026)
+## Workshop finder
 
-    dilny/index.html, en/dilny/index.html   "Kde stavět v Praze": Prague hackerspaces and open workshops on a schematic
-                    Vltava map (inline SVG, no map tiles), filter by access, cards with who/gear/lore/contacts, a lore timeline.
-                    Both files are generated together from one data list (places in CZ and EN), so edit both or regenerate.
-                    Pin positions are approximate; each card links to Google Maps by address. Facts checked 30 Oct 2026.
-                    Linked from the footer of /, /0/ and their EN versions.
+Run `python3 tools/pages/gen.py .` to rebuild the Prague and Brno directories in Czech and English.
+The generator writes workshop cards into HTML so visitors can read them without JavaScript.
+Search uses names, areas, workshop types and equipment in both languages. Keep equipment labels explicit.
+Historical notes and access descriptions can mention tools a workshop does not have.
+
+The map uses approximate positions. A workshop without a published address stays in the list without a pin.
+Selecting several access categories shows their union. Clearing them includes all categories.
+The city switch carries the current filters in a URL fragment.
+
+Check both languages after editing the data. A public laser search in Prague should find NTK and HW Lab.
+Public 3D printing in Brno should find KJM. Check that clearing filters restores the full list and that
+the Brno relocation notice at `#m5` remains separate from the results.
 
 ## Editing tips
 
