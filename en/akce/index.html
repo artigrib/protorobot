@@ -85,7 +85,7 @@ h1 b{font-weight:700}
 .ev{list-style:none;margin-top:var(--s3);display:grid;gap:10px}
 .e{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr) auto;gap:var(--s1) var(--s3);align-items:start;background:var(--white);border-radius:24px;padding:var(--s3)}
 .e--now{background:var(--black);color:var(--white)}
-.e[id]{scroll-margin-top:88px}
+.e[id],.pasth[id]{scroll-margin-top:calc(88px + env(safe-area-inset-top))}
 .e .acts .pill{white-space:normal;height:auto;min-height:var(--pill-h);max-width:100%;padding-block:10px;text-align:center;line-height:1.2}
 .e .status{font-size:16px}
 .e--now .status{color:#ddd}
@@ -96,7 +96,7 @@ h1 b{font-weight:700}
 .e--now .when{color:var(--orange)}
 .city{display:block;margin-top:8px;font-size:14px;font-weight:400;letter-spacing:.02em;text-transform:uppercase;color:var(--grey-text)}
 .e--now .city{color:rgba(255,255,255,.7)}
-.e h2{font-weight:600;font-size:clamp(24px,2.4vw,34px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
+.e h2,.e h3{font-weight:600;font-size:clamp(24px,2.4vw,34px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
 .e p{margin-top:10px;font-size:18px;line-height:1.4;max-width:40em;text-wrap:pretty}
 .tag{display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:999px;border:2px solid currentColor;font-size:13px;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
 .e--now .tag{border-color:var(--orange);background:var(--orange);color:var(--black)}
@@ -158,6 +158,7 @@ h1 b{font-weight:700}
   <div class="kicker"><svg viewBox="0 0 560 140" aria-hidden="true"><rect x="0" y="58" width="372" height="24" fill="#FF5A00"/><circle cx="442" cy="70" r="70" fill="#FF5A00"/></svg>PROTO ROBOT community</div>
   <h1><b>What's</b> next</h1>
   <p class="lede">Open meetups for people in robotics in Prague and Brno. Entry is free. See each event for registration details.</p>
+  <div class="acts"><a class="pill" href="#past-events">Recordings, slides and photos</a></div>
 </div>
 
 <ol class="ev">
@@ -173,16 +174,16 @@ h1 b{font-weight:700}
   </li>
 </ol>
 
-<h2 class="kicker pasth">Past events</h2>
+<h2 class="kicker pasth" id="past-events" tabindex="-1">Past events</h2>
 <ol class="ev" reversed>
   <li class="e e--past">
-    <div><div class="when">26&nbsp;Nov</div><span class="city">Brno · Faculty of Arts MU, C33</span></div>
-    <div><h2>#1 Robots in labs and hospitals</h2><p>Robotic surgery in practice, the openTube2 lab robot, a panel on robots in care and demo tables. About 100 people in the room.</p><div class="acts"><a class="pill" href="/en/1/">Photos and slides</a></div></div>
+    <div><div class="when"><time datetime="2026-11-26">26&nbsp;Nov 2026</time></div><span class="city">Brno · Faculty of Arts MU, C33</span></div>
+    <div><h3>#1 Robots in labs and hospitals</h3><p>Robotic surgery in practice, the openTube2 lab robot, a panel on robots in care and demo tables. About 100 people in the room.</p><div class="acts"><a class="pill" href="/en/1/#slides">Slides</a><a class="pill" href="/en/1/#photos">Brno photos</a><a class="pill" href="/en/1/">Event #1 overview</a></div></div>
     <span class="tag">Took place</span>
   </li>
   <li class="e e--past">
-    <div><div class="when">23&nbsp;Oct</div><span class="city">Prague · Pracovna</span></div>
-    <div><h2>#0 Physical AI, humanoids and cobots</h2><p>143 registered, about 100 people in the room, 4&nbsp;talks and 3&nbsp;live demos.</p><div class="acts"><a class="pill" href="/en/0/">Recordings and photos</a></div></div>
+    <div><div class="when"><time datetime="2026-10-23">23&nbsp;Oct 2026</time></div><span class="city">Prague · Pracovna</span></div>
+    <div><h3>#0 Physical AI, humanoids and cobots</h3><p>143 registered, about 100 people in the room, 4&nbsp;talks and 3&nbsp;live demos.</p><div class="acts"><a class="pill" href="/en/0/#recordings">Recordings</a><a class="pill" href="/en/0/#photos">Prague photos</a><a class="pill" href="/en/0/">Event #0 overview</a></div></div>
     <span class="tag">Took place</span>
   </li>
 </ol>
