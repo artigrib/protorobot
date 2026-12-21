@@ -66,7 +66,19 @@
     setOpen(false);
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) { setOpen(false); btn.focus(); } });
-  wide.addEventListener?.('change', () => { if (wide.matches && isOpen()) setOpen(false); });
+  wide.addEventListener?.('change', () => {
+    if (!wide.matches || !isOpen()) return;
+    // The burger and mobile links disappear at this breakpoint. Capture the
+    // focused destination before closing, then move focus to a visible peer.
+    const active = document.activeElement;
+    const fromMenu = menu.contains(active);
+    const needsFocus = fromMenu || active === btn || active === document.body || !active;
+    const desktopLinks = [...sh.querySelectorAll('.sh__nav a, .sh__sub a, .sh__cta')];
+    const visible = desktopLinks.filter(link => link.getClientRects().length);
+    const peer = fromMenu && visible.find(link => link.getAttribute('href') === active.getAttribute('href'));
+    setOpen(false);
+    if (needsFocus) (peer || visible.find(link => link.hasAttribute('aria-current')) || visible[0])?.focus();
+  });
 
   /* ---------- over a hero the bar is clear; past it, and on pages without one, it is solid ---------- */
   const hero = sh.classList.contains('sh--over') ? document.querySelector('.hero') : null;

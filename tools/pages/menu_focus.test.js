@@ -19,31 +19,40 @@ function fixture() {
       addEventListener: (type, cb) => { (handlers[type] ??= []).push(cb); },
       emit: (type, event = {}) => { for (const cb of handlers[type] || []) cb(event); },
       setAttribute(name, value) { this[name] = value; },
+      getAttribute(name) { return this[name] ?? null; },
+      hasAttribute(name) { return this[name] != null; },
+      getClientRects() { return this.hidden ? [] : [{}]; },
       focus() { document.activeElement = this; }
     };
   };
   const btn = node(), menu = node(), header = node();
   const skip = node(), main = node(), footer = node(), wrap = node(), link = node();
+  const first = node(), current = node(), peer = node(), language = node(), body = node();
+  first.href = '/akce/'; current.href = '/dilny/'; current['aria-current'] = 'page';
+  peer.href = link.href = '/granty/';
+  const wide = Object.assign(node(), { matches: false });
   wrap.inert = true;
   menu.hidden = true;
   menu.contains = el => el === link;
-  header.contains = el => el === btn || menu.contains(el);
+  header.contains = el => [btn, first, current, peer, language].includes(el) || menu.contains(el);
+  header.querySelectorAll = () => [first, current, peer];
   header.querySelector = s => ({ '.sh__burger': btn, '.sh__menu': menu })[s] || null;
   const document = Object.assign(node(), {
-    activeElement: skip, documentElement: node(),
+    activeElement: skip, documentElement: node(), body,
     getElementById: id => id === 'sh' ? header : null,
     querySelectorAll: s => s === '.skip, main, footer, .wrap' ? [skip, main, footer, wrap]
       : s === 'main, footer, .wrap' ? [main, footer, wrap] : []
   });
   runInNewContext(source, {
     document, location: { hash: '' }, window: {}, scrollY: 0,
-    matchMedia: () => ({ matches: false }), addEventListener() {}
+    matchMedia: query => query === '(min-width:1140px)' ? wide : { matches: false }, addEventListener() {}
   });
   const activate = (options = {}, target = '') => {
     link.target = target; link.focus();
     menu.emit('click', { button: 0, target: { closest: () => link }, ...options });
   };
-  return { document, btn, menu, skip, main, footer, wrap, link, activate };
+  const resize = matches => { wide.matches = matches; wide.emit('change'); };
+  return { document, btn, menu, skip, main, footer, wrap, link, activate, resize, first, current, peer, language, body };
 }
 
 test('open isolates the skip link and restores pre-existing inert states on Escape', () => {
@@ -78,4 +87,39 @@ test('normal navigation closes the menu without leaving focus in hidden content'
   assert.equal(f.wrap.inert, true);
   f.btn.emit('click'); f.btn.emit('click');
   assert.equal(f.wrap.inert, true);
+});
+
+test('widening an open menu transfers focus to the matching desktop link', () => {
+  const f = fixture(); f.btn.emit('click'); f.link.focus();
+  f.resize(false);
+  assert.equal(f.menu.hidden, false);
+  f.resize(true);
+  assert.equal(f.document.activeElement, f.peer);
+  assert.equal(f.menu.hidden, true);
+  assert.equal(f.btn['aria-expanded'], 'false');
+  assert.equal(f.document.documentElement.classList.contains('sh-lock'), false);
+  assert.equal(f.skip.inert, false);
+  assert.equal(f.wrap.inert, true);
+});
+
+test('widening restores visible focus if the peer or burger disappears', () => {
+  for (const target of ['btn', 'body', 'link']) {
+    const f = fixture(); f.btn.emit('click'); f[target].focus();
+    f.peer.hidden = true;
+    f.resize(true);
+    assert.equal(f.document.activeElement, f.current);
+  }
+  const f = fixture(); f.btn.emit('click'); f.link.focus();
+  f.peer.hidden = true; delete f.current['aria-current'];
+  f.resize(true);
+  assert.equal(f.document.activeElement, f.first);
+});
+
+test('widening preserves focus on the language link and does nothing to a closed menu', () => {
+  const f = fixture(); f.btn.emit('click'); f.language.focus();
+  f.resize(true);
+  assert.equal(f.document.activeElement, f.language);
+  assert.equal(f.menu.hidden, true);
+  f.main.focus(); f.resize(false); f.resize(true);
+  assert.equal(f.document.activeElement, f.main);
 });
