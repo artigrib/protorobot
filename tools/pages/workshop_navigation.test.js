@@ -33,8 +33,37 @@ function exercisePage(html,path,Params){
   list.dataset.mapAction=label;city.attrs.href="/other/";finder.inputs=["public","members","students"].map(value=>Object.assign(new Element("checkbox"),{value,checked:false}));
   const document={getElementById:get,createElement:t=>new Element(t),createElementNS:(ns,t)=>new Element(t),get activeElement(){return active},
     querySelector:k=>({".results":results,".map-panel":panel,".cities a:not([aria-current])":city}[k])};
+  const location={hash:"#find?q=laser&access=public",pathname:"/",search:"?ref=test"};
+  const events={},writes=[],state={keep:true};
+  const history={state,replaceState(next,title,url){
+    check(next===state,"history state preserved");
+    writes.push(url);location.hash=url.includes("#")?url.slice(url.indexOf("#")):"";
+  }};
+  const window={addEventListener(k,f){events[k]=f}};
   const ctx=new Function("document","location","history","window","requestAnimationFrame","URLSearchParams",script+"\nreturn {entries,pins,apply};")(
-    document,{hash:"",pathname:"/",search:""},{replaceState(){}},{addEventListener(){}},fn=>fn(),Params);
+    document,location,history,window,fn=>fn(),Params);
+  check(search.value==="laser"&&finder.inputs[0].checked,"direct filter URL restored");
+  check(location.hash==="#find?q=laser&access=public"&&writes.length===0,"initial URL retained");
+  const expectedLaser=path.includes("/brno/")?[]:[2,3];
+  check(JSON.stringify(places.filter((p,i)=>!ctx.entries[i].card.hidden).map(p=>p.n))===JSON.stringify(expectedLaser),"direct URL filters map and list");
+  search.value="";finder.inputs.forEach(input=>input.checked=false);finder.fire("input");
+  check(location.hash===""&&writes.at(-1)==="/?ref=test","clearing filters preserves query string");
+  search.value="pájení & CNC";finder.inputs[1].checked=true;finder.fire("input");
+  const saved=location.hash;
+  check(saved==="#find?q=p%C3%A1jen%C3%AD+%26+CNC&access=members"&&city.href==="/other/"+saved,"current URL and city link agree");
+  const writeCount=writes.length;
+  finder.fire("input");
+  check(writes.length===writeCount,"unchanged filter does not rewrite URL");
+  search.value="";finder.inputs[1].checked=false;events.pageshow();
+  check(search.value==="pájení & CNC"&&finder.inputs[1].checked,"page restoration uses explicit filters");
+  location.hash="#h-list";events.hashchange();
+  check(search.value==="pájení & CNC"&&location.hash==="#h-list","section link remains usable");
+  location.hash="#find?q=3D+tisk&access=students";events.hashchange();
+  check(search.value==="3D tisk"&&finder.inputs[2].checked&&!finder.inputs[1].checked,"same-page filter link restores new selection");
+  search.value="";finder.inputs[2].checked=false;finder.fire("reset");
+  check(location.hash===""&&active===search,"reset clears filter URL and restores focus");
+  location.hash="#m5";events.hashchange();finder.fire("reset");
+  check(location.hash==="#m5","reset does not erase ordinary section anchor");
   const {entries,pins}=ctx;
   check(entries.length===places.length,"all cards preserved");
   for(const [i,p] of places.entries()){

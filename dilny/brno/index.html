@@ -477,21 +477,31 @@ function apply(){
   document.getElementById("unmapped").hidden=mapped===count;
   finder.querySelector(".empty").hidden=count>0;
 
-  // Carry filters only to the other city's page. Fragments stay in the browser.
+  // Share the same filter fragment between city links and the current page.
   const params=new URLSearchParams();
   if(search.value.trim())params.set("q",search.value.trim());
   for(const access of selected)params.append("access",access);
-  otherCity.href=cityPath+(params.toString()?"#find?"+params:"");
+  const fragment=params.toString()?"#find?"+params:"";
+  otherCity.href=cityPath+fragment;
+  return fragment;
 }
-if(location.hash.startsWith("#find?")){
+function restoreFilters(){
+  if(!location.hash.startsWith("#find?"))return;
   const params=new URLSearchParams(location.hash.slice(6));
   search.value=params.get("q")||"";
   for(const input of choices)input.checked=params.getAll("access").includes(input.value);
-  history.replaceState(history.state,"",location.pathname+location.search);
 }
-finder.addEventListener("input",apply);
+function updateFilters(){
+  const fragment=apply();
+  // Only edits replace the current URL; ordinary section links still work.
+  // replaceState avoids a new history entry for every keystroke.
+  if((fragment||location.hash.startsWith("#find?"))&&location.hash!==fragment)
+    history.replaceState(history.state,"",location.pathname+location.search+fragment);
+}
+restoreFilters();
+finder.addEventListener("input",updateFilters);
 finder.addEventListener("reset",()=>{
-  requestAnimationFrame(()=>{apply();search.focus()});
+  requestAnimationFrame(()=>{updateFilters();search.focus()});
 });
 finder.addEventListener("submit",e=>{
   e.preventDefault();
@@ -500,7 +510,10 @@ finder.addEventListener("submit",e=>{
 finder.hidden=false;
 list.querySelector(".text-action").hidden=false;
 apply();
-window.addEventListener("pageshow",apply);
+window.addEventListener("pageshow",()=>{restoreFilters();apply()});
+window.addEventListener("hashchange",()=>{
+  if(location.hash.startsWith("#find?")){restoreFilters();apply()}
+});
 </script>
 </body>
 </html>
