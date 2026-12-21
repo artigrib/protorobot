@@ -481,17 +481,17 @@ main [hidden]{display:none}
   <h2 class="sec__h" id="par-h">Partner with a team</h2>
   <p class="sec__p">Help a team test a prototype against a real problem at your company.</p>
   <a class="choose" href="#partner-contact">Partner form <span aria-hidden="true">↓</span></a>
-  <ul class="who"><li><b>Set a challenge</b>Describe a problem from your operations that a team could work on for several weeks.</li><li><b>Give teams your technology</b>Hardware, software or data. Teams work with your technology for several weeks and you get their feedback.</li><li><b>Host a team</b>A short residency after demo day: try the solution in your own environment.</li></ul>
+  <ul class="who"><li><b>Set a challenge</b>Describe a problem from your operations that a team could work on for several weeks.<br><a class="choose" href="#partner-contact" data-interest="challenge" hidden>Offer a challenge <span aria-hidden="true">↓</span></a></li><li><b>Give teams your technology</b>Hardware, software or data. Teams work with your technology for several weeks and you get their feedback.<br><a class="choose" href="#partner-contact" data-interest="technology" hidden>Offer technology <span aria-hidden="true">↓</span></a></li><li><b>Host a team</b>A short residency after demo day: try the solution in your own environment.<br><a class="choose" href="#partner-contact" data-interest="residency" hidden>Offer a residency <span aria-hidden="true">↓</span></a></li></ul>
   <p class="sec__p">In the survey before the Brno evening, about a quarter of those registered wanted a contact for a pilot project.</p>
   <h3 class="pf__h" id="partner-contact" tabindex="-1">Partner with Build Season</h3>
   <p class="fallback">The form is unavailable. <a href="https://www.linkedin.com/company/protorobot/">Message us on LinkedIn</a>.</p>
   <form class="f f--light" id="partner" aria-labelledby="partner-contact" method="post" data-kind="partner" hidden>
+    <fieldset class="f__row"><legend>What would you like to discuss first?</legend><div class="opts"><label class="opt"><input type="radio" name="interest" value="challenge" required><span>Challenge</span></label><label class="opt"><input type="radio" name="interest" value="technology" required><span>Technology</span></label><label class="opt"><input type="radio" name="interest" value="residency" required><span>Residency</span></label><label class="opt"><input type="radio" name="interest" value="unsure" required><span>Not sure yet</span></label></div></fieldset>
     <div class="f__row"><label for="p-name">Full name</label><input id="p-name" name="name" type="text" autocomplete="name" required></div>
     <div class="f__row"><label for="p-email">Work e-mail</label><input id="p-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
     <div class="f__row"><label for="p-org">Company</label><input id="p-org" name="organisation" type="text" autocomplete="organization" required></div>
-    <fieldset class="f__row"><legend>What interests you</legend><div class="opts"><label class="opt"><input type="radio" name="interest" value="challenge" required><span>Challenge</span></label><label class="opt"><input type="radio" name="interest" value="technology" required><span>Technology</span></label><label class="opt"><input type="radio" name="interest" value="residency" required><span>Residency</span></label><label class="opt"><input type="radio" name="interest" value="unsure" required><span>Not sure yet</span></label></div></fieldset>
     <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-    <p class="f__small f__row--wide">We will get back to you and set up a short call. <a href="/en/privacy/" target="_blank" rel="noopener">Privacy policy</a></p>
+    <p class="f__small f__row--wide">No commitment. We will get back to you and set up a short call to discuss this and other options. <a href="/en/privacy/" target="_blank" rel="noopener">Privacy policy</a></p>
     <div class="f__send f__row--wide"><button type="submit">Request a call</button><p class="f__msg" role="status" aria-live="polite"></p></div>
   </form>
 </section>
@@ -553,6 +553,24 @@ main [hidden]{display:none}
           option.dispatchEvent(new Event('change',{bubbles:true}));
         }
       });
+    });
+  }
+
+  // Explicit partner choices fill only the existing single-interest field.
+  // Keep the native jump link and let visitors change their answer in the form.
+  const partnerChoices=document.querySelectorAll('[data-interest]');
+  function wirePartnerChoices(form,links){
+    links.forEach(link=>{
+      link.addEventListener('click',e=>{
+        if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+        if(!form.isConnected||form.hidden||form.hasAttribute('aria-busy'))return;
+        const option=form.querySelector('input[name=interest][value="'+link.dataset.interest+'"]');
+        if(!option||option.disabled||option.checked)return;
+        option.checked=true;
+        option.dispatchEvent(new Event('input',{bubbles:true}));
+        option.dispatchEvent(new Event('change',{bubbles:true}));
+      });
+      link.hidden=false;
     });
   }
 
@@ -630,7 +648,8 @@ main [hidden]{display:none}
           document.getElementById('register').textContent=C.confirmed;
           document.querySelector('.form__intro .sec__p').hidden=true;
         }
-        const focusConfirmation=canReturnFocus();
+        const focusConfirmation=canReturnFocus()||(kind==='partner'&&Array.from(partnerChoices).includes(document.activeElement));
+        if(kind==='partner')partnerChoices.forEach(link=>{link.hidden=true});
         f.replaceWith(p);
         if(focusConfirmation)p.focus();
       }catch(_){
@@ -650,6 +669,7 @@ main [hidden]{display:none}
     if(C.endpoint){
       f.previousElementSibling.hidden=true;
       f.hidden=false;
+      if(kind==='partner')wirePartnerChoices(f,partnerChoices);
     }
   });
   if(C.endpoint&&'IntersectionObserver' in window){

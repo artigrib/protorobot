@@ -19,6 +19,7 @@ class Page(HTMLParser):
         self.ids, self.links, self.main_links = [], set(), set()
         self.forms, self.controls, self.fallbacks = {}, [], set()
         self.details, self.sections = [], []
+        self.partner_choices = []
         self.kind = self.fallback = None
         self.main = False
         self.feed((ROOT / prefix.lstrip("/") / "hackathon/index.html").read_text(encoding="utf-8"))
@@ -42,6 +43,8 @@ class Page(HTMLParser):
         if "fallback" in a.get("class", "").split() and "hidden" not in a:
             self.fallback = tag
         if tag == "a" and "href" in a:
+            if "data-interest" in a:
+                self.partner_choices.append(a)
             self.links.add(a["href"])
             if self.main:
                 self.main_links.add(a["href"])
@@ -96,6 +99,23 @@ class BuildSeasonTests(unittest.TestCase):
                 for href in page.links:
                     if href.startswith("#"):
                         self.assertIn(href[1:], page.ids)
+
+    def test_partner_entry_choices(self):
+        for prefix, page in self.pages.items():
+            with self.subTest(prefix=prefix):
+                self.assertEqual([a["data-interest"] for a in page.partner_choices],
+                                 ["challenge", "technology", "residency"])
+                for a in page.partner_choices:
+                    self.assertEqual(a["href"], "#partner-contact")
+                    self.assertIn("hidden", a)
+                interests = [a for k, a, _ in page.controls
+                             if k == "partner" and a.get("name") == "interest"]
+                self.assertEqual([a["value"] for a in interests],
+                                 ["challenge", "technology", "residency", "unsure"])
+                self.assertTrue(all(a["type"] == "radio" and "required" in a
+                                    and "checked" not in a for a in interests))
+                first = next(a for k, a, _ in page.controls if k == "partner")
+                self.assertEqual(first["name"], "interest")
 
     def test_localised_resources(self):
         for prefix, page in self.pages.items():

@@ -264,13 +264,13 @@ T = {
   par_h='Nabídněte týmu spolupráci',
   par_p='Nabídněte týmům problém z&nbsp;praxe, vybavení nebo místo, kde si mohou prototyp vyzkoušet.',
   par_proof="V&nbsp;anketě před večerem v&nbsp;Brně chtěla zhruba čtvrtina registrovaných kontakt na pilotní projekt.",
-  par=[("Zadejte výzvu", "Popište problém z&nbsp;provozu, kterému se tým může několik týdnů věnovat."),
-       ("Dejte týmům technologii", "Hardware, software nebo data. Týmy s&nbsp;vaší technologií pracují několik týdnů a&nbsp;vy dostanete zpětnou vazbu."),
-       ("Pozvěte tým k&nbsp;sobě", "Krátká rezidence po demo dni: řešení si vyzkoušíte ve svém prostředí.")],
+  par=[("challenge", "Zadejte výzvu", "Popište problém z&nbsp;provozu, kterému se tým může několik týdnů věnovat.", "Nabídnout výzvu"),
+       ("technology", "Dejte týmům technologii", "Hardware, software nebo data. Týmy s&nbsp;vaší technologií pracují několik týdnů a&nbsp;vy dostanete zpětnou vazbu.", "Nabídnout technologii"),
+       ("residency", "Pozvěte tým k&nbsp;sobě", "Krátká rezidence po demo dni: řešení si vyzkoušíte ve svém prostředí.", "Nabídnout rezidenci")],
   par_btn="Formulář pro partnery",
-  pf=dict(h="Partnerství Build Season", name="Jméno a příjmení", email="Pracovní e-mail", org="Firma", what="Co vás zajímá",
+  pf=dict(h="Partnerství Build Season", name="Jméno a příjmení", email="Pracovní e-mail", org="Firma", what="Co chcete probrat jako první?",
           what_o=[("challenge", "Výzva"), ("technology", "Technologie"), ("residency", "Rezidence"), ("unsure", "Zatím nevím")],
-          send="Mám zájem o spolupráci", small="Ozveme se vám a&nbsp;domluvíme krátký hovor.",
+          send="Mám zájem o spolupráci", small="Nezávazně. Ozveme se vám a&nbsp;domluvíme krátký hovor, kde můžeme probrat i&nbsp;další možnosti.",
           ok="Děkujeme. Ozveme se vám a&nbsp;domluvíme krátký hovor."),
   form_h='Předregistrace',
   form_p='Nezávazně i&nbsp;bez týmu. Termíny a&nbsp;pozvánky na workshopy pošleme e-mailem.',
@@ -353,13 +353,13 @@ T = {
   par_h='Partner with a team',
   par_p='Help a team test a prototype against a real problem at your company.',
   par_proof="In the survey before the Brno evening, about a quarter of those registered wanted a contact for a pilot project.",
-  par=[("Set a challenge", "Describe a problem from your operations that a team could work on for several weeks."),
-       ("Give teams your technology", "Hardware, software or data. Teams work with your technology for several weeks and you get their feedback."),
-       ("Host a team", "A short residency after demo day: try the solution in your own environment.")],
+  par=[("challenge", "Set a challenge", "Describe a problem from your operations that a team could work on for several weeks.", "Offer a challenge"),
+       ("technology", "Give teams your technology", "Hardware, software or data. Teams work with your technology for several weeks and you get their feedback.", "Offer technology"),
+       ("residency", "Host a team", "A short residency after demo day: try the solution in your own environment.", "Offer a residency")],
   par_btn="Partner form",
-  pf=dict(h="Partner with Build Season", name="Full name", email="Work e-mail", org="Company", what="What interests you",
+  pf=dict(h="Partner with Build Season", name="Full name", email="Work e-mail", org="Company", what="What would you like to discuss first?",
           what_o=[("challenge", "Challenge"), ("technology", "Technology"), ("residency", "Residency"), ("unsure", "Not sure yet")],
-          send="Request a call", small="We will get back to you and set up a short call.",
+          send="Request a call", small="No commitment. We will get back to you and set up a short call to discuss this and other options.",
           ok="Thank you. We will get back to you and set up a short call."),
   form_h='Pre-registration',
   form_p='No team or commitment needed. We’ll email you dates and workshop invitations.',
@@ -447,6 +447,24 @@ JS = r"""
     });
   }
 
+  // Explicit partner choices fill only the existing single-interest field.
+  // Keep the native jump link and let visitors change their answer in the form.
+  const partnerChoices=document.querySelectorAll('[data-interest]');
+  function wirePartnerChoices(form,links){
+    links.forEach(link=>{
+      link.addEventListener('click',e=>{
+        if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+        if(!form.isConnected||form.hidden||form.hasAttribute('aria-busy'))return;
+        const option=form.querySelector('input[name=interest][value="'+link.dataset.interest+'"]');
+        if(!option||option.disabled||option.checked)return;
+        option.checked=true;
+        option.dispatchEvent(new Event('input',{bubbles:true}));
+        option.dispatchEvent(new Event('change',{bubbles:true}));
+      });
+      link.hidden=false;
+    });
+  }
+
   document.querySelectorAll('form.f').forEach(f=>{
     const msg=f.querySelector('.f__msg'),btn=f.querySelector('button[type=submit]'),kind=f.dataset.kind;
     const say=(t,k)=>{msg.textContent=t;msg.dataset.kind=k||''};
@@ -521,7 +539,8 @@ JS = r"""
           document.getElementById('register').textContent=C.confirmed;
           document.querySelector('.form__intro .sec__p').hidden=true;
         }
-        const focusConfirmation=canReturnFocus();
+        const focusConfirmation=canReturnFocus()||(kind==='partner'&&Array.from(partnerChoices).includes(document.activeElement));
+        if(kind==='partner')partnerChoices.forEach(link=>{link.hidden=true});
         f.replaceWith(p);
         if(focusConfirmation)p.focus();
       }catch(_){
@@ -541,6 +560,7 @@ JS = r"""
     if(C.endpoint){
       f.previousElementSibling.hidden=true;
       f.hidden=false;
+      if(kind==='partner')wirePartnerChoices(f,partnerChoices);
     }
   });
   if(C.endpoint&&'IntersectionObserver' in window){
@@ -578,7 +598,7 @@ def page(lang):
     <span class="tag">{tag}</span>
   </li>''' for n, h, p, tag, key in t["steps"])
     who = "".join(f"<li><b>{a}</b>{b}</li>" for a, b in t["who"])
-    par = "".join(f"<li><b>{a}</b>{b}</li>" for a, b in t["par"])
+    par = "".join(f'<li><b>{a}</b>{b}<br><a class="choose" href="#partner-contact" data-interest="{value}" hidden>{action} <span aria-hidden="true">↓</span></a></li>' for value, a, b, action in t["par"])
     roles = "".join(f'<option value="{v}">{l}</option>' for v, l in f["roles"])
     hours = "".join(f'<option value="{v}">{l}</option>' for v, l in f["hours_o"])
     foot = "".join(f'<a href="{h}">{l}</a>' for h, l in t["foot"])
@@ -728,10 +748,10 @@ def page(lang):
   <h3 class="pf__h" id="partner-contact" tabindex="-1">{pf["h"]}</h3>
   <p class="fallback">{t["fallback"]}</p>
   <form class="f f--light" id="partner" aria-labelledby="partner-contact" method="post" data-kind="partner" hidden>
+    <fieldset class="f__row"><legend>{pf["what"]}</legend>{opts("interest", pf["what_o"])}</fieldset>
     <div class="f__row"><label for="p-name">{pf["name"]}</label><input id="p-name" name="name" type="text" autocomplete="name" required></div>
     <div class="f__row"><label for="p-email">{pf["email"]}</label><input id="p-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
     <div class="f__row"><label for="p-org">{pf["org"]}</label><input id="p-org" name="organisation" type="text" autocomplete="organization" required></div>
-    <fieldset class="f__row"><legend>{pf["what"]}</legend>{opts("interest", pf["what_o"])}</fieldset>
     <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
     <p class="f__small f__row--wide">{pf["small"]} {t["privacy"]}</p>
     <div class="f__send f__row--wide"><button type="submit">{pf["send"]}</button><p class="f__msg" role="status" aria-live="polite"></p></div>
