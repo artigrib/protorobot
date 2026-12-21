@@ -1,0 +1,81 @@
+// Run with node --test tools/pages/menu_focus.test.js.
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
+const { resolve } = require('node:path');
+const { runInNewContext } = require('node:vm');
+const source = readFileSync(resolve(__dirname, '../../site.js'), 'utf8');
+
+function fixture() {
+  const node = () => {
+    const handlers = {}, classes = new Set();
+    return {
+      inert: false, hidden: false,
+      classList: {
+        contains: name => classes.has(name), add: name => classes.add(name),
+        remove: name => classes.delete(name),
+        toggle: (name, value) => value ? classes.add(name) : classes.delete(name)
+      },
+      addEventListener: (type, cb) => { (handlers[type] ??= []).push(cb); },
+      emit: (type, event = {}) => { for (const cb of handlers[type] || []) cb(event); },
+      setAttribute(name, value) { this[name] = value; },
+      focus() { document.activeElement = this; }
+    };
+  };
+  const btn = node(), menu = node(), header = node();
+  const skip = node(), main = node(), footer = node(), wrap = node(), link = node();
+  wrap.inert = true;
+  menu.hidden = true;
+  menu.contains = el => el === link;
+  header.contains = el => el === btn || menu.contains(el);
+  header.querySelector = s => ({ '.sh__burger': btn, '.sh__menu': menu })[s] || null;
+  const document = Object.assign(node(), {
+    activeElement: skip, documentElement: node(),
+    getElementById: id => id === 'sh' ? header : null,
+    querySelectorAll: s => s === '.skip, main, footer, .wrap' ? [skip, main, footer, wrap]
+      : s === 'main, footer, .wrap' ? [main, footer, wrap] : []
+  });
+  runInNewContext(source, {
+    document, location: { hash: '' }, window: {}, scrollY: 0,
+    matchMedia: () => ({ matches: false }), addEventListener() {}
+  });
+  const activate = (options = {}, target = '') => {
+    link.target = target; link.focus();
+    menu.emit('click', { button: 0, target: { closest: () => link }, ...options });
+  };
+  return { document, btn, menu, skip, main, footer, wrap, link, activate };
+}
+
+test('open isolates the skip link and restores pre-existing inert states on Escape', () => {
+  const f = fixture();
+  f.btn.emit('click');
+  assert.equal(f.document.activeElement, f.btn);
+  for (const el of [f.skip, f.main, f.footer, f.wrap]) assert.equal(el.inert, true);
+  f.document.emit('keydown', { key: 'Escape' });
+  assert.equal(f.menu.hidden, true);
+  assert.equal(f.btn['aria-expanded'], 'false');
+  assert.equal(f.document.activeElement, f.btn);
+  for (const el of [f.skip, f.main, f.footer]) assert.equal(el.inert, false);
+  assert.equal(f.wrap.inert, true);
+});
+
+test('new-tab and cancelled activations retain the open menu and link focus', () => {
+  const f = fixture(); f.btn.emit('click');
+  for (const [options, target] of [[{}, '_blank'], [{ ctrlKey: true }], [{ metaKey: true }],
+    [{ shiftKey: true }], [{ altKey: true }], [{ button: 1 }], [{ defaultPrevented: true }]]) {
+    f.activate(options, target);
+    assert.equal(f.menu.hidden, false);
+    assert.equal(f.document.activeElement, f.link);
+    assert.equal(f.skip.inert, true);
+  }
+});
+
+test('normal navigation closes the menu without leaving focus in hidden content', () => {
+  const f = fixture(); f.btn.emit('click'); f.activate();
+  assert.equal(f.menu.hidden, true);
+  assert.equal(f.document.activeElement, f.btn);
+  assert.equal(f.skip.inert, false);
+  assert.equal(f.wrap.inert, true);
+  f.btn.emit('click'); f.btn.emit('click');
+  assert.equal(f.wrap.inert, true);
+});

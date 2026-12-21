@@ -37,17 +37,34 @@
 
   /* ---------- the menu behind the burger ---------- */
   const isOpen = () => sh.classList.contains('sh--open');
+  const background = new Map();
   const setOpen = open => {
+    if (open === isOpen()) return;
     sh.classList.toggle('sh--open', open);
     menu.hidden = !open;
     btn.setAttribute('aria-expanded', String(open));
     root.classList.toggle('sh-lock', open);
-    document.querySelectorAll('main, footer, .wrap').forEach(el => { el.inert = open; });
-    if (open) sh.classList.remove('sh--away');
+    if (open) {
+      sh.classList.remove('sh--away');
+      if (!sh.contains(document.activeElement)) btn.focus();
+      document.querySelectorAll('.skip, main, footer, .wrap').forEach(el => {
+        background.set(el, el.inert);
+        el.inert = true;
+      });
+    } else {
+      for (const [el, inert] of background) el.inert = inert;
+      background.clear();
+    }
   };
   sh.addEventListener('focusin', () => sh.classList.remove('sh--away'));
   btn.addEventListener('click', () => setOpen(!isOpen()));
-  menu.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+  menu.addEventListener('click', e => {
+    const link = e.target.closest('a');
+    // New-tab and modified clicks leave this page open; keep its focus intact.
+    if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || link.target === '_blank') return;
+    if (menu.contains(document.activeElement)) btn.focus();
+    setOpen(false);
+  });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) { setOpen(false); btn.focus(); } });
   wide.addEventListener?.('change', () => { if (wide.matches && isOpen()) setOpen(false); });
 
