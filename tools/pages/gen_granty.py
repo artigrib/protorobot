@@ -1,4 +1,5 @@
 import json, sys, os
+from html import escape
 ROOT = sys.argv[1]
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -15,12 +16,17 @@ T = {
   prague="Výzvy OP TAK pro malé a střední podniky (vouchery, Aplikace, úvěry Expanze) vyžadují, aby se projekt realizoval mimo Prahu. Rozhoduje místo realizace, ne sídlo firmy. Pro projekty v Praze zůstávají hlavně TA ČR, CzechInvest, programy EU, akcelerátory a kredity.",
   disclaimer="Podmínky a termíny se mění. Před podáním vždy ověřte na webu programu. Nejde o právní ani finanční poradenství.",
   hsoon="Nejbližší termíny", soonnote="příštích 90 dní", filterlabel="Filtr podle typu",
+  search="Hledat program", example="Např. hardware, GPU, EIC", availability="Dostupnost", reset="Zrušit filtry",
+  found="Nalezeno", noresults="Žádný program neodpovídá výběru. Zkuste jiný dotaz nebo zrušte filtry.",
+  states=[("listed","Bez uzavřených"), ("dated","S termínem uzávěrky či konce"), ("rolling","Průběžně"),
+          ("upcoming","Otevřou se později"), ("watch","Bez pevného termínu"), ("paused","Pozastavené"),
+          ("closed","Uzavřené"), ("all","Včetně uzavřených")],
   missing="Chybí tu program, nebo něco nesedí? Napište nám přes Lumu nebo LinkedIn.",
   foot="© 2026 PROTO ROBOT. Máme toho hodně. A&nbsp;proto robot.",
   footlinks=[("/","Domů"),("/1/","#1"),("/0/","#0"),("/dilny/","Kde stavět"),("/akce/","Co chystáme")],
   t=dict(close="uzávěrka", open="otevírá se", end="konec programu", past="uplynulo", when="termín", today="dnes", all="Vše",
          batch="plné žádosti", brussels="Brusel", checked="Ověřeno", status="Stav", opened="otevřeno od",
-         none="V příštích 90 dnech nejsou známé žádné termíny.", showpast="Ukázat uzavřené", hidepast="Skrýt uzavřené"),
+         none="V příštích 90 dnech nejsou známé žádné termíny."),
   cats=[("cz","České dotace a granty"),("support","Podpora a služby"),("eu","Evropská unie"),("cascade","Kaskádové výzvy EU"),
         ("accel","Akcelerátory a soutěže"),("compute","Výpočetní kapacita a kredity"),("hw","Hardware a výroba"),("school","Školy a neziskovky")],
  ),
@@ -36,12 +42,17 @@ T = {
   prague="OP TAK calls for SMEs (vouchers, Aplikace, Expanze loans) require the project to be carried out outside Prague. What counts is where the project happens, not where the company is registered. For projects in Prague the main options are TA ČR, CzechInvest, EU programmes, accelerators and credits.",
   disclaimer="Terms and dates change. Always check the programme's website before applying. This is not legal or financial advice.",
   hsoon="Upcoming dates", soonnote="next 90 days", filterlabel="Filter by type",
+  search="Search programmes", example="Try hardware, GPU, EIC", availability="Availability", reset="Clear filters",
+  found="Showing", noresults="No programmes match. Try a different search or clear the filters.",
+  states=[("listed","Exclude closed"), ("dated","With a deadline or end date"), ("rolling","Rolling"),
+          ("upcoming","Opening later"), ("watch","No confirmed date"), ("paused","Paused"),
+          ("closed","Closed"), ("all","Include closed")],
   missing="Missing a programme, or something is off? Message us on Luma or LinkedIn.",
   foot='© 2026 PROTO ROBOT. <span lang="cs">Máme toho hodně. A&nbsp;proto robot.</span>',
   footlinks=[("/en/","Home"),("/en/1/","#1"),("/en/0/","#0"),("/en/dilny/","Where to build"),("/en/akce/","What's next")],
   t=dict(close="closes", open="opens", end="programme ends", past="passed", when="timing", today="today", all="All",
          batch="full proposals", brussels="Brussels", checked="Checked", status="Status", opened="open since",
-         none="No known dates in the next 90 days.", showpast="Show closed", hidepast="Hide closed"),
+         none="No known dates in the next 90 days."),
   cats=[("cz","Czech grants"),("support","Support and services"),("eu","European Union"),("cascade","EU cascade calls"),
         ("accel","Accelerators and competitions"),("compute","Compute and credits"),("hw","Hardware and manufacturing"),("school","Schools and non-profits")],
  ),
@@ -49,6 +60,7 @@ T = {
 
 # name, cat, url, dates[(iso, kind[, Brussels time])], amount(cs,en), text(cs,en),
 # timing when there's no upcoming date (cs,en), optional status and date checked
+ROLLING = ("průběžně", "rolling")
 I = [
  ("CzechInvest: Technologická inkubace","cz","https://czechinvest.gov.cz/cz/Homepage/Novinky/Listopad-cs/Dalsich-100-milionu-pro-inovace-Technologicka-inkubace-rozsiruje-podporu-ceskym-startupum",[],
   ("až 5 mil. Kč","up to CZK 5M"),
@@ -84,15 +96,15 @@ I = [
  ("EDIH CTU (CIIRC ČVUT)","support","https://www.edihctu.eu/realizace-sluzeb/",[],
   ("služby se slevou","discounted services"),
   ("Test before Invest, testbed RICAIP v CIIRC, robotické laboratoře ČVUT a AI helpdesk pro malé a střední podniky.",
-   "Test before Invest, the RICAIP testbed at CIIRC, CTU robotics labs and an AI helpdesk for SMEs."),("průběžně","rolling")),
+   "Test before Invest, the RICAIP testbed at CIIRC, CTU robotics labs and an AI helpdesk for SMEs."), ROLLING),
  ("ČVUT InQbay","support","https://www.inqbay.cvut.cz/",[],None,
-  ("Inkubátor ČVUT pro studenty, výzkumníky a začínající firmy.","The CTU incubator for students, researchers and early-stage companies."),("průběžně","rolling")),
+  ("Inkubátor ČVUT pro studenty, výzkumníky a začínající firmy.","The CTU incubator for students, researchers and early-stage companies."), ROLLING),
  ("Pražský inovační institut","support","https://www.prazskyinovacniinstitut.cz/",[],None,
   ("Ústav hl. m. Prahy: startupové konzultace, startup studio, vzdělávání a Prague Smart Accelerator.",
-   "Run by the City of Prague: startup consultations, a startup studio, training and the Prague Smart Accelerator."),("průběžně","rolling")),
+   "Run by the City of Prague: startup consultations, a startup studio, training and the Prague Smart Accelerator."), ROLLING),
  ("JIC Brno: JICbooster","support","https://www.jic.cz/early-stage-startups",[],None,
   ("Inkubátor ve dvou fázích: validace (2 až 6 měsíců) a vstup na trh (1 až 2 roky). Vstup po prezentaci projektu.",
-   "Incubator in two phases: validation (2 to 6 months) and go-to-market (1 to 2 years). Entry by pitching the project."),("průběžně","rolling")),
+   "Incubator in two phases: validation (2 to 6 months) and go-to-market (1 to 2 years). Entry by pitching the project."), ROLLING),
 
  ("EIC Accelerator","eu","https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
   [(date,"batch","17:00") for date in ("2027-01-20","2027-03-17","2027-09-01","2027-11-04")],
@@ -114,7 +126,7 @@ I = [
  ("Erasmus pro mladé podnikatele","eu","https://www.erasmus-entrepreneurs.eu/",[],
   ("příspěvek na cestu a pobyt","travel and living allowance"),
   ("Až 6 měsíců u zkušeného podnikatele v jiné zemi. Pro ty, kdo podnikat plánují nebo podnikají nejvýše 3 roky.",
-   "Up to 6 months with an experienced entrepreneur in another country. For people planning a business or running one for up to 3 years."),("průběžně","rolling")),
+   "Up to 6 months with an experienced entrepreneur in another country. For people planning a business or running one for up to 3 years."), ROLLING),
  ("Erasmus+ KA210: malá partnerství","eu","https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/small-scale-partnerships",[],
   ("30 000 nebo 60 000 €","€30k or €60k"),
   ("Paušální grant pro partnerství nejméně dvou organizací ze dvou zemí, žádat může veřejná i soukromá organizace.",
@@ -126,7 +138,7 @@ I = [
   ("2. kolo plánováno na 2. čtvrtletí 2027","round 2 planned for Q2 2027")),
  ("Cascade Funding Hub","cascade","https://cascadefunding.eu/",[],None,
   ("Soukromý přehled kaskádových výzev (FSTP) z projektů EU, hodí se ke sledování robotických open calls.",
-   "A private aggregator of EU cascade (FSTP) calls, useful for tracking robotics open calls."),("průběžně","rolling")),
+   "A private aggregator of EU cascade (FSTP) calls, useful for tracking robotics open calls."), ROLLING),
 
  ("Y Combinator","accel","https://www.ycombinator.com/apply",[("2026-11-02","close")],
   ("500 000 $","$500k"),
@@ -150,39 +162,39 @@ I = [
  ("HAX (SOSV)","accel","https://hax.co/",[],
   ("až 550 000 $","up to $550k"),
   ("Pre-seed investice jen do hardwarových firem. První investice podle FAQ 250 000 $.",
-   "Pre-seed investment in hardware companies only. First cheque per the FAQ is $250k."),("průběžně","rolling")),
+   "Pre-seed investment in hardware companies only. First cheque per the FAQ is $250k."), ROLLING),
  ("Antler","accel","https://www.antler.co/",[],
   ("až 500 000 € v Evropě","up to €500k in Europe"),
   ("Rezidence, kde si najdete spoluzakladatele. Běhy od března a září, nejbližší pobočky mimo Česko.",
-   "A residency where you find a co-founder. Cohorts start in March and September; the nearest locations are outside Czechia."),("průběžně","rolling")),
+   "A residency where you find a co-founder. Cohorts start in March and September; the nearest locations are outside Czechia."), ROLLING),
  ("Entrepreneur First","accel","https://www.joinef.com/",[],
   ("až 250 000 $","up to $250k"),
   ("Program pro jednotlivce s hledáním spoluzakladatele, v Londýně, Bangalore a San Francisku.",
-   "Programme for individuals with co-founder matching, in London, Bangalore and San Francisco."),("průběžně","rolling")),
+   "Programme for individuals with co-founder matching, in London, Bangalore and San Francisco."), ROLLING),
 
  ("EuroHPC AI Factories","compute","https://eurohpc-ju.europa.eu/ai-factories/ai-factories-access-calls_en",[],
   ("Fast Lane až 50 000 GPU hodin","Fast Lane up to 50,000 GPU hours"),
   ("Přístup pro startupy a malé a střední podniky: Playground pro začátek a Fast Lane na 1 až 3 měsíce se schválením do 4 pracovních dnů.",
-   "Access for startups and SMEs: Playground to start and Fast Lane for 1 to 3 months with approval within 4 working days."),("průběžně","rolling")),
+   "Access for startups and SMEs: Playground to start and Fast Lane for 1 to 3 months with approval within 4 working days."), ROLLING),
  ("Czech AI Factory","compute","https://www.ciirc.cvut.cz/en/czech-ai-factory-launches-czech-republic-offers-its-own-ai-services-and-supercomputing-capacity/",[],None,
   ("Konsorcium IT4Innovations a CIIRC ČVUT: výpočetní kapacita, data, odborná podpora a testování AI pro firmy a startupy.",
-   "IT4Innovations and CIIRC CTU consortium: compute, data, expert support and AI testing for companies and startups."),("průběžně","rolling")),
+   "IT4Innovations and CIIRC CTU consortium: compute, data, expert support and AI testing for companies and startups."), ROLLING),
  ("NVIDIA Inception","compute","https://www.nvidia.com/en-us/startups/",[],
   ("zdarma, bez podílu","free, no equity"),
   ("Kurzy DLI, zvýhodněné ceny vybraného hardwaru a cloudové kredity od NVIDIA a partnerů.",
-   "DLI courses, preferred pricing on selected hardware and cloud credits from NVIDIA and partners."),("průběžně","rolling")),
+   "DLI courses, preferred pricing on selected hardware and cloud credits from NVIDIA and partners."), ROLLING),
  ("AWS Activate","compute","https://aws.amazon.com/startups/credits",[],
   ("až 5 000 $, s investorem až 200 000 $","up to $5k, up to $200k via an investor"),
-  ("Kredity AWS pro firmy před sérií B založené za posledních 10 let.","AWS credits for pre-Series B companies founded in the last 10 years."),("průběžně","rolling")),
+  ("Kredity AWS pro firmy před sérií B založené za posledních 10 let.","AWS credits for pre-Series B companies founded in the last 10 years."), ROLLING),
  ("Google for Startups Cloud","compute","https://cloud.google.com/startup",[],
   ("2 000 $, AI startupy až 350 000 $","$2k, AI startups up to $350k"),
-  ("Úroveň Start pro všechny, vyšší kredity pro startupy s financováním od pre-seed do série A.","Start tier for everyone, larger credits for startups funded from pre-seed to Series A."),("průběžně","rolling")),
+  ("Úroveň Start pro všechny, vyšší kredity pro startupy s financováním od pre-seed do série A.","Start tier for everyone, larger credits for startups funded from pre-seed to Series A."), ROLLING),
  ("OVHcloud Startup Program","compute","https://startup.ovhcloud.com/en/",[],
   ("10 000 € kreditů","€10k in credits"),
-  ("Kredity na 12 měsíců, scaleupy až 100 000 €.","Credits for 12 months; scaleups up to €100k."),("průběžně","rolling")),
+  ("Kredity na 12 měsíců, scaleupy až 100 000 €.","Credits for 12 months; scaleups up to €100k."), ROLLING),
  ("Scaleway Startup Program","compute","https://www.scaleway.com/en/startup-program/",[],
   ("1 000 až 36 000 € kreditů","€1k to €36k in credits"),
-  ("Úrovně Founders, Early Stage a Growth, žádosti se posuzují měsíčně.","Founders, Early Stage and Growth tiers; applications reviewed monthly."),("průběžně","rolling")),
+  ("Úrovně Founders, Early Stage a Growth, žádosti se posuzují měsíčně.","Founders, Early Stage and Growth tiers; applications reviewed monthly."), ROLLING),
 
  ("JLC Hardware Accelerator","hw","https://jlc3dp.com/hardware-accelerator",[("2026-12-31","end")],
   ("kupóny až 1 600 $","coupons up to $1,600"),
@@ -191,17 +203,17 @@ I = [
  ("Bambu Lab Let's Make It Fund","hw","https://blog.bambulab.com/lets-make-it-fund-program-for-makers-who-want-to-achieve-the-impossible",[],
   ("až 300 000 $ na projekt","up to $300k per project"),
   ("Granty na odvážné maker projekty, každé čtvrtletí vyberou 2 až 5. Tiskárna Bambu Lab není podmínkou.",
-   "Grants for ambitious maker projects, 2 to 5 picked each quarter. A Bambu Lab printer is not required."),("průběžně","rolling")),
+   "Grants for ambitious maker projects, 2 to 5 picked each quarter. A Bambu Lab printer is not required."), ROLLING),
  ("PCBWay Sponsorship","hw","https://www.pcbway.com/project/sponsor/learnsponsor.aspx",[],
   ("kupóny na DPS","PCB coupons"),
   ("Sponzorovaná výroba DPS po schválení projektu, pro studenty, učitele i další autory projektů. Poštovné se platí.",
-   "Sponsored PCB fabrication after project approval, for students, teachers and other makers. You pay shipping."),("průběžně","rolling")),
+   "Sponsored PCB fabrication after project approval, for students, teachers and other makers. You pay shipping."), ROLLING),
  ("Autodesk Fusion for Startups","hw","https://www.autodesk.com/products/fusion-360/startups",[],
   ("zvýhodněně na 3 roky","discounted for 3 years"),
-  ("Až 10 uživatelů pro registrované firmy, které navrhují fyzické produkty.","Up to 10 users for registered companies designing physical products."),("průběžně","rolling")),
+  ("Až 10 uživatelů pro registrované firmy, které navrhují fyzické produkty.","Up to 10 users for registered companies designing physical products."), ROLLING),
  ("Onshape for Startups","hw","https://onshape.com/en/startups/faq",[],
   ("1 rok zdarma","1 year free"),
-  ("5 licencí Professional pro nové zákazníky, lze žádat znovu.","5 Professional seats for new customers; you can reapply."),("průběžně","rolling")),
+  ("5 licencí Professional pro nové zákazníky, lze žádat znovu.","5 Professional seats for new customers; you can reapply."), ROLLING),
 
  ("Nadace ČEZ: Podpora regionů","school","https://www.nadacecez.cz/cs/vyhlasovana-grantova-rizeni/podpora-regionu-110046",[("2026-11-12","close"),("2027-01-04","open")],None,
   ("Pro právnické osoby se sídlem v ČR na veřejně prospěšné projekty, včetně vzdělávání a vědy. Maximální částka není stanovena.",
@@ -209,8 +221,18 @@ I = [
 ]
 
 def localise(k, name, cat, url, dates, amount, text, when, details=None):
+    details = dict(details or {})
+    if when == ROLLING:
+        details.setdefault("status", "rolling")
+    other = 1 - k
+    terms = [dict(T["en" if k == 0 else "cs"]["cats"])[cat], text[other], amount[other] if amount else ""]
     return dict(name=name, cat=cat, url=url, dates=dates, amount=amount[k] if amount else "",
-                text=text[k], when=when[k] if when else "", **(details or {}))
+                alternate=" ".join(terms).strip(),
+                text=text[k], when=when[k] if when else "", **details)
+
+def options(pairs):
+    return "".join(f'<option value="{escape(key)}">{escape(label)}</option>' for key, label in pairs)
+
 
 TPL = open(os.path.join(HERE, "tpl_granty.html"), encoding="utf-8").read()
 base = open(os.path.join(HERE, "tpl.html"), encoding="utf-8").read()
@@ -219,9 +241,10 @@ for lang, t in T.items():
     k = 0 if lang == "cs" else 1
     items = [localise(k, *item) for item in I]
     rep = {kk: v for kk, v in t.items() if isinstance(v, str)}
-    rep.update(lang=lang, basecss=base, homehref=("/" if lang=="cs" else "/en/"), selfhref=("/granty/" if lang=="cs" else "/en/granty/"),
+    rep.update(categories=options([("all", t["t"]["all"]), *t["cats"]]), states=options(t["states"]),
+               lang=lang, basecss=base, homehref=("/" if lang=="cs" else "/en/"), selfhref=("/granty/" if lang=="cs" else "/en/granty/"),
                footlinks="".join(f'<a href="{h}">{l}</a>' for h,l in t["footlinks"]),
-               datajson=json.dumps(dict(lang=lang, t=t["t"], cats=t["cats"], items=items), ensure_ascii=False))
+               datajson=json.dumps(dict(lang=lang, t=t["t"], cats=t["cats"], items=items), ensure_ascii=False).replace("<", r"\u003c"))
     html = TPL
     for kk, v in rep.items():
         html = html.replace("{{"+kk+"}}", v)

@@ -107,13 +107,17 @@ Run `node --test tools/pages/workshop_navigation.test.js` for the map/list navig
 GitHub Pages serves the main branch from the repository root. Pushing to main publishes within a minute or two.
 DNS: `protorobot.cz` A records → 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153; `www` CNAME → `<github-user>.github.io`.
 
-## Grants list (since 30 Oct 2026)
+## Grants catalogue
 
-    granty/index.html, en/granty/index.html   "Peníze na roboty": grants, EU calls, accelerators, compute credits and
-                    hardware perks for robotics startups, filter by type. "Closing soon" shows deadlines in the next 90 days
-                    and is computed in the browser, so passed dates drop out and get struck through on their own.
-                    Both files are generated from one data list; every item was checked on its official page on 30 Oct 2026.
-                    Recheck monthly: amounts and calls change. The map page and the grants page share header and footer.
+Run `python3 tools/pages/gen_granty.py .` to build both languages, then
+`node --test tools/pages/grant_search.test.js` to check the filters and calendar.
+Search matches the name, category, amount and description in either language without accents.
+Search, type and availability apply to the list and the next 90 days together.
+
+The default excludes closed programmes. A listing is not proof that applications are open.
+Use ROLLING for ongoing programmes without dates. For rolling applications with scheduled
+review rounds, keep status="rolling" and use batch dates. Mark pauses and closures explicitly
+if dates alone cannot describe them. Timed cut-offs use Brussels time.
 
 ## Page generators
 

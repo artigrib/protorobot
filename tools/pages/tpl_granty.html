@@ -65,15 +65,22 @@ section{margin-top:var(--s4)}
 @media (max-width:359px){.soon{grid-template-columns:1fr}}
 .empty{grid-column:1/-1;font-size:18px;color:var(--grey-text)}
 
-.legend{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font:400 15px/1.1 var(--font);min-height:44px;max-width:100%;padding:5px 18px;border:2px solid var(--black);border-radius:999px;background:transparent;color:var(--black);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.01em}
-.chip[aria-pressed="true"]{background:var(--black);color:var(--white)}
-.chip[hidden]{display:none}
-.chip .c{opacity:.6}
-.filters{position:sticky;top:calc(var(--pill-h) + 2*var(--g));z-index:5;background:var(--grey);padding:var(--s1) 0;margin-top:var(--s4)}
-
+[hidden]{display:none!important}
+.filters{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px 16px;align-items:end;background:var(--grey);padding:12px 0;margin-top:var(--s2);border-bottom:1px solid var(--black)}
+.filters label{min-width:0;font-size:14px;font-weight:600}
+.filters input,.filters select{display:block;width:100%;margin-top:6px;border:1.5px solid var(--black);border-radius:24px;padding:0 16px;height:46px;color:inherit;font:400 16px var(--font);background:var(--white)}
+.filters input::placeholder{color:var(--grey-text)}
+.actions{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;font-size:16px;min-height:44px;font-variant-numeric:tabular-nums}
+.actions button{font:inherit;color:inherit;background:none;border:0;text-decoration:underline;text-underline-offset:.2em;cursor:pointer;min-height:44px}
+.actions button:hover{color:var(--grey-text)}
+#dates,#no-results{margin-top:var(--s3)}
+@media(min-width:1050px) and (min-height:740px){.filters{position:sticky;top:calc(var(--pill-h) + 2*var(--g));z-index:5}html{scroll-padding-top:236px}}
+@media(max-width:1049px),(max-height:739px){html{scroll-padding-top:96px}}
+@media(max-width:1049px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters label:first-child{grid-column:1/-1}}
+@media(max-width:670px){.filters{grid-template-columns:1fr;gap:12px}}
+.row{overflow-wrap:anywhere}
+.row.closed h3 a{color:var(--grey-text)}
 .grp{margin-top:var(--s3)}
-.grp[hidden]{display:none}
 .grp h2{font-weight:300;font-size:clamp(28px,3.4vw,48px);line-height:1;letter-spacing:-.04em;border-bottom:1px solid var(--black);padding-bottom:var(--s1)}
 .row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) 190px;gap:6px var(--s2);padding:var(--s2) 0;border-bottom:1px solid var(--grey-line);align-items:start}
 .row h3{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
@@ -98,16 +105,8 @@ section{margin-top:var(--s4)}
 .foot a::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:max(100%,44px);transform:translateX(-50%)}
 .foot :focus-visible{outline-color:var(--white)}
 .foot__meta{width:100%;color:rgba(255,255,255,.7);font-size:14px;padding-top:var(--s1)}
-html{scroll-padding-top:200px}
-@media (min-width:821px) and (max-width:1250px){html{scroll-padding-top:250px}}
-@media (max-width:820px){.filters{position:static}html{scroll-padding-top:90px}.row{grid-template-columns:minmax(0,1fr) minmax(0,38%)}.row p{grid-column:1/-1;grid-row:2}.when{grid-column:2;grid-row:1}}
+@media (max-width:820px){.row{grid-template-columns:minmax(0,1fr) minmax(0,38%)}.row p{grid-column:1/-1;grid-row:2}.when{grid-column:2;grid-row:1}}
 @media (max-width:480px){.row{grid-template-columns:minmax(0,1fr)}.when{grid-column:1;grid-row:auto;text-align:left}.when b{display:inline}.when span{margin-right:8px}.when small{display:inline;margin-left:8px}}
-.pastbtn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-size:15px;cursor:pointer}
-.pastbtn:hover{background:var(--black,#000);color:#fff;border-color:var(--black,#000)}
-.row.closed{display:none}
-.showpast .row.closed{display:grid}
-.grp.allclosed{display:none}
-.showpast .grp.allclosed:not([hidden]){display:block}
 .missing{margin-top:var(--s4);font-size:clamp(20px,2vw,28px);line-height:1.25;letter-spacing:-.015em;max-width:34em}
 @media (pointer:coarse){.quote__link,.links a,.src a,.foot a,.row h3 a,.chapters a{display:inline-flex;align-items:center;min-height:44px}}
 @media (max-width:640px){.top{flex-wrap:nowrap}.top nav{flex-wrap:nowrap;overflow-x:auto;min-width:0;scrollbar-width:none;padding-right:24px}.top nav::-webkit-scrollbar{display:none}.top .pill{height:44px;flex:none}}
@@ -142,14 +141,20 @@ html{scroll-padding-top:200px}
 <div class="prague"><b>{{praguelabel}}</b><p>{{prague}}</p></div>
 <p class="disclaimer">{{disclaimer}}</p>
 
-<section aria-labelledby="h-soon">
+<form id="filters" class="filters" role="search" aria-label="{{search}}" hidden>
+  <label>{{search}}<input type="search" id="query" placeholder="{{example}}" autocomplete="off" enterkeyhint="search"></label>
+  <label>{{filterlabel}}<select id="category">{{categories}}</select></label>
+  <label>{{availability}}<select id="availability">{{states}}</select></label>
+  <div class="actions">
+    <span role="status" aria-atomic="true">{{found}} <b id="matches"></b></span>
+    <button type="reset" hidden>{{reset}}</button>
+  </div>
+</form>
+<p id="no-results" class="empty" hidden>{{noresults}}</p>
+<section id="dates" aria-labelledby="h-soon" hidden>
   <div class="sechead"><h2 id="h-soon">{{hsoon}}</h2><span class="note">{{soonnote}}</span></div>
   <div class="soon" id="soon"></div>
 </section>
-
-<div class="filters"><div class="legend" id="legend" role="group" aria-label="{{filterlabel}}">
-  <button class="pastbtn" id="pastbtn" type="button" aria-controls="list" aria-expanded="false" hidden></button>
-</div></div>
 <div id="list"></div>
 <p class="missing">{{missing}}</p>
 </main>
@@ -176,36 +181,60 @@ const fmt=(iso,alwaysYear=false)=>{
   return date+(alwaysYear||year!==now.year?" "+year:"");
 };
 const inDays=n=>n===0?D.t.today:(D.lang==="cs"?(n===1?"zítra":`za ${n} ${n<5?"dny":"dní"}`):(n===1?"tomorrow":`in ${n} days`));
-const G=D.items,soon=[];
-for(const g of G){
-  // Availability and scheduled events are independent. A rolling application can have review rounds.
+function normalize(value){
+  return value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9]+/g," ").trim();
+}
+
+const categories=new Map(D.cats);
+for(const g of D.items){
+  g.search=normalize([g.name,categories.get(g.cat),g.amount,g.text,g.alternate].join(" "));
+  g.availability=g.status||"watch";
   g.closed=g.status==="closed";
+  g.events=[];
   if(g.closed||g.status==="paused"||!g.dates.length)continue;
   const events=g.dates.slice().sort((a,b)=>a[0].localeCompare(b[0]));
   const upcoming=events.filter(([date,,time])=>date>today||(date===today&&(!time||time>now.hour+":"+now.minute)));
-  for(const [date,kind,time] of upcoming){
-    if(daysTo(date)<=90)soon.push({g,date,kind,time});
-  }
+  g.events=upcoming.filter(([date])=>daysTo(date)<=90);
   g.next=upcoming[0];
-  if(!g.next&&g.status!=="rolling"){
+  // Rolling applications can have dated reviews without a closing date.
+  if(g.status==="rolling")continue;
+  if(g.next){
+    g.availability=g.next[1]==="open"?"upcoming":"dated";
+  }else{
     const [date,kind]=events[events.length-1];
     g.closed=kind==="close"||kind==="end";
+    g.availability=g.closed?"closed":"watch";
     g.next=[date,g.closed?"past":"opened"];
   }
 }
-const listed=G.filter(g=>!g.closed);
-document.getElementById("count").textContent=listed.length;
 
-const sb=document.getElementById("soon");
-if(!soon.length)sb.innerHTML=`<p class="empty">${D.t.none}</p>`;
-soon.sort((a,b)=>a.date.localeCompare(b.date));
-for(const {g,date,kind,time} of soon){
-  const a=document.createElement("a");
-  a.className="dl";a.href=g.url;a.target="_blank";a.rel="noopener";
-  a.innerHTML=`<time class="d" datetime="${date}">${fmt(date)}</time>
+function selectGrants(programmes,query,category,availability){
+  const words=normalize(query).split(" ").filter(Boolean);
+  const items=programmes.filter(g=>
+    (category==="all"||g.cat===category) &&
+    (availability==="all"||(availability==="listed"?!g.closed:g.availability===availability)) &&
+    words.every(word=>g.search.includes(word)));
+  const dates=items.flatMap(g=>g.events.map(([date,kind,time])=>({g,date,kind,time})));
+  dates.sort((a,b)=>a.date.localeCompare(b.date)||(a.time||"24:00").localeCompare(b.time||"24:00"));
+  return {items,dates};
+}
+
+// Render catalogue
+const form=document.getElementById("filters");
+const query=document.getElementById("query");
+const category=document.getElementById("category");
+const availability=document.getElementById("availability");
+const reset=form.querySelector("button");
+const list=document.getElementById("list");
+const calendar=document.getElementById("soon");
+document.getElementById("count").textContent=D.items.length;
+
+function dateCard({g,date,kind,time}){
+  return `<a class="dl" href="${esc(g.url)}" target="_blank" rel="noopener">
+    <time class="d" datetime="${date}">${fmt(date)}</time>
     <span class="in">${D.t[kind]} · ${inDays(daysTo(date))}${time?`<br>${time} ${D.t.brussels}`:""}</span>
-    <span class="n">${esc(g.name)}</span>${g.amount?`<span class="k">${esc(g.amount)}</span>`:""}`;
-  sb.appendChild(a);
+    <span class="n">${esc(g.name)}</span>${g.amount?`<span class="k">${esc(g.amount)}</span>`:""}</a>`;
 }
 
 function timing(g){
@@ -214,51 +243,36 @@ function timing(g){
   const cls=g.closed?"past":(kind!=="opened"&&daysTo(date)<=30?"live":"");
   return `<div class="when ${cls}"><span>${D.t[kind]}</span><b><time datetime="${date}">${fmt(date)}</time></b>${time?`<small>${time} ${D.t.brussels}</small>`:""}</div>`;
 }
-const list=document.getElementById("list");
-D.cats.forEach(([k,label])=>{
-  const items=G.filter(g=>g.cat===k);if(!items.length)return;
-  const s=document.createElement("section");s.className="grp";s.dataset.cat=k;s.setAttribute("aria-label",label);
-  if(items.every(g=>g.closed))s.classList.add("allclosed");
-  s.innerHTML=`<h2>${esc(label)}</h2>`+items.map(g=>{
-    const checked=g.checked?`<small class="checked">${D.t.checked} <time datetime="${g.checked}">${fmt(g.checked,true)}</time></small>`:"";
-    return `<div class="row${g.closed?" closed":""}"><div><h3><a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.name)}</a></h3>${g.amount?`<span class="amt">${esc(g.amount)}</span>`:""}</div><p>${esc(g.text)}${checked}</p>${timing(g)}</div>`}).join("");
-  list.appendChild(s)});
-
-const lg=document.getElementById("legend"),pb=document.getElementById("pastbtn");
-const chips=[["all",D.t.all],...D.cats].map(([key,label])=>{
-  const items=G.filter(g=>key==="all"||g.cat===key);
-  const closed=items.filter(g=>g.closed).length;
-  const button=document.createElement("button");
-  button.className="chip";button.type="button";button.setAttribute("aria-controls","list");
-  button.innerHTML=`${esc(label)} <span class="c"></span>`;
-  button.addEventListener("click",()=>filter(key,list.classList.contains("showpast")));
-  lg.insertBefore(button,pb);
-  return {key,button,closed,total:items.length};
-});
-let cur="all";
-function filter(key,expanded){
-  const count=chips.find(c=>c.key===key).closed;
-  if(!count)expanded=false;
-  cur=key;
-  for(const c of chips){
-    const visible=c.total-(expanded?0:c.closed);
-    c.button.hidden=!visible;
-    c.button.setAttribute("aria-pressed",String(c.key===key));
-    c.button.querySelector(".c").textContent=visible;
-  }
-  list.classList.toggle("showpast",expanded);
-  list.querySelectorAll(".grp").forEach(s=>s.hidden=key!=="all"&&s.dataset.cat!==key);
-  pb.hidden=!count;
-  pb.textContent=`${expanded?D.t.hidepast:D.t.showpast} (${count})`;
-  pb.setAttribute("aria-expanded",String(expanded));
-  if(list.getBoundingClientRect().top<lg.getBoundingClientRect().bottom)list.scrollIntoView();
+function programmeRow(g){
+  const checked=g.checked?`<small class="checked">${D.t.checked} <time datetime="${g.checked}">${fmt(g.checked,true)}</time></small>`:"";
+  return `<div class="row${g.closed?" closed":""}"><div><h3><a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.name)}</a></h3>${g.amount?`<span class="amt">${esc(g.amount)}</span>`:""}</div><p>${esc(g.text)}${checked}</p>${timing(g)}</div>`;
 }
-pb.addEventListener("click",()=>{
-  const selected=chips.find(c=>c.key===cur);
-  const collapse=list.classList.contains("showpast");
-  filter(collapse&&selected.closed===selected.total?"all":cur,!collapse);
-});
-filter("all",false);
+
+function render(){
+  const {items,dates}=selectGrants(D.items,query.value,category.value,availability.value);
+  document.getElementById("matches").textContent=items.length+" / "+D.items.length;
+  document.getElementById("no-results").hidden=items.length!==0;
+  document.getElementById("dates").hidden=items.length===0;
+  reset.hidden=!query.value&&category.value==="all"&&availability.value==="listed";
+  calendar.innerHTML=dates.length?dates.map(dateCard).join(""):`<p class="empty">${esc(D.t.none)}</p>`;
+  list.innerHTML=D.cats.map(([key,label])=>{
+    const group=items.filter(g=>g.cat===key);
+    return group.length?`<section class="grp" aria-label="${esc(label)}"><h2>${esc(label)}</h2>${group.map(programmeRow).join("")}</section>`:"";
+  }).join("");
+}
+function applyFilters(){
+  render();
+  const first=document.getElementById(list.childElementCount?"dates":"no-results");
+  if(first.getBoundingClientRect().top<form.getBoundingClientRect().bottom){
+    first.scrollIntoView({block:"start",behavior:"instant"});
+  }
+}
+form.addEventListener("input",applyFilters);
+form.addEventListener("submit",e=>{e.preventDefault();list.querySelector("a")?.focus()});
+form.addEventListener("reset",()=>requestAnimationFrame(()=>{applyFilters();query.focus()}));
+window.addEventListener("pageshow",render);
+render();
+form.hidden=false;
 </script>
 </body>
 </html>
