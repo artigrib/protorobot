@@ -48,6 +48,29 @@ function exercisePage(html,path,Params){
     pin.fire("keydown",{key:"Enter",preventDefault(){}});
     check(active===entry.card.querySelector("h3")&&entry.card.scrolled,"Enter on pin returns to card");
   }
+  const brno=path.includes("/brno/");
+  function checkMatches(query,expected,access=[]){
+    search.value=query;
+    for(const input of finder.inputs)input.checked=access.includes(input.value);
+    ctx.apply();
+    const actual=places.filter((p,i)=>!entries[i].card.hidden).map(p=>p.n);
+    check(JSON.stringify(actual)===JSON.stringify(expected),query+": "+JSON.stringify(actual)+" != "+JSON.stringify(expected));
+    for(const [i,p] of places.entries())if(pins[p.n]){
+      const visible=expected.includes(p.n);
+      check(pins[p.n].attrs["aria-hidden"]===String(!visible)&&pins[p.n].attrs.tabindex===(visible?"0":"-1"),query+": pin "+p.n+" matches list");
+    }
+  }
+  for(const query of ["milling machine","milling","mill","frézka","frézování","frézovat"])
+    checkMatches(query,brno?[1]:[4,5]);
+  for(const query of ["CNC milling","CNC mill","CNC frézka","CNC frézování"])
+    checkMatches(query,brno?[1]:[5]);
+  for(const query of ["3D scan","3D scanning","3D scanner","3D skener","3-D skenování","3D skenovat"])
+    checkMatches(query,brno?[]:[2]);
+  checkMatches("3D tisk",brno?[3]:[2,3],["public"]);
+  checkMatches("laser cutting",brno?[]:[2,3],["public"]);
+  checkMatches("CNC milling",[],["public"]);
+  checkMatches("frézka",brno?[]:[4],["public"]);
+  checkMatches("",brno?[1,2,3,4]:[1,2,3,4,5,6,7,8,9]);
   search.value="no-such-workshop-123";ctx.apply();
   check(results.hidden&&panel.hidden&&get("unmapped").hidden,"empty search hides result and note");
   if(!path.includes("/brno/")){
@@ -59,7 +82,7 @@ function exercisePage(html,path,Params){
   check(!results.hidden&&!panel.hidden&&entries.every(e=>!e.card.hidden),"clearing search restores all cards");
 }
 for(const page of ["dilny/index.html","dilny/brno/index.html","en/dilny/index.html","en/dilny/brno/index.html"]){
-  test(page+" map/list focus, unlocated workshop and badge contrast",()=>{
+  test(page+" search, map/list focus, unlocated workshop and badge contrast",()=>{
     exercisePage(fs.readFileSync(path.join(__dirname,"../..",page),"utf8"),page,URLSearchParams);
   });
 }

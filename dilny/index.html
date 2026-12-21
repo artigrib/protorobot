@@ -465,8 +465,10 @@ function normalize(value){
 }
 function fold(value){
   return value
-    .replace(/\b3\s*d\s*(?=print|tisk)/g,"3d ")
+    .replace(/\b3\s*d\s*(?=print|tisk|scan|sken)/g,"3d ")
     .replace(/\b(?:printers?|printing|tiskar[a-z]*|tisknout|tisk)\b/g,"print")
+    .replace(/\b(?:mills?|milling(?: machine)?|frezk[a-z]*|frezovan[a-z]*|frezovat)\b/g,"mill")
+    .replace(/\b(?:scans?|scanners?|scanning|sken(?:er[a-z]*|ovan[a-z]*|ovat)?)\b/g,"scan")
     .replace(/\b(?:pajeci|pajeni|pajet|soldering|mikropajeni)\b/g,"solder")
     .replace(/\b(?:svarovani|svarovat|welding)\b/g,"weld")
     .replace(/\b(?:laserem|laserove|laser)\s+(?:cutting|cut|rezani)\b|\b(?:rezat|rezani) laserem\b/g,"laser");
