@@ -207,6 +207,19 @@ function exercisePage(html,path,Params){
   }
   checkMatches("woodworking CNC",brno?[2]:[]);
   checkMatches("metalworking CNC",[]);
+  // Named welding methods must find NTK, without claiming methods at base48.
+  for(const query of ["MIG","MAG","MIG/MAG","TIG","MMA","MicroTIG","mikroTIG","stud welding","svorníkové svařování"]){
+    checkMatches(query,brno?[]:[2]);
+    checkMatches(query,brno?[]:[2],["public"]);
+    checkMatches(query,[],["members"]);
+  }
+  for(const query of ["welding","svařování","svařovat","weld"])
+    checkMatches(query,brno?[2]:[2]);
+  if(!brno){
+    const card=html.match(/<article class="card" id="m2"[\s\S]*?<\/article>/)[0];
+    check(card.includes(path.startsWith("en/")?"on request":"na vyžádání"),"welding availability is explicit");
+    check(card.includes(path.startsWith("en/")?"separate fees":"vlastní ceník"),"welding fee is explicit");
+  }
   // Find the cutting plotter by the machine or the task, in either language.
   for(const query of ["vinyl cutter","vinyl cutters","vinyl cutting","vinyl cutting machine","cutting plotter","cutting plotters","plotter","řezací plotr","řezací plotry","plotru"]){
     checkMatches(query,brno?[1]:[]);
