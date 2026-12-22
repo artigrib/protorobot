@@ -156,6 +156,17 @@ function exercisePage(html,path,Params){
   }
   checkMatches("oscilloscope logic analyzer",brno?[]:[8]);
   checkMatches("spectrum analyzer",[]);
+  // Short XR acronyms must not match fragments of unrelated words (e.g. vrtačky).
+  for(const query of ["VR","virtual reality","virtuální realita","virtuální reality"]){
+    checkMatches(query,brno?[3]:[]);
+    checkMatches(query,brno?[3]:[],["public"]);
+    checkMatches(query,[],["members"]);
+  }
+  for(const query of ["AR","augmented reality","rozšířená realita","rozšířené reality"])
+    checkMatches(query,[]);
+  checkMatches("VR 3D printing",brno?[3]:[]);
+  checkMatches("vrtačky",brno?[]:[4]);
+  checkMatches("drills",brno?[]:[4]);
   // Explicit wood/metal shops, not unrelated tools or historical descriptions.
   for(const query of ["woodworking","woodshop","wood shop","dřevodílna","práce se dřevem","obrábění dřeva"]){
     checkMatches(query,brno?[2]:[2]);

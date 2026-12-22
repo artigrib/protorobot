@@ -415,6 +415,8 @@ function fold(value){
     .replace(/\b(?:oscilloscopes?|osciloskop(?:y|u|em|um|ech)?)\b/g,"oscilloscope")
     .replace(/\b(?:logic analy[sz]ers?|logick(?:y|e|ych|ym) analyzator(?:y|u|em|um|ech)?)\b/g,"logic analyzer")
     .replace(/\b(?:vinyl\s+(?:cutters?|cutting(?: machines?)?)|cutting plotters?|(?:rezaci )?plotr(?:y|u|em|ech|um)?|plotters?)\b/g,"cutting plotter")
+    .replace(/\b(?:virtual reality|virtualni realit[ayue])\b/g,"vr")
+    .replace(/\b(?:augmented reality|rozsirena realita|rozsirene reality|rozsirenou realitou)\b/g,"ar")
     .replace(/\b(?:micro\s*solder(?:ing)?|mikropajeni|mikropajet)\b/g,"microsolder")
     .replace(/\b(?:pajeci|pajeni|pajet|soldering)\b/g,"solder")
     .replace(/\b(?:dilna drevo a kov|wood and metal shop)\b/g,"wood shop metal shop")
@@ -473,7 +475,9 @@ function apply(){
   let count=0,mapped=0,focusLost=false;
   for(const entry of entries){
     const show=(!selected.length||selected.includes(entry.access)) &&
-      terms.every(term=>entry.keywords.includes(term));
+      // Short reality acronyms must be whole words: VR is not vrtačky, AR is not workshop names.
+      terms.every(term=>term==="vr"||term==="ar"
+        ?entry.keywords.split(" ").includes(term):entry.keywords.includes(term));
     if(!show&&(entry.card.contains(active)||entry.pin===active))focusLost=true;
     entry.card.hidden=!show;
     if(entry.pin){
