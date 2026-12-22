@@ -241,18 +241,17 @@ p a{text-decoration:underline;text-underline-offset:.15em;text-decoration-thickn
 .badge.is-flipped .badge__flip{transform:rotateX(180deg)}
 @media (max-width:640px){.hero__type span{font-size:22vw}}
 
-/* sponsor + partners on the hero's dark bottom: one grid, a label column and a logo column.
-   Everything is a multiple of one logo unit --lu: spacing --u = .375lu, partner row --row = .66lu, and each logo's height = lu * --k.
-   --k equalises optical area, not height: k ~ 1/sqrt(ink aspect ratio) * (ink density)^-1/4, then trimmed by eye (see commit). */
-.hero__cos{--lu:min(48px,5.4vh,(100vw - 110px) / 42.7);--u:calc(var(--lu) * .375);--row:calc(var(--lu) * .66);--rev:calc(var(--lu) * .78);
+/* With --k scaling each logo by its visual weight, the partners and gaps
+   take 45.18 logo units (--lu). Reserve room for the label, gutters and scrollbar. */
+.hero__cos{--lu:min(48px,5.4vh,(100vw - 120px) / 46);--u:calc(var(--lu) * .375);--row:calc(var(--lu) * .66);--rev:calc(var(--lu) * .78);
   position:absolute;z-index:3;left:0;right:0;bottom:calc(var(--s3) + env(safe-area-inset-bottom));padding:0 var(--gt);color:var(--white);
-  display:grid;grid-template-columns:max-content max-content;justify-content:center;column-gap:var(--u);row-gap:var(--u)}
-.hero__cos__label{align-self:start;display:flex;align-items:center;height:var(--row);font-size:12px;line-height:1;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;opacity:.75}
+  display:grid;grid-template-columns:max-content minmax(0,max-content);justify-content:center;column-gap:var(--u);row-gap:var(--u)}
+.hero__cos__label{align-self:center;display:flex;align-items:center;height:var(--row);font-size:12px;line-height:1;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;opacity:.75}
 .hero__cos__label--sponsor{height:var(--rev);color:var(--orange);opacity:1}
 .hero__cos__logos{display:flex;align-items:center;column-gap:calc(var(--u) * 2)}
-.hero__cos__logos--partners{grid-auto-rows:var(--row);height:var(--row)}
-.hero__cos .co{display:flex;align-items:center;min-width:0}
-.hero__cos .co img{display:block;width:auto;height:calc(var(--lu) * var(--k));opacity:.92}
+.hero__cos__logos--partners{min-width:0}
+.hero__cos .co{display:flex;align-items:center;justify-content:center;min-width:0;min-height:24px}
+.hero__cos .co img{display:block;width:auto;height:calc(var(--lu) * var(--k));object-fit:contain;opacity:.92}
 .hero__cos .co:hover img{opacity:1}
 .hero__cos .co--revel img{height:var(--rev);margin-left:calc(var(--rev) * -.17)}   /* the file has 17% of its height empty on the left */
 .co--promedica{--k:.56}.co--techzdravi{--k:.36}.co--kvant{--k:.53}.co--printed{--k:.30}
@@ -260,35 +259,31 @@ p a{text-decoration:underline;text-underline-offset:.15em;text-decoration-thickn
 /* Printed Robotics: the SVG carries a hairline frame and wide margins round its words; show just the words (k sizes their height) */
 .hero__cos .co--printed{overflow:hidden}
 .hero__cos .co--printed img{--t:calc(var(--lu) * var(--k));height:calc(var(--t) / .4425);margin:calc(var(--t) * -.6158) calc(var(--t) * -.4628) calc(var(--t) * -.644) calc(var(--t) * -.4574)}
-/* tablets: partners in a grid of equal cells (cell = 3.3lu), each logo centred in its cell; 13 logos: 3 columns on portrait
-   tablets with the last logo centred under them, 7 + 6 on landscape tablets */
+/* The same 15 partners fill five rows in portrait and three in landscape. */
 @media (max-width:1099px){
-  .hero__cos{--lu:min(44px,3.9vh,(100vw - 110px) / 12.6);--cols:3}
-  .hero__cos__logos{display:grid;grid-template-columns:repeat(var(--cols),calc(var(--lu) * 3.3));column-gap:var(--u);row-gap:calc(var(--u) / 2);height:auto}
-  .hero__cos .co{justify-content:center}
-  .hero__cos__logos--partners .co:last-of-type{grid-column:1/-1}
+  .hero__cos{--lu:min(44px,3.9vh,(100vw - 120px) / 13.5);--cols:3}
+  .hero__cos__logos{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,calc(var(--lu) * 4.2)));column-gap:var(--u);row-gap:calc(var(--u) / 2)}
 }
-@media (max-width:1099px) and (orientation:landscape){.hero__cos{--lu:min(44px,3.9vh,(100vw - 110px) / 27.3);--cols:7}.hero__cos__logos--partners .co:last-of-type{grid-column:auto}}
-/* phones: the same label column, partners in a 2 x 4 grid of equal cells */
+@media (max-width:1099px) and (orientation:landscape){
+  .hero__cos{--lu:min(44px,3.9vh,(100vw - 120px) / 22.5);--cols:5}
+}
 @media (max-width:640px){
-  .hero__cos{--lu:min(40px,(100vw - 2 * var(--gt) - 64px) / 7.3,(100svh - 400px) / 7.6);bottom:calc(var(--s2) + env(safe-area-inset-bottom))}
+  .hero__cos{bottom:calc(var(--s2) + env(safe-area-inset-bottom))}
   .hero__cos__label{font-size:10.5px;letter-spacing:.05em}
-  .hero__cos{--cols:2}
 }
 /* short screens: a smaller unit and the strip closer to the edge so it never reaches the badge */
 @media (max-height:760px) and (min-width:641px){.hero__cos{bottom:calc(var(--s2) + env(safe-area-inset-bottom))}}
-/* phones on their side: sponsor and partners share one line */
+/* The label and 15 links form two rows on short landscape screens. */
 @media (orientation:landscape) and (max-height:500px){
-  .hero__cos{--lu:min(28px,(100vw - 150px) / 37.2);grid-template-columns:repeat(4,max-content);bottom:calc(var(--s1) + env(safe-area-inset-bottom))}
-  .hero__cos__label{font-size:10.5px}
-  .hero__cos__logos{display:flex;column-gap:calc(var(--u) * 1.5)}
-  .hero__cos .co{justify-content:flex-start}
-  .hero__cos__logos--sponsor{margin-right:var(--u)}
+  .hero__cos{--lu:min(28px,3.8vw);grid-template-columns:minmax(max-content,1fr) repeat(7,minmax(0,1fr));gap:4px 8px;
+    padding-inline:max(var(--gt),env(safe-area-inset-left)) max(var(--gt),env(safe-area-inset-right));bottom:calc(var(--s1) + env(safe-area-inset-bottom))}
+  .hero__cos__label{font-size:10.5px;justify-content:center}
+  .hero__cos__logos--partners{display:contents}
 }
 /* short screens (phones on their side, iPhone SE behind its toolbars): the hero is one screen, never taller */
 @media (max-width:640px),(max-height:500px){.hero{min-height:0}}
 
-/* short screens: a smaller badge and company line; phones on their side also get a smaller title and the companies on one line */
+/* short screens: a smaller badge and company line; phones on their side also get a smaller title and two compact partner rows */
 @media (max-height:500px){
   .plates{--ph:34px;gap:4px}
 }
@@ -429,7 +424,7 @@ p a{text-decoration:underline;text-underline-offset:.15em;text-decoration-thickn
 .lb__orig:hover,.lb__orig:focus-visible{background:var(--orange);color:var(--black)}
 .lb__orig svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
 .lb__count{font-size:15px;letter-spacing:.02em;opacity:.8;font-variant-numeric:tabular-nums}
-.lb__stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:0;padding:0 var(--g);touch-action:pan-y}
+.lb__stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:0;padding:0 var(--g);touch-action:pan-y pinch-zoom}
 .lb__img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;user-select:none;-webkit-user-drag:none;transition:opacity .2s}
 .lb__img.is-loading{opacity:.35}
 .lb__btn{width:52px;height:52px;border-radius:999px;border:0;background:rgba(255,255,255,.14);color:var(--white);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font:inherit;transition:background .18s}
@@ -553,7 +548,6 @@ html.lb-open{overflow:hidden}
 .spk .photo::after{background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.18))}
 @media (max-width:760px){.spk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.spk,.spk:nth-child(-n+3){grid-column:auto}}
 @media (max-width:560px){.spk-grid{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:640px) and (max-height:700px){.hero__cos{--lu:min(27px,(100vw - 2 * var(--gt) - 64px) / 7.3)}}
 .hero__cos__br{display:none}
 /* the hero reads top to bottom as one phrase: #1 BRNO / PROTO ROBOT / the sponsors. The sponsors are two tiers of black plates
    in the badge's language (so REVEL's orange mark always sits on black): the main sponsor first, the sponsor after it,
@@ -572,14 +566,12 @@ html.lb-open{overflow:hidden}
 @media (max-width:640px) and (orientation:portrait){.plates{--ph:36px;gap:4px}.sponsor__l{font-size:10px}.sponsor--main .sponsor__l{font-size:11px}.sponsor--sub,.sponsor--org{flex-direction:column;gap:5px;height:calc(var(--ph) * 1.45);padding:0 8px}}
 @media (orientation:landscape) and (max-height:500px){.sponsor__l{font-size:10px}}
 
-/* portrait phones: the logos leave the strip and form centred lines, each label the first word of its line,
-   built by optical width (lu at k, gaps .75): promedica KVANT 7.1 / Technologie Zdraví PRINTED 6.8 / EDIH cnaip BMR 6.1 / APSS ČAS 5.9 /
-   ČAAI Brno.AI 5.2 / FEKT UTB 7.1, the companies first. The widest line fills the column, so the unit is width-driven; on short phones the height term wins.
-   Lines are cut by full-width spacers (<i>) whose height is the line gap; the markup keeps the strip order and `order` regroups it. */
+/* On portrait phones, pair the label with FEKT and group the remaining
+   partners by width. Full-width spacers keep the pairs on separate lines. */
 @media (max-width:640px) and (orientation:portrait){
-  .hero__cos{--lu:min(48px,(100vw - 2 * var(--gt)) / 7.4,(100svh - 340px) / 10.4);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:calc(var(--u) * 2);row-gap:0}
+  .hero__cos{--lu:min(48px,(100vw - 2 * var(--gt)) / 7.4,max(12px,(100svh - 340px) / 10.4));display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:calc(var(--u) * 2);row-gap:0}
   .hero__cos__logos,.hero__cos__logos--partners{display:contents}
-  .hero__cos .co{height:auto;justify-content:center}
+  .hero__cos .co{min-height:min(24px,calc(var(--lu) * .75))}
   .hero__cos__label{height:auto;align-self:center}
   .hero__cos__br{display:block;flex:0 0 100%;height:calc(var(--u) * 1.5)}
   .hero__cos__label{order:1}.co--fekt{order:2}.hero__cos__br:nth-of-type(1){order:3}
@@ -599,7 +591,7 @@ html.lb-open{overflow:hidden}
   background:var(--black);color:var(--white);box-shadow:0 18px 40px -12px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.18);
   opacity:0;visibility:hidden;transform:translateY(calc(100% + var(--g)));pointer-events:none;
   transition:opacity .35s ease,transform .6s var(--ease-out),visibility 0s linear .6s}
-.sponsor-toast[hidden]{display:none}
+.sponsor-toast[hidden],.sh-lock .sponsor-toast{display:none}
 .sponsor-toast.is-on{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity .35s ease,transform .6s var(--ease-out),visibility 0s}
 .sponsor-toast__head{grid-area:head;display:flex;align-items:center;gap:12px;min-width:0;padding-top:4px}
 .sponsor-toast__logo{display:block;flex:none;border-radius:4px}
@@ -1235,7 +1227,7 @@ html.lb-open{overflow:hidden}
   const img = dlg.querySelector('.lb__img'), count = dlg.querySelector('.lb__count');
   const orig = dlg.querySelector('.lb__orig');
   const of = dlg.dataset.of;
-  let i = 0, pushed = false;
+  let i = 0, pushed = false, openedFrom;
   const preload = k => { const n = links[(k + links.length) % links.length]; if (n) { const im = new Image(); im.src = n.dataset.full; } };
   const show = k => {
     i = (k + links.length) % links.length;
@@ -1249,6 +1241,7 @@ html.lb-open{overflow:hidden}
     preload(i + 1); preload(i - 1);
   };
   const open = k => {
+    openedFrom = links[k];
     show(k);
     document.documentElement.classList.add('lb-open');
     dlg.showModal();
@@ -1261,10 +1254,10 @@ html.lb-open{overflow:hidden}
     document.documentElement.classList.remove('lb-open');
     if (pushed && !fromHistory) { pushed = false; history.back(); }
     pushed = false;
-    links[i].focus({ preventScroll: true });
+    openedFrom.focus({ preventScroll: true });
   };
   links.forEach((a, k) => a.addEventListener('click', e => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;   // let people open the original in a new tab
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault(); open(k);
   }));
   dlg.querySelector('.lb__close').addEventListener('click', () => close());
@@ -1273,18 +1266,23 @@ html.lb-open{overflow:hidden}
   dlg.addEventListener('cancel', e => { e.preventDefault(); close(); });
   dlg.addEventListener('click', e => { if (e.target === dlg || e.target.classList.contains('lb__stage')) close(); });
   document.addEventListener('keydown', e => {
-    if (!dlg.open) return;
+    if (!dlg.open || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     if (e.key === 'ArrowRight') { e.preventDefault(); show(i + 1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); show(i - 1); }
   });
   addEventListener('popstate', () => { if (dlg.open) { pushed = false; close(true); } });
-  // swipe left/right on the photo
-  let x0 = null, y0 = 0;
+  // Ignore pinch gestures and cancelled swipes.
+  let start = null;
   const stage = dlg.querySelector('.lb__stage');
-  stage.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  stage.addEventListener('touchstart', e => {
+    start = e.touches.length === 1 ? e.touches[0] : null;
+  }, { passive: true });
+  stage.addEventListener('touchcancel', () => { start = null; }, { passive: true });
   stage.addEventListener('touchend', e => {
-    if (x0 === null) return;
-    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    const from = start, to = e.changedTouches[0];
+    start = null;
+    if (!from || e.touches.length || e.changedTouches.length !== 1 || from.identifier !== to.identifier) return;
+    const dx = to.clientX - from.clientX, dy = to.clientY - from.clientY;
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(i + (dx < 0 ? 1 : -1));
   }, { passive: true });
 })();

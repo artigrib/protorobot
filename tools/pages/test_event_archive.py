@@ -78,6 +78,23 @@ class EventArchiveTests(unittest.TestCase):
                 self.assertEqual(speakers.count('class="deck-link"'), 4)
                 self.assertEqual(speakers.count('class="spk__details"'), 4)
 
+    def test_brno_partner_row_fits_the_hero(self):
+        for prefix in ("", "en/"):
+            with self.subTest(prefix=prefix):
+                page = read(prefix + "1/index.html")
+                scales = dict(re.findall(r"\.co--([\w-]+)\{--k:([\d.]+)\}", page))
+                logos = re.findall(r'class="co co--([\w-]+)"[^>]*><img width="(\d+)" height="(\d+)"', page)
+                self.assertEqual(len(logos), 15)
+                # The desktop strip uses one gap before the logos, then double gaps.
+                widths = sum(float(scales[name]) * int(w) / int(h) for name, w, h in logos)
+                gap = float(re.search(r"--u:calc\(var\(--lu\) \* ([\d.]+)\)", page)[1])
+                reserved, divisor = re.search(r"--lu:min\(48px,5\.4vh,\(100vw - (\d+)px\) / ([\d.]+)\)", page).groups()
+                for viewport in (1100, 1363, 1440, 1920, 2560):
+                    unit = min(48, (viewport - int(reserved)) / float(divisor))
+                    row = (widths + (2 * len(logos) - 1) * gap) * unit
+                    # Label, side gutters and a non-overlay scrollbar.
+                    self.assertLessEqual(row + 72 + 20 + 15, viewport)
+
     def test_brno_jobs_use_sponsor_job_board(self):
         board = "https://jobs.ashbyhq.com/revelrobotics"
         careers = "https://revelrobotics.com/careers-culture"
