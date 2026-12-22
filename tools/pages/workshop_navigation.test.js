@@ -133,6 +133,15 @@ function exercisePage(html,path,Params){
   checkMatches("plošné spoje",[],["public"]);
   checkMatches("printed circuit boards",brno?[]:[1,5],["members"]);
   checkMatches("DPS",brno?[]:[7,8],["students"]);
+  // Fine-pitch soldering is more specific than general soldering.
+  for(const query of ["mikropájení","mikropájet","micro soldering","micro-soldering","microsoldering","micro solder"]){
+    checkMatches(query,brno?[]:[8]);
+    checkMatches(query,[],["public"]);
+    checkMatches(query,[],["members"]);
+    checkMatches(query,brno?[]:[8],["students"]);
+  }
+  for(const query of ["pájení","pájet","soldering","solder"])
+    checkMatches(query,brno?[4]:[3,4,7,8]);
   checkMatches("vinyl cutter",brno?[1]:[]);
   checkMatches("laser cutter",[],["students"]);
   checkMatches("CNC milling",[],["public"]);

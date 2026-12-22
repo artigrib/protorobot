@@ -412,7 +412,8 @@ function fold(value){
     .replace(/\b(?:printers?|printing|tiskar[a-z]*|tisknout|tisk)\b/g,"print")
     .replace(/\b(?:mills?|milling(?: machine)?|frezk[a-z]*|frezovan[a-z]*|frezovat)\b/g,"mill")
     .replace(/\b(?:scans?|scanners?|scanning|sken(?:er[a-z]*|ovan[a-z]*|ovat)?)\b/g,"scan")
-    .replace(/\b(?:pajeci|pajeni|pajet|soldering|mikropajeni)\b/g,"solder")
+    .replace(/\b(?:micro\s*solder(?:ing)?|mikropajeni|mikropajet)\b/g,"microsolder")
+    .replace(/\b(?:pajeci|pajeni|pajet|soldering)\b/g,"solder")
     .replace(/\b(?:svarovani|svarovat|welding)\b/g,"weld")
     .replace(/\b(?:dps|printed circuit boards?|plosny spoj|plosne spoje|plosnych spoju|plosneho spoje)\b/g,"pcb")
     .replace(/\b(?:laser\s+(?:cutters?|cutting machines?)|laserov[ae]\s+rezack[ay]|(?:laserem|laserove|laser)\s+(?:cutting|cut|rezani))\b|\b(?:rezat|rezani) laserem\b/g,"laser");
