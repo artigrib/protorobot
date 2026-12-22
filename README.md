@@ -79,6 +79,15 @@ the series on Luma. When #1 has a date, rebuild the homepage as its landing page
 and add /1/ after it happens. Talk recordings go into the program list on /0/ (placeholder line there).
 Old hero photos from other events (img/card-*, h-*, v-*) are no longer used.
 
+## Prague recording links
+
+The Czech and English /0/ pages share `0/recordings.js`. Keep the recording IDs
+and chapter start times in both PR_LECTURES lists aligned. The original
+`#02-vitek-humanoids` opens the talk at the start. A chapter link such as
+`#02-vitek-humanoids-t99` opens at 1:39 without autoplay. Switching languages
+returns to the selected chapter. Ordinary playback leaves the shared URL unchanged.
+Run `node --test tools/pages/recordings.test.js` for offline navigation tests.
+
 ## Workshop finder
 
 Run `python3 tools/pages/gen.py .` to rebuild the Prague and Brno directories in Czech and English.

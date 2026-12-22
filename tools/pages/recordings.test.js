@@ -1,0 +1,210 @@
+// Run with node --test tools/pages/recordings.test.js. No media or network access.
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
+const { resolve } = require('node:path');
+const { runInNewContext } = require('node:vm');
+
+const read = file => readFileSync(resolve(__dirname, '../..', file), 'utf8');
+const talk = '#02-vitek-humanoids';
+const chapter = '#02-vitek-humanoids-t99';
+
+class Element extends EventTarget {
+  constructor(tag = 'div') {
+    super();
+    this.tagName = tag.toUpperCase();
+    this.children = [];
+    this.dataset = {};
+    this.classList = { add() {}, remove() {}, toggle() {}, contains() { return false; } };
+  }
+  get firstElementChild() { return this.children[0]; }
+  get lastChild() { return this.children.at(-1); }
+  set innerHTML(html) { assert.equal(html, ''); this.children = []; }
+  append(...nodes) { this.children.push(...nodes); }
+  matches() { return false; }
+  getBoundingClientRect() { return { top: 0 }; }
+  appendChild(child) { this.children.push(child); return child; }
+  querySelector(key) { return this[key] ??= new Element(); }
+  getAttribute(name) { return this[name]; }
+  hasAttribute(name) { return Object.hasOwn(this, name); }
+  setAttribute(name, value) { this[name] = value; }
+  removeAttribute(name) { delete this[name]; }
+  focus() {}
+  scrollIntoView() {}
+  click(modifiers = {}) {
+    const event = Object.assign(new Event('click', { cancelable: true }), { button: 0 }, modifiers);
+    this.dispatchEvent(event);
+    return event.defaultPrevented;
+  }
+}
+
+function player(path, hash) {
+  const page = read(path + 'index.html');
+  assert.match(page, /<script[^>]+src="\/0\/recordings\.js/);
+  const window = new EventTarget();
+  const data = page.match(/window\.PR_MEDIA_BASE\s*=[\s\S]*?window\.PR_I18N\s*=\s*\{[^\n]*\};/)[0];
+  runInNewContext(data, { window });
+  const root = new Element(), section = new Element('section');
+  const cards = window.PR_LECTURES.map(talk => {
+    const card = new Element('article');
+    card.querySelector = key => key === '.rec__play' ? card.button : null;
+    card.id = 'rec-' + talk.id;
+    assert.ok(page.includes('id="' + card.id + '"'));
+    card.button = new Element('button');
+    return card;
+  });
+  const video = Object.assign(root.querySelector('.vp__video'), {
+    paused: true, plays: 0, currentTime: 0, readyState: 0, duration: 1800,
+    async play() { this.plays++; this.paused = false; },
+    pause() { this.paused = true; },
+    ready() { this.readyState = 1; this.dispatchEvent(new Event('loadedmetadata')); }
+  });
+  Object.defineProperty(video, 'src', {
+    get() { return this.source; },
+    set(url) {
+      this.source = url;
+      this.readyState = 0;
+      this.currentTime = 0;
+      this.paused = true;
+    }
+  });
+  const location = new URL('https://protorobot.cz/' + path + hash);
+  const history = { state: {}, replaceState(state, title, url) { location.href = new URL(url, location); } };
+  const links = [...page.matchAll(/<a [^>]*href="([^"]+)" hreflang=/g)]
+    .map(([, href]) => Object.assign(new Element('a'), { href }));
+  assert.equal(links.length, 2);
+  const elements = { vp: root, recordings: section, photos: new Element(), sh: new Element() };
+  const document = Object.assign(new EventTarget(), {
+    documentElement: new Element(),
+    getElementById(id) {
+      return elements[id] || cards.find(card => card.id === id) ||
+        root.querySelector('.vp__chapters').children.find(li => li.id === id) || null;
+    },
+    querySelectorAll(key) {
+      if (key === '#recGrid .rec') return cards;
+      if (key === '.sh__lang, .sf a[hreflang]') return links;
+      return [];
+    },
+    createElement: tag => new Element(tag)
+  });
+  const context = {
+    window, history, location, document, Event, scrollY: 0, reduced: { matches: true },
+    matchMedia: () => ({ matches: true }), addEventListener: window.addEventListener.bind(window)
+  };
+  // Exercise the real inline section handler, shared header and player together.
+  const navigation = page.slice(page.indexOf("document.addEventListener('click'", page.indexOf('/* ---------- navigation')),
+    page.indexOf('const navLinks ='));
+  runInNewContext(navigation, context);
+  runInNewContext(read('site.js'), context);
+  runInNewContext(read('0/recordings.js'), context);
+  window.dispatchEvent(new Event('pageshow'));
+  return { video, location, cards, section, talks: window.PR_LECTURES,
+    visitSection(id) {
+      const anchor = Object.assign(new Element('a'), { href: '#' + id });
+      document.closest = () => anchor;
+      document.dispatchEvent(Object.assign(new Event('click', { cancelable: true }), { button: 0 }));
+    },
+    translations() {
+      return links.map(link => { link.dispatchEvent(new Event('focus')); return link.href; });
+    },
+    chapterLinks: () => root.querySelector('.vp__chapters').children.map(li => li.children[0]),
+    navigate(hash) { location.hash = hash; window.dispatchEvent(new Event('hashchange')); }
+  };
+}
+
+for (const path of ['0/', 'en/0/']) {
+  test(path + ' every chapter resolves at the same time in the other language', () => {
+    const here = player(path, '#recordings');
+    const twin = path === '0/' ? 'en/0/' : '0/';
+    const there = player(twin, '#recordings');
+    here.video.ready();
+    there.video.ready();
+    here.talks.forEach(({ id, ch }, i) => {
+      here.cards[i].button.click();
+      const links = here.chapterLinks();
+      assert.equal(links.length, ch.length);
+      for (const [k, [seconds]] of ch.entries()) {
+        links[k].click();
+        const hash = '#' + id + (seconds ? '-t' + seconds : '');
+        assert.deepEqual(here.translations(), Array(2).fill('/' + twin + hash));
+        there.navigate(hash);
+        if (!there.video.readyState) there.video.ready();
+        assert.ok(there.video.src.includes('/' + id + '.mp4'));
+        assert.equal(there.video.currentTime, seconds);
+        assert.equal(there.chapterLinks()[k]['aria-current'], 'true');
+      }
+    });
+    assert.equal(there.video.plays, 0);
+  });
+
+  test(path + ' opens shared chapters and original recording links without autoplay', () => {
+    const p = player(path, chapter);
+    assert.match(p.video.src, /\/02-vitek-humanoids\.mp4/);
+    assert.equal(p.video.currentTime, 0);
+    p.video.ready();
+    assert.equal(p.video.currentTime, 99);
+    assert.deepEqual(p.chapterLinks().filter(a => a['aria-current']).map(a => a.href), [chapter]);
+    p.navigate('#02-vitek-humanoids-t100');
+    assert.equal(p.video.currentTime, 99);
+    p.navigate('#photos');
+    assert.equal(p.video.currentTime, 99);
+    p.navigate(talk);
+    assert.equal(p.video.currentTime, 0);
+    assert.equal(p.video.plays, 0);
+  });
+
+  test(path + ' uses real chapter links and respects modified clicks', () => {
+    const p = player(path, talk);
+    p.video.ready();
+    const link = p.chapterLinks()[2];
+    assert.equal(link.tagName, 'A');
+    assert.equal(link.href, chapter);
+    assert.equal(link.lastChild.textContent, path === '0/' ? 'Co je physical AI' : 'What is physical AI');
+    assert.equal(link.click({ ctrlKey: true }), false);
+    assert.equal(p.location.hash, talk);
+    assert.equal(p.video.plays, 0);
+    assert.equal(link.click(), true);
+    assert.equal(p.location.hash, chapter);
+    assert.equal(p.section.dataset.recording, chapter);
+    assert.equal(p.video.currentTime, 99);
+    assert.equal(p.video.plays, 1);
+    p.video.currentTime = 160;
+    p.video.dispatchEvent(new Event('timeupdate'));
+    assert.equal(p.location.hash, chapter, 'playback does not rewrite a shared link');
+    assert.deepEqual(p.chapterLinks().filter(a => a['aria-current']).map(a => a.href), [talk + '-t155']);
+  });
+
+  test(path + ' retains a chosen chapter after photos and a change of language', () => {
+    const p = player(path, '#recordings');
+    const twin = path === '0/' ? 'en/0/' : '0/';
+    const check = hash => assert.deepEqual(p.translations(), Array(2).fill('/' + twin + hash));
+    check('#recordings');
+    p.cards[1].button.click();
+    check(talk);
+    p.chapterLinks()[2].click();
+    check(chapter);
+    p.visitSection('photos');
+    check('#photos');
+    p.visitSection('recordings');
+    check(chapter);
+    const translated = player(twin, new URL(p.translations()[0], p.location).hash);
+    translated.video.ready();
+    assert.match(translated.video.src, /\/02-vitek-humanoids\.mp4/);
+    assert.equal(translated.video.currentTime, 99);
+    assert.equal(translated.video.plays, 0);
+  });
+
+  test(path + ' applies only the latest target before metadata arrives', () => {
+    const p = player(path, chapter);
+    p.navigate('#02-vitek-humanoids-t155');
+    p.navigate('#03-danieau-reachy-mini-t70');
+    p.video.ready();
+    assert.match(p.video.src, /\/03-danieau-reachy-mini\.mp4/);
+    assert.equal(p.video.currentTime, 70);
+    assert.equal(p.video.plays, 0);
+    const start = player(path, chapter);
+    start.navigate('#04-bruna-kord');
+    start.video.ready();
+    assert.equal(start.video.currentTime, 0);
+  });
+}
