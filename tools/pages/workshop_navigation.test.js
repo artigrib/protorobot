@@ -142,6 +142,20 @@ function exercisePage(html,path,Params){
   }
   for(const query of ["pájení","pájet","soldering","solder"])
     checkMatches(query,brno?[4]:[3,4,7,8]);
+  // Electronic test equipment: inflection and US/UK spelling must not hide a lab.
+  for(const query of ["oscilloscope","oscilloscopes","osciloskop","osciloskopy","osciloskopu"]){
+    checkMatches(query,brno?[2]:[3,8]);
+    checkMatches(query,brno?[]:[3],["public"]);
+    checkMatches(query,brno?[2]:[],["members"]);
+    checkMatches(query,brno?[]:[8],["students"]);
+  }
+  for(const query of ["logic analyzer","logic analyzers","logic analyser","logic analysers","logický analyzátor","logické analyzátory","logických analyzátorů"]){
+    checkMatches(query,brno?[]:[8]);
+    checkMatches(query,[],["public"]);
+    checkMatches(query,brno?[]:[8],["students"]);
+  }
+  checkMatches("oscilloscope logic analyzer",brno?[]:[8]);
+  checkMatches("spectrum analyzer",[]);
   checkMatches("vinyl cutter",brno?[1]:[]);
   checkMatches("laser cutter",[],["students"]);
   checkMatches("CNC milling",[],["public"]);
