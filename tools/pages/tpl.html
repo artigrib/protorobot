@@ -322,6 +322,8 @@ const results=document.querySelector(".results");
 const mapPanel=document.querySelector(".map-panel");
 const otherCity=document.querySelector(".cities a:not([aria-current])");
 const cityPath=otherCity.getAttribute("href");
+const currentCity=document.querySelector(".cities a[aria-current]");
+const currentCityPath=currentCity.getAttribute("href");
 
 // Match both languages without accents. Fold common task names and machine names
 // together, but don't treat a 3D scanner or embroidery machine as a printer or mill.
@@ -409,12 +411,14 @@ function apply(){
   if(focusLost||(count===0&&(results.contains(active)||active===jump))||
     (reset.hidden&&active===reset))search.focus();
 
-  // Share the same filter fragment between city links and the current page.
+  // Both city links keep the filter fragment. Selecting the current city
+  // must not discard the shareable URL or the current page query string.
   const params=new URLSearchParams();
   if(search.value.trim())params.set("q",search.value.trim());
   for(const access of selected)params.append("access",access);
   const fragment=params.toString()?"#find?"+params:"";
   otherCity.href=cityPath+fragment;
+  currentCity.href=currentCityPath+location.search+fragment;
   return fragment;
 }
 function restoreFilters(){
