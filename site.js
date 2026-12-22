@@ -106,6 +106,11 @@
   /* ---------- the wordmark on the home page goes back to the top instead of reloading ---------- */
   const brand = sh.querySelector('.sh__brand');
   if (brand && sh.classList.contains('sh--home')) {
-    brand.addEventListener('click', e => { e.preventDefault(); setOpen(false); scrollTo({ top: 0, behavior: reduced.matches ? 'auto' : 'smooth' }); });
+    brand.addEventListener('click', e => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      setOpen(false);
+      scrollTo({ top: 0, behavior: reduced.matches ? 'auto' : 'smooth' });
+    });
   }
 })();
