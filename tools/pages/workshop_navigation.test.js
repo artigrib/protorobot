@@ -21,6 +21,7 @@ function exercisePage(html,path,Params){
     getAttribute(k){return this.attrs[k]}
     addEventListener(k,f){(this.handlers[k]??=[]).push(f)}
     fire(k,e={}){for(const f of this.handlers[k]||[])f(e)}
+    click(){const e={button:0,defaultPrevented:false,preventDefault(){this.defaultPrevented=true}};this.fire("click",e);return e}
     querySelector(k){this.queries??={};return this.queries[k]??=new Element(k)}
     querySelectorAll(){return this.inputs||[]}
     contains(e){return e===this||this.children.includes(e)||Object.values(this.queries||{}).includes(e)}
@@ -64,6 +65,24 @@ function exercisePage(html,path,Params){
   check(location.hash===""&&active===search,"reset clears filter URL and restores focus");
   location.hash="#m5";events.hashchange();finder.fire("reset");
   check(location.hash==="#m5","reset does not erase ordinary section anchor");
+  // Jumping between search and results must not discard the shareable URL.
+  const jump=finder.querySelector(".jump"),edit=list.querySelector(".text-action");
+  check(!jump.click().defaultPrevented,"ordinary section links keep native navigation");
+  search.value="3D tisk";finder.fire("input");
+  const filtered=location.hash, beforeJump=writes.length;
+  check(!results.hidden,"filtered jump has results");
+  check(jump.click().defaultPrevented&&active===get("h-list")&&active.scrolled,"filtered jump focuses results without changing the hash");
+  check(edit.click().defaultPrevented&&active===search&&search.scrolled,"filtered edit focuses search without changing the hash");
+  finder.fire("submit",{preventDefault(){}});
+  check(active===get("h-list"),"submitting search follows the same focus path");
+  check(location.hash===filtered&&writes.length===beforeJump,"both jumps keep filter URL and history");
+  for(const key of ["ctrlKey","metaKey","shiftKey","altKey"]){
+    const modified={button:0,[key]:true,defaultPrevented:false,preventDefault(){this.defaultPrevented=true}};
+    jump.fire("click",modified);
+    check(!modified.defaultPrevented,"modified click stays native: "+key);
+  }
+  search.value="";finder.fire("reset");
+  check(location.hash===""&&!edit.click().defaultPrevented,"clearing filters restores native edit link");
   const {entries,pins}=ctx;
   check(entries.length===places.length,"all cards preserved");
   for(const [i,p] of places.entries()){

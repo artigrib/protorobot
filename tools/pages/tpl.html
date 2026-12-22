@@ -317,6 +317,7 @@ const choices=[...finder.querySelectorAll('[name="access"]')];
 const jump=finder.querySelector(".jump");
 const reset=finder.querySelector('[type="reset"]');
 const list=document.getElementById("places");
+const edit=list.querySelector(".text-action");
 const results=document.querySelector(".results");
 const mapPanel=document.querySelector(".map-panel");
 const otherCity=document.querySelector(".cities a:not([aria-current])");
@@ -423,6 +424,19 @@ function updateFilters(){
   if((fragment||location.hash.startsWith("#find?"))&&location.hash!==fragment)
     history.replaceState(history.state,"",location.pathname+location.search+fragment);
 }
+// Search and results are on the same page. Keep the shareable filter URL
+// while moving keyboard focus between them; ordinary links stay native.
+function keepFilterLink(link,target){
+  link.addEventListener("click",e=>{
+    if(!location.hash.startsWith("#find?")||e.defaultPrevented||e.button!==0||
+      e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:"start"});
+  });
+}
+keepFilterLink(jump,document.getElementById("h-list"));
+keepFilterLink(edit,search);
 restoreFilters();
 finder.addEventListener("input",updateFilters);
 finder.addEventListener("reset",()=>{
@@ -433,7 +447,7 @@ finder.addEventListener("submit",e=>{
   if(!results.hidden)jump.click();
 });
 finder.hidden=false;
-list.querySelector(".text-action").hidden=false;
+edit.hidden=false;
 apply();
 window.addEventListener("pageshow",()=>{restoreFilters();apply()});
 window.addEventListener("hashchange",()=>{
