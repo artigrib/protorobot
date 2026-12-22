@@ -38,6 +38,28 @@ class EventArchiveTests(unittest.TestCase):
                 self.assertIn('id="venture-workshop"', heading)
                 self.assertIn('id="build-season"', heading)
 
+    def test_brno_report_has_past_event_context(self):
+        for prefix, status, heading, schedule_note in (
+            ("", "Proběhlo · 26. 11. 2026", "Původní program",
+             "Časy níže vycházejí z původního harmonogramu večera."),
+            ("en/", "Past event · 26 Nov 2026", "Original programme",
+             "The times below are from the original schedule for the evening."),
+        ):
+            with self.subTest(prefix=prefix):
+                page = read(prefix + "1/index.html")
+                hero = page.split('<section class="hero" id="top"', 1)[1].split("</section>", 1)[0]
+                self.assertIn(f'<p class="archive-status">{status}</p>', hero)
+                self.assertIn("""data-faces='[["PROTO","ROBOT"],["#1","BRNO"]]'""", hero)
+                self.assertIn(f"<h2>{heading}</h2>", page)
+                self.assertIn(schedule_note, page)
+                self.assertNotRegex(page, r"přihlášky v&nbsp;registraci|sign up at registration")
+                self.assertNotRegex(page, r"Robotickou ruku uvidíte|The robot hand is on the demo table")
+                self.assertNotRegex(page, r"Program běží|The programme runs")
+                self.assertNotRegex(page, r'<a\b[^>]*href="[^"]*luma\.com/sxk08o64')
+                # Keep the original schedule and photo chronology distinct.
+                self.assertIn('20:25+01:00', page)
+                self.assertIn('<time>20:30</time>', page)
+
     def test_build_season_inherits_current_events_styles(self):
         for prefix in ("", "en/"):
             with self.subTest(prefix=prefix):
