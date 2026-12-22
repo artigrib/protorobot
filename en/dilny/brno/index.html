@@ -408,6 +408,8 @@ function normalize(value){
 }
 function fold(value){
   return value
+    // Accept spaced and compact lab names without matching unrelated printer brands.
+    .replace(/\b(hw|prusa|fab|stroj)\s+lab\b/g,"$1lab")
     .replace(/\b3\s*d\s*(?=print|tisk|scan|sken)/g,"3d ")
     .replace(/\b(?:printers?|printing|tiskar[a-z]*|tisknout|tisk)\b/g,"print")
     .replace(/\b(?:mills?|milling(?: machine)?|frezk[a-z]*|frezovan[a-z]*|frezovat)\b/g,"mill")

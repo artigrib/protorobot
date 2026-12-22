@@ -143,6 +143,20 @@ function exercisePage(html,path,Params){
       check(pins[p.n].attrs["aria-hidden"]===String(!visible)&&pins[p.n].attrs.tabindex===(visible?"0":"-1"),query+": pin "+p.n+" matches list");
     }
   }
+  // Lab names are compounds, not unrelated occurrences of a brand and "lab".
+  for(const query of ["HWLab","HW Lab","HW-Lab"])
+    checkMatches(query,brno?[]:[3,8]);
+  for(const query of ["PrusaLab","Prusa Lab","Prusa-Lab"])
+    checkMatches(query,brno?[]:[5]);
+  for(const query of ["FabLab","Fab Lab","Fab-Lab"])
+    checkMatches(query,brno?[1,4]:[]);
+  for(const query of ["strojLAB","stroj lab","stroj-lab"])
+    checkMatches(query,brno?[4]:[]);
+  checkMatches("HW Lab",brno?[]:[3],["public"]);
+  checkMatches("HWLab",brno?[]:[8],["students"]);
+  checkMatches("Prusa Lab laser",brno?[]:[5]);
+  checkMatches("Fab Lab CNC",brno?[1]:[]);
+  checkMatches("Prusa",brno?[3]:[2,3,5]);
   for(const query of ["milling machine","milling","mill","frézka","frézování","frézovat"])
     checkMatches(query,brno?[1]:[4,5]);
   for(const query of ["CNC milling","CNC mill","CNC frézka","CNC frézování"])
