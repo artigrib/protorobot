@@ -92,7 +92,7 @@ Run `node --test tools/pages/recordings.test.js` for offline navigation tests.
 
 Run `python3 tools/pages/gen.py .` to rebuild the Prague and Brno directories in Czech and English.
 The generator writes workshop cards into HTML so visitors can read them without JavaScript.
-Search uses names, areas, workshop types and equipment in both languages. Keep equipment labels explicit.
+Search uses names, areas, workshop types, equipment and access category labels in both languages. Keep equipment labels explicit.
 Historical notes and access descriptions can mention tools a workshop does not have.
 
 The map uses approximate positions. A workshop without a published address stays in the list without a pin; the note stays visible even if the whole map is hidden. Cards with pins offer a Show on map button when JavaScript is available, returning keyboard focus to the corresponding pin.

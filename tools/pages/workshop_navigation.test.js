@@ -181,6 +181,19 @@ function exercisePage(html,path,Params){
   checkMatches("laser cutter",[],["students"]);
   checkMatches("CNC milling",[],["public"]);
   checkMatches("frézka",brno?[]:[4],["public"]);
+  // Search by the access labels as well as by equipment, in either language.
+  for(const query of ["public","veřejnost","pro veřejnost","open to the public"])
+    checkMatches(query,brno?[3]:[2,3,4,9]);
+  for(const query of ["students","studenti"])
+    checkMatches(query,brno?[4]:[7,8]);
+  for(const query of ["membership","členství","members or by application","členové a na přihlášku"])
+    checkMatches(query,brno?[1,2]:[1,5,6]);
+  checkMatches("public 3D printing",brno?[3]:[2,3]);
+  checkMatches("veřejnost laser",brno?[]:[2,3]);
+  checkMatches("membership CNC",brno?[1,2]:[5]);
+  checkMatches("studenti osciloskop",brno?[]:[8]);
+  checkMatches("public",[],["members"]);
+  checkMatches("students",[],["public"]);
   checkMatches("",brno?[1,2,3,4]:[1,2,3,4,5,6,7,8,9]);
   search.value="no-such-workshop-123";ctx.apply();
   check(results.hidden&&panel.hidden&&get("unmapped").hidden,"empty search hides result and note");

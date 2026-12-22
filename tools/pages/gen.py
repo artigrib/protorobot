@@ -169,6 +169,9 @@ def workshop_data(place):
         info = place[lang]
         terms.extend([info["area"], info["kind"], *info["gear"]])
     data = {key: place[key] for key in ("n", "name", "lat", "lon", "acc")}
+    # Index the actual access category, not access prose (which can mention exclusions).
+    for labels in T.values():
+        terms.extend([labels["acc"][place["acc"]], labels[place["acc"] + "_label"]])
     data["search"] = " ".join(terms)
     return data
 
