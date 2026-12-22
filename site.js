@@ -110,6 +110,12 @@
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       setOpen(false);
+      // Returning to the top is navigation too: clear the old section, keep
+      // the query string and let Back return to the previous section.
+      if (location.hash) {
+        history.pushState(history.state, '', location.pathname + location.search);
+        syncSection();
+      }
       scrollTo({ top: 0, behavior: reduced.matches ? 'auto' : 'smooth' });
     });
   }
