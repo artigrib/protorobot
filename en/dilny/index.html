@@ -539,7 +539,10 @@ function apply(){
   // Capture focus before hiding results: history navigation can change filters
   // while a card, map pin or finder action has keyboard focus.
   const active=document.activeElement;
-  const terms=fold(normalize(search.value)).split(" ").filter(Boolean);
+  const terms=fold(normalize(search.value)).split(" ").filter(Boolean)
+    // A natural-language conjunction between search terms is not equipment.
+    // Fold named phrases first (e.g. "wood and metal shop").
+    .filter((term,i,all)=>term!=="and"||i===0||i===all.length-1);
   const selected=choices.filter(input=>input.checked).map(input=>input.value);
   let count=0,mapped=0,focusLost=false;
   for(const entry of entries){

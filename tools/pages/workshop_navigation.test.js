@@ -143,6 +143,18 @@ function exercisePage(html,path,Params){
       check(pins[p.n].attrs["aria-hidden"]===String(!visible)&&pins[p.n].attrs.tabindex===(visible?"0":"-1"),query+": pin "+p.n+" matches list");
     }
   }
+  // A natural conjunction must not require unrelated text in the workshop index.
+  for(const query of ["laser and CNC","CNC AND laser","laser & CNC","laser a CNC","laser CNC"])
+    checkMatches(query,brno?[1]:[3,5]);
+  for(const query of ["3D printing and laser","3D tisk a laser","3D printing & laser"])
+    checkMatches(query,brno?[1]:[2,3,5]);
+  for(const query of ["CNC and oscilloscope","CNC a osciloskop","CNC & oscilloscope"])
+    checkMatches(query,brno?[2]:[3]);
+  checkMatches("laser and CNC",brno?[]:[3],["public"]);
+  checkMatches("laser and CNC",brno?[1]:[5],["members"]);
+  checkMatches("CNC and oscilloscope",[],["students"]);
+  checkMatches("laser and CNC and oscilloscope",brno?[]:[3]);
+  checkMatches("wood and metal shop",brno?[]:[2]);
   // Lab names are compounds, not unrelated occurrences of a brand and "lab".
   for(const query of ["HWLab","HW Lab","HW-Lab"])
     checkMatches(query,brno?[]:[3,8]);
