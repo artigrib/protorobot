@@ -557,10 +557,12 @@ function apply(){
   return fragment;
 }
 function restoreFilters(){
-  if(!location.hash.startsWith("#find?"))return;
+  // No fragment means an unfiltered directory; section anchors keep current filters.
+  if(location.hash&&!location.hash.startsWith("#find?"))return false;
   const params=new URLSearchParams(location.hash.slice(6));
   search.value=params.get("q")||"";
   for(const input of choices)input.checked=params.getAll("access").includes(input.value);
+  return true;
 }
 function updateFilters(){
   const fragment=apply();
@@ -596,7 +598,7 @@ edit.hidden=false;
 apply();
 window.addEventListener("pageshow",()=>{restoreFilters();apply()});
 window.addEventListener("hashchange",()=>{
-  if(location.hash.startsWith("#find?")){restoreFilters();apply()}
+  if(restoreFilters())apply();
 });
 </script>
 </body>

@@ -174,6 +174,27 @@ function exercisePage(html,path,Params){
   outside.focus();
   restoreFromLink("no-such-workshop-123");
   check(active===outside,"filter restoration never steals unrelated focus");
+
+  // Back/Forward can return to the unfiltered URL without reloading the document.
+  restoreFromLink("no-such-workshop-123",["members"]);
+  const beforeHistory=writes.length;
+  finder.querySelector('[type="reset"]').focus();
+  location.hash="";
+  events.hashchange();
+  function checkUnfilteredHistory(){
+    check(search.value===""&&finder.inputs.every(input=>!input.checked),"empty URL clears stale filter controls");
+    check(entries.every(entry=>!entry.card.hidden)&&!results.hidden&&!panel.hidden,"empty URL restores all cards and map");
+    check(entries.filter(entry=>entry.pin).every(entry=>entry.pin.attrs["aria-hidden"]==="false"&&entry.pin.attrs.tabindex==="0"),"empty URL restores all map pins");
+    check(city.href==="/other/"&&currentCity.href==="/?ref=test","empty URL clears both city filter links");
+    check(location.hash===""&&writes.length===beforeHistory,"history restoration does not rewrite URL");
+  }
+  checkUnfilteredHistory();
+  check(active===search,"restoring unfiltered URL moves focus from hidden reset");
+  restoreFromLink("laser",["public"]);
+  check(search.value==="laser"&&finder.inputs[0].checked,"Forward restores explicit filters");
+  location.hash="";
+  events.pageshow();
+  checkUnfilteredHistory();
 }
 for(const page of ["dilny/index.html","dilny/brno/index.html","en/dilny/index.html","en/dilny/brno/index.html"]){
   test(page+" search, map/list focus, unlocated workshop and badge contrast",()=>{
