@@ -117,7 +117,12 @@ function exercisePage(html,path,Params){
   for(const query of ["3D scan","3D scanning","3D scanner","3D skener","3-D skenování","3D skenovat"])
     checkMatches(query,brno?[]:[2]);
   checkMatches("3D tisk",brno?[3]:[2,3],["public"]);
-  checkMatches("laser cutting",brno?[]:[2,3],["public"]);
+  for(const query of ["laser cutter","laser cutters","laser cutting machine","laser cutting machines","laserová řezačka","laserové řezačky","laserové řezání","řezat laserem","laser cutting","laser cut","laser řezání"]){
+    checkMatches(query,brno?[1]:[2,3,5]);
+    checkMatches(query,brno?[]:[2,3],["public"]);
+  }
+  checkMatches("vinyl cutter",brno?[1]:[]);
+  checkMatches("laser cutter",[],["students"]);
   checkMatches("CNC milling",[],["public"]);
   checkMatches("frézka",brno?[]:[4],["public"]);
   checkMatches("",brno?[1,2,3,4]:[1,2,3,4,5,6,7,8,9]);
