@@ -1093,6 +1093,7 @@ html.lb-open{overflow:hidden}
 
   /* ---------- navigation ---------- */
   document.addEventListener('click', e => {
+    if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     const a = e.target.closest('a[href^="#"]'); if (!a) return;
     const target = document.getElementById(a.getAttribute('href').slice(1)); if (!target) return;
     e.preventDefault();
