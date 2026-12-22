@@ -156,6 +156,18 @@ function exercisePage(html,path,Params){
   }
   checkMatches("oscilloscope logic analyzer",brno?[]:[8]);
   checkMatches("spectrum analyzer",[]);
+  // Explicit wood/metal shops, not unrelated tools or historical descriptions.
+  for(const query of ["woodworking","woodshop","wood shop","dřevodílna","práce se dřevem","obrábění dřeva"]){
+    checkMatches(query,brno?[2]:[2]);
+    checkMatches(query,brno?[]:[2],["public"]);
+    checkMatches(query,brno?[2]:[],["members"]);
+  }
+  for(const query of ["metalworking","metal shop","metalshop","kovodílna","práce s kovem","obrábění kovu","wood and metal shop","dílna dřevo a kov"]){
+    checkMatches(query,brno?[]:[2]);
+    checkMatches(query,[],["students"]);
+  }
+  checkMatches("woodworking CNC",brno?[2]:[]);
+  checkMatches("metalworking CNC",[]);
   // Find the cutting plotter by the machine or the task, in either language.
   for(const query of ["vinyl cutter","vinyl cutters","vinyl cutting","vinyl cutting machine","cutting plotter","cutting plotters","plotter","řezací plotr","řezací plotry","plotru"]){
     checkMatches(query,brno?[1]:[]);

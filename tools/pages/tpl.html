@@ -342,6 +342,9 @@ function fold(value){
     .replace(/\b(?:vinyl\s+(?:cutters?|cutting(?: machines?)?)|cutting plotters?|(?:rezaci )?plotr(?:y|u|em|ech|um)?|plotters?)\b/g,"cutting plotter")
     .replace(/\b(?:micro\s*solder(?:ing)?|mikropajeni|mikropajet)\b/g,"microsolder")
     .replace(/\b(?:pajeci|pajeni|pajet|soldering)\b/g,"solder")
+    .replace(/\b(?:dilna drevo a kov|wood and metal shop)\b/g,"wood shop metal shop")
+    .replace(/\b(?:woodworking|woodshops?|wood shops?|drevodiln[ayue]|prace se drevem|obrabeni dreva)\b/g,"wood shop")
+    .replace(/\b(?:metalworking|metalshops?|metal shops?|kovodiln[ayue]|prace s kovem|obrabeni kovu)\b/g,"metal shop")
     .replace(/\b(?:svarovani|svarovat|welding)\b/g,"weld")
     .replace(/\b(?:dps|printed circuit boards?|plosny spoj|plosne spoje|plosnych spoju|plosneho spoje)\b/g,"pcb")
     .replace(/\b(?:laser\s+(?:cutters?|cutting machines?)|laserov[ae]\s+rezack[ay]|(?:laserem|laserove|laser)\s+(?:cutting|cut|rezani))\b|\b(?:rezat|rezani) laserem\b/g,"laser");
