@@ -156,6 +156,15 @@ function exercisePage(html,path,Params){
   }
   checkMatches("oscilloscope logic analyzer",brno?[]:[8]);
   checkMatches("spectrum analyzer",[]);
+  // Find the cutting plotter by the machine or the task, in either language.
+  for(const query of ["vinyl cutter","vinyl cutters","vinyl cutting","vinyl cutting machine","cutting plotter","cutting plotters","plotter","řezací plotr","řezací plotry","plotru"]){
+    checkMatches(query,brno?[1]:[]);
+    checkMatches(query,[],["public"]);
+    checkMatches(query,brno?[1]:[],["members"]);
+    checkMatches(query,[],["students"]);
+  }
+  checkMatches("vinyl cutting CNC",brno?[1]:[]);
+  checkMatches("vinyl cutting oscilloscope",[]);
   checkMatches("vinyl cutter",brno?[1]:[]);
   checkMatches("laser cutter",[],["students"]);
   checkMatches("CNC milling",[],["public"]);
