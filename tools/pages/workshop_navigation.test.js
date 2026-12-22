@@ -126,6 +126,13 @@ function exercisePage(html,path,Params){
     checkMatches(query,brno?[1]:[2,3,5]);
     checkMatches(query,brno?[]:[2,3],["public"]);
   }
+  for(const query of ["PCB","DPS","printed circuit board","printed circuit boards","plošný spoj","plošné spoje","plošných spojů"])
+    checkMatches(query,brno?[]:[1,5,7,8]);
+  for(const query of ["PCB making","printed circuit board making","výroba DPS","výroba plošných spojů","výroba plošného spoje"])
+    checkMatches(query,brno?[]:[1,5]);
+  checkMatches("plošné spoje",[],["public"]);
+  checkMatches("printed circuit boards",brno?[]:[1,5],["members"]);
+  checkMatches("DPS",brno?[]:[7,8],["students"]);
   checkMatches("vinyl cutter",brno?[1]:[]);
   checkMatches("laser cutter",[],["students"]);
   checkMatches("CNC milling",[],["public"]);
