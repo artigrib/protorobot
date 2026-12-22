@@ -60,6 +60,24 @@ class EventArchiveTests(unittest.TestCase):
                 self.assertIn('20:25+01:00', page)
                 self.assertIn('<time>20:30</time>', page)
 
+    def test_brno_speaker_details_fit_five_row_grid(self):
+        for prefix in ("", "en/"):
+            with self.subTest(prefix=prefix):
+                page = read(prefix + "1/index.html")
+                speakers = page.split('id="speakers">', 1)[1].split("</section>", 1)[0]
+                cards = re.findall(r'<article class="spk">.*?</article>', speakers, re.S)
+                self.assertEqual(len(cards), 8)
+                for card in cards:
+                    self.assertEqual(card.count('class="spk__note"'), 1)
+                    if 'class="deck-link"' in card:
+                        # Keep link and biography in one grid item, not two
+                        # competing for the last row of the five-row subgrid.
+                        self.assertRegex(card, r'<div class="spk__details">\s*<a class="deck-link"[^>]+>[^<]+</a>\s*<p class="spk__note">[^<]+</p>\s*</div>')
+                    else:
+                        self.assertNotIn('class="spk__details"', card)
+                self.assertEqual(speakers.count('class="deck-link"'), 4)
+                self.assertEqual(speakers.count('class="spk__details"'), 4)
+
     def test_build_season_inherits_current_events_styles(self):
         for prefix in ("", "en/"):
             with self.subTest(prefix=prefix):
