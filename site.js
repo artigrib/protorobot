@@ -91,6 +91,11 @@
 
   /* ---------- on phones the bar steps away while reading down and returns on any scroll up ---------- */
   let lastY = scrollY;
+  // A hidden phone header must not stay hidden after a viewport change.
+  phone.addEventListener?.('change', () => {
+    lastY = scrollY;
+    sh.classList.remove('sh--away');
+  });
   addEventListener('scroll', () => {
     const y = scrollY, d = y - lastY;
     if (Math.abs(d) < 6) return;
