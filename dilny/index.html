@@ -515,12 +515,16 @@ function focusCard(n){
 }
 
 function apply(){
+  // Capture focus before hiding results: history navigation can change filters
+  // while a card, map pin or finder action has keyboard focus.
+  const active=document.activeElement;
   const terms=fold(normalize(search.value)).split(" ").filter(Boolean);
   const selected=choices.filter(input=>input.checked).map(input=>input.value);
-  let count=0,mapped=0;
+  let count=0,mapped=0,focusLost=false;
   for(const entry of entries){
     const show=(!selected.length||selected.includes(entry.access)) &&
       terms.every(term=>entry.keywords.includes(term));
+    if(!show&&(entry.card.contains(active)||entry.pin===active))focusLost=true;
     entry.card.hidden=!show;
     if(entry.pin){
       entry.pin.setAttribute("aria-hidden",String(!show));
@@ -537,6 +541,8 @@ function apply(){
   mapPanel.hidden=mapped===0;
   document.getElementById("unmapped").hidden=mapped===count;
   finder.querySelector(".empty").hidden=count>0;
+  if(focusLost||(count===0&&(results.contains(active)||active===jump))||
+    (reset.hidden&&active===reset))search.focus();
 
   // Share the same filter fragment between city links and the current page.
   const params=new URLSearchParams();

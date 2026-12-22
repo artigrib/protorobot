@@ -24,7 +24,7 @@ function exercisePage(html,path,Params){
     click(){const e={button:0,defaultPrevented:false,preventDefault(){this.defaultPrevented=true}};this.fire("click",e);return e}
     querySelector(k){this.queries??={};return this.queries[k]??=new Element(k)}
     querySelectorAll(){return this.inputs||[]}
-    contains(e){return e===this||this.children.includes(e)||Object.values(this.queries||{}).includes(e)}
+    contains(e){return e===this||[...this.children,...Object.values(this.queries||{})].some(child=>child.contains(e))}
     matches(){return false}
     focus(){const old=active;active=this;old?.fire("blur",{relatedTarget:this});this.fire("focus",{relatedTarget:old})}
     scrollIntoView(){this.scrolled=true}
@@ -84,6 +84,8 @@ function exercisePage(html,path,Params){
   search.value="";finder.fire("reset");
   check(location.hash===""&&!edit.click().defaultPrevented,"clearing filters restores native edit link");
   const {entries,pins}=ctx;
+  results.children.push(list,panel);
+  list.children.push(get("h-list"),...entries.map(entry=>entry.card));
   check(entries.length===places.length,"all cards preserved");
   for(const [i,p] of places.entries()){
     const entry=entries[i],buttons=entry.card.querySelector(".links").children;
@@ -128,6 +130,40 @@ function exercisePage(html,path,Params){
   }
   search.value="";ctx.apply();
   check(!results.hidden&&!panel.hidden&&entries.every(e=>!e.card.hidden),"clearing search restores all cards");
+
+  // A filter URL can be restored while focus is inside the current results.
+  function restoreFromLink(query,access=[]){
+    const params=new Params();
+    if(query)params.set("q",query);
+    for(const value of access)params.append("access",value);
+    location.hash="#find?"+params;
+    events.hashchange();
+  }
+  entries[0].card.querySelector("h3").focus();
+  restoreFromLink("no-such-workshop-123");
+  check(active===search,"hiding focused card restores focus to search");
+  restoreFromLink("");
+  entries[0].pin.focus();
+  restoreFromLink("3D tisk",["public"]);
+  check(active===search,"hiding focused pin restores focus even with other results");
+  const visible=entries.find(entry=>!entry.card.hidden&&entry.pin);
+  visible.pin.focus();
+  restoreFromLink("3D tisk",["public","students"]);
+  check(active===visible.pin,"visible pin keeps keyboard focus");
+  get("h-list").focus();
+  restoreFromLink("no-such-workshop-123");
+  check(active===search,"hiding all results restores focus from list heading");
+  restoreFromLink("");
+  jump.focus();
+  restoreFromLink("no-such-workshop-123");
+  check(active===search,"hiding jump action restores focus");
+  finder.querySelector('[type="reset"]').focus();
+  restoreFromLink("");
+  check(active===search,"hiding reset action restores focus");
+  const outside=get("outside");
+  outside.focus();
+  restoreFromLink("no-such-workshop-123");
+  check(active===outside,"filter restoration never steals unrelated focus");
 }
 for(const page of ["dilny/index.html","dilny/brno/index.html","en/dilny/index.html","en/dilny/brno/index.html"]){
   test(page+" search, map/list focus, unlocated workshop and badge contrast",()=>{
