@@ -589,15 +589,6 @@ html.lb-open{overflow:hidden}
   .co--bmr{order:13}.co--cnaip{order:14}.hero__cos__br:nth-of-type(5){order:15}
   .co--promedica{order:16}.co--kvant{order:17}.hero__cos__br:nth-of-type(6){order:18}.co--techzdravi{order:19}.co--hotskola{order:20}.hero__cos__br:nth-of-type(7){order:21}.co--tropic{order:22}.co--unify{order:23}
 }
-/* ---------- jobs: the main sponsor's hiring block, right after the demo tables ---------- */
-.jobs__roles{margin-top:var(--s3);border-top:1px solid var(--black);max-width:960px;counter-reset:role}
-.jobs__intro .tl-note{margin-top:var(--s2)}
-.jobs__roles a{color:inherit;text-decoration:none;display:flex;justify-content:space-between;gap:var(--s1)}.jobs__roles a::after{content:"↗";font-weight:400;opacity:.5;transition:opacity .2s,transform .2s}.jobs__roles a:hover{color:var(--orange)}.jobs__roles a:hover::after{opacity:1;transform:translate(2px,-2px)}
-@media (min-width:900px){.jobs__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--g);align-items:start}.jobs__grid .jobs__roles{margin-top:0;max-width:none}}
-.jobs__roles li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:var(--s2);align-items:baseline;padding:var(--s1) 0;border-bottom:1px solid var(--grey-line);font-weight:600;font-size:clamp(19px,1.6vw,23px);line-height:1.25;letter-spacing:-.01em;counter-increment:role}
-.jobs__roles li::before{content:counter(role,decimal-leading-zero);font-weight:300;font-size:clamp(24px,2.4vw,34px);letter-spacing:-.03em;line-height:1}
-@media (max-width:640px){.jobs__roles li{grid-template-columns:44px minmax(0,1fr);gap:var(--s1)}.jobs__roles li::before{font-size:22px}}
-
 /* ---------- sponsor toast: a notification card for one sponsor, filled from data attributes (see the aside) ----------
    black card in the sponsor plates' language, corners concentric with the pill inside it, bottom right on desktop,
    full width between the gutters on phones; shown past the hero, hidden over #jobs and the footer */
@@ -912,19 +903,10 @@ html.lb-open{overflow:hidden}
 
 <section class="mod jobs" id="jobs">
   <h2>Jobs in robotics</h2>
-  <div class="jobs__grid">
-    <div class="jobs__intro">
-      <p class="lede">REVEL Robotics, the evening’s main sponsor, is growing its team. See the open roles below and on their website.</p>
-      <div class="cta-row"><a class="pill pill--dark" href="https://revelrobotics.com" target="_blank" rel="noopener">revelrobotics.com</a></div>
-    </div>
-    <!-- roles from REVEL (English titles in both languages), links to their Ashby job posts -->
-  <ul class="jobs__roles" aria-label="Open roles at REVEL Robotics">
-    <li lang="en"><a href="https://jobs.ashbyhq.com/revelrobotics/9328e553-3426-4ae4-90f6-0f2ad420359b" target="_blank" rel="noopener">sEMG / Biosignal ML Scientist</a></li>
-    <li lang="en"><a href="https://jobs.ashbyhq.com/revelrobotics/58c03266-0610-4470-857b-67380eea79c2" target="_blank" rel="noopener">RAI Robot Learning Engineer</a></li>
-    <li lang="en"><a href="https://jobs.ashbyhq.com/revelrobotics/f8b76581-38c6-42df-96c7-1e3ede387835" target="_blank" rel="noopener">Junior Data Collection Specialist</a></li>
-    <li lang="en"><a href="https://jobs.ashbyhq.com/revelrobotics/78885195-b6ce-4e1a-8d97-c7bf160738af" target="_blank" rel="noopener">Mechanical Engineer, Wearables</a></li>
-    <li lang="en"><a href="https://jobs.ashbyhq.com/revelrobotics/814efd36-de9d-410f-9f41-0020a24f1e01" target="_blank" rel="noopener">Data Collection Operations Lead</a></li>
-  </ul>
+  <p class="lede">For current job openings at REVEL Robotics, the evening’s main sponsor, see the company’s official job board.</p>
+  <div class="cta-row">
+    <a class="pill pill--dark" href="https://jobs.ashbyhq.com/revelrobotics" target="_blank" rel="noopener">Open roles</a>
+    <a class="pill" href="https://revelrobotics.com/careers-culture" target="_blank" rel="noopener">Careers at REVEL</a>
   </div>
 </section>
 
@@ -979,16 +961,15 @@ html.lb-open{overflow:hidden}
 
 <!-- sponsor toast: to reuse for another sponsor, change data-sponsor (also the key that remembers a close), data-lines,
      the logo, label, title and the CTA's href (the block it points to hides the toast while in view) -->
-<aside class="sponsor-toast" aria-label="Main sponsor REVEL Robotics is hiring" hidden
-  data-sponsor="revel" data-after="top" data-snooze-days="7" data-cycle-seconds="4.5"
-  data-lines='["Hiring: sEMG / Biosignal ML Scientist", "Hiring: RAI Robot Learning Engineer", "Hiring: Junior Data Collection Specialist", "Hiring: Mechanical Engineer, Wearables", "Hiring: Data Collection Engineer"]'>
+<aside class="sponsor-toast" aria-label="Careers at main sponsor REVEL Robotics" hidden
+  data-sponsor="revel" data-after="top" data-snooze-days="7">
   <div class="sponsor-toast__head">
     <a class="sponsor-toast__logo" href="https://revelrobotics.com" target="_blank" rel="noopener"><img src="/img/1/logo/revel-orange.png" alt="REVEL Robotics" width="361" height="120"></a>
-    <p class="sponsor-toast__label"><span class="sponsor-toast__live" aria-hidden="true"></span>Main sponsor</p>
+    <p class="sponsor-toast__label">Main sponsor</p>
   </div>
   <div class="sponsor-toast__text">
-    <p class="sponsor-toast__title">REVEL Robotics is hiring</p>
-    <p class="sponsor-toast__lines">Hiring: sEMG / Biosignal ML Scientist</p>
+    <p class="sponsor-toast__title">Careers at REVEL Robotics</p>
+    <p class="sponsor-toast__lines">See roles on the official job board.</p>
   </div>
   <a class="pill pill--orange sponsor-toast__cta" href="#jobs">Open roles</a>
   <button class="sponsor-toast__x" type="button" aria-label="Close"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>

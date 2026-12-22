@@ -78,6 +78,26 @@ class EventArchiveTests(unittest.TestCase):
                 self.assertEqual(speakers.count('class="deck-link"'), 4)
                 self.assertEqual(speakers.count('class="spk__details"'), 4)
 
+    def test_brno_jobs_use_sponsor_job_board(self):
+        board = "https://jobs.ashbyhq.com/revelrobotics"
+        careers = "https://revelrobotics.com/careers-culture"
+        for prefix in ("", "en/"):
+            with self.subTest(prefix=prefix):
+                page = read(prefix + "1/index.html")
+                jobs = re.search(r'<section class="mod jobs" id="jobs">.*?</section>', page, re.S).group()
+                toast = re.search(r'<aside class="sponsor-toast".*?</aside>', page, re.S).group()
+                self.assertEqual(re.findall(r'href="([^"]+)"', jobs), [board, careers])
+                self.assertEqual(jobs.count('target="_blank" rel="noopener"'), 2)
+                self.assertNotIn(board + "/", page)
+                self.assertNotIn("data-lines=", toast)
+                self.assertNotIn("data-cycle-seconds=", toast)
+                self.assertNotIn("sponsor-toast__live", toast)
+                self.assertNotRegex(jobs + toast, r"Biosignal ML Scientist|Data Collection (?:Operations Lead|Engineer)")
+                self.assertEqual(page.count('id="jobs"'), 1)
+                self.assertIn('href="#jobs"', toast)
+                self.assertIn('data-snooze-days="7"', toast)
+                self.assertIn('class="sponsor-toast__x"', toast)
+
     def test_build_season_inherits_current_events_styles(self):
         for prefix in ("", "en/"):
             with self.subTest(prefix=prefix):
