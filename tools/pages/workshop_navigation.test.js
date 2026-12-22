@@ -195,6 +195,20 @@ function exercisePage(html,path,Params){
   checkMatches("VR 3D printing",brno?[3]:[]);
   checkMatches("vrtačky",brno?[]:[4]);
   checkMatches("drills",brno?[]:[4]);
+  // Search for common machining tasks as well as the documented tool names.
+  for(const query of ["drill","drills","drilling","vrtačka","vrtačky","vrtačku","vrtání","vrtat",
+    "grinder","grinders","grinding","grind","bruska","brusky","brusku","broušení","brousit"]){
+    checkMatches(query,brno?[]:[4]);
+    checkMatches(query,brno?[]:[4],["public"]);
+    checkMatches(query,[],["members"]);
+    checkMatches(query,[],["students"]);
+  }
+  checkMatches("drilling grinding",brno?[]:[4]);
+  checkMatches("vrtání broušení",brno?[]:[4]);
+  for(const query of ["drill press","drill presses","stojanová vrtačka","sloupová vrtačka","angle grinder"])
+    checkMatches(query,[]);
+  checkMatches("compressor",brno?[]:[4]);
+  checkMatches("kompresor",brno?[]:[4]);
   // Explicit wood/metal shops, not unrelated tools or historical descriptions.
   for(const query of ["woodworking","woodshop","wood shop","dřevodílna","práce se dřevem","obrábění dřeva"]){
     checkMatches(query,brno?[2]:[2]);

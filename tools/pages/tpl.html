@@ -340,6 +340,10 @@ function fold(value){
     .replace(/\b(?:oscilloscopes?|osciloskop(?:y|u|em|um|ech)?)\b/g,"oscilloscope")
     .replace(/\b(?:logic analy[sz]ers?|logick(?:y|e|ych|ym) analyzator(?:y|u|em|um|ech)?)\b/g,"logic analyzer")
     .replace(/\b(?:vinyl\s+(?:cutters?|cutting(?: machines?)?)|cutting plotters?|(?:rezaci )?plotr(?:y|u|em|ech|um)?|plotters?)\b/g,"cutting plotter")
+    // A drill press is not a handheld drill plus the substring "press" in compressor.
+    .replace(/\b(?:drill\s+press(?:es)?|(?:stojanov[a-z]*|sloupov[a-z]*) vrtack[a-z]*)\b/g,"drillpress")
+    .replace(/\b(?:drills?|drilling|vrtack[a-z]*|vrtani|vrtat)\b/g,"drill")
+    .replace(/\b(?:grinders?|grinding|brusk[a-z]*|brouseni|brousit)\b/g,"grind")
     .replace(/\b(?:virtual reality|virtualni realit[ayue])\b/g,"vr")
     .replace(/\b(?:augmented reality|rozsirena realita|rozsirene reality|rozsirenou realitou)\b/g,"ar")
     .replace(/\b(?:micro\s*solder(?:ing)?|mikropajeni|mikropajet)\b/g,"microsolder")
