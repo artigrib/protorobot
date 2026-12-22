@@ -20,12 +20,12 @@ function exercisePage(html,path,Params){
     setAttribute(k,v){this.attrs[k]=String(v)}
     getAttribute(k){return this.attrs[k]}
     addEventListener(k,f){(this.handlers[k]??=[]).push(f)}
-    fire(k,e={}){for(const f of this.handlers[k]||[])f(e)}
+    fire(k,e={}){if(k==="mouseenter")this.hovered=true;if(k==="mouseleave")this.hovered=false;for(const f of this.handlers[k]||[])f(e)}
     click(){const e={button:0,defaultPrevented:false,preventDefault(){this.defaultPrevented=true}};this.fire("click",e);return e}
     querySelector(k){this.queries??={};return this.queries[k]??=new Element(k)}
     querySelectorAll(){return this.inputs||[]}
     contains(e){return e===this||[...this.children,...Object.values(this.queries||{})].some(child=>child.contains(e))}
-    matches(){return false}
+    matches(selector){return selector===":hover"&&!!this.hovered}
     focus(){const old=active;active=this;old?.fire("blur",{relatedTarget:this});this.fire("focus",{relatedTarget:old})}
     scrollIntoView(){this.scrolled=true}
   }
@@ -103,6 +103,34 @@ function exercisePage(html,path,Params){
     pin.fire("keydown",{key:"Enter",preventDefault(){}});
     check(active===entry.card.querySelector("h3")&&entry.card.scrolled,"Enter on pin returns to card");
   }
+  // Pointer and keyboard interactions must highlight the same card and pin.
+  const pair=entries.find(entry=>entry.pin);
+  const outsideHover=get("outside-hover");
+  outsideHover.focus();
+  // The DOM substitute does not bubble focusout from the preceding card loop.
+  pair.card.fire("focusout",{relatedTarget:outsideHover});
+  const highlighted=on=>pair.card.classes.has("on")===on&&pair.pin.classes.has("on")===on;
+  check(highlighted(false),"pair starts unhighlighted");
+  pair.pin.fire("mouseenter");
+  check(highlighted(true),"hovering a map pin highlights its card and pin");
+  pair.pin.fire("mouseleave");
+  check(highlighted(false),"leaving an unfocused pin clears both highlights");
+  pair.card.fire("mouseenter");
+  check(highlighted(true),"hovering a card highlights its pin");
+  pair.pin.focus();
+  pair.card.fire("mouseleave");
+  check(highlighted(true),"leaving card preserves focused pin highlight");
+  pair.pin.fire("mouseenter");
+  outsideHover.focus();
+  check(highlighted(true),"blur preserves hovered pin highlight");
+  pair.pin.fire("mouseleave");
+  check(highlighted(false),"leaving blurred pin clears highlight");
+  pair.card.fire("mouseenter");
+  pair.card.fire("focusin");
+  pair.card.fire("focusout",{relatedTarget:outsideHover});
+  check(highlighted(true),"focusout preserves hovered card highlight");
+  pair.card.fire("mouseleave");
+  check(highlighted(false),"leaving unfocused card clears both highlights");
   const brno=path.includes("/brno/");
   function checkMatches(query,expected,access=[]){
     search.value=query;

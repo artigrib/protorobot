@@ -362,10 +362,13 @@ function highlight(entry,on){
 }
 entries.forEach(entry=>{
   const card=entry.card;
+  // Keep the map and list paired while either surface is hovered or focused.
+  const syncHighlight=(active=document.activeElement)=>highlight(entry,!card.hidden&&(
+    card.contains(active)||active===entry.pin||card.matches(":hover")||!!entry.pin?.matches(":hover")));
   card.addEventListener("mouseenter",()=>highlight(entry,true));
-  card.addEventListener("mouseleave",()=>highlight(entry,card.contains(document.activeElement)||document.activeElement===entry.pin));
+  card.addEventListener("mouseleave",()=>syncHighlight());
   card.addEventListener("focusin",()=>highlight(entry,true));
-  card.addEventListener("focusout",e=>{if(!card.contains(e.relatedTarget)&&e.relatedTarget!==entry.pin)highlight(entry,false)});
+  card.addEventListener("focusout",e=>syncHighlight(e.relatedTarget));
   if(entry.pin){
     const button=document.createElement("button");
     button.type="button";
@@ -378,10 +381,10 @@ entries.forEach(entry=>{
       entry.pin.scrollIntoView({block:"nearest",inline:"nearest"});
     });
     card.querySelector(".links").appendChild(button);
+    entry.pin.addEventListener("mouseenter",()=>highlight(entry,true));
+    entry.pin.addEventListener("mouseleave",()=>syncHighlight());
     entry.pin.addEventListener("focus",()=>highlight(entry,true));
-    entry.pin.addEventListener("blur",e=>{
-      if(!card.contains(e.relatedTarget)&&!card.matches(":hover"))highlight(entry,false);
-    });
+    entry.pin.addEventListener("blur",e=>syncHighlight(e.relatedTarget));
   }
 });
 function focusCard(n){
