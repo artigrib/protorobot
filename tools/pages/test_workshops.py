@@ -17,7 +17,7 @@ class Directory(HTMLParser):
         self.ids, self.elements, self.links = [], {}, set()
         self.labels, self.controls, self.cards = set(), [], {}
         self.finder = self.label = self.heading = False
-        self.card = None
+        self.card = self.mail_link = None
         html = (ROOT / path / "index.html").read_text(encoding="utf-8")
         self.feed(html)
         self.close()
@@ -43,8 +43,11 @@ class Directory(HTMLParser):
             self.links.add(a["href"])
             if self.card is not None:
                 self.card["links"].add(a["href"])
+                if a["href"].startswith("mailto:"):
+                    self.mail_link = dict(href=a["href"], text="", target=a.get("target"))
+                    self.card["mail"].append(self.mail_link)
         if tag == "article" and "card" in a.get("class", "").split():
-            self.card = self.cards[key] = dict(attrs=a, name="", links=set(), tags=0)
+            self.card = self.cards[key] = dict(attrs=a, name="", links=set(), tags=0, mail=[])
         if self.card is not None and "tag" in a.get("class", "").split():
             self.card["tags"] += 1
         if tag == "h3" and self.card is not None:
@@ -53,12 +56,16 @@ class Directory(HTMLParser):
     def handle_data(self, data):
         if self.heading:
             self.card["name"] += data
+        if self.mail_link is not None:
+            self.mail_link["text"] += data
 
     def handle_endtag(self, tag):
         if tag == "form":
             self.finder = False
         elif tag == "label":
             self.label = False
+        elif tag == "a":
+            self.mail_link = None
         elif tag == "h3":
             self.heading = False
         elif tag == "article":
@@ -106,6 +113,20 @@ class WorkshopTests(unittest.TestCase):
                     self.assertNotIn("m5", page.cards)
                 else:
                     self.assertEqual(page.cards["m9"]["name"].strip(), "Maker Institute")
+
+    def test_public_contact_links(self):
+        prague = {1: "brmlab@brmlab.cz", 2: "dilna@techlib.cz",
+                  3: "hwlab@hwlabpraha.cz", 4: "dilna@kampushybernska.cz",
+                  5: "info@prusalab.cz", 6: "info@taktpraha.cz",
+                  9: "info@makerinstitute.cz"}
+        brno = {3: "incentrum@kjm.cz", 4: "david.skaroupka@vut.cz"}
+        for path, page in self.pages.items():
+            with self.subTest(path=path):
+                expected = brno if path.endswith("brno") else prague
+                for key, card in page.cards.items():
+                    address = expected.get(int(key[1:]))
+                    links = [dict(href="mailto:" + address, text=address, target=None)] if address else []
+                    self.assertEqual(card["mail"], links)
 
     def test_equipment_search_in_both_languages(self):
         for path, page in self.pages.items():

@@ -194,7 +194,8 @@ def workshop_card(place, lang, labels):
         url = "https://www.google.com/maps/search/?api=1&query=" + quote(place["q"], safe="")
         links.append(link(url, labels["maps"]))
     if place["mail"]:
-        links.append(f'<span class="mail">{escape(place["mail"])}</span>')
+        address = place["mail"]
+        links.append(f'<a class="mail" href="mailto:{quote(address, safe="@")}">{escape(address)}</a>')
     sources = " · ".join(link(url, title) for title, url in place["src"])
     tags = "".join(f'<span class="tag">{escape(item)}</span>' for item in info["gear"])
     return f'''<article class="card" id="m{place["n"]}" data-access="{escape(place["acc"])}">

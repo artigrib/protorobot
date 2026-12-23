@@ -95,7 +95,7 @@ The generator writes workshop cards into HTML so visitors can read them without 
 Search uses names, areas, workshop types, equipment and access category labels in both languages. Keep equipment labels explicit.
 Historical notes and access descriptions can mention tools a workshop does not have.
 
-The map uses approximate positions. A workshop without a published address stays in the list without a pin; the note stays visible even if the whole map is hidden. Cards with pins offer a Show on map button when JavaScript is available, returning keyboard focus to the corresponding pin.
+The map uses approximate positions. A workshop without a published address stays in the list without a pin; the note stays visible even if the whole map is hidden. Cards with pins offer a Show on map button when JavaScript is available, returning keyboard focus to the corresponding pin. Published contact e-mail addresses are native links and remain readable without JavaScript.
 Selecting several access categories shows their union. Clearing them includes all categories.
 The city switch carries the current filters in a URL fragment.
 
