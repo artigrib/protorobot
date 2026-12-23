@@ -388,6 +388,20 @@ function exercisePage(html,path,Params){
   checkMatches("Žižkov",brno?[]:[6]);
   checkMatches("Dejvice",brno?[]:[9]);
   checkMatches("Královo Pole",brno?[1,2,4]:[]);
+  // Find library workshops by venue type in either language, without inferring tools.
+  for(const query of ["library","libraries","knihovna","knihovny","knihovně",
+    "library workshop","library workshops","library makerspace","library makerspaces",
+    "workshop in a library","knihovní dílna","dílna v knihovně","makerspace v knihovně"]){
+    checkMatches(query,brno?[3]:[2]);
+    checkMatches(query,brno?[3]:[2],["public"]);
+    checkMatches(query,[],["members"]);
+    checkMatches(query,[],["students"]);
+  }
+  checkMatches("library workshop 3D printing",brno?[3]:[2]);
+  checkMatches("knihovna laser",brno?[]:[2]);
+  checkMatches("library makerspace VR",brno?[3]:[]);
+  checkMatches("library workshop CNC",[]);
+  checkMatches("library workshop embroidery",[]);
   // Search by the access labels as well as by equipment, in either language.
   for(const query of ["public","veřejnost","pro veřejnost","open to the public"])
     checkMatches(query,brno?[3]:[2,3,4,9]);

@@ -412,6 +412,9 @@ function fold(value){
     .replace(/\b(hw|prusa|fab|stroj)\s+lab\b/g,"$1lab")
     // District numbers belong to the area label, not unrelated address or equipment digits.
     .replace(/\b(?:praha|prague)\s+([1-9]\d*)\b/g,"praguedistrict$1")
+    // Library workshop and library makerspace describe the same documented venue type.
+    .replace(/\b(?:library (?:workshops?|makerspaces?)|(?:workshops?|makerspaces?) in (?:a |the )?library|knihovni (?:diln[ayue]|makerspace)|(?:diln[ayue]|makerspace) v knihovne)\b/g,"libraryworkshop")
+    .replace(/\b(?:libraries|knihovn(?:a|y|u|e|ou|ach|am|ami))\b/g,"library")
     .replace(/\b3\s*d\s*(?=print|tisk|scan|sken)/g,"3d ")
     .replace(/\b(?:printers?|printing|tiskar[a-z]*|tisknout|tisk)\b/g,"print")
     .replace(/\b(?:mills?|milling(?: machine)?|frezk[a-z]*|frezovan[a-z]*|frezovat)\b/g,"mill")
