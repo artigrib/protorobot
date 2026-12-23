@@ -384,7 +384,7 @@ function exercisePage(html,path,Params){
   checkMatches(brno?"Prague":"Brno",[]);
   checkMatches(brno?"Praha 6":"Brno CNC",[]);
   // Explicit numbered area labels must match as a unit in either language.
-  for(const name of ["Praha","Prague"]){
+  for(const name of ["Praha","Praze","Prahy","Prague"]){
     for(const [district,expected] of [[1,[4]],[3,[1]],[4,[3]],[6,[2,7,8]],[7,[5]],[10,[]]]){
       checkMatches(name+" "+district,brno?[]:expected);
       checkMatches(name+"-"+district,brno?[]:expected);

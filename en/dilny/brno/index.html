@@ -411,7 +411,7 @@ function fold(value){
     // Accept spaced and compact lab names without matching unrelated printer brands.
     .replace(/\b(hw|prusa|fab|stroj)\s+lab\b/g,"$1lab")
     // District numbers belong to the area label, not unrelated address or equipment digits.
-    .replace(/\b(?:praha|prague)\s+([1-9]\d*)\b/g,"praguedistrict$1")
+    .replace(/\b(?:praha|praze|prahy|prague)\s+([1-9]\d*)\b/g,"praguedistrict$1")
     // Natural access phrases map to published categories, not free or unrestricted entry.
     .replace(/\b(?:public access|access for (?:the )?public|verejny pristup|pristup pro verejnost)\b/g,"public")
     .replace(/\b(?:student access|(?:access )?for students|(?:pristup )?pro studenty|studentsky pristup)\b/g,"students")
