@@ -447,19 +447,30 @@ main [hidden]{display:none}
     <div class="f__row"><label for="f-city">Město</label><input id="f-city" name="city" type="text" autocomplete="address-level2" required></div>
     <fieldset class="f__row"><legend>S čím přijdete</legend><div class="opts"><label class="opt"><input type="radio" name="project" value="own" required><span>Vlastní projekt</span></label><label class="opt"><input type="radio" name="project" value="challenge" required><span>Výzva partnera</span></label><label class="opt"><input type="radio" name="project" value="unsure" required><span>Ještě nevím</span></label></div></fieldset>
     <fieldset class="f__row" aria-describedby="track-note"><legend>Kategorie</legend><div class="opts"><label class="opt"><input type="radio" name="track" value="hardware" required><span>Hardware: fyzický robot</span></label><label class="opt"><input type="radio" name="track" value="sim" required><span>Simulace: na dálku</span></label><label class="opt"><input type="radio" name="track" value="unsure" required><span>Ještě nevím</span></label></div><p class="f__small" id="track-note">Při simulaci přijedete osobně jen na finále, pokud postoupíte.</p></fieldset>
+    <details class="f__grp f__row--wide" id="equipment">
+      <summary><span>Vybavení pro projekt · Nepovinné</span></summary>
+      <div class="f__profile">
+        <fieldset class="f__row" aria-describedby="access-note">
+          <legend>Jaké vybavení máte k dispozici?</legend>
+          <p class="f__small" id="access-note">Zahrňte i vybavení v dílně. Můžete ho použít na místě, nemusíte ho nikam převážet.</p>
+          <div class="opts"><label class="opt"><input type="checkbox" name="hw_access" value="3dprinter"><span>3D tiskárna</span></label><label class="opt"><input type="checkbox" name="hw_access" value="cnc"><span>CNC stroj</span></label><label class="opt"><input type="checkbox" name="hw_access" value="arm"><span>Robotická ruka</span></label><label class="opt"><input type="checkbox" name="hw_access" value="mobile"><span>Mobilní robot nebo podvozek</span></label><label class="opt"><input type="checkbox" name="hw_access" value="motors"><span>Motory a serva</span></label><label class="opt"><input type="checkbox" name="hw_access" value="sensors"><span>Senzory a kamery</span></label><label class="opt"><input type="checkbox" name="hw_access" value="boards"><span>Desky: Arduino, ESP32, Raspberry Pi, Jetson</span></label><label class="opt"><input type="checkbox" name="hw_access" value="tools"><span>Nářadí na elektroniku</span></label></div>
+        </fieldset>
+        <div class="f__row"><label for="f-access-other">Další vybavení, které máte k dispozici</label><input id="f-access-other" name="hw_access_other" type="text" maxlength="500" autocomplete="off"></div>
+        <fieldset class="f__row"><legend>Chcete toto vybavení využít při práci na projektu?</legend><div class="opts"><label class="opt"><input type="radio" name="bring_hw" value="yes"><span>Ano</span></label><label class="opt"><input type="radio" name="bring_hw" value="maybe"><span>Možná</span></label><label class="opt"><input type="radio" name="bring_hw" value="no"><span>Ne</span></label><label class="opt"><input type="radio" name="bring_hw" value=""><span>Bez odpovědi</span></label></div></fieldset>
+        <div class="f__hardware" hidden>
+          <fieldset class="f__row"><legend>Co z toho chcete využít?</legend><div class="opts"><label class="opt"><input type="checkbox" name="bring_hw_what" value="3dprinter"><span>3D tiskárna</span></label><label class="opt"><input type="checkbox" name="bring_hw_what" value="cnc"><span>CNC stroj</span></label><label class="opt"><input type="checkbox" name="bring_hw_what" value="arm"><span>Robotická ruka</span></label><label class="opt"><input type="checkbox" name="bring_hw_what" value="mobile"><span>Mobilní robot nebo podvozek</span></label><label class="opt"><input type="checkbox" name="bring_hw_what" value="motors"><span>Motory a serva</span></label><label class="opt"><input type="checkbox" name="bring_hw_what" value="sensors"><span>Senzory a kamery</span></label><label class="opt"><input type="checkbox" name="bring_hw_what" value="boards"><span>Desky: Arduino, ESP32, Raspberry Pi, Jetson</span></label><label class="opt"><input type="checkbox" name="bring_hw_what" value="tools"><span>Nářadí na elektroniku</span></label></div></fieldset>
+          <div class="f__row"><label for="f-bring-other">Další vybavení pro projekt nebo podmínky použití</label><input id="f-bring-other" name="bring_hw_other" type="text" maxlength="500" autocomplete="off"></div>
+        </div>
+      </div>
+    </details>
     <details class="f__grp f__row--wide" id="profile">
-      <summary><span>Profil a vybavení · Nepovinné</span></summary>
+      <summary><span>Profil a zkušenosti · Nepovinné</span></summary>
       <div class="f__profile">
         <p class="f__small">Podle odpovědí připravíme vybavení a&nbsp;workshopy.</p>
         <div class="f__row"><label for="f-school">Vysoká škola a fakulta (nepovinné)</label><input id="f-school" name="school" type="text" autocomplete="organization"></div>
         <fieldset class="f__row"><legend>Software a simulace, se kterými máte zkušenost</legend><div class="opts"><label class="opt"><input type="checkbox" name="stack" value="ros2"><span>ROS 2</span></label><label class="opt"><input type="checkbox" name="stack" value="isaac-sim"><span>NVIDIA Isaac Sim</span></label><label class="opt"><input type="checkbox" name="stack" value="isaac-lab"><span>NVIDIA Isaac Lab</span></label><label class="opt"><input type="checkbox" name="stack" value="omniverse"><span>NVIDIA Omniverse</span></label><label class="opt"><input type="checkbox" name="stack" value="jetson"><span>NVIDIA Jetson</span></label><label class="opt"><input type="checkbox" name="stack" value="gazebo-mujoco"><span>Gazebo, MuJoCo, Webots</span></label><label class="opt"><input type="checkbox" name="stack" value="lerobot"><span>LeRobot</span></label><label class="opt"><input type="checkbox" name="stack" value="ml"><span>Python a ML</span></label></div></fieldset>
         <fieldset class="f__row"><legend>Zkušenost se simulací</legend><div class="opts"><label class="opt"><input type="radio" name="sim_level" value="none"><span>Žádná</span></label><label class="opt"><input type="radio" name="sim_level" value="basic"><span>Základy</span></label><label class="opt"><input type="radio" name="sim_level" value="advanced"><span>Pokročilá</span></label><label class="opt"><input type="radio" name="sim_level" value=""><span>Bez odpovědi</span></label></div></fieldset>
         <fieldset class="f__row"><legend>Zkušenost s hardwarem</legend><div class="opts"><label class="opt"><input type="checkbox" name="hw_experience" value="electronics"><span>Elektronika a pájení</span></label><label class="opt"><input type="checkbox" name="hw_experience" value="motors"><span>Motory a pohony</span></label><label class="opt"><input type="checkbox" name="hw_experience" value="sensors"><span>Senzory a kamery</span></label><label class="opt"><input type="checkbox" name="hw_experience" value="embedded"><span>Embedded a firmware</span></label><label class="opt"><input type="checkbox" name="hw_experience" value="cad"><span>Mechanika a CAD</span></label><label class="opt"><input type="checkbox" name="hw_experience" value="3dprint"><span>3D tisk</span></label><label class="opt"><input type="checkbox" name="hw_experience" value="arms"><span>Robotické ruce</span></label><label class="opt"><input type="checkbox" name="hw_experience" value="mobile"><span>Mobilní roboti</span></label><label class="opt"><input type="checkbox" name="hw_experience" value="drones"><span>Drony</span></label></div></fieldset>
-        <fieldset class="f__row"><legend>Přinesete vlastní hardware?</legend><div class="opts"><label class="opt"><input type="radio" name="bring_hw" value="yes"><span>Ano</span></label><label class="opt"><input type="radio" name="bring_hw" value="maybe"><span>Možná</span></label><label class="opt"><input type="radio" name="bring_hw" value="no"><span>Ne</span></label><label class="opt"><input type="radio" name="bring_hw" value=""><span>Bez odpovědi</span></label></div></fieldset>
-        <div class="f__hardware" hidden>
-          <fieldset class="f__row"><legend>Pokud ano nebo možná, jaký</legend><div class="opts"><label class="opt"><input type="checkbox" name="bring_hw_what" value="3dprinter"><span>3D tiskárna</span></label><label class="opt"><input type="checkbox" name="bring_hw_what" value="arm"><span>Robotická ruka</span></label><label class="opt"><input type="checkbox" name="bring_hw_what" value="mobile"><span>Mobilní robot nebo podvozek</span></label><label class="opt"><input type="checkbox" name="bring_hw_what" value="motors"><span>Motory a serva</span></label><label class="opt"><input type="checkbox" name="bring_hw_what" value="sensors"><span>Senzory a kamery</span></label><label class="opt"><input type="checkbox" name="bring_hw_what" value="boards"><span>Desky: Arduino, ESP32, Raspberry Pi, Jetson</span></label><label class="opt"><input type="checkbox" name="bring_hw_what" value="tools"><span>Nářadí na elektroniku</span></label></div></fieldset>
-          <div class="f__row"><label for="f-bring-other">Jiný hardware</label><input id="f-bring-other" name="bring_hw_other" type="text" autocomplete="off"></div>
-        </div>
         <fieldset class="f__row"><legend>Co hledáte</legend><div class="opts"><label class="opt"><input type="checkbox" name="looking_for" value="job"><span>Práci</span></label><label class="opt"><input type="checkbox" name="looking_for" value="internship"><span>Stáž</span></label><label class="opt"><input type="checkbox" name="looking_for" value="cofounder"><span>Spoluzakladatele</span></label><label class="opt"><input type="checkbox" name="looking_for" value="investment"><span>Investici</span></label><label class="opt"><input type="checkbox" name="looking_for" value="build"><span>Jen si chci postavit robota</span></label></div></fieldset>
         <div class="f__row"><label for="f-profile">Odkaz na LinkedIn nebo GitHub</label><input id="f-profile" name="profile_url" type="text" inputmode="url" autocomplete="url"></div>
         <label class="check"><input type="checkbox" name="captain" value="yes"><span>Chci být kapitánem týmu: dám dohromady lidi a&nbsp;povedu tým. Nepovinné.</span></label>
@@ -518,7 +529,15 @@ main [hidden]{display:none}
     if(prereg.hasAttribute('aria-busy'))return;
     const show=['yes','maybe'].includes(prereg.elements.bring_hw.value);
     hardware.hidden=!show;
-    hardware.querySelectorAll('input').forEach(input=>{input.disabled=!show});
+    const available=new Set(Array.from(prereg.querySelectorAll('[name=hw_access]:checked'),el=>el.value));
+    hardware.querySelector('fieldset').hidden=!available.size;
+    hardware.querySelectorAll('[name=bring_hw_what]').forEach(input=>{
+      const selected=available.has(input.value);
+      input.closest('label').hidden=!selected;
+      input.disabled=!show||!selected;
+      if(input.disabled)input.checked=false;
+    });
+    prereg.elements.bring_hw_other.disabled=!show;
   }
   const recipients=document.getElementById('recipients');
   const chosen=document.getElementById('chosen');
@@ -594,7 +613,7 @@ main [hidden]{display:none}
       const fd=new FormData(f);
       const d=Object.assign({},C.extra,Object.fromEntries(fd));
       delete d.website; d.form=kind; d.lang=document.documentElement.lang;
-      for(const field of ['stack','hw_experience','bring_hw_what','looking_for']){
+      for(const field of ['stack','hw_experience','hw_access','bring_hw_what','looking_for']){
         if(fd.has(field))d[field]=fd.getAll(field).join(', ');
       }
       for(const field of ['captain','consent_partners','consent_hiring']){

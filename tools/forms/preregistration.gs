@@ -9,7 +9,7 @@
  */
 var NOTIFY = true;   // e-mail the sheet owner about every new row
 var TABS = {
-  participant: { name: 'Ucastnici', cols: ['name', 'email', 'role', 'city', 'project', 'hours_per_week', 'consent_partners', 'lang', 'captain', 'track', 'stack', 'stack_other', 'school', 'sim_level', 'hw_experience', 'bring_hw', 'bring_hw_what', 'bring_hw_other', 'looking_for', 'profile_url', 'consent_hiring'] },   // new columns go at the end: older rows stay aligned
+  participant: { name: 'Ucastnici', cols: ['name', 'email', 'role', 'city', 'project', 'hours_per_week', 'consent_partners', 'lang', 'captain', 'track', 'stack', 'stack_other', 'school', 'sim_level', 'hw_experience', 'bring_hw', 'bring_hw_what', 'bring_hw_other', 'looking_for', 'profile_url', 'consent_hiring', 'hw_access', 'hw_access_other'] },   // new columns go at the end: older rows stay aligned
   partner:     { name: 'Partneri',  cols: ['name', 'email', 'organisation', 'interest', 'lang'] }
 };
 
@@ -30,7 +30,7 @@ function doPost(e) {
     if (id && !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(id)) return out({ ok: false, error: 'fields' });
     var columns = tab.cols.concat('request_id');
     var answers = tab.cols.filter(function (k) {
-      return d.bring_hw !== 'no' || (k !== 'bring_hw_what' && k !== 'bring_hw_other');
+      return d.bring_hw === 'yes' || d.bring_hw === 'maybe' || (k !== 'bring_hw_what' && k !== 'bring_hw_other');
     });
 
     lock.waitLock(20000);

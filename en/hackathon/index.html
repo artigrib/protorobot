@@ -447,19 +447,30 @@ main [hidden]{display:none}
     <div class="f__row"><label for="f-city">City</label><input id="f-city" name="city" type="text" autocomplete="address-level2" required></div>
     <fieldset class="f__row"><legend>What will you work on?</legend><div class="opts"><label class="opt"><input type="radio" name="project" value="own" required><span>My own project</span></label><label class="opt"><input type="radio" name="project" value="challenge" required><span>A partner challenge</span></label><label class="opt"><input type="radio" name="project" value="unsure" required><span>Not sure yet</span></label></div></fieldset>
     <fieldset class="f__row" aria-describedby="track-note"><legend>Track</legend><div class="opts"><label class="opt"><input type="radio" name="track" value="hardware" required><span>Hardware: a physical robot</span></label><label class="opt"><input type="radio" name="track" value="sim" required><span>Simulation: remote</span></label><label class="opt"><input type="radio" name="track" value="unsure" required><span>Not sure yet</span></label></div><p class="f__small" id="track-note">Simulation is remote. Finalists attend the final in person.</p></fieldset>
+    <details class="f__grp f__row--wide" id="equipment">
+      <summary><span>Project equipment · Optional</span></summary>
+      <div class="f__profile">
+        <fieldset class="f__row" aria-describedby="access-note">
+          <legend>What equipment do you have access to?</legend>
+          <p class="f__small" id="access-note">Include workshop equipment. You can use it where it is without bringing it to the event.</p>
+          <div class="opts"><label class="opt"><input type="checkbox" name="hw_access" value="3dprinter"><span>3D printer</span></label><label class="opt"><input type="checkbox" name="hw_access" value="cnc"><span>CNC machine</span></label><label class="opt"><input type="checkbox" name="hw_access" value="arm"><span>Robot arm</span></label><label class="opt"><input type="checkbox" name="hw_access" value="mobile"><span>Mobile robot or base</span></label><label class="opt"><input type="checkbox" name="hw_access" value="motors"><span>Motors and servos</span></label><label class="opt"><input type="checkbox" name="hw_access" value="sensors"><span>Sensors and cameras</span></label><label class="opt"><input type="checkbox" name="hw_access" value="boards"><span>Boards: Arduino, ESP32, Raspberry Pi, Jetson</span></label><label class="opt"><input type="checkbox" name="hw_access" value="tools"><span>Electronics tools</span></label></div>
+        </fieldset>
+        <div class="f__row"><label for="f-access-other">Other equipment you have access to</label><input id="f-access-other" name="hw_access_other" type="text" maxlength="500" autocomplete="off"></div>
+        <fieldset class="f__row"><legend>Would you be willing to use this equipment for your project?</legend><div class="opts"><label class="opt"><input type="radio" name="bring_hw" value="yes"><span>Yes</span></label><label class="opt"><input type="radio" name="bring_hw" value="maybe"><span>Maybe</span></label><label class="opt"><input type="radio" name="bring_hw" value="no"><span>No</span></label><label class="opt"><input type="radio" name="bring_hw" value=""><span>Skip this question</span></label></div></fieldset>
+        <div class="f__hardware" hidden>
+          <fieldset class="f__row"><legend>Which items would you use?</legend><div class="opts"><label class="opt"><input type="checkbox" name="bring_hw_what" value="3dprinter"><span>3D printer</span></label><label class="opt"><input type="checkbox" name="bring_hw_what" value="cnc"><span>CNC machine</span></label><label class="opt"><input type="checkbox" name="bring_hw_what" value="arm"><span>Robot arm</span></label><label class="opt"><input type="checkbox" name="bring_hw_what" value="mobile"><span>Mobile robot or base</span></label><label class="opt"><input type="checkbox" name="bring_hw_what" value="motors"><span>Motors and servos</span></label><label class="opt"><input type="checkbox" name="bring_hw_what" value="sensors"><span>Sensors and cameras</span></label><label class="opt"><input type="checkbox" name="bring_hw_what" value="boards"><span>Boards: Arduino, ESP32, Raspberry Pi, Jetson</span></label><label class="opt"><input type="checkbox" name="bring_hw_what" value="tools"><span>Electronics tools</span></label></div></fieldset>
+          <div class="f__row"><label for="f-bring-other">Other equipment you would use or any limits on use</label><input id="f-bring-other" name="bring_hw_other" type="text" maxlength="500" autocomplete="off"></div>
+        </div>
+      </div>
+    </details>
     <details class="f__grp f__row--wide" id="profile">
-      <summary><span>Profile and equipment · Optional</span></summary>
+      <summary><span>Profile and experience · Optional</span></summary>
       <div class="f__profile">
         <p class="f__small">Your answers help us plan equipment and workshops.</p>
         <div class="f__row"><label for="f-school">University and faculty (optional)</label><input id="f-school" name="school" type="text" autocomplete="organization"></div>
         <fieldset class="f__row"><legend>Software and simulation you have used</legend><div class="opts"><label class="opt"><input type="checkbox" name="stack" value="ros2"><span>ROS 2</span></label><label class="opt"><input type="checkbox" name="stack" value="isaac-sim"><span>NVIDIA Isaac Sim</span></label><label class="opt"><input type="checkbox" name="stack" value="isaac-lab"><span>NVIDIA Isaac Lab</span></label><label class="opt"><input type="checkbox" name="stack" value="omniverse"><span>NVIDIA Omniverse</span></label><label class="opt"><input type="checkbox" name="stack" value="jetson"><span>NVIDIA Jetson</span></label><label class="opt"><input type="checkbox" name="stack" value="gazebo-mujoco"><span>Gazebo, MuJoCo, Webots</span></label><label class="opt"><input type="checkbox" name="stack" value="lerobot"><span>LeRobot</span></label><label class="opt"><input type="checkbox" name="stack" value="ml"><span>Python and ML</span></label></div></fieldset>
         <fieldset class="f__row"><legend>Simulation experience</legend><div class="opts"><label class="opt"><input type="radio" name="sim_level" value="none"><span>None</span></label><label class="opt"><input type="radio" name="sim_level" value="basic"><span>Basics</span></label><label class="opt"><input type="radio" name="sim_level" value="advanced"><span>Advanced</span></label><label class="opt"><input type="radio" name="sim_level" value=""><span>Skip this question</span></label></div></fieldset>
         <fieldset class="f__row"><legend>Hardware experience</legend><div class="opts"><label class="opt"><input type="checkbox" name="hw_experience" value="electronics"><span>Electronics and soldering</span></label><label class="opt"><input type="checkbox" name="hw_experience" value="motors"><span>Motors and drives</span></label><label class="opt"><input type="checkbox" name="hw_experience" value="sensors"><span>Sensors and cameras</span></label><label class="opt"><input type="checkbox" name="hw_experience" value="embedded"><span>Embedded and firmware</span></label><label class="opt"><input type="checkbox" name="hw_experience" value="cad"><span>Mechanics and CAD</span></label><label class="opt"><input type="checkbox" name="hw_experience" value="3dprint"><span>3D printing</span></label><label class="opt"><input type="checkbox" name="hw_experience" value="arms"><span>Robot arms</span></label><label class="opt"><input type="checkbox" name="hw_experience" value="mobile"><span>Mobile robots</span></label><label class="opt"><input type="checkbox" name="hw_experience" value="drones"><span>Drones</span></label></div></fieldset>
-        <fieldset class="f__row"><legend>Will you bring your own hardware?</legend><div class="opts"><label class="opt"><input type="radio" name="bring_hw" value="yes"><span>Yes</span></label><label class="opt"><input type="radio" name="bring_hw" value="maybe"><span>Maybe</span></label><label class="opt"><input type="radio" name="bring_hw" value="no"><span>No</span></label><label class="opt"><input type="radio" name="bring_hw" value=""><span>Skip this question</span></label></div></fieldset>
-        <div class="f__hardware" hidden>
-          <fieldset class="f__row"><legend>If yes or maybe, what</legend><div class="opts"><label class="opt"><input type="checkbox" name="bring_hw_what" value="3dprinter"><span>3D printer</span></label><label class="opt"><input type="checkbox" name="bring_hw_what" value="arm"><span>Robot arm</span></label><label class="opt"><input type="checkbox" name="bring_hw_what" value="mobile"><span>Mobile robot or base</span></label><label class="opt"><input type="checkbox" name="bring_hw_what" value="motors"><span>Motors and servos</span></label><label class="opt"><input type="checkbox" name="bring_hw_what" value="sensors"><span>Sensors and cameras</span></label><label class="opt"><input type="checkbox" name="bring_hw_what" value="boards"><span>Boards: Arduino, ESP32, Raspberry Pi, Jetson</span></label><label class="opt"><input type="checkbox" name="bring_hw_what" value="tools"><span>Electronics tools</span></label></div></fieldset>
-          <div class="f__row"><label for="f-bring-other">Other hardware</label><input id="f-bring-other" name="bring_hw_other" type="text" autocomplete="off"></div>
-        </div>
         <fieldset class="f__row"><legend>What are you looking for</legend><div class="opts"><label class="opt"><input type="checkbox" name="looking_for" value="job"><span>A job</span></label><label class="opt"><input type="checkbox" name="looking_for" value="internship"><span>An internship</span></label><label class="opt"><input type="checkbox" name="looking_for" value="cofounder"><span>A co-founder</span></label><label class="opt"><input type="checkbox" name="looking_for" value="investment"><span>Investment</span></label><label class="opt"><input type="checkbox" name="looking_for" value="build"><span>Just want to build a robot</span></label></div></fieldset>
         <div class="f__row"><label for="f-profile">LinkedIn or GitHub link</label><input id="f-profile" name="profile_url" type="text" inputmode="url" autocomplete="url"></div>
         <label class="check"><input type="checkbox" name="captain" value="yes"><span>I want to captain a team: I will bring people together and lead it. Optional.</span></label>
@@ -518,7 +529,15 @@ main [hidden]{display:none}
     if(prereg.hasAttribute('aria-busy'))return;
     const show=['yes','maybe'].includes(prereg.elements.bring_hw.value);
     hardware.hidden=!show;
-    hardware.querySelectorAll('input').forEach(input=>{input.disabled=!show});
+    const available=new Set(Array.from(prereg.querySelectorAll('[name=hw_access]:checked'),el=>el.value));
+    hardware.querySelector('fieldset').hidden=!available.size;
+    hardware.querySelectorAll('[name=bring_hw_what]').forEach(input=>{
+      const selected=available.has(input.value);
+      input.closest('label').hidden=!selected;
+      input.disabled=!show||!selected;
+      if(input.disabled)input.checked=false;
+    });
+    prereg.elements.bring_hw_other.disabled=!show;
   }
   const recipients=document.getElementById('recipients');
   const chosen=document.getElementById('chosen');
@@ -594,7 +613,7 @@ main [hidden]{display:none}
       const fd=new FormData(f);
       const d=Object.assign({},C.extra,Object.fromEntries(fd));
       delete d.website; d.form=kind; d.lang=document.documentElement.lang;
-      for(const field of ['stack','hw_experience','bring_hw_what','looking_for']){
+      for(const field of ['stack','hw_experience','hw_access','bring_hw_what','looking_for']){
         if(fd.has(field))d[field]=fd.getAll(field).join(', ');
       }
       for(const field of ['captain','consent_partners','consent_hiring']){

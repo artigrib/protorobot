@@ -88,6 +88,22 @@ class BuildSeasonTests(unittest.TestCase):
                         self.assertEqual((kind, a["type"], details), ("participant", "checkbox", ("sharing",)))
                         self.assertFalse({"required", "checked", "disabled"} & a.keys())
 
+    def test_optional_project_equipment(self):
+        for prefix, page in self.pages.items():
+            with self.subTest(prefix=prefix):
+                groups = {}
+                for kind, a, details in page.controls:
+                    if details != ("equipment",):
+                        continue
+                    self.assertEqual(kind, "participant")
+                    self.assertFalse({"required", "checked"} & a.keys())
+                    groups.setdefault(a["name"], []).append(a.get("value"))
+                self.assertTrue({"3dprinter", "cnc", "motors", "sensors"} <= set(groups["hw_access"]))
+                self.assertEqual(groups["hw_access"], groups["bring_hw_what"])
+                self.assertCountEqual(groups["bring_hw"], ["yes", "maybe", "no", ""])
+                self.assertIn("hw_access_other", groups)
+                self.assertIn("bring_hw_other", groups)
+
     def test_structure_and_fragments(self):
         for prefix, page in self.pages.items():
             with self.subTest(prefix=prefix):

@@ -277,7 +277,7 @@ T = {
   f=dict(name="Jméno a příjmení", email="E-mail", role="Kdo jste", city="Město", school="Vysoká škola a fakulta (nepovinné)", hours="Kolik hodin týdně byste tomu mohli věnovat? (odhad, nepovinné)",
          what="S čím přijdete",
          track="Kategorie", track_o=[("hardware", "Hardware: fyzický robot"), ("sim", "Simulace: na dálku"), ("unsure", "Ještě nevím")],
-         par_block='Profil a vybavení', optional='Nepovinné',
+         par_block='Profil a zkušenosti', optional='Nepovinné',
          par_block_p='Podle odpovědí připravíme vybavení a&nbsp;workshopy.',
          sharing='Sdílení kontaktu',
          recipients=dict(
@@ -291,7 +291,12 @@ T = {
          stack="Software a simulace, se kterými máte zkušenost", stack_o=[("ros2", "ROS 2"), ("isaac-sim", "NVIDIA Isaac Sim"), ("isaac-lab", "NVIDIA Isaac Lab"), ("omniverse", "NVIDIA Omniverse"), ("jetson", "NVIDIA Jetson"), ("gazebo-mujoco", "Gazebo, MuJoCo, Webots"), ("lerobot", "LeRobot"), ("ml", "Python a ML")],
          sim="Zkušenost se simulací", sim_o=[("none", "Žádná"), ("basic", "Základy"), ("advanced", "Pokročilá")],
          hw="Zkušenost s hardwarem", hw_o=[("electronics", "Elektronika a pájení"), ("motors", "Motory a pohony"), ("sensors", "Senzory a kamery"), ("embedded", "Embedded a firmware"), ("cad", "Mechanika a CAD"), ("3dprint", "3D tisk"), ("arms", "Robotické ruce"), ("mobile", "Mobilní roboti"), ("drones", "Drony")],
-         bring="Přinesete vlastní hardware?", bring_o=[("yes", "Ano"), ("maybe", "Možná"), ("no", "Ne")], bring_what="Pokud ano nebo možná, jaký", bring_what_o=[("3dprinter", "3D tiskárna"), ("arm", "Robotická ruka"), ("mobile", "Mobilní robot nebo podvozek"), ("motors", "Motory a serva"), ("sensors", "Senzory a kamery"), ("boards", "Desky: Arduino, ESP32, Raspberry Pi, Jetson"), ("tools", "Nářadí na elektroniku")], bring_other="Jiný hardware",
+         equipment="Vybavení pro projekt", access="Jaké vybavení máte k dispozici?",
+         access_note="Zahrňte i vybavení v dílně. Můžete ho použít na místě, nemusíte ho nikam převážet.",
+         access_other="Další vybavení, které máte k dispozici",
+         bring="Chcete toto vybavení využít při práci na projektu?", bring_o=[("yes", "Ano"), ("maybe", "Možná"), ("no", "Ne")],
+         bring_what="Co z toho chcete využít?", bring_other="Další vybavení pro projekt nebo podmínky použití",
+         equipment_o=[("3dprinter", "3D tiskárna"), ("cnc", "CNC stroj"), ("arm", "Robotická ruka"), ("mobile", "Mobilní robot nebo podvozek"), ("motors", "Motory a serva"), ("sensors", "Senzory a kamery"), ("boards", "Desky: Arduino, ESP32, Raspberry Pi, Jetson"), ("tools", "Nářadí na elektroniku")],
          look="Co hledáte", look_o=[("job", "Práci"), ("internship", "Stáž"), ("cofounder", "Spoluzakladatele"), ("investment", "Investici"), ("build", "Jen si chci postavit robota")], profile="Odkaz na LinkedIn nebo GitHub",
          pick="Vyberte",
          roles=[("student", "Student"), ("engineer", "Inženýr nebo vývojář"), ("researcher", "Výzkumník"), ("founder", "Zakladatel"), ("other", "Jiné")],
@@ -366,7 +371,7 @@ T = {
   f=dict(name="Full name", email="E-mail", role="I am a…", city="City", school="University and faculty (optional)", hours="Hours per week you could spare (rough guess, optional)",
          what="What will you work on?",
          track="Track", track_o=[("hardware", "Hardware: a physical robot"), ("sim", "Simulation: remote"), ("unsure", "Not sure yet")],
-         par_block='Profile and equipment', optional='Optional',
+         par_block='Profile and experience', optional='Optional',
          par_block_p='Your answers help us plan equipment and workshops.',
          sharing='Contact sharing',
          recipients=dict(
@@ -380,7 +385,12 @@ T = {
          stack="Software and simulation you have used", stack_o=[("ros2", "ROS 2"), ("isaac-sim", "NVIDIA Isaac Sim"), ("isaac-lab", "NVIDIA Isaac Lab"), ("omniverse", "NVIDIA Omniverse"), ("jetson", "NVIDIA Jetson"), ("gazebo-mujoco", "Gazebo, MuJoCo, Webots"), ("lerobot", "LeRobot"), ("ml", "Python and ML")],
          sim="Simulation experience", sim_o=[("none", "None"), ("basic", "Basics"), ("advanced", "Advanced")],
          hw="Hardware experience", hw_o=[("electronics", "Electronics and soldering"), ("motors", "Motors and drives"), ("sensors", "Sensors and cameras"), ("embedded", "Embedded and firmware"), ("cad", "Mechanics and CAD"), ("3dprint", "3D printing"), ("arms", "Robot arms"), ("mobile", "Mobile robots"), ("drones", "Drones")],
-         bring="Will you bring your own hardware?", bring_o=[("yes", "Yes"), ("maybe", "Maybe"), ("no", "No")], bring_what="If yes or maybe, what", bring_what_o=[("3dprinter", "3D printer"), ("arm", "Robot arm"), ("mobile", "Mobile robot or base"), ("motors", "Motors and servos"), ("sensors", "Sensors and cameras"), ("boards", "Boards: Arduino, ESP32, Raspberry Pi, Jetson"), ("tools", "Electronics tools")], bring_other="Other hardware",
+         equipment="Project equipment", access="What equipment do you have access to?",
+         access_note="Include workshop equipment. You can use it where it is without bringing it to the event.",
+         access_other="Other equipment you have access to",
+         bring="Would you be willing to use this equipment for your project?", bring_o=[("yes", "Yes"), ("maybe", "Maybe"), ("no", "No")],
+         bring_what="Which items would you use?", bring_other="Other equipment you would use or any limits on use",
+         equipment_o=[("3dprinter", "3D printer"), ("cnc", "CNC machine"), ("arm", "Robot arm"), ("mobile", "Mobile robot or base"), ("motors", "Motors and servos"), ("sensors", "Sensors and cameras"), ("boards", "Boards: Arduino, ESP32, Raspberry Pi, Jetson"), ("tools", "Electronics tools")],
          look="What are you looking for", look_o=[("job", "A job"), ("internship", "An internship"), ("cofounder", "A co-founder"), ("investment", "Investment"), ("build", "Just want to build a robot")], profile="LinkedIn or GitHub link",
          pick="Choose",
          roles=[("student", "Student"), ("engineer", "Engineer or developer"), ("researcher", "Researcher"), ("founder", "Founder"), ("other", "Other")],
@@ -409,7 +419,15 @@ JS = r"""
     if(prereg.hasAttribute('aria-busy'))return;
     const show=['yes','maybe'].includes(prereg.elements.bring_hw.value);
     hardware.hidden=!show;
-    hardware.querySelectorAll('input').forEach(input=>{input.disabled=!show});
+    const available=new Set(Array.from(prereg.querySelectorAll('[name=hw_access]:checked'),el=>el.value));
+    hardware.querySelector('fieldset').hidden=!available.size;
+    hardware.querySelectorAll('[name=bring_hw_what]').forEach(input=>{
+      const selected=available.has(input.value);
+      input.closest('label').hidden=!selected;
+      input.disabled=!show||!selected;
+      if(input.disabled)input.checked=false;
+    });
+    prereg.elements.bring_hw_other.disabled=!show;
   }
   const recipients=document.getElementById('recipients');
   const chosen=document.getElementById('chosen');
@@ -485,7 +503,7 @@ JS = r"""
       const fd=new FormData(f);
       const d=Object.assign({},C.extra,Object.fromEntries(fd));
       delete d.website; d.form=kind; d.lang=document.documentElement.lang;
-      for(const field of ['stack','hw_experience','bring_hw_what','looking_for']){
+      for(const field of ['stack','hw_experience','hw_access','bring_hw_what','looking_for']){
         if(fd.has(field))d[field]=fd.getAll(field).join(', ');
       }
       for(const field of ['captain','consent_partners','consent_hiring']){
@@ -689,6 +707,22 @@ def page(lang):
     <div class="f__row"><label for="f-city">{f["city"]}</label><input id="f-city" name="city" type="text" autocomplete="address-level2" required></div>
     <fieldset class="f__row"><legend>{f["what"]}</legend>{opts("project", f["what_o"])}</fieldset>
     <fieldset class="f__row" aria-describedby="track-note"><legend>{f["track"]}</legend>{opts("track", f["track_o"])}<p class="f__small" id="track-note">{f["sim_note"]}</p></fieldset>
+    <details class="f__grp f__row--wide" id="equipment">
+      <summary><span>{f["equipment"]} · {f["optional"]}</span></summary>
+      <div class="f__profile">
+        <fieldset class="f__row" aria-describedby="access-note">
+          <legend>{f["access"]}</legend>
+          <p class="f__small" id="access-note">{f["access_note"]}</p>
+          {opts("hw_access", f["equipment_o"], required=False, kind="checkbox")}
+        </fieldset>
+        <div class="f__row"><label for="f-access-other">{f["access_other"]}</label><input id="f-access-other" name="hw_access_other" type="text" maxlength="500" autocomplete="off"></div>
+        <fieldset class="f__row"><legend>{f["bring"]}</legend>{opts("bring_hw", f["bring_o"] + [("", f["skip_answer"])], required=False)}</fieldset>
+        <div class="f__hardware" hidden>
+          <fieldset class="f__row"><legend>{f["bring_what"]}</legend>{opts("bring_hw_what", f["equipment_o"], required=False, kind="checkbox")}</fieldset>
+          <div class="f__row"><label for="f-bring-other">{f["bring_other"]}</label><input id="f-bring-other" name="bring_hw_other" type="text" maxlength="500" autocomplete="off"></div>
+        </div>
+      </div>
+    </details>
     <details class="f__grp f__row--wide" id="profile">
       <summary><span>{f["par_block"]} · {f["optional"]}</span></summary>
       <div class="f__profile">
@@ -697,11 +731,6 @@ def page(lang):
         <fieldset class="f__row"><legend>{f["stack"]}</legend>{opts("stack", f["stack_o"], required=False, kind="checkbox")}</fieldset>
         <fieldset class="f__row"><legend>{f["sim"]}</legend>{opts("sim_level", f["sim_o"] + [("", f["skip_answer"])], required=False)}</fieldset>
         <fieldset class="f__row"><legend>{f["hw"]}</legend>{opts("hw_experience", f["hw_o"], required=False, kind="checkbox")}</fieldset>
-        <fieldset class="f__row"><legend>{f["bring"]}</legend>{opts("bring_hw", f["bring_o"] + [("", f["skip_answer"])], required=False)}</fieldset>
-        <div class="f__hardware" hidden>
-          <fieldset class="f__row"><legend>{f["bring_what"]}</legend>{opts("bring_hw_what", f["bring_what_o"], required=False, kind="checkbox")}</fieldset>
-          <div class="f__row"><label for="f-bring-other">{f["bring_other"]}</label><input id="f-bring-other" name="bring_hw_other" type="text" autocomplete="off"></div>
-        </div>
         <fieldset class="f__row"><legend>{f["look"]}</legend>{opts("looking_for", f["look_o"], required=False, kind="checkbox")}</fieldset>
         <div class="f__row"><label for="f-profile">{f["profile"]}</label><input id="f-profile" name="profile_url" type="text" inputmode="url" autocomplete="url"></div>
         <label class="check"><input type="checkbox" name="captain" value="yes"><span>{f["captain"]}</span></label>

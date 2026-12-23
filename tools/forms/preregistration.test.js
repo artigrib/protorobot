@@ -119,3 +119,25 @@ test('declining equipment omits stale details from both destinations', () => {
   assert.doesNotMatch(mail[0].body, /bring_hw_what|bring_hw_other|motors|secret/);
   assert.match(mail[1].body, /secret/);
 });
+
+test('equipment access stays separate from willingness and project items', () => {
+  const { sheets, mail, post } = fixture();
+  const data = { hw_access: 'cnc, motors', hw_access_other: 'laser cutter',
+                 bring_hw_what: 'motors', bring_hw_other: 'weekends' };
+  for (const bring_hw of ['yes', 'maybe', 'no', '', undefined]) {
+    assert.ok(post({ ...data, bring_hw }).ok);
+    const rows = sheets.Ucastnici.rows;
+    const value = key => rows.at(-1)[rows[0].indexOf(key)];
+    const willing = bring_hw === 'yes' || bring_hw === 'maybe';
+    assert.equal(value('hw_access'), data.hw_access);
+    assert.equal(value('hw_access_other'), data.hw_access_other);
+    assert.equal(value('bring_hw'), bring_hw || '');
+    assert.equal(value('bring_hw_what'), willing ? 'motors' : '');
+    assert.equal(value('bring_hw_other'), willing ? 'weekends' : '');
+    assert.match(mail.at(-1).body, /hw_access: cnc, motors/);
+    assert.equal(mail.at(-1).body.includes('weekends'), willing);
+  }
+  assert.ok(post({ form: 'partner', ...data, bring_hw: 'yes' }).ok);
+  assert.ok(!sheets.Partneri.rows[0].includes('hw_access'));
+  assert.doesNotMatch(mail.at(-1).body, /cnc|laser cutter|weekends/);
+});

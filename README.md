@@ -155,5 +155,12 @@ does not update the handler. Old clients can still submit without a request_id. 
 handler, supported browsers retry unchanged answers in the same form with the same request_id,
 so a lost response does not trigger a second row or notification. Reloading starts a new form.
 
+Deploy the handler before publishing the project equipment questions. Older deployments
+ignore `hw_access` (available equipment) and `hw_access_other` (additional equipment).
+The existing `bring_hw` field now records willingness to use equipment on the project,
+including on-site workshop use. Earlier responses referred to bringing hardware to the event.
+Only yes or maybe includes project items (`bring_hw_what`) and notes (`bring_hw_other`).
+The sheet adds missing headers automatically. No equipment answer is required.
+
 Run the offline handler tests from the project root with `node --test tools/forms/preregistration.test.js`.
 They use in-memory sheet and email substitutes.
