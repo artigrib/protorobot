@@ -263,6 +263,16 @@ function exercisePage(html,path,Params){
   }
   for(const query of ["pájení","pájet","soldering","solder"])
     checkMatches(query,brno?[4]:[3,4,7,8]);
+  // Search for the explicitly listed station, including common Czech inflections.
+  for(const query of ["solder station","solder stations","soldering station","soldering stations",
+    "pájecí stanice","pájecí stanici","pájecí stanicí","pájecích stanicích"]){
+    checkMatches(query,brno?[]:[7]);
+    checkMatches(query,brno?[]:[7],["students"]);
+    checkMatches(query,[],["public"]);
+    checkMatches(query,[],["members"]);
+  }
+  checkMatches("pájecí stanici PCB",brno?[]:[7]);
+  checkMatches("soldering station CNC",[]);
   // Find the explicitly listed electronics lab, not any makerspace with electronics or a lab in its name.
   for(const query of ["electronics lab","electronic lab","electronics laboratory","electro lab","electrolab",
     "elektrolab","elektronická laboratoř","laboratoř elektroniky"]){

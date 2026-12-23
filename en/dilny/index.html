@@ -512,6 +512,8 @@ function fold(value){
     .replace(/\b(?:augmented reality|rozsirena realita|rozsirene reality|rozsirenou realitou)\b/g,"ar")
     .replace(/\b(?:embroidery(?: machines?)?|embroider(?:ing)?|vysivk[ayue]|vysivani|vysivat|vysivaci stroj(?:e|u|em)?)\b/g,"embroidery")
     .replace(/\b(?:micro\s*solder(?:ing)?|mikropajeni|mikropajet)\b/g,"microsolder")
+    // A documented soldering station is more specific than general soldering.
+    .replace(/\b(?:solder(?:ing)? stations?|pajeci(?:ch)? stanic(?:e|i|emi|im|ich))\b/g,"solderstation")
     .replace(/\b(?:pajeci|pajeni|pajet|soldering)\b/g,"solder")
     .replace(/\b(?:hot air|horky vzduch|horkym vzduchem|horkovzdusn(?:e|y|a|ou|ym))\b/g,"hotair")
     .replace(/\b(?:dilna drevo a kov|wood and metal shop)\b/g,"wood shop metal shop")
