@@ -268,6 +268,24 @@ function exercisePage(html,path,Params){
   checkMatches("VR 3D printing",brno?[3]:[]);
   checkMatches("vrtačky",brno?[]:[4]);
   checkMatches("drills",brno?[]:[4]);
+  // Vehicle tasks locate documented workshop equipment, not unrelated generic labs.
+  for(const query of ["bike shop","bike repair","bicycle repair","bicycle workshop","repair a bicycle",
+    "cyklodílna","cyklodílny","oprava kola","opravy kol","opravit jízdní kolo","servis kol"])
+    checkMatches(query,brno?[2]:[]);
+  for(const query of ["car workshop","automotive workshop","car repair","repair a car","autodílna",
+    "oprava auta","opravy aut","opravit auto","car lift","vehicle lift","automobilový zvedák","zvedák na auta"])
+    checkMatches(query,brno?[2]:[]);
+  checkMatches("bike repair CNC",brno?[2]:[]);
+  checkMatches("bike repair",brno?[2]:[],["members"]);
+  checkMatches("bike repair",[],["public"]);
+  checkMatches("car lift",[],["students"]);
+  checkMatches("car lift laser",[]);
+  checkMatches("motorcycle repair",[]);
+  checkMatches("motorbike repair",[]);
+  checkMatches("bike lift",[]);
+  checkMatches("bicycle lift",[]);
+  checkMatches("zvedák na kola",[]);
+  checkMatches("car paint booth",[]);
   // Search for common machining tasks as well as the documented tool names.
   for(const query of ["drill","drills","drilling","vrtačka","vrtačky","vrtačku","vrtání","vrtat",
     "grinder","grinders","grinding","grind","bruska","brusky","brusku","broušení","brousit"]){

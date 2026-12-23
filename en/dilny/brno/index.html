@@ -425,6 +425,13 @@ function fold(value){
     .replace(/\b(?:drills?|drilling|vrtack[a-z]*|vrtani|vrtat)\b/g,"drill")
     .replace(/\b(?:grinders?|grinding|brusk[a-z]*|brouseni|brousit)\b/g,"grind")
     .replace(/\b(?:(?:rezat|rezani) pilou|saws?|sawing|pil(?:a|y|u|ou))\b/g,"saw")
+    // Vehicle workshop tasks map only to the explicitly documented workshop and lift labels.
+    .replace(/\b(?:(?:car|auto|automotive) workshop with a lift|autodilna se zvedakem)\b/g,"carworkshop carlift")
+    .replace(/\b(?:(?:bike|bicycle) (?:shops?|workshops?|repair(?:s)?)|repair(?:ing)? (?:a )?(?:bikes?|bicycles?)|cyklodiln(?:a|y|u|e|ou)|oprav(?:a|y|it) (?:kol|kola|jizdni kolo|jizdniho kola|jizdnich kol)|servis (?:kol|kola))\b/g,"bikeworkshop")
+    .replace(/\b(?:(?:car|auto|automotive) (?:workshops?|repair(?:s)?)|repair(?:ing)? (?:a )?cars?|autodiln(?:a|y|u|e|ou)|oprav(?:a|y|it) (?:auto|auta|aut|automobilu|automobily))\b/g,"carworkshop")
+    // A car lift and a bike shop do not establish the presence of a bike lift.
+    .replace(/\b(?:(?:bike|bicycle) lifts?|zvedak (?:na|pro) (?:kolo|kola|jizdni kola))\b/g,"bikelift")
+    .replace(/\b(?:(?:car|vehicle|automotive) lifts?|automobilov(?:y|e) zvedak(?:y|u)?|zvedak na auta|zvedak pro auta)\b/g,"carlift")
     .replace(/\b(?:virtual reality|virtualni realit[ayue])\b/g,"vr")
     .replace(/\b(?:augmented reality|rozsirena realita|rozsirene reality|rozsirenou realitou)\b/g,"ar")
     .replace(/\b(?:embroidery(?: machines?)?|embroider(?:ing)?|vysivk[ayue]|vysivani|vysivat|vysivaci stroj(?:e|u|em)?)\b/g,"embroidery")
