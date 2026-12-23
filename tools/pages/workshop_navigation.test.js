@@ -280,6 +280,18 @@ function exercisePage(html,path,Params){
   checkMatches("vrtání broušení",brno?[]:[4]);
   for(const query of ["drill press","drill presses","stojanová vrtačka","sloupová vrtačka","angle grinder"])
     checkMatches(query,[]);
+  // Generic sawing covers the documented saws; a PCB saw stays a specific tool.
+  for(const query of ["saw","saws","sawing","pila","pily","pilu","pilou","řezat pilou","řezání pilou"]){
+    checkMatches(query,brno?[]:[4,7]);
+    checkMatches(query,brno?[]:[4],["public"]);
+    checkMatches(query,brno?[]:[7],["students"]);
+    checkMatches(query,[],["members"]);
+  }
+  checkMatches("PCB saw",brno?[]:[7]);
+  checkMatches("pila na DPS",brno?[]:[7]);
+  checkMatches("saw milling",brno?[]:[4]);
+  checkMatches("band saw",[]);
+  checkMatches("laser sawing",[]);
   checkMatches("compressor",brno?[]:[4]);
   checkMatches("kompresor",brno?[]:[4]);
   // Hot-air soldering is explicitly listed at HW Lab Praha, not every soldering bench.
