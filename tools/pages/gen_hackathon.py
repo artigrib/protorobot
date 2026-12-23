@@ -152,6 +152,12 @@ main [hidden]{display:none}
 .f__row--wide{grid-column:1/-1}
 .f label,.f legend{font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:rgba(255,255,255,.8)}
 .f input[type=text],.f input[type=email],.f input[type=url],.f select,.f textarea{width:100%;min-height:52px;padding:12px 16px;border-radius:14px;border:2px solid rgba(255,255,255,.45);background:#161616;color:var(--white);font:inherit;font-size:18px}
+.f select{
+  -webkit-appearance:none;appearance:none;padding-right:42px;text-overflow:ellipsis;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 16px center;background-size:14px 8px;
+}
+@media (forced-colors:active){.f select{appearance:auto;background-image:none;padding-right:16px}}
 .f textarea{min-height:110px;resize:vertical}
 .f input:focus-visible,.f select:focus-visible,.f textarea:focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-color:var(--white)}
 .f fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
