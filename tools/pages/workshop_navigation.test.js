@@ -295,6 +295,19 @@ function exercisePage(html,path,Params){
     check(card.includes(path.startsWith("en/")?"on request":"na vyžádání"),"welding availability is explicit");
     check(card.includes(path.startsWith("en/")?"separate fees":"vlastní ceník"),"welding fee is explicit");
   }
+  // Find the documented embroidery machine by its task in either language.
+  for(const query of ["embroidery","embroidery machine","embroidery machines","embroider","embroidering",
+    "výšivka","výšivky","vyšívání","vyšívat","vyšívací stroj","vyšívací stroje"]){
+    checkMatches(query,brno?[]:[3]);
+    checkMatches(query,brno?[]:[3],["public"]);
+    checkMatches(query,[],["members"]);
+    checkMatches(query,[],["students"]);
+  }
+  checkMatches("CNC embroidery machine",brno?[]:[3]);
+  checkMatches("CNC vyšívání",brno?[]:[3]);
+  checkMatches("embroidery laser",brno?[]:[3]);
+  checkMatches("embroidery milling",[]);
+  checkMatches("sewing machine",[]);
   // Find the cutting plotter by the machine or the task, in either language.
   for(const query of ["vinyl cutter","vinyl cutters","vinyl cutting","vinyl cutting machine","cutting plotter","cutting plotters","plotter","řezací plotr","řezací plotry","plotru"]){
     checkMatches(query,brno?[1]:[]);
