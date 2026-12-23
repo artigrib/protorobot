@@ -14,29 +14,29 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 LUMA = "https://luma.com/user/protorobot"
-VERSION = "4"
+VERSION = "5"
 
 T = {
     "cs": dict(
         home="/", menu="Menu", on_page="Na této stránce",
-        nav=[("akce", "/akce/", "Akce"), ("hackathon", "/hackathon/", "Hackathon"), ("dilny", "/dilny/", "Kde stavět"), ("granty", "/granty/", "Granty"),
+        nav=[("akce", "/akce/", "Akce"), ("hackathon", "/hackathon/", "Hackathon"), ("dilny", "/dilny/cesko/", "Kde stavět"), ("granty", "/granty/", "Granty"),
              ("about", "/#about", "O&nbsp;nás"), ("join", "/#join", "Pro partnery")],
         follow="Sledovat na Lumě", follow_s="Sledovat", partner="Chci být partnerem", partner_form="Formulář pro partnery",
         other_lang="en", other_label="EN", other_aria="English", other_name="English",
         line="Otevřené večery o&nbsp;robotice a&nbsp;physical AI pro ty, kdo roboty staví, nasazují nebo do nich investují.",
         cols=[("Akce", [("/akce/", "Co chystáme"), ("/hackathon/", "Hackathon"), ("/1/", "#1 Brno"), ("/0/", "#0 Praha")]),
-              ("Pro stavitele", [("/dilny/", "Kde stavět: Praha"), ("/dilny/brno/", "Kde stavět: Brno"), ("/granty/", "Granty")]),
+              ("Pro stavitele", [("/dilny/cesko/", "Dílny v Česku"), ("/dilny/", "Kde stavět: Praha"), ("/dilny/brno/", "Kde stavět: Brno"), ("/granty/", "Granty")]),
               ("Komunita", [("/#about", "O&nbsp;nás"), ("/#join", "Pro partnery"), (LUMA, "Sledovat na Lumě"), ("/soukromi/", "Ochrana osobních údajů")])],
     ),
     "en": dict(
         home="/en/", menu="Menu", on_page="On this page",
-        nav=[("akce", "/en/akce/", "Events"), ("hackathon", "/en/hackathon/", "Hackathon"), ("dilny", "/en/dilny/", "Where to build"), ("granty", "/en/granty/", "Grants"),
+        nav=[("akce", "/en/akce/", "Events"), ("hackathon", "/en/hackathon/", "Hackathon"), ("dilny", "/en/dilny/cesko/", "Where to build"), ("granty", "/en/granty/", "Grants"),
              ("about", "/en/#about", "About"), ("join", "/en/#join", "For partners")],
         follow="Follow on Luma", follow_s="Follow", partner="Become a partner", partner_form="Partner form",
         other_lang="cs", other_label="CZ", other_aria="Česky", other_name="Česky",
         line="Open evenings on robotics and physical AI for people who build robots, put them to work or invest in them.",
         cols=[("Events", [("/en/akce/", "What&rsquo;s next"), ("/en/hackathon/", "Hackathon"), ("/en/1/", "#1 Brno"), ("/en/0/", "#0 Prague")]),
-              ("For builders", [("/en/dilny/", "Where to build: Prague"), ("/en/dilny/brno/", "Where to build: Brno"), ("/en/granty/", "Grants")]),
+              ("For builders", [("/en/dilny/cesko/", "Workshops in Czechia"), ("/en/dilny/", "Where to build: Prague"), ("/en/dilny/brno/", "Where to build: Brno"), ("/en/granty/", "Grants")]),
               ("Community", [("/en/#about", "About"), ("/en/#join", "For partners"), (LUMA, "Follow on Luma"), ("/en/privacy/", "Privacy policy")])],
     ),
 }
@@ -53,6 +53,8 @@ PAGES = {
     "en/index.html":            ("en", None, "/", True, True, None),
     "akce/index.html":          ("cs", "akce", "/en/akce/", False, False, None),
     "en/akce/index.html":       ("en", "akce", "/akce/", False, False, None),
+    "dilny/cesko/index.html":    ("cs", "dilny", "/en/dilny/cesko/", False, False, None),
+    "en/dilny/cesko/index.html": ("en", "dilny", "/dilny/cesko/", False, False, None),
     "dilny/index.html":         ("cs", "dilny", "/en/dilny/", False, False, None),
     "en/dilny/index.html":      ("en", "dilny", "/dilny/", False, False, None),
     "dilny/brno/index.html":    ("cs", "dilny", "/en/dilny/brno/", False, False, None),

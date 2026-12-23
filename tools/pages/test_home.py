@@ -12,7 +12,7 @@ HOMES = ("/", "/en/")
 JOURNEYS = {
     "top": ("hackathon/#prereg-sec", "hackathon/", "akce/#venture-workshop",
             "#makerspaces", "granty/", "#join"),
-    "about": ("dilny/", "dilny/brno/", "granty/", "hackathon/#partner-contact"),
+    "about": ("dilny/cesko/", "dilny/", "dilny/brno/", "granty/", "hackathon/#partner-contact"),
 }
 
 

@@ -249,7 +249,7 @@ T = {
   steps=[
    ("01", "Přípravné workshopy", 'V&nbsp;lednu a&nbsp;únoru poznáte další účastníky a&nbsp;vyzkoušíte si nástroje. První workshop je pro zakladatele a&nbsp;proběhne 12.&nbsp;ledna v&nbsp;Praze. <a href="/akce/#venture-workshop">Více o&nbsp;workshopu</a>', "Před startem", False),
    ("02", "Hardwarový víkend", "Firmy představí výzvy z&nbsp;praxe, vzniknou týmy a&nbsp;začne se stavět.", "Start", True),
-   ("03", "Několik týdnů stavění", 'Přístup do dílen a&nbsp;coworkingů, mentory a&nbsp;workshopy s&nbsp;partnery zatím domlouváme. Prohlédněte si mapy dílen <a href="/dilny/">v&nbsp;Praze</a> a <a href="/dilny/brno/">v&nbsp;Brně</a>.', "Několik týdnů", False),
+   ("03", "Několik týdnů stavění", 'Přístup do dílen a&nbsp;coworkingů, mentory a&nbsp;workshopy s&nbsp;partnery zatím domlouváme. Prohlédněte si <a href="/dilny/cesko/">mapu dílen v&nbsp;Česku</a> nebo detailní mapy <a href="/dilny/">Prahy</a> a <a href="/dilny/brno/">Brna</a>.', "Několik týdnů", False),
    ("04", "Demo den", "Živá dema před partnery a&nbsp;investory.", "Finále", True),
    ("05", "Rezidence", "Pro nejlepší týmy připravujeme krátké rezidence u&nbsp;partnerů, kde si řešení vyzkouší v&nbsp;reálném prostředí.", "Po finále", False),
   ],
@@ -344,7 +344,7 @@ T = {
   steps=[
    ("01", "Warm-up workshops", 'Meet potential teammates and try the tools in January and February. The first workshop is for founders on 12&nbsp;January in Prague. <a href="/en/akce/#venture-workshop">Workshop details</a>', "Before the start", False),
    ("02", "Hardware weekend", "Companies present real challenges, teams form and building starts.", "Start", True),
-   ("03", "Several weeks of building", 'We’re arranging access to workshops and coworking spaces, along with mentoring and partner sessions. Explore the makerspace maps <a href="/en/dilny/">in Prague</a> and <a href="/en/dilny/brno/">in Brno</a>.', "Several weeks", False),
+   ("03", "Several weeks of building", 'We’re arranging access to workshops and coworking spaces, along with mentoring and partner sessions. Find <a href="/en/dilny/cesko/">workshops across Czechia</a> or explore the city maps for <a href="/en/dilny/">Prague</a> and <a href="/en/dilny/brno/">Brno</a>.', "Several weeks", False),
    ("04", "Demo day", "Live demos in front of partners and investors.", "Finale", True),
    ("05", "Residencies", "For the best teams we are preparing short residencies with partners, to try the solution in a real environment.", "After the finale", False),
   ],

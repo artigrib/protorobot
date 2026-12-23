@@ -81,14 +81,20 @@ Old hero photos from other events (img/card-*, h-*, v-*) are no longer used.
 
 ## Workshop finder
 
-Run `python3 tools/pages/gen.py .` to rebuild the Prague and Brno directories in Czech and English.
+Run `python3 tools/pages/gen.py .` to rebuild the Czechia, Prague and Brno directories in Czech and English.
 The generator writes workshop cards into HTML so visitors can read them without JavaScript.
 Search uses names, areas, workshop types and equipment in both languages. Keep equipment labels explicit.
 Historical notes and access descriptions can mention tools a workshop does not have.
 
-The map uses approximate positions. A workshop without a published address stays in the list without a pin.
+The national map at `/dilny/cesko/` counts matching places per region. Selecting a region filters the list.
+It reuses the Prague and Brno records from `gen.py` and adds `tools/pages/regions/places.json`.
+When adding a place, include its region code, address, website, access rules and equipment in both languages.
+Use `workshop` for hands-on access, `course` for organised classes and `service` for staff-operated equipment.
+The SVG boundaries in `regions/paths.json` are adapted from Jindra Lacko's regional map (see `regions/LICENSE.txt`).
+
+City maps use approximate positions. A workshop without a published address stays in the list without a pin.
 Selecting several access categories shows their union. Clearing them includes all categories.
-The city switch carries the current filters in a URL fragment.
+The area switch carries search and access filters in a URL fragment. The language switch also keeps the region and hands-on selection.
 
 Check both languages after editing the data. A public laser search in Prague should find NTK and HW Lab.
 Public 3D printing in Brno should find KJM. Check that clearing filters restores the full list and that
@@ -116,7 +122,7 @@ DNS: `protorobot.cz` A records → 185.199.108.153, 185.199.109.153, 185.199.110
 
 ## Page generators
 
-    tools/pages/gen.py, tpl.html            build dilny/ and en/dilny/ (places data is in gen.py)
+    tools/pages/gen.py, country.py, tpl.html   build dilny/ and en/dilny/ (see Workshop finder above)
     tools/pages/gen_granty.py, tpl_granty.html   build granty/ and en/granty/ (programmes are in gen_granty.py)
     Run from the repo root: python3 tools/pages/gen.py . && python3 tools/pages/gen_granty.py .
     Edit the data or templates there, never the generated index.html files by hand.
@@ -125,7 +131,7 @@ DNS: `protorobot.cz` A records → 185.199.108.153, 185.199.109.153, 185.199.110
 
 Some pages are written by scripts in tools/pages. Edit the script or template, then run it from the repo root:
 
-    python3 tools/pages/gen.py .          /dilny/, /dilny/brno/ and their /en/ versions (template tpl.html)
+    python3 tools/pages/gen.py .          /dilny/, /dilny/brno/, /dilny/cesko/ and their /en/ versions (template tpl.html)
     python3 tools/pages/gen_granty.py .   /granty/ and /en/granty/ (template tpl_granty.html, base CSS from tpl.html)
     python3 tools/pages/gen_akce.py .     /akce/ and /en/akce/ (reads CSS from the generated granty and dilny pages, so run it last)
     python3 tools/pages/gen_hackathon.py .   /hackathon/ and /en/hackathon/ (Build Season concept, partner form, pre-registration; reads CSS from /akce/, so run it after gen_akce.py)

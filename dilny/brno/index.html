@@ -73,7 +73,7 @@ main{padding:var(--s3) var(--gt) var(--s5)}
 .kicker b{font-weight:600;color:var(--black)}
 h1{font-weight:300;font-size:clamp(46px,6.6vw,112px);line-height:.95;letter-spacing:-.05em;margin-top:16px;text-wrap:balance}
 h1 b{font-weight:700}
-.cities{display:flex;gap:6px}
+.cities{display:flex;flex-wrap:wrap;gap:6px}
 .cities a,.jump{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:99px;border:1.5px solid var(--black);font-size:15px;text-transform:uppercase}
 .cities a[aria-current]{background:var(--black);color:var(--white)}
 .cities a:not([aria-current]):hover,.jump{background:var(--orange);border-color:var(--orange)}
@@ -188,9 +188,58 @@ section{margin-top:var(--s4)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media (pointer:coarse){.quote__link,.links a,.src a,.foot a,.row h3 a,.chapters a{display:inline-flex;align-items:center;min-height:44px}}
 @media (max-width:640px){.top{flex-wrap:nowrap}.top nav{flex-wrap:nowrap;overflow-x:auto;min-width:0;scrollbar-width:none;padding-right:24px}.top nav::-webkit-scrollbar{display:none}.top .pill{height:44px;flex:none}}
+
+/* Country overview: all counts reflect the same search and access filters. */
+@media(max-width:480px){.cities a{padding:0 12px;font-size:14px}}
+@media(max-width:375px){.cities a{padding:0 9px;font-size:13px}}
+.finder:has(.scope){grid-template-columns:minmax(0,1fr) minmax(210px,24%) auto;gap:14px 20px}
+.scope{min-width:0}
+.region-select{position:relative}
+.region-select select{display:block;-webkit-appearance:none;appearance:none;width:100%;height:48px;padding:0 42px 0 16px;border:0;border-radius:30px;background:white;color:black;box-shadow:inset 0 0 0 1.5px;font:inherit;font-size:16px;text-overflow:ellipsis}
+.region-select::after{content:"";position:absolute;top:50%;right:21px;width:10px;height:10px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-72%) rotate(45deg);pointer-events:none}
+.hands-on{display:flex;gap:10px;align-items:center;font-size:16px;min-height:44px;cursor:pointer;margin-right:auto}
+.hands-on input{width:20px;height:20px;accent-color:var(--black);cursor:pointer}
+.finder:has(.scope) .actions{gap:4px 20px}
+.mapbox:has(.region){container-type:inline-size}
+.mapnote a{display:inline-block;text-decoration:underline;text-underline-offset:.2em}
+.region{cursor:pointer;outline:none}
+.region path{fill:#e2e4e6;stroke:white;stroke-width:4;stroke-linejoin:round}
+.region circle{fill:var(--black);stroke:white;stroke-width:3}
+.region-count,.region-name{font-family:var(--font);font-weight:650;text-anchor:middle;pointer-events:none}
+.region-count{font-size:27px;fill:white}
+.region-name{font-size:21px;letter-spacing:-.025em;paint-order:stroke;stroke:white;stroke-width:4;stroke-linejoin:round;fill:black}
+.region[aria-disabled=true]{cursor:default}
+.region[aria-disabled=true] path{fill:#f4f4f4}
+.region[aria-disabled=true] circle{fill:#767676}
+.region:not([aria-disabled=true]):is(:hover,:focus-visible) path{fill:#ffc7a6}
+.region[aria-pressed=true] path,.region[aria-pressed=true]:hover path{fill:var(--orange)}
+.region:focus-visible circle{stroke:black;stroke-width:6;fill:var(--orange)}
+.region:focus-visible .region-count{fill:black}
+@container(max-width:480px){
+  .region-name{display:none}
+  .region circle{r:33px}
+  .region-count{font-size:35px;transform:translateY(3px)}
+}
+@media(max-width:1150px){
+  .finder:has(.scope){grid-template-columns:minmax(0,1fr) minmax(240px,36%)}
+  .finder:has(.scope) fieldset{grid-column:1/-1}
+}
+@media(max-width:650px){
+  .finder:has(.scope){grid-template-columns:minmax(0,1fr);gap:10px}
+  .hands-on{width:100%;font-size:15px}
+  .finder:has(.scope) .actions{gap:2px 8px}
+}
+@media(forced-colors:active){
+  .region-select select{appearance:auto;padding-right:16px;border:1px solid}
+  .region-select::after{display:none}
+  .region path{stroke:CanvasText;fill:Canvas}
+  .region[aria-pressed=true] path{fill:Highlight}
+  .region circle{fill:CanvasText}
+  .region-count{fill:Canvas}
+}
 </style>
-<link rel="stylesheet" href="/site.css?v=4">
-<script src="/site.js?v=4" defer></script>
+<link rel="stylesheet" href="/site.css?v=5">
+<script src="/site.js?v=5" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Přeskočit na obsah</a>
@@ -201,7 +250,7 @@ section{margin-top:var(--s4)}
     <nav class="sh__nav" aria-label="Menu">
       <a class="sh__p" href="/akce/">Akce</a>
       <a class="sh__p" href="/hackathon/">Hackathon</a>
-      <a class="sh__p" href="/dilny/" aria-current="page">Kde stavět</a>
+      <a class="sh__p" href="/dilny/cesko/" aria-current="page">Kde stavět</a>
       <a class="sh__p" href="/granty/">Granty</a>
       <a class="sh__p" href="/#about">O&nbsp;nás</a>
       <a class="sh__p" href="/#join">Pro partnery</a>
@@ -216,7 +265,7 @@ section{margin-top:var(--s4)}
     <nav class="sh__menu-main" aria-label="Menu">
       <a href="/akce/">Akce</a>
       <a href="/hackathon/">Hackathon</a>
-      <a href="/dilny/" aria-current="page">Kde stavět</a>
+      <a href="/dilny/cesko/" aria-current="page">Kde stavět</a>
       <a href="/granty/">Granty</a>
       <a href="/#about">O&nbsp;nás</a>
       <a href="/#join">Pro partnery</a>
@@ -235,7 +284,8 @@ section{margin-top:var(--s4)}
     <div class="kicker"><svg viewBox="0 0 560 140" aria-hidden="true"><rect x="0" y="58" width="372" height="24" fill="#FF5A00"/><circle cx="442" cy="70" r="70" fill="#FF5A00"/></svg><b>4 aktivní místa</b> · ověřeno 13. 11. 2026</div>
     <h1><b>Kde stavět</b> v Brně</h1>
   </div>
-  <nav class="cities" aria-label="Město">
+  <nav class="cities" aria-label="Oblast">
+    <a href="/dilny/cesko/">Celé Česko</a>
     <a href="/dilny/">Praha</a>
     <a href="/dilny/brno/" aria-current="page">Brno</a>
   </nav>
@@ -249,6 +299,7 @@ section{margin-top:var(--s4)}
       <input id="workshop-search" type="search" placeholder="Např. laser, 3D tisk, pájení" autocomplete="off" enterkeyhint="search">
     </div>
   </div>
+  
   <fieldset>
     <legend>Přístup</legend>
     <div class="legend">
@@ -258,6 +309,7 @@ section{margin-top:var(--s4)}
     </div>
   </fieldset>
   <div class="actions">
+    
     <div class="summary">
       <span id="shown" role="status" aria-atomic="true">Nalezeno <b id="match-count"></b></span>
       <button class="text-action" type="reset" hidden>Zrušit filtry</button>
@@ -345,7 +397,7 @@ section{margin-top:var(--s4)}
   <div class="sf__in">
     <div class="sf__about"><a class="sf__brand" href="/">PROTO ROBOT</a><p class="sf__line">Otevřené večery o&nbsp;robotice a&nbsp;physical AI pro ty, kdo roboty staví, nasazují nebo do nich investují.</p></div>
     <div class="sf__col"><h2 class="sf__h">Akce</h2><ul><li><a href="/akce/">Co chystáme</a></li><li><a href="/hackathon/">Hackathon</a></li><li><a href="/1/">#1 Brno</a></li><li><a href="/0/">#0 Praha</a></li></ul></div>
-    <div class="sf__col"><h2 class="sf__h">Pro stavitele</h2><ul><li><a href="/dilny/">Kde stavět: Praha</a></li><li><a href="/dilny/brno/">Kde stavět: Brno</a></li><li><a href="/granty/">Granty</a></li></ul></div>
+    <div class="sf__col"><h2 class="sf__h">Pro stavitele</h2><ul><li><a href="/dilny/cesko/">Dílny v Česku</a></li><li><a href="/dilny/">Kde stavět: Praha</a></li><li><a href="/dilny/brno/">Kde stavět: Brno</a></li><li><a href="/granty/">Granty</a></li></ul></div>
     <div class="sf__col"><h2 class="sf__h">Komunita</h2><ul><li><a href="/#about">O&nbsp;nás</a></li><li><a href="/#join">Pro partnery</a></li><li><a href="https://luma.com/user/protorobot" target="_blank" rel="noopener">Sledovat na Lumě</a></li><li><a href="/soukromi/">Ochrana osobních údajů</a></li><li><a href="/en/dilny/brno/" hreflang="en" lang="en">English</a></li></ul></div>
   </div>
   <div class="sf__meta">© 2026 PROTO ROBOT. Máme toho hodně. A&nbsp;proto robot.</div>
@@ -363,16 +415,16 @@ const ACCESS={
   members:{color:"var(--black)",ink:"var(--white)"},
   students:{color:"var(--grey-text)",ink:"var(--white)"}
 };
-const rivers=D.rivers;
+const rivers=D.rivers||[];
 const dpos=D.dpos;
 const NS="http://www.w3.org/2000/svg",svg=document.getElementById("map");
 const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
 function smooth(pts){let d=`M${pts[0][0]},${pts[0][1]}`;for(let i=1;i<pts.length-1;i++){const mx=(pts[i][0]+pts[i+1][0])/2,my=(pts[i][1]+pts[i+1][1])/2;d+=` Q${pts[i][0]},${pts[i][1]} ${mx},${my}`}const l=pts[pts.length-1];return d+` L${l[0]},${l[1]}`}
 rivers.forEach(r=>{el("path",{d:smooth(r.pts.map(([la,lo])=>[X(lo),Y(la)])),class:"river"});const rv=el("text",{x:X(r.lon),y:Y(r.lat),class:"rivername",transform:`rotate(${r.rot} ${X(r.lon)} ${Y(r.lat)})`});rv.textContent=r.name});
-D.districts.forEach((n,i)=>{const [la,lo]=dpos[i];const t=el("text",{x:X(lo),y:Y(la),class:"district","text-anchor":"middle"});t.textContent=n});
+(D.districts||[]).forEach((n,i)=>{const [la,lo]=dpos[i];const t=el("text",{x:X(lo),y:Y(la),class:"district","text-anchor":"middle"});t.textContent=n});
 
 const pins={};
-P.filter(p=>p.lat!=null&&p.lon!=null).forEach(p=>{
+P.filter(p=>!D.national&&p.lat!=null&&p.lon!=null).forEach(p=>{
   const a=ACCESS[p.acc];
   const [dx,dy]=D.offsets[p.n]||[0,0],x=X(p.lon)+dx,y=Y(p.lat)+dy;
   const g=el("g",{class:"pin",tabindex:"0",role:"button","aria-label":`${p.n}. ${p.name}`,"aria-controls":"m"+p.n});
@@ -390,10 +442,15 @@ const choices=[...finder.querySelectorAll('[name="access"]')];
 const jump=finder.querySelector(".jump");
 const reset=finder.querySelector('[type="reset"]');
 const list=document.getElementById("places");
+const heading=document.getElementById("h-list");
+const defaultHeading=heading.textContent;
+const languageLinks=document.querySelectorAll(".sh__lang, .sf a[hreflang]");
 const results=document.querySelector(".results");
 const mapPanel=document.querySelector(".map-panel");
-const otherCity=document.querySelector(".cities a:not([aria-current])");
-const cityPath=otherCity.getAttribute("href");
+const cityLinks=[...document.querySelectorAll(".cities a:not([aria-current])")].map(link=>[link,link.getAttribute("href")]);
+const region=document.getElementById("region");
+const handsOn=document.getElementById("hands-on");
+const regions=[...svg.querySelectorAll(".region")];
 
 // Match both languages without accents. Fold common task names and machine names
 // together, but don't treat a 3D scanner or embroidery machine as a printer or mill.
@@ -412,7 +469,7 @@ function fold(value){
 
 const entries=P.map(p=>{
   const raw=normalize(p.search);
-  return {card:document.getElementById("m"+p.n),pin:pins[p.n],access:p.acc,keywords:raw+" "+fold(raw)};
+  return {card:document.getElementById("m"+p.n),pin:pins[p.n],region:p.region,mode:p.mode,access:p.acc,keywords:raw+" "+fold(raw)};
 });
 function highlight(entry,on){
   entry.card.classList.toggle("on",on);
@@ -432,13 +489,36 @@ function focusCard(n){
   card.scrollIntoView({block:"start"});
 }
 
+// A national pin is a whole region. A second press goes back to all regions.
+for(const group of regions){
+  function selectRegion(){
+    if(group.getAttribute("aria-disabled")==="true")return;
+    const code=group.dataset.region;
+    region.value=region.value===code?"":code;
+    apply();
+    if(region.value&&matchMedia("(max-width:939px)").matches)jump.click();
+    else if(heading.getBoundingClientRect().top<88)heading.scrollIntoView({block:"start"});
+  }
+  group.addEventListener("click",selectRegion);
+  group.addEventListener("keydown",event=>{
+    if(event.key==="Enter"||event.key===" "){
+      event.preventDefault();
+      selectRegion();
+    }
+  });
+}
+
 function apply(){
   const terms=fold(normalize(search.value)).split(" ").filter(Boolean);
   const selected=choices.filter(input=>input.checked).map(input=>input.value);
   let count=0,mapped=0;
+  const counts={};
   for(const entry of entries){
-    const show=(!selected.length||selected.includes(entry.access)) &&
+    const match=(!selected.length||selected.includes(entry.access)) &&
+      (!handsOn?.checked||entry.mode==="workshop") &&
       terms.every(term=>entry.keywords.includes(term));
+    if(match&&entry.region)counts[entry.region]=(counts[entry.region]||0)+1;
+    const show=match&&(!region?.value||entry.region===region.value);
     entry.card.hidden=!show;
     if(entry.pin){
       entry.pin.setAttribute("aria-hidden",String(!show));
@@ -449,22 +529,46 @@ function apply(){
     else highlight(entry,false);
   }
   document.getElementById("match-count").textContent=count+" "+D.of+" "+entries.length;
-  reset.hidden=!search.value&&!selected.length;
+  for(const group of regions){
+    const code=group.dataset.region, n=counts[code]||0;
+    const active=code===region.value;
+    group.querySelector(".region-count").textContent=n;
+    group.setAttribute("aria-label",group.dataset.name+" · "+n);
+    group.setAttribute("aria-pressed",String(active));
+    group.setAttribute("aria-disabled",String(!n&&!active));
+    group.setAttribute("tabindex",n||active?"0":"-1");
+  }
+  reset.hidden=!search.value&&!selected.length&&!region?.value&&!handsOn?.checked;
   jump.hidden=count===0;
-  results.hidden=count===0;
-  mapPanel.hidden=mapped===0;
-  document.getElementById("unmapped").hidden=mapped===count;
+  results.hidden=D.national?!Object.keys(counts).length:count===0;
+  mapPanel.hidden=!D.national&&mapped===0;
+  list.hidden=!count;
+  document.getElementById("unmapped").hidden=D.national||mapped===count;
   finder.querySelector(".empty").hidden=count>0;
 
-  // Carry filters only to the other city's page. Fragments stay in the browser.
+  // Only shared filters follow links to the city maps. Fragments stay in the browser.
   const params=new URLSearchParams();
   if(search.value.trim())params.set("q",search.value.trim());
   for(const access of selected)params.append("access",access);
-  otherCity.href=cityPath+(params.toString()?"#find?"+params:"");
+  for(const [link,path] of cityLinks)link.href=path+(params.toString()?"#find?"+params:"");
+  if(region){
+    heading.textContent=region.value?region.selectedOptions[0].textContent:defaultHeading;
+    if(region.value)params.set("region",region.value);
+    if(handsOn.checked)params.set("hands","1");
+  }
+  for(const link of languageLinks){
+    link.dataset.filters=params.toString()?"#find?"+params:"";
+    link.hash=link.dataset.filters;
+  }
 }
 if(location.hash.startsWith("#find?")){
   const params=new URLSearchParams(location.hash.slice(6));
   search.value=params.get("q")||"";
+  if(region){
+    region.value=params.get("region")||"";
+    if(!region.value)region.value="";
+    handsOn.checked=params.get("hands")==="1";
+  }
   for(const input of choices)input.checked=params.getAll("access").includes(input.value);
   history.replaceState(history.state,"",location.pathname+location.search);
 }
@@ -474,7 +578,7 @@ finder.addEventListener("reset",()=>{
 });
 finder.addEventListener("submit",e=>{
   e.preventDefault();
-  if(!results.hidden)jump.click();
+  if(!jump.hidden)jump.click();
 });
 finder.hidden=false;
 list.querySelector(".text-action").hidden=false;

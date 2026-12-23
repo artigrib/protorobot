@@ -49,6 +49,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://protorobot.cz/dilny/"/>
   </url>
   <url>
+    <loc>https://protorobot.cz/dilny/cesko/</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://protorobot.cz/dilny/cesko/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://protorobot.cz/en/dilny/cesko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://protorobot.cz/dilny/cesko/"/>
+  </url>
+  <url>
+    <loc>https://protorobot.cz/en/dilny/cesko/</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://protorobot.cz/dilny/cesko/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://protorobot.cz/en/dilny/cesko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://protorobot.cz/dilny/cesko/"/>
+  </url>
+  <url>
     <loc>https://protorobot.cz/dilny/brno/</loc>
     <xhtml:link rel="alternate" hreflang="cs" href="https://protorobot.cz/dilny/brno/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://protorobot.cz/en/dilny/brno/"/>

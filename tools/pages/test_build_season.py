@@ -145,7 +145,7 @@ class BuildSeasonTests(unittest.TestCase):
     def test_localised_resources(self):
         for prefix, page in self.pages.items():
             with self.subTest(prefix=prefix):
-                for path in ("akce/#venture-workshop", "dilny/", "dilny/brno/"):
+                for path in ("akce/#venture-workshop", "dilny/cesko/", "dilny/", "dilny/brno/"):
                     self.assertIn(prefix + path, page.main_links)
 
 

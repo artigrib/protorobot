@@ -12,11 +12,11 @@
   // Keep the section or recording when switching languages. Some pages use
   // replaceState, so also refresh the destination at the time of activation.
   for (const link of document.querySelectorAll('.sh__lang, .sf a[hreflang]')) {
-    const path = link.getAttribute('href');
+    const path = link.getAttribute('href').split('#')[0];
     const syncSection = () => {
       const id = location.hash.slice(1);
       const known = id && (document.getElementById(id) || document.getElementById('rec-' + id));
-      link.setAttribute('href', path + (known ? location.hash : ''));
+      link.setAttribute('href', path + (link.dataset.filters || (known ? location.hash : '')));
     };
     syncSection();
     addEventListener('hashchange', syncSection);

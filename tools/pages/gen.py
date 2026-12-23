@@ -1,4 +1,5 @@
 import json, sys, os
+import country
 from html import escape
 from urllib.parse import quote
 
@@ -159,6 +160,9 @@ CITIES = {
  ),
 }
 
+CITIES["cesko"] = country.overview(P_PRAHA, P_BRNO)
+
+
 def workshop_data(place):
     # Both languages support the same queries. Historical and negative mentions
     # in the descriptions (e.g. "no 3D printer or laser") are not equipment.
@@ -167,6 +171,9 @@ def workshop_data(place):
         info = place[lang]
         terms.extend([info["area"], info["kind"], *info["gear"]])
     data = {key: place[key] for key in ("n", "name", "lat", "lon", "acc")}
+    if "region" in place:
+        data.update(region=place["region"], mode=place["type"])
+        terms.extend((place["city"], *country.REGIONS[place["region"]][:2]))
     data["search"] = " ".join(terms)
     return data
 
@@ -185,17 +192,32 @@ def workshop_card(place, lang, labels):
     if place["mail"]:
         links.append(f'<span class="mail">{escape(place["mail"])}</span>')
     sources = " · ".join(link(url, title) for title, url in place["src"])
+    source_note = f'<div class="src">{escape(labels["src"])}: {sources}</div>' if sources else ""
+    lore = f'<p class="lore">{escape(info["lore"])}</p>' if info["lore"] else ""
+    area, kind = info["area"], info["kind"]
+    if "region" in place:
+        city = labels["prague"] if place["region"] == "CZ010" else place["city"]
+        if area.startswith("Praha "):
+            area = city + area[len("Praha"):]
+        elif not area.startswith(city):
+            area = f'{city}, {area}'
+        if place["region"] != "CZ010":
+            kind = f'{kind} · {country.region_name(place["region"], lang)}'
+        lore = ""
+        meta = f'{area} · {kind}'
+    else:
+        meta = f'{kind} · {area}'
     tags = "".join(f'<span class="tag">{escape(item)}</span>' for item in info["gear"])
     return f'''<article class="card" id="m{place["n"]}" data-access="{escape(place["acc"])}">
   <div class="num">{place["n"]}</div>
-  <div><h3 tabindex="-1">{escape(place["name"])}</h3><div class="meta">{escape(info["kind"])} · {escape(info["area"])}</div></div>
+  <div><h3 tabindex="-1">{escape(place["name"])}</h3><div class="meta">{escape(meta)}</div></div>
   <div class="body">
     <span class="access">{escape(labels["acc"][place["acc"]])}</span>
     <p>{escape(info["who"])}</p>
     <div class="tags">{tags}</div>
-    <p class="lore">{escape(info["lore"])}</p>
+    {lore}
     <div class="links">{"".join(links)}</div>
-    <div class="src">{escape(labels["src"])}: {sources}</div>
+    {source_note}
   </div>
 </article>'''
 
@@ -216,12 +238,25 @@ for city, C in CITIES.items():
     rep["lang"] = lang; rep["cs_url"] = cs_url; rep["en_url"] = en_url
     rep["cards"] = "\n".join(workshop_card(p, lang, t) for p in C["P"])
     rep["datajson"] = json.dumps(dict(places=data, districts=t["districts"], of=t["of"], **C["geo"]), ensure_ascii=False).replace("<", "\\u003c")
+    national = city == "cesko"
+    rep["country_current"] = ' aria-current="page"' if national else ""
+    rep["country_label"] = "Celé Česko" if lang == "cs" else "Czechia"
+    rep["cities"] = "Oblast" if lang == "cs" else "Area"
+    rep["region_filter"] = country.filters(t,lang) if national else ""
+    rep["mode_filter"] = (f'<label class="hands-on"><input type="checkbox" id="hands-on">{t["own"]}</label>'
+                          if national else "")
+    rep["map_height"] = "600" if national else "760"
+    rep["drawing"] = country.drawing(lang) if national else ""
+    rep["map_credit"] = (f' <a href="https://github.com/jlacko/powerbi-cesko" target="_blank" rel="noopener">{t["boundary"]} · Jindra Lacko</a>'
+                         if national else "")
     rep["move_notice"] = ""
     if "notice_url" in C:
         rep["move_notice"] = (f'<aside class="notice" id="{C["notice_id"]}"><h3>{t["notice_title"]}</h3><p>{t["notice"]}</p>'
                               f'<a href="{C["notice_url"]}" target="_blank" rel="noopener">{t["notice_link"]}</a>'
                               f'<span>{t["notice_date"]}</span></aside>')
     rep["timeline"] = "".join(f'<div class="ev {c}"><b>{y}</b><span>{s}</span></div>' for y, s, c in t["timeline"])
+    if national:
+        rep["timeline"] = f'<p>{t["hint"]}</p>'
     rep["footlinks"] = "".join(f'<a href="{h}">{l}</a>' for h, l in t["footlinks"])
     rep["homehref"] = "/" if lang == "cs" else "/en/"
     rep["selfhref"] = rep["homehref"] + C["dir"] + "/"

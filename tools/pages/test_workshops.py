@@ -15,6 +15,8 @@ class Directory(HTMLParser):
     def __init__(self, path):
         super().__init__()
         self.ids, self.elements, self.links = [], {}, set()
+        self.regions, self.options = [], []
+        self.canonical = None
         self.labels, self.controls, self.cards = set(), [], {}
         self.finder = self.label = self.heading = False
         self.card = None
@@ -22,11 +24,18 @@ class Directory(HTMLParser):
         self.feed(html)
         self.close()
         start = re.search(r"\bconst\s+D\s*=\s*", html).end()
-        self.places = json.JSONDecoder().raw_decode(html, start)[0]["places"]
+        self.data = json.JSONDecoder().raw_decode(html, start)[0]
+        self.places = self.data["places"]
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         key = a.get("id")
+        if tag == "link" and a.get("rel") == "canonical":
+            self.canonical = a["href"]
+        if tag == "g" and "data-region" in a:
+            self.regions.append(a)
+        if tag == "option" and a.get("value"):
+            self.options.append(a["value"])
         if key:
             self.ids.append(key)
             self.elements[key] = (tag, a)
@@ -69,7 +78,7 @@ class WorkshopTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.pages = {prefix + city: Directory(prefix + city)
-                     for prefix in ("", "en/") for city in ("dilny", "dilny/brno")}
+                     for prefix in ("", "en/") for city in ("dilny", "dilny/brno", "dilny/cesko")}
 
     def test_finder_precedes_map(self):
         for path, page in self.pages.items():
@@ -91,7 +100,8 @@ class WorkshopTests(unittest.TestCase):
     def test_cards_available_without_javascript(self):
         for path, page in self.pages.items():
             with self.subTest(path=path):
-                self.assertEqual(len(page.places), 4 if path.endswith("brno") else 9)
+                if not path.endswith("cesko"):
+                    self.assertEqual(len(page.places), 4 if path.endswith("brno") else 9)
                 self.assertCountEqual(page.cards.keys(), [f'm{p["n"]}' for p in page.places])
                 for place in page.places:
                     card = page.cards[f'm{place["n"]}']
@@ -104,14 +114,68 @@ class WorkshopTests(unittest.TestCase):
                 if path.endswith("brno"):
                     self.assertEqual(page.elements["m5"][0], "aside")
                     self.assertNotIn("m5", page.cards)
-                else:
+                elif not path.endswith("cesko"):
                     self.assertEqual(page.cards["m9"]["name"].strip(), "Maker Institute")
+
+    def test_national_map_and_region_filter(self):
+        sitemap = (ROOT / 'sitemap.xml').read_text(encoding="utf-8")
+        for prefix in ("", "en/"):
+            path = prefix + "dilny/cesko"
+            page = self.pages[path]
+            with self.subTest(path=path):
+                self.assertEqual(page.canonical, f"https://protorobot.cz/{path}/")
+                self.assertIn(f"<loc>{page.canonical}</loc>", sitemap)
+                self.assertTrue(page.data["national"])
+                self.assertFalse(page.data["districts"])
+                self.assertIn("region", page.labels)
+                self.assertIn("hands-on", page.labels)
+                codes = {p["region"] for p in page.places}
+                self.assertEqual(len(codes), 14)
+                self.assertCountEqual(page.options, codes)
+                self.assertCountEqual([g["data-region"] for g in page.regions], codes)
+                for g in page.regions:
+                    self.assertEqual(g["role"], "button")
+                    self.assertTrue(g["aria-label"])
+                    self.assertEqual(g["aria-controls"], "cards")
+                self.assertEqual({p["mode"] for p in page.places}, {"workshop", "course", "service"})
+                names = {p["name"] for p in page.places}
+                self.assertEqual(len(names), len(page.places))
+                for city in ("dilny", "dilny/brno"):
+                    local = self.pages[prefix + city]
+                    self.assertIn(f"/{path}/", local.links)
+                    self.assertIn(f"/{prefix}{city}/", page.links)
+                    self.assertTrue({p["name"] for p in local.places} <= names)
+                self.assertNotIn("Hobbylab", names)
+        self.assertEqual(self.pages["dilny/cesko"].places, self.pages["en/dilny/cesko"].places)
+
+    def test_regional_sources_and_equipment(self):
+        rows = json.loads((ROOT / "tools/pages/regions/places.json").read_text(encoding="utf-8"))
+        page = self.pages["dilny/cesko"]
+        listing = {p["name"]: p for p in page.places}
+        self.assertEqual(len(listing), 13 + len(rows))
+        for row in rows:
+            with self.subTest(place=row["name"]):
+                item = listing[row["name"]]
+                self.assertIn(row["city"], item["search"])
+                self.assertEqual(item["region"], row["region"])
+                self.assertEqual(item["mode"], row["type"])
+                self.assertTrue(row["street"])
+                self.assertRegex(row["web"], r"^https?://")
+                for lang, path in (("cs", "dilny/cesko"), ("en", "en/dilny/cesko")):
+                    self.assertTrue(row[lang]["who"])
+                    self.assertTrue(row[lang]["gear"])
+                    card = self.pages[path].cards[f'm{item["n"]}']
+                    self.assertIn(row["web"], card["links"])
+                    self.assertTrue(any("google.com/maps/" in url for url in card["links"]))
 
     def test_equipment_search_in_both_languages(self):
         for path, page in self.pages.items():
             with self.subTest(path=path):
                 keywords = {p["n"]: p["search"].casefold() for p in page.places}
-                if path.endswith("brno"):
+                if path.endswith("cesko"):
+                    for term in ("plzeň", "ostrava", "cnc", "pájení", "soldering"):
+                        self.assertTrue(any(term in text for text in keywords.values()))
+                elif path.endswith("brno"):
                     # The library's printers should be discoverable by task in either language.
                     for term in ("3d", "print", "tisk"):
                         self.assertIn(term, keywords[3])
