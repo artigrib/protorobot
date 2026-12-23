@@ -413,6 +413,18 @@ function exercisePage(html,path,Params){
     checkMatches(query,brno?[4]:[7,8],["students"]);
     checkMatches(query,[],["public"]);
   }
+  // Membership/application is a category, not a promise of exclusive or free access.
+  for(const query of ["member access","members access","membership access","access for members","access by membership","access by application","přístup pro členy","členský přístup","přístup na přihlášku"]){
+    checkMatches(query,brno?[1,2]:[1,5,6]);
+    checkMatches(query,brno?[1,2]:[1,5,6],["members"]);
+    checkMatches(query,[],["public"]);
+    checkMatches(query,[],["students"]);
+  }
+  checkMatches("member access CNC",brno?[1,2]:[5]);
+  checkMatches("přístup pro členy laser",brno?[1]:[5]);
+  checkMatches("members only",[]);
+  checkMatches("free member access",[]);
+  checkMatches("public member access",[]);
   checkMatches("public access laser",brno?[]:[2,3]);
   checkMatches("přístup pro studenty pájení",brno?[4]:[7,8]);
   checkMatches("free public access",[]);
