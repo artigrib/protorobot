@@ -208,7 +208,7 @@ section{margin-top:var(--s4)}
   </div>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
 <div class="hero">
   <div>
     <div class="kicker"><svg viewBox="0 0 560 140" aria-hidden="true"><rect x="0" y="58" width="372" height="24" fill="#FF5A00"/><circle cx="442" cy="70" r="70" fill="#FF5A00"/></svg><b>{{total}} {{active}}</b> · {{checked}}</div>
@@ -499,6 +499,7 @@ function keepFilterLink(link,target){
     target.scrollIntoView({block:"start"});
   });
 }
+keepFilterLink(document.querySelector(".skip"),document.getElementById("main"));
 keepFilterLink(jump,document.getElementById("h-list"));
 keepFilterLink(edit,search);
 restoreFilters();

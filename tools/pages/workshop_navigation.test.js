@@ -30,10 +30,10 @@ function exercisePage(html,path,Params){
     scrollIntoView(){this.scrolled=true}
   }
   const ids={},get=id=>ids[id]??=new Element(id);
-  const finder=get("finder"),search=get("workshop-search"),list=get("places"),panel=new Element("panel"),results=new Element("results"),city=new Element("city"),currentCity=new Element("currentCity");
+  const finder=get("finder"),search=get("workshop-search"),list=get("places"),panel=new Element("panel"),results=new Element("results"),city=new Element("city"),currentCity=new Element("currentCity"),skip=new Element("skip");
   list.dataset.mapAction=label;city.attrs.href="/other/";currentCity.attrs.href="/";finder.inputs=["public","members","students"].map(value=>Object.assign(new Element("checkbox"),{value,checked:false}));
   const document={getElementById:get,createElement:t=>new Element(t),createElementNS:(ns,t)=>new Element(t),get activeElement(){return active},
-    querySelector:k=>({".results":results,".map-panel":panel,".cities a:not([aria-current])":city,".cities a[aria-current]":currentCity}[k])};
+    querySelector:k=>({".skip":skip,".results":results,".map-panel":panel,".cities a:not([aria-current])":city,".cities a[aria-current]":currentCity}[k])};
   const location={hash:"#find?q=laser&access=public",pathname:"/",search:"?ref=test"};
   const events={},writes=[],state={keep:true};
   const history={state,replaceState(next,title,url){
@@ -46,11 +46,21 @@ function exercisePage(html,path,Params){
   check(search.value==="laser"&&finder.inputs[0].checked,"direct filter URL restored");
   check(location.hash==="#find?q=laser&access=public"&&writes.length===0,"initial URL retained");
   check(currentCity.href==="/?ref=test"+location.hash,"current city keeps direct filter URL and query string");
+  // Skipping the header must not replace the filter fragment with #main.
+  check(skip.click().defaultPrevented&&active===get("main")&&active.scrolled,"filtered skip link focuses main without discarding filters");
+  check(location.hash==="#find?q=laser&access=public"&&writes.length===0,"skip preserves shareable filter URL and history");
+  check(html.includes('<main id="main" tabindex="-1">'),"main is a programmatic focus target");
+  for(const key of ["ctrlKey","metaKey","shiftKey","altKey"]){
+    const modified={button:0,[key]:true,defaultPrevented:false,preventDefault(){this.defaultPrevented=true}};
+    skip.fire("click",modified);
+    check(!modified.defaultPrevented,"modified skip link stays native: "+key);
+  }
   const expectedLaser=path.includes("/brno/")?[]:[2,3];
   check(JSON.stringify(places.filter((p,i)=>!ctx.entries[i].card.hidden).map(p=>p.n))===JSON.stringify(expectedLaser),"direct URL filters map and list");
   search.value="";finder.inputs.forEach(input=>input.checked=false);finder.fire("input");
   check(location.hash===""&&writes.at(-1)==="/?ref=test","clearing filters preserves query string");
   check(city.href==="/other/"&&currentCity.href==="/?ref=test","clearing filters removes both city fragments");
+  check(!skip.click().defaultPrevented,"unfiltered skip link keeps native navigation");
   search.value="pájení & CNC";finder.inputs[1].checked=true;finder.fire("input");
   const saved=location.hash;
   check(saved==="#find?q=p%C3%A1jen%C3%AD+%26+CNC&access=members"&&city.href==="/other/"+saved,"current URL and city link agree");
