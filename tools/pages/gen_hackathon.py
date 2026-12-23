@@ -12,7 +12,7 @@ import sys, os, html, re, json
 
 root = sys.argv[1] if len(sys.argv) > 1 else "."
 LUMA_CAL = "https://luma.com/user/protorobot"
-FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbwFy3PO_cQfhW1MYtOi1WIoxkcDV4cXZgOPuG9gF41PRlKwN-16hT5vGGTBKA70r4aR/exec"   # Google Apps Script web app, source in tools/forms/preregistration.gs
+FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbxz_XJS1QySJ6LidwM9OaU_uDF9t2Dw9wS8oAeMVc9H64l4mrQF-RTnxC542XS4Zqwg/exec"   # Google Apps Script web app, source in tools/forms/preregistration.gs
 FORM_EXTRA = {}             # fixed fields the endpoint needs, e.g. {"access_key": "..."}
 
 akce = open(os.path.join(root, "akce/index.html"), encoding="utf-8").read()
