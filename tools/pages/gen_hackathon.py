@@ -41,12 +41,23 @@ main [hidden]{display:none}
 .hero .secondary:hover{color:#fff;background:#111}
 .note{margin-top:14px;font-size:16px;line-height:1.4;color:#505050;max-width:38em}
 .hero .note{max-width:33em}
-.demo{position:relative;display:flex;isolation:isolate;align-items:flex-end;min-height:clamp(350px,31vw,560px);background:#151515;overflow:hidden;border-radius:22px;color:white}
-.demo img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:49% 55%;filter:grayscale(1) contrast(1.05)}
-.demo>span{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;line-height:1.3;width:100%;padding:48px 22px 18px;background:linear-gradient(transparent,rgba(0,0,0,.92) 72%)}
-.demo>span::before{content:"";background:var(--orange);width:10px;height:10px;border-radius:50%;flex:none}
-.demo>span span{margin-left:auto;font-size:24px}
-.demo:hover>span span{color:var(--orange)}
+.meetups{align-self:center;min-width:0}
+.meetups figcaption{margin-top:8px;font-size:clamp(14px,1.1vw,16px);color:#505050}
+.meetups__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1vw,14px)}
+.meetups__grid a{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:clamp(12px,1.4vw,22px);background:var(--grey-line);cursor:zoom-in}
+.meetups__grid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+@media (hover:hover){.meetups__grid a:hover img{filter:grayscale(1) contrast(1.05) brightness(1.16)}}
+html.viewer-open{overflow:hidden}
+.viewer{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;background:transparent;color:white;padding:env(safe-area-inset-top) max(10px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(10px,env(safe-area-inset-left))}
+.viewer::backdrop{background:rgba(0,0,0,.95)}
+.viewer:not([open]){display:none}
+.viewer[open]{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.viewer__bar{display:flex;align-items:center;gap:12px;padding-block:10px;font-size:16px;font-variant-numeric:tabular-nums}
+.viewer button{width:48px;height:48px;border-radius:50%;border:0;background:#333;color:white;cursor:pointer;font:inherit;font-size:26px;line-height:1}
+.viewer button:is(:hover,:focus-visible){background:var(--orange);color:black;outline-color:white}
+.viewer__close{margin-left:auto}
+.viewer__stage{display:flex;align-items:center;justify-content:center;min-height:0;touch-action:pan-y pinch-zoom}
+.viewer img{max-width:100%;max-height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
 .sec{margin-top:var(--s4)}
 .sec__h{font-weight:300;font-size:clamp(34px,4.6vw,68px);line-height:1;letter-spacing:-.045em;text-wrap:balance}
 .sec__p{font-size:clamp(18px,1.6vw,22px);line-height:1.4;max-width:36em;margin-top:var(--s1);text-wrap:pretty}
@@ -67,9 +78,9 @@ main [hidden]{display:none}
   .hero__copy{padding:0}
   .hero h1{font-size:clamp(46px,14vw,90px);margin:14px 0}
   .hero .lede,.hero .note{max-width:34em}
-  .demo{min-height:0;aspect-ratio:2.05;max-height:300px;width:100%}
-  .demo>span{padding:30px 16px 10px;font-size:14px}
-  .demo img{object-position:50% 63%}
+  .meetups__grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1.8vw,10px)}
+  .meetups__grid a{aspect-ratio:5/4}
+  .meetups__grid a:nth-child(n+4){display:none}
   .hero .acts{margin-top:18px}
   .hero .note{margin-top:12px}
 }
@@ -213,7 +224,6 @@ main [hidden]{display:none}
   .hero .lede{font-size:17px;line-height:1.2}
   .hero .acts{margin-top:12px}
   .hero .acts .pill{min-height:44px}
-  .demo{min-height:0}
   .sticky.pill{display:none}
 }
 @media (max-width:480px){.step .tag{white-space:normal;height:auto;min-height:30px;padding:4px 12px;text-align:right}}
@@ -230,7 +240,7 @@ T = {
   trust='Na dvou večerech PROTO ROBOT v&nbsp;Praze a&nbsp;Brně jsme zaznamenali celkem zhruba 200 návštěv.', trust_a='Večer v Brně', trust_href='/1/',
   cta='Předregistrovat se', cta2='Pro firmy',
   note='Nezávazně i&nbsp;bez týmu. Přesné termíny oznámíme později.',
-  demo='Robotická ruka REVEL Robotics',
+  photos='Z našich setkání v Praze a Brně', previous='Předchozí fotka', next_photo='Další fotka', close='Zavřít', of='z',
   note2="Ceny a hardware oznámíme spolu s termíny.",
   nav=[("/akce/", "Akce"), ("/dilny/", "Kde stavět"), ("/granty/", "Granty"), ("#partners", "Pro partnery")], here="Hackathon", follow="Sledovat",
   tracks_h='Co chcete stavět?',
@@ -319,7 +329,7 @@ T = {
   trust='Our two PROTO ROBOT meetups in Prague and Brno drew about 200 attendees in total.', trust_a='Brno meetup', trust_href='/en/1/',
   cta='Pre-register', cta2='For companies',
   note='Join solo or with a team. No commitment. Exact dates to come.',
-  demo='REVEL Robotics robotic hand',
+  photos='From our meetups in Prague and Brno', previous='Previous photo', next_photo='Next photo', close='Close', of='of',
   note2="Prizes and hardware will be announced with the dates.",
   nav=[("/en/akce/", "Events"), ("/en/dilny/", "Where to build"), ("/en/granty/", "Grants"), ("#partners", "For partners")], here="Hackathon", follow="Follow",
   tracks_h='What will you build?',
@@ -575,6 +585,77 @@ JS = r"""
 })();
 """
 
+# The first three thumbnails form the mobile strip. The viewer always has all four.
+MEETUP_PHOTOS = (
+    ("0", "8035", dict(cs="Návštěvník si v Praze prohlíží robota Reachy Mini",
+                      en="A visitor looks at Reachy Mini in Prague")),
+    ("1/gal", "9544", dict(cs="Návštěvník v Brně zkouší VR simulátor chirurgického robota Versius",
+                          en="A visitor tries the Versius surgical robot VR simulator in Brno")),
+    ("0", "8230", dict(cs="Humanoidní robot mezi návštěvníky v Praze",
+                      en="A humanoid robot among the crowd in Prague")),
+    ("1/gal", "9162", dict(cs="Publikum v Brně tleská", en="The audience applauds in Brno")),
+)
+
+GALLERY_JS = r"""
+(() => {
+  const links = [...document.querySelectorAll('.meetups__grid a')];
+  const viewer = document.querySelector('.viewer');
+  if (!links.length || !viewer || typeof viewer.showModal !== 'function') return;
+  const stage = viewer.querySelector('.viewer__stage');
+  const image = viewer.querySelector('img');
+  const count = viewer.querySelector('.viewer__count');
+  let index, opener, pushed = false, start = null;
+  function show(n) {
+    index = (n + links.length) % links.length;
+    image.alt = links[index].querySelector('img').alt;
+    image.src = links[index].href;
+    count.textContent = (index + 1) + ' ' + viewer.dataset.of + ' ' + links.length;
+  }
+  const modified = e => e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey;
+  links.forEach((link, i) => link.addEventListener('click', e => {
+    if (modified(e) || e.button !== 0) return;
+    e.preventDefault();
+    opener = link;
+    show(i);
+    viewer.showModal();
+    document.documentElement.classList.add('viewer-open');
+    // Keep the current form fragment and let Back dismiss the photo.
+    try { history.pushState({ meetups: true }, ''); pushed = true; } catch { pushed = false; }
+  }));
+  function close() {
+    if (!viewer.open) return;
+    viewer.close();
+    document.documentElement.classList.remove('viewer-open');
+    start = null;
+    if (pushed) { pushed = false; history.back(); }
+    // A turn to portrait can hide the fourth thumbnail.
+    (opener.getClientRects().length ? opener : links[0]).focus({ preventScroll: true });
+  }
+  window.addEventListener('popstate', () => { pushed = false; close(); });
+  viewer.addEventListener('cancel', e => { e.preventDefault(); close(); });
+  viewer.addEventListener('click', e => { if (e.target === viewer || e.target === stage) close(); });
+  viewer.querySelector('.viewer__close').addEventListener('click', close);
+  viewer.querySelector('.viewer__prev').addEventListener('click', () => show(index - 1));
+  viewer.querySelector('.viewer__next').addEventListener('click', () => show(index + 1));
+  viewer.addEventListener('keydown', e => {
+    if (modified(e) || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+    e.preventDefault();
+    show(index + (e.key === 'ArrowRight' ? 1 : -1));
+  });
+  stage.addEventListener('touchstart', e => {
+    start = e.touches.length === 1 ? e.touches[0] : null;
+  }, { passive: true });
+  stage.addEventListener('touchcancel', () => { start = null; }, { passive: true });
+  stage.addEventListener('touchend', e => {
+    const from = start, to = e.changedTouches[0];
+    start = null;
+    if (!from || e.touches.length || e.changedTouches.length !== 1 || from.identifier !== to.identifier) return;
+    const dx = to.clientX - from.clientX, dy = to.clientY - from.clientY;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(index + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+})();
+"""
+
 def opts(name, items, required=True, kind="radio"):
     return '<div class="opts">' + "".join(
         f'<label class="opt"><input type="{kind}" name="{name}" value="{v}"{" required" if required else ""}><span>{l}</span></label>'
@@ -582,6 +663,11 @@ def opts(name, items, required=True, kind="radio"):
 
 def page(lang):
     t = T[lang]; f = t["f"]; pf = t["pf"]
+    thumbnails = "\n".join(
+        f'      <a href="/img/{folder}/l-{photo}.webp" target="_blank" rel="noopener" aria-haspopup="dialog">'
+        f'<img src="/img/{folder}/g-{photo}.webp" width="900" height="600" alt="{html.escape(alt[lang])}"'
+        f' decoding="async" loading="{"lazy" if i >= 3 else "eager"}"></a>'
+        for i, (folder, photo, alt) in enumerate(MEETUP_PHOTOS))
     faq = "".join(f"<div><dt>{q}</dt><dd>{a}</dd></div>" for q, a in t["faq"])
     url = "https://protorobot.cz/" + t["path"]
     # current page first, so it is visible in the scrolling menu on phones
@@ -621,7 +707,6 @@ def page(lang):
 <link rel="alternate" hreflang="x-default" href="https://protorobot.cz/hackathon/">
 <meta name="theme-color" content="#FF5A00">
 <meta name="color-scheme" content="light">
-<link rel="preload" as="image" href="/img/1/gal/l-8996.webp" imagesrcset="/img/1/gal/g-8996.webp 900w, /img/1/gal/l-8996.webp 1800w" imagesizes="(max-width:820px) 100vw, 43vw">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{html.escape(t["title"])}">
@@ -659,10 +744,12 @@ def page(lang):
     </div>
     <p class="note">{t["note"]}</p>
   </div>
-  <a class="demo" href="{t["trust_href"]}#photos">
-    <img src="/img/1/gal/l-8996.webp" srcset="/img/1/gal/g-8996.webp 900w, /img/1/gal/l-8996.webp 1800w" sizes="(max-width:820px) 100vw, 43vw" width="1800" height="1200" fetchpriority="high" alt="{t["demo"]}">
-    <span>#1 · {t["trust_a"]} <span aria-hidden="true">→</span></span>
-  </a>
+  <figure class="meetups">
+    <div class="meetups__grid">
+{thumbnails}
+    </div>
+    <figcaption id="meetups-caption">{t["photos"]}</figcaption>
+  </figure>
 </div>
 
 <section class="sec" aria-labelledby="why-h">
@@ -766,7 +853,17 @@ def page(lang):
   <a href="{t["other"]}" hreflang="{t["other_lang"]}" lang="{t["other_lang"]}">{t["foot_other"]}</a>
   <div class="foot__meta">{t["meta"]}</div>
 </footer>
+<dialog class="viewer" aria-labelledby="meetups-caption" data-of="{t["of"]}">
+  <div class="viewer__bar">
+    <button class="viewer__prev" type="button" aria-label="{t["previous"]}">←</button>
+    <span class="viewer__count" aria-live="polite" aria-atomic="true"></span>
+    <button class="viewer__next" type="button" aria-label="{t["next_photo"]}">→</button>
+    <button class="viewer__close" type="button" aria-label="{t["close"]}" autofocus>×</button>
+  </div>
+  <div class="viewer__stage"><img alt=""></div>
+</dialog>
 <script>{JS.replace("__CFG__", cfg)}</script>
+<script>{GALLERY_JS}</script>
 </body>
 </html>
 '''.replace(" novalidate-off", "")
