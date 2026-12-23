@@ -402,6 +402,21 @@ function exercisePage(html,path,Params){
   checkMatches("library makerspace VR",brno?[3]:[]);
   checkMatches("library workshop CNC",[]);
   checkMatches("library workshop embroidery",[]);
+  // Access phrases describe the published access category, not price or unrestricted entry.
+  for(const query of ["public access","access for the public","access for public","veřejný přístup","přístup pro veřejnost"]){
+    checkMatches(query,brno?[3]:[2,3,4,9]);
+    checkMatches(query,brno?[3]:[2,3,4,9],["public"]);
+    checkMatches(query,[],["members"]);
+  }
+  for(const query of ["student access","access for students","for students","pro studenty","přístup pro studenty","studentský přístup"]){
+    checkMatches(query,brno?[4]:[7,8]);
+    checkMatches(query,brno?[4]:[7,8],["students"]);
+    checkMatches(query,[],["public"]);
+  }
+  checkMatches("public access laser",brno?[]:[2,3]);
+  checkMatches("přístup pro studenty pájení",brno?[4]:[7,8]);
+  checkMatches("free public access",[]);
+  checkMatches("unrestricted public access",[]);
   // Search by the access labels as well as by equipment, in either language.
   for(const query of ["public","veřejnost","pro veřejnost","open to the public"])
     checkMatches(query,brno?[3]:[2,3,4,9]);
