@@ -337,6 +337,9 @@ function fold(value){
     .replace(/\b(hw|prusa|fab|stroj)\s+lab\b/g,"$1lab")
     // District numbers belong to the area label, not unrelated address or equipment digits.
     .replace(/\b(?:praha|praze|prahy|prague)\s+([1-9]\d*)\b/g,"praguedistrict$1")
+    // University names and abbreviations refer only to explicitly indexed affiliations.
+    .replace(/\b(?:ctu|czech technical university(?: in)?|ceske vysoke uceni technicke(?: v)?)\b/g,"cvut")
+    .replace(/\b(?:brno university of technology|vysoke uceni technicke(?: v)?)\b/g,"vut")
     // Natural access phrases map to published categories, not free or unrestricted entry.
     .replace(/\b(?:public access|access for (?:the )?public|verejny pristup|pristup pro verejnost)\b/g,"public")
     .replace(/\b(?:student access|(?:access )?for students|(?:pristup )?pro studenty|studentsky pristup)\b/g,"students")
@@ -430,13 +433,15 @@ function apply(){
   const terms=fold(normalize(search.value)).split(" ").filter(Boolean)
     // A natural-language conjunction between search terms is not equipment.
     // Fold named phrases first (e.g. "wood and metal shop").
-    .filter((term,i,all)=>term!=="and"||i===0||i===all.length-1);
+    .filter((term,i,all)=>term!=="and"||i===0||i===all.length-1)
+    // BUT is an English university acronym, but can also be ordinary prose in indexed data.
+    .map(term=>term==="but"?"vut":term);
   const selected=choices.filter(input=>input.checked).map(input=>input.value);
   let count=0,mapped=0,focusLost=false;
   for(const entry of entries){
     const show=(!selected.length||selected.includes(entry.access)) &&
-      // Match reality acronyms and numbered districts as whole words, not substrings.
-      terms.every(term=>term==="vr"||term==="ar"||/^praguedistrict\d+$/.test(term)
+      // Match acronyms and numbered districts as whole words (VUT is not ČVUT).
+      terms.every(term=>term==="vr"||term==="ar"||term==="cvut"||term==="vut"||/^praguedistrict\d+$/.test(term)
         ?entry.keywords.split(" ").includes(term):entry.keywords.includes(term));
     if(!show&&(entry.card.contains(active)||entry.pin===active))focusLost=true;
     entry.card.hidden=!show;

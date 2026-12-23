@@ -373,6 +373,21 @@ function exercisePage(html,path,Params){
   checkMatches("laser cutter",[],["students"]);
   checkMatches("CNC milling",[],["public"]);
   checkMatches("frézka",brno?[]:[4],["public"]);
+  // University names are bilingual; VUT must never match the substring in ČVUT.
+  for(const query of ["VUT","BUT","Brno University of Technology","Vysoké učení technické v Brně"]){
+    checkMatches(query,brno?[4]:[]);
+    checkMatches(query,brno?[4]:[],["students"]);
+    checkMatches(query,[],["public"]);
+  }
+  for(const query of ["ČVUT","CVUT","CTU","Czech Technical University in Prague","České vysoké učení technické v Praze"]){
+    checkMatches(query,brno?[]:[7,8]);
+    checkMatches(query,brno?[]:[7,8],["students"]);
+    checkMatches(query,[],["public"]);
+  }
+  checkMatches("CTU oscilloscope",brno?[]:[8]);
+  checkMatches("BUT soldering",brno?[4]:[]);
+  checkMatches("VUT CNC",[]);
+  checkMatches("CTU laser",[]);
   // City names are searchable even when a card only lists its neighbourhood.
   const cityNames=brno?["Brno","Brně","Brna"]:["Praha","Prague","Praze","Prahy"];
   for(const name of cityNames){
