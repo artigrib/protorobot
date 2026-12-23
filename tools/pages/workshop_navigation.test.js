@@ -197,6 +197,19 @@ function exercisePage(html,path,Params){
   checkMatches("plošné spoje",[],["public"]);
   checkMatches("printed circuit boards",brno?[]:[1,5],["members"]);
   checkMatches("DPS",brno?[]:[7,8],["students"]);
+  // Vacuum casting task synonyms refer only to the explicitly documented process.
+  for(const query of ["vacuum casting","vacuum cast","cast under vacuum","casting under vacuum",
+    "vakuové lití","vakuové odlévání","vakuového odlévání","vakuovým litím","vakuově odlévat","vakuově odlít"]){
+    checkMatches(query,brno?[]:[5]);
+    checkMatches(query,brno?[]:[5],["members"]);
+    checkMatches(query,[],["public"]);
+    checkMatches(query,[],["students"]);
+  }
+  checkMatches("vakuové odlévání CNC",brno?[]:[5]);
+  checkMatches("vacuum casting laser",brno?[]:[5]);
+  checkMatches("vacuum casting oscilloscope",[]);
+  checkMatches("vacuum forming",[]);
+  checkMatches("resin casting",[]);
   // Fine-pitch soldering is more specific than general soldering.
   for(const query of ["mikropájení","mikropájet","micro soldering","micro-soldering","microsoldering","micro solder"]){
     checkMatches(query,brno?[]:[8]);
