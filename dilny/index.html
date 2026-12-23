@@ -262,6 +262,7 @@ section{margin-top:var(--s4)}
   <div class="actions">
     <div class="summary">
       <span id="shown" role="status" aria-atomic="true">Nalezeno <b id="match-count"></b></span>
+      <button class="text-action" id="clear-access" type="button" hidden>Zrušit jen filtr přístupu</button>
       <button class="text-action" type="reset" hidden>Zrušit filtry</button>
     </div>
     <a class="jump" href="#h-list">Seznam <span aria-hidden="true">↓</span></a>
@@ -455,6 +456,7 @@ const search=document.getElementById("workshop-search");
 const choices=[...finder.querySelectorAll('[name="access"]')];
 const jump=finder.querySelector(".jump");
 const reset=finder.querySelector('[type="reset"]');
+const clearAccess=document.getElementById("clear-access");
 const list=document.getElementById("places");
 const edit=list.querySelector(".text-action");
 const results=document.querySelector(".results");
@@ -580,12 +582,14 @@ function apply(){
     // BUT is an English university acronym, but can also be ordinary prose in indexed data.
     .map(term=>term==="but"?"vut":term);
   const selected=choices.filter(input=>input.checked).map(input=>input.value);
-  let count=0,mapped=0,focusLost=false;
+  let count=0,mapped=0,focusLost=false,queryMatches=0;
   for(const entry of entries){
-    const show=(!selected.length||selected.includes(entry.access)) &&
-      // Match acronyms and numbered districts as whole words (VUT is not ČVUT).
-      terms.every(term=>term==="vr"||term==="ar"||term==="cvut"||term==="vut"||/^praguedistrict\d+$/.test(term)
+    // Count equipment matches before restricting access, for targeted recovery.
+    // Match acronyms and numbered districts as whole words (VUT is not ČVUT).
+    const matchesQuery=terms.every(term=>term==="vr"||term==="ar"||term==="cvut"||term==="vut"||/^praguedistrict\d+$/.test(term)
         ?entry.keywords.split(" ").includes(term):entry.keywords.includes(term));
+    if(matchesQuery)queryMatches++;
+    const show=matchesQuery&&(!selected.length||selected.includes(entry.access));
     if(!show&&(entry.card.contains(active)||entry.pin===active))focusLost=true;
     entry.card.hidden=!show;
     if(entry.pin){
@@ -598,13 +602,14 @@ function apply(){
   }
   document.getElementById("match-count").textContent=count+" "+D.of+" "+entries.length;
   reset.hidden=!search.value&&!selected.length;
+  clearAccess.hidden=count!==0||!selected.length||queryMatches===0;
   jump.hidden=count===0;
   results.hidden=count===0;
   mapPanel.hidden=mapped===0;
   document.getElementById("unmapped").hidden=mapped===count;
   finder.querySelector(".empty").hidden=count>0;
   if(focusLost||(count===0&&(results.contains(active)||active===jump))||
-    (reset.hidden&&active===reset))search.focus();
+    (reset.hidden&&active===reset)||(clearAccess.hidden&&active===clearAccess))search.focus();
 
   // Both city links keep the filter fragment. Selecting the current city
   // must not discard the shareable URL or the current page query string.
@@ -647,6 +652,13 @@ keepFilterLink(jump,document.getElementById("h-list"));
 keepFilterLink(edit,search);
 restoreFilters();
 finder.addEventListener("input",updateFilters);
+clearAccess.addEventListener("click",()=>{
+  if(clearAccess.hidden)return;
+  for(const input of choices)input.checked=false;
+  search.focus();
+  // Reuse the normal input path, including shared language navigation.
+  finder.dispatchEvent(new Event("input",{bubbles:true}));
+});
 finder.addEventListener("reset",()=>{
   requestAnimationFrame(()=>{updateFilters();search.focus()});
 });

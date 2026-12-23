@@ -21,6 +21,7 @@ function exercisePage(html,path,Params){
     getAttribute(k){return this.attrs[k]}
     addEventListener(k,f){(this.handlers[k]??=[]).push(f)}
     fire(k,e={}){if(k==="mouseenter")this.hovered=true;if(k==="mouseleave")this.hovered=false;for(const f of this.handlers[k]||[])f(e)}
+    dispatchEvent(e){this.fire(e.type,e);return true}
     click(){const e={button:0,defaultPrevented:false,preventDefault(){this.defaultPrevented=true}};this.fire("click",e);return e}
     querySelector(k){this.queries??={};return this.queries[k]??=new Element(k)}
     querySelectorAll(){return this.inputs||[]}
@@ -46,8 +47,8 @@ function exercisePage(html,path,Params){
     writes.push(url);location.hash=url.includes("#")?url.slice(url.indexOf("#")):"";
   }};
   const window={addEventListener(k,f){events[k]=f}};
-  const ctx=new Function("document","location","history","window","requestAnimationFrame","URLSearchParams",script+"\nreturn {entries,pins,apply};")(
-    document,location,history,window,fn=>fn(),Params);
+  const ctx=new Function("document","location","history","window","requestAnimationFrame","URLSearchParams","Event",script+"\nreturn {entries,pins,apply};")(
+    document,location,history,window,fn=>fn(),Params,Event);
   check(search.value==="laser"&&finder.inputs[0].checked,"direct filter URL restored");
   check(location.hash==="#find?q=laser&access=public"&&writes.length===0,"initial URL retained");
   check(currentCity.href==="/?ref=test"+location.hash,"current city keeps direct filter URL and query string");
@@ -579,6 +580,28 @@ function exercisePage(html,path,Params){
   outside.focus();
   restoreFromLink("no-such-workshop-123");
   check(active===outside,"filter restoration never steals unrelated focus");
+
+  // When access alone excludes all matches, recover without losing equipment or city context.
+  const clearAccess=get("clear-access");
+  check(html.includes('id="clear-access" type="button" hidden>'+ (path.startsWith("en/")?"Clear access filter only":"Zrušit jen filtr přístupu")+'</button>'),"localized recovery action");
+  checkMatches("laser",[],["students"]);
+  check(!clearAccess.hidden,"access-only empty state offers targeted recovery");
+  finder.fire("input");
+  clearAccess.focus();
+  clearAccess.click();
+  check(search.value==="laser"&&finder.inputs.every(input=>!input.checked),"recovery preserves equipment and clears only access");
+  check(active===search&&clearAccess.hidden,"recovery returns focus and hides action");
+  check(location.hash==="#find?q=laser"&&city.href==="/other/#find?q=laser"&&currentCity.href==="/?ref=test#find?q=laser","recovery preserves shareable search across cities");
+  check(JSON.stringify(places.filter((p,i)=>!entries[i].card.hidden).map(p=>p.n))===JSON.stringify(brno?[1]:[2,3,5]),"recovery restores matching cards");
+  checkMatches("not-a-real-tool-987",[],["public"]);
+  check(clearAccess.hidden,"no access recovery for unknown equipment");
+  checkMatches("laser",brno?[1]:[5],["members"]);
+  check(clearAccess.hidden,"no redundant action when results exist");
+  checkMatches("laser",[],["students"]);
+  clearAccess.focus();
+  restoreFromLink("not-a-real-tool-987",["students"]);
+  check(active===search&&clearAccess.hidden,"history never leaves focus on hidden recovery action");
+  checkMatches("",brno?[1,2,3,4]:[1,2,3,4,5,6,7,8,9]);
 
   // Back/Forward can return to the unfiltered URL without reloading the document.
   restoreFromLink("no-such-workshop-123",["members"]);
