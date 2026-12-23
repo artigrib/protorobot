@@ -116,6 +116,9 @@
         history.pushState(history.state, '', location.pathname + location.search);
         syncSection();
       }
+      // The wordmark becomes hidden over the hero. Move focus to the
+      // existing main landmark before scrolling so keyboard navigation continues there.
+      document.getElementById('main')?.focus({ preventScroll: true });
       scrollTo({ top: 0, behavior: reduced.matches ? 'auto' : 'smooth' });
     });
   }
