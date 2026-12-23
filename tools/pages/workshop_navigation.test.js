@@ -196,6 +196,18 @@ function exercisePage(html,path,Params){
   }
   for(const query of ["pájení","pájet","soldering","solder"])
     checkMatches(query,brno?[4]:[3,4,7,8]);
+  // Search for ultrasonic cleaning by task or by the documented machine.
+  for(const query of ["ultrasonic cleaner","ultrasonic cleaners","ultrasonic cleaning","ultrasonic bath","ultrasonic baths",
+    "ultrazvuková čistička","ultrazvukové čističky","ultrazvukovou čističku","ultrazvukové čištění","ultrazvuková lázeň"]){
+    checkMatches(query,brno?[]:[7]);
+    checkMatches(query,brno?[]:[7],["students"]);
+    checkMatches(query,[],["public"]);
+    checkMatches(query,[],["members"]);
+  }
+  checkMatches("PCB ultrasonic cleaning",brno?[]:[7]);
+  checkMatches("ultrazvukové čištění pájení",brno?[]:[7]);
+  checkMatches("ultrasonic cleaning laser",[]);
+  checkMatches("ultrasonic welding",[]);
   // Electronic test equipment: inflection and US/UK spelling must not hide a lab.
   for(const query of ["oscilloscope","oscilloscopes","osciloskop","osciloskopy","osciloskopu"]){
     checkMatches(query,brno?[2]:[3,8]);
