@@ -30,6 +30,11 @@ function exercisePage(html,path,Params){
     scrollIntoView(){this.scrolled=true}
   }
   const ids={},get=id=>ids[id]??=new Element(id);
+  // Seed the card badges from the actual localized HTML, as the browser does.
+  for(const p of places){
+    const card=html.match(new RegExp('<article class="card" id="m'+p.n+'"[\\s\\S]*?<\\/article>'))[0];
+    get("m"+p.n).querySelector(".access").textContent=card.match(/<span class="access">([^<]+)<\/span>/)[1];
+  }
   const finder=get("finder"),search=get("workshop-search"),list=get("places"),panel=new Element("panel"),results=new Element("results"),city=new Element("city"),currentCity=new Element("currentCity"),skip=new Element("skip");
   list.dataset.mapAction=label;city.attrs.href="/other/";currentCity.attrs.href="/";finder.inputs=["public","members","students"].map(value=>Object.assign(new Element("checkbox"),{value,checked:false}));
   const document={getElementById:get,createElement:t=>new Element(t),createElementNS:(ns,t)=>new Element(t),get activeElement(){return active},
@@ -107,6 +112,10 @@ function exercisePage(html,path,Params){
     if(p.lat==null||p.lon==null){check(buttons.length===0,"no map action for unlocated workshop");continue}
     check(buttons.length===1&&buttons[0].tag==="button"&&buttons[0].type==="button","one real button for each mapped place");
     const button=buttons[0],pin=pins[p.n];
+    const accessLabel=entry.card.querySelector(".access").textContent;
+    const expectedPinLabel=`${p.n}. ${p.name} · ${accessLabel}`;
+    check(pin.attrs["aria-label"]===expectedPinLabel,"map pin announces localized access category");
+    check(pin.children[0].tag==="title"&&pin.children[0].textContent===expectedPinLabel,"native map tooltip names workshop and access");
     check(button.textContent===label&&button.attrs["aria-label"]===label+": "+p.name,"unique accessible label");
     button.fire("click");
     check(active===pin&&pin.scrolled&&entry.card.classes.has("on"),"card action focuses and highlights pin");

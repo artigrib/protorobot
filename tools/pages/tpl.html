@@ -302,7 +302,11 @@ const pins={};
 P.filter(p=>p.lat!=null&&p.lon!=null).forEach(p=>{
   const a=ACCESS[p.acc];
   const [dx,dy]=D.offsets[p.n]||[0,0],x=X(p.lon)+dx,y=Y(p.lat)+dy;
-  const g=el("g",{class:"pin",tabindex:"0",role:"button","aria-label":`${p.n}. ${p.name}`,"aria-controls":"m"+p.n});
+  // Reuse the localized card badge so the pin conveys access without relying on colour.
+  const accessLabel=document.getElementById("m"+p.n).querySelector(".access").textContent;
+  const pinLabel=`${p.n}. ${p.name} · ${accessLabel}`;
+  const g=el("g",{class:"pin",tabindex:"0",role:"button","aria-label":pinLabel,"aria-controls":"m"+p.n});
+  el("title",{},g).textContent=pinLabel;
   el("circle",{cx:x,cy:y,r:25,class:"halo"},g);
   el("circle",{cx:x,cy:y,r:18,class:"dot",fill:a.color},g);
   const t=el("text",{x,y:y+1,fill:a.ink},g);t.textContent=p.n;
