@@ -192,7 +192,19 @@ function exercisePage(html,path,Params){
     checkMatches(query,[],["public"]);
   }
   checkMatches("PCB fabrication CNC",brno?[]:[5]);
-  checkMatches("PCB etching",brno?[]:[8]);
+  // Etching is a distinct documented process, not generic PCB fabrication or sawing.
+  for(const query of ["PCB etching","etch PCBs","etching of printed circuit boards",
+    "leptání DPS","leptat DPS","leptáním DPS","leptání plošných spojů","leptání desek plošných spojů","leptat desky plošných spojů"]){
+    checkMatches(query,brno?[]:[8]);
+    checkMatches(query,brno?[]:[8],["students"]);
+    checkMatches(query,[],["public"]);
+    checkMatches(query,[],["members"]);
+  }
+  checkMatches("PCB etching logic analyzer",brno?[]:[8]);
+  checkMatches("leptat DPS mikropájení",brno?[]:[8]);
+  checkMatches("PCB etching laser",[]);
+  checkMatches("PCB etching PCB saw",[]);
+  checkMatches("PCB fabrication PCB etching",[]);
   checkMatches("PCB saw",brno?[]:[7]);
   checkMatches("plošné spoje",[],["public"]);
   checkMatches("printed circuit boards",brno?[]:[1,5],["members"]);

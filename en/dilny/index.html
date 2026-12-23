@@ -494,6 +494,7 @@ function fold(value){
     .replace(/\b(?:vacuum cast(?:ing)?|cast(?:ing)? under vacuum|vakuov(?:e|eho|ym) (?:liti(?:m)?|odlevani(?:m)?|odlevat|odlit))\b/g,"vacuumcasting")
     .replace(/\b(?:dps|pcbs|printed circuit boards?|plosny spoj|plosne spoje|plosnych spoju|plosneho spoje)\b/g,"pcb")
     .replace(/\b(?:pcb (?:making|fabrication|manufacturing|production)|(?:make|making|fabricate|fabricating|manufacture|manufacturing|produce|producing|vyroba|vyrobu|vyrobe|vyroby|vyrobit) pcb)\b/g,"pcbfabrication")
+    .replace(/\b(?:pcb etch(?:ing)?|(?:etch(?:ing)?(?: of)?|lept(?:ani(?:m)?|at)) (?:des(?:ky|ek) )?pcb)\b/g,"pcbetching")
     .replace(/\b(?:laser\s+(?:cutters?|cutting machines?)|laserov[ae]\s+rezack[ay]|(?:laserem|laserove|laser)\s+(?:cutting|cut|rezani))\b|\b(?:rezat|rezani) laserem\b/g,"laser");
 }
 
