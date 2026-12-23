@@ -192,6 +192,19 @@ function exercisePage(html,path,Params){
     checkMatches(query,brno?[1]:[4,5]);
   for(const query of ["CNC milling","CNC mill","CNC frézka","CNC frézování"])
     checkMatches(query,brno?[1]:[5]);
+  // Common machine names and Czech inflections must not turn generic CNC into milling.
+  for(const query of ["milling machines","fréza","frézy","frézou","frézovací stroj","frézovací stroje"]){
+    checkMatches(query,brno?[1]:[4,5]);
+    checkMatches(query,brno?[]:[4],["public"]);
+    checkMatches(query,brno?[1]:[5],["members"]);
+    checkMatches(query,[],["students"]);
+  }
+  for(const query of ["CNC milling machines","CNC fréza","CNC frézy","CNC frézovací stroj"]){
+    checkMatches(query,brno?[1]:[5]);
+    checkMatches(query,[],["public"]);
+  }
+  checkMatches("fréza osciloskop",[]);
+  checkMatches("CNC fréza laser",brno?[1]:[5]);
   for(const query of ["3D scan","3D scanning","3D scanner","3D skener","3-D skenování","3D skenovat"])
     checkMatches(query,brno?[]:[2]);
   checkMatches("3D tisk",brno?[3]:[2,3],["public"]);
