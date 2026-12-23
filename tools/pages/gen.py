@@ -133,10 +133,10 @@ BRNO_GEO = dict(offsets={1:[-72,20],4:[31,15]},box=dict(lon0=16.540,lon1=16.650,
           dict(name="SVITAVA",lat=49.2160,lon=16.6285,rot=-85,pts=[[49.245,16.622],[49.236,16.626],[49.227,16.629],[49.218,16.629],[49.209,16.631],[49.200,16.632],[49.191,16.634],[49.182,16.636],[49.172,16.636]])],
   dpos=[[49.2320,16.5870],[49.2130,16.5690],[49.2040,16.5990],[49.2040,16.6180],[49.1870,16.6060],[49.2230,16.6130],[49.1950,16.5760],[49.2350,16.5640]])
 CITIES = {
- "praha": dict(P=P_PRAHA, geo=PRAHA_GEO, dir="dilny",
+ "praha": dict(P=P_PRAHA, geo=PRAHA_GEO, dir="dilny", search_names=["Praha", "Prague", "Praze", "Prahy"],
    cs=dict(districts=["Holešovice","Dejvice","Strahov","Staré Město","Žižkov","Vinohrady","Smíchov","Nusle","Karlín"]),
    en=dict(districts=["Holešovice","Dejvice","Strahov","Old Town","Žižkov","Vinohrady","Smíchov","Nusle","Karlín"])),
- "brno": dict(P=P_BRNO, geo=BRNO_GEO, dir="dilny/brno",
+ "brno": dict(P=P_BRNO, geo=BRNO_GEO, dir="dilny/brno", search_names=["Brno", "Brně", "Brna"],
    notice_id="m5", notice_url="https://stehovani.fablabbrno.cz/hobbylab/",
    cs=dict(title="Kde stavět v Brně: FabLab, hackerspace a dílny | PROTO ROBOT", desc="Mapa brněnských dílen, kde se dá tisknout, pájet, řezat laserem a stavět roboty: FabLab Brno, base48, makerspace v knihovně, strojLAB na VUT. Kdo tam smí a co tam je.",
      h1b="v Brně", active="aktivní místa", hlore="Brněnská maker scéna v čase", checked="ověřeno 13. 11. 2026",
@@ -161,7 +161,7 @@ CITIES = {
  ),
 }
 
-def workshop_data(place):
+def workshop_data(place, city_names):
     # Both languages support the same queries. Historical and negative mentions
     # in the descriptions (e.g. "no 3D printer or laser") are not equipment.
     terms = [place["name"]]
@@ -172,6 +172,8 @@ def workshop_data(place):
     # Index the actual access category, not access prose (which can mention exclusions).
     for labels in T.values():
         terms.extend([labels["acc"][place["acc"]], labels[place["acc"] + "_label"]])
+    # The city is shared by all cards, even when the address names only a district.
+    terms.extend(city_names)
     data["search"] = " ".join(terms)
     return data
 
@@ -215,7 +217,7 @@ for city, C in CITIES.items():
     t["prague_current"] = ' aria-current="page"' if city == "praha" else ""
     t["brno_current"] = ' aria-current="page"' if city == "brno" else ""
     t["total"] = str(len(C["P"]))
-    data = [workshop_data(p) for p in C["P"]]
+    data = [workshop_data(p, C["search_names"]) for p in C["P"]]
     html = TPL
     rep = {k: v for k, v in t.items() if isinstance(v, str)}
     rep["lang"] = lang; rep["cs_url"] = cs_url; rep["en_url"] = en_url

@@ -373,6 +373,16 @@ function exercisePage(html,path,Params){
   checkMatches("laser cutter",[],["students"]);
   checkMatches("CNC milling",[],["public"]);
   checkMatches("frézka",brno?[]:[4],["public"]);
+  // City names are searchable even when a card only lists its neighbourhood.
+  const cityNames=brno?["Brno","Brně","Brna"]:["Praha","Prague","Praze","Prahy"];
+  for(const name of cityNames){
+    checkMatches(name,brno?[1,2,3,4]:[1,2,3,4,5,6,7,8,9]);
+    checkMatches(name+" laser",brno?[1]:[2,3,5]);
+    checkMatches("3D printing "+name,brno?[1,2,3,4]:[1,2,3,5,6]);
+    checkMatches(name,brno?[3]:[2,3,4,9],["public"]);
+  }
+  checkMatches(brno?"Prague":"Brno",[]);
+  checkMatches(brno?"Praha 6":"Brno CNC",[]);
   // Explicit numbered area labels must match as a unit in either language.
   for(const name of ["Praha","Prague"]){
     for(const [district,expected] of [[1,[4]],[3,[1]],[4,[3]],[6,[2,7,8]],[7,[5]],[10,[]]]){
