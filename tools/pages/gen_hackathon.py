@@ -152,12 +152,16 @@ main [hidden]{display:none}
 .f__row--wide{grid-column:1/-1}
 .f label,.f legend{font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:rgba(255,255,255,.8)}
 .f input[type=text],.f input[type=email],.f input[type=url],.f select,.f textarea{width:100%;min-height:52px;padding:12px 16px;border-radius:14px;border:2px solid rgba(255,255,255,.45);background:#161616;color:var(--white);font:inherit;font-size:18px}
-.f select{
-  -webkit-appearance:none;appearance:none;padding-right:42px;text-overflow:ellipsis;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;background-position:right 16px center;background-size:14px 8px;
+.select-wrap{position:relative;display:block;min-width:0}
+.select-wrap select{-webkit-appearance:none;appearance:none;padding-right:44px;text-overflow:ellipsis}
+.select-wrap::after{
+  content:"";position:absolute;top:50%;right:22px;width:10px;height:10px;
+  border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-72%) rotate(45deg);pointer-events:none;
 }
-@media (forced-colors:active){.f select{appearance:auto;background-image:none;padding-right:16px}}
+@media (forced-colors:active){
+  .select-wrap select{appearance:auto;padding-right:16px}
+  .select-wrap::after{display:none}
+}
 .f textarea{min-height:110px;resize:vertical}
 .f input:focus-visible,.f select:focus-visible,.f textarea:focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-color:var(--white)}
 .f fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
@@ -709,7 +713,7 @@ def page(lang):
   <form class="f" id="prereg" aria-labelledby="form-h" method="post" data-kind="participant" hidden>
     <div class="f__row"><label for="f-name">{f["name"]}</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
     <div class="f__row"><label for="f-email">{f["email"]}</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
-    <div class="f__row"><label for="f-role">{f["role"]}</label><select id="f-role" name="role" required><option value="">{f["pick"]}</option>{roles}</select></div>
+    <div class="f__row"><label for="f-role">{f["role"]}</label><span class="select-wrap"><select id="f-role" name="role" required><option value="">{f["pick"]}</option>{roles}</select></span></div>
     <div class="f__row"><label for="f-city">{f["city"]}</label><input id="f-city" name="city" type="text" autocomplete="address-level2" required></div>
     <fieldset class="f__row"><legend>{f["what"]}</legend>{opts("project", f["what_o"])}</fieldset>
     <fieldset class="f__row" aria-describedby="track-note"><legend>{f["track"]}</legend>{opts("track", f["track_o"])}<p class="f__small" id="track-note">{f["sim_note"]}</p></fieldset>
