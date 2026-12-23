@@ -355,6 +355,8 @@ function fold(value){
     .replace(/\b(?:printers?|printing|tiskar[a-z]*|tisknout|tisk)\b/g,"print")
     .replace(/\b(?:mills?|milling(?: machine)?|frezk[a-z]*|frezovan[a-z]*|frezovat)\b/g,"mill")
     .replace(/\b(?:scans?|scanners?|scanning|sken(?:er[a-z]*|ovan[a-z]*|ovat)?)\b/g,"scan")
+    // The documented electro lab is a venue type, not every workshop with electronics.
+    .replace(/\b(?:electro\s*lab|electronics? (?:labs?|laborator(?:y|ies))|elektrolab|elektronick(?:a|e|ou) laborator|laborator elektroniky)\b/g,"electrolab")
     .replace(/\b(?:oscilloscopes?|osciloskop(?:y|u|em|um|ech)?)\b/g,"oscilloscope")
     .replace(/\b(?:ultrasonic (?:cleaners?|cleaning|baths?)|ultrazvukov(?:a|e|ou|ych) (?:cistick(?:a|y|u|ou|ach)|cisteni|lazen|lazne))\b/g,"ultrasoniccleaner")
     .replace(/\b(?:logic analy[sz]ers?|logick(?:y|e|ych|ym) analyzator(?:y|u|em|um|ech)?)\b/g,"logic analyzer")

@@ -250,6 +250,17 @@ function exercisePage(html,path,Params){
   }
   for(const query of ["pájení","pájet","soldering","solder"])
     checkMatches(query,brno?[4]:[3,4,7,8]);
+  // Find the explicitly listed electronics lab, not any makerspace with electronics or a lab in its name.
+  for(const query of ["electronics lab","electronic lab","electronics laboratory","electro lab","electrolab",
+    "elektrolab","elektronická laboratoř","laboratoř elektroniky"]){
+    checkMatches(query,brno?[2]:[]);
+    checkMatches(query,brno?[2]:[],["members"]);
+    checkMatches(query,[],["public"]);
+    checkMatches(query,[],["students"]);
+  }
+  checkMatches("electronics lab oscilloscope",brno?[2]:[]);
+  checkMatches("electronics lab laser",[]);
+  checkMatches("electronics lab soldering",[]);
   // Search for ultrasonic cleaning by task or by the documented machine.
   for(const query of ["ultrasonic cleaner","ultrasonic cleaners","ultrasonic cleaning","ultrasonic bath","ultrasonic baths",
     "ultrazvuková čistička","ultrazvukové čističky","ultrazvukovou čističku","ultrazvukové čištění","ultrazvuková lázeň"]){
