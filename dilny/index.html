@@ -470,6 +470,8 @@ function fold(value){
   return value
     // Accept spaced and compact lab names without matching unrelated printer brands.
     .replace(/\b(hw|prusa|fab|stroj)\s+lab\b/g,"$1lab")
+    // District numbers belong to the area label, not unrelated address or equipment digits.
+    .replace(/\b(?:praha|prague)\s+([1-9]\d*)\b/g,"praguedistrict$1")
     .replace(/\b3\s*d\s*(?=print|tisk|scan|sken)/g,"3d ")
     .replace(/\b(?:printers?|printing|tiskar[a-z]*|tisknout|tisk)\b/g,"print")
     .replace(/\b(?:mills?|milling(?: machine)?|frezk[a-z]*|frezovan[a-z]*|frezovat)\b/g,"mill")
@@ -552,8 +554,8 @@ function apply(){
   let count=0,mapped=0,focusLost=false;
   for(const entry of entries){
     const show=(!selected.length||selected.includes(entry.access)) &&
-      // Short reality acronyms must be whole words: VR is not vrtačky, AR is not workshop names.
-      terms.every(term=>term==="vr"||term==="ar"
+      // Match reality acronyms and numbered districts as whole words, not substrings.
+      terms.every(term=>term==="vr"||term==="ar"||/^praguedistrict\d+$/.test(term)
         ?entry.keywords.split(" ").includes(term):entry.keywords.includes(term));
     if(!show&&(entry.card.contains(active)||entry.pin===active))focusLost=true;
     entry.card.hidden=!show;

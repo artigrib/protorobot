@@ -333,6 +333,21 @@ function exercisePage(html,path,Params){
   checkMatches("laser cutter",[],["students"]);
   checkMatches("CNC milling",[],["public"]);
   checkMatches("frézka",brno?[]:[4],["public"]);
+  // Explicit numbered area labels must match as a unit in either language.
+  for(const name of ["Praha","Prague"]){
+    for(const [district,expected] of [[1,[4]],[3,[1]],[4,[3]],[6,[2,7,8]],[7,[5]],[10,[]]]){
+      checkMatches(name+" "+district,brno?[]:expected);
+      checkMatches(name+"-"+district,brno?[]:expected);
+    }
+    checkMatches(name+" 6 laser",brno?[]:[2]);
+    checkMatches(name+" 6",brno?[]:[2],["public"]);
+    checkMatches(name+" 6",brno?[]:[7,8],["students"]);
+    checkMatches(name+" 6",[],["members"]);
+    checkMatches(name+" 1 laser",[]);
+  }
+  checkMatches("Žižkov",brno?[]:[6]);
+  checkMatches("Dejvice",brno?[]:[9]);
+  checkMatches("Královo Pole",brno?[1,2,4]:[]);
   // Search by the access labels as well as by equipment, in either language.
   for(const query of ["public","veřejnost","pro veřejnost","open to the public"])
     checkMatches(query,brno?[3]:[2,3,4,9]);
