@@ -430,7 +430,8 @@ function fold(value){
     .replace(/\b(?:woodworking|woodshops?|wood shops?|drevodiln[ayue]|prace se drevem|obrabeni dreva)\b/g,"wood shop")
     .replace(/\b(?:metalworking|metalshops?|metal shops?|kovodiln[ayue]|prace s kovem|obrabeni kovu)\b/g,"metal shop")
     .replace(/\b(?:svarovani|svarovat|welding)\b/g,"weld")
-    .replace(/\b(?:dps|printed circuit boards?|plosny spoj|plosne spoje|plosnych spoju|plosneho spoje)\b/g,"pcb")
+    .replace(/\b(?:dps|pcbs|printed circuit boards?|plosny spoj|plosne spoje|plosnych spoju|plosneho spoje)\b/g,"pcb")
+    .replace(/\b(?:pcb (?:making|fabrication|manufacturing|production)|(?:make|making|fabricate|fabricating|manufacture|manufacturing|produce|producing|vyroba|vyrobu|vyrobe|vyroby|vyrobit) pcb)\b/g,"pcbfabrication")
     .replace(/\b(?:laser\s+(?:cutters?|cutting machines?)|laserov[ae]\s+rezack[ay]|(?:laserem|laserove|laser)\s+(?:cutting|cut|rezani))\b|\b(?:rezat|rezani) laserem\b/g,"laser");
 }
 
