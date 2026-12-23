@@ -423,6 +423,21 @@ function exercisePage(html,path,Params){
   checkMatches("Žižkov",brno?[]:[6]);
   checkMatches("Dejvice",brno?[]:[9]);
   checkMatches("Královo Pole",brno?[1,2,4]:[]);
+  // Full library names and the workshop's English name are searchable, without indexing descriptive prose.
+  for(const query of ["Národní technická knihovna","Narodni technicka knihovna","National Library of Technology","Czech National Library of Technology","Polytechnic Workshop"]){
+    checkMatches(query,brno?[]:[2]);
+    checkMatches(query,brno?[]:[2],["public"]);
+    checkMatches(query,[],["members"]);
+  }
+  for(const query of ["Knihovna Jiřího Mahena","Knihovny Jiřího Mahena","Jiri Mahen Library","Jiří Mahen Library"]){
+    checkMatches(query,brno?[3]:[]);
+    checkMatches(query,brno?[3]:[],["public"]);
+    checkMatches(query,[],["students"]);
+  }
+  checkMatches("Národní technická knihovna laser",brno?[]:[2]);
+  checkMatches("National Library of Technology CNC",[]);
+  checkMatches("Jiří Mahen Library 3D printing",brno?[3]:[]);
+  checkMatches("Knihovna Jiřího Mahena laser",[]);
   // Find library workshops by venue type in either language, without inferring tools.
   for(const query of ["library","libraries","knihovna","knihovny","knihovně",
     "library workshop","library workshops","library makerspace","library makerspaces",
