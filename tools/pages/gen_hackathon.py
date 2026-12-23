@@ -43,10 +43,7 @@ main [hidden]{display:none}
 .hero .note{max-width:33em}
 .demo{position:relative;display:flex;isolation:isolate;align-items:flex-end;min-height:clamp(350px,31vw,560px);background:#151515;overflow:hidden;border-radius:22px;color:white}
 .demo img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:49% 55%;filter:grayscale(1) contrast(1.05)}
-.demo>span{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;line-height:1.3;width:100%;padding:48px 22px 18px;background:linear-gradient(transparent,rgba(0,0,0,.92) 72%)}
-.demo>span::before{content:"";background:var(--orange);width:10px;height:10px;border-radius:50%;flex:none}
-.demo>span span{margin-left:auto;font-size:24px}
-.demo:hover>span span{color:var(--orange)}
+.demo figcaption{font-size:14px;line-height:1.4;width:100%;padding:44px 20px 16px;background:linear-gradient(transparent,rgba(0,0,0,.8) 72%)}
 .sec{margin-top:var(--s4)}
 .sec__h{font-weight:300;font-size:clamp(34px,4.6vw,68px);line-height:1;letter-spacing:-.045em;text-wrap:balance}
 .sec__p{font-size:clamp(18px,1.6vw,22px);line-height:1.4;max-width:36em;margin-top:var(--s1);text-wrap:pretty}
@@ -63,13 +60,11 @@ main [hidden]{display:none}
   .hero h1{font-size:7vw}
 }
 @media (max-width:820px){
-  .hero{grid-template-columns:minmax(0,1fr);gap:20px}
+  .hero{display:block}
   .hero__copy{padding:0}
   .hero h1{font-size:clamp(46px,14vw,90px);margin:14px 0}
   .hero .lede,.hero .note{max-width:34em}
-  .demo{min-height:0;aspect-ratio:2.05;max-height:300px;width:100%}
-  .demo>span{padding:30px 16px 10px;font-size:14px}
-  .demo img{object-position:50% 63%}
+  .demo{display:none}
   .hero .acts{margin-top:18px}
   .hero .note{margin-top:12px}
 }
@@ -231,6 +226,7 @@ T = {
   cta='Předregistrovat se', cta2='Pro firmy',
   note='Nezávazně i&nbsp;bez týmu. Přesné termíny oznámíme později.',
   demo='Robotická ruka REVEL Robotics',
+  demo_credit='REVEL Robotics · Brno, listopad 2026',
   note2="Ceny a hardware oznámíme spolu s termíny.",
   nav=[("/akce/", "Akce"), ("/dilny/", "Kde stavět"), ("/granty/", "Granty"), ("#partners", "Pro partnery")], here="Hackathon", follow="Sledovat",
   tracks_h='Co chcete stavět?',
@@ -325,6 +321,7 @@ T = {
   cta='Pre-register', cta2='For companies',
   note='Join solo or with a team. No commitment. Exact dates to come.',
   demo='REVEL Robotics robotic hand',
+  demo_credit='REVEL Robotics · Brno, November 2026',
   note2="Prizes and hardware will be announced with the dates.",
   nav=[("/en/akce/", "Events"), ("/en/dilny/", "Where to build"), ("/en/granty/", "Grants"), ("#partners", "For partners")], here="Hackathon", follow="Follow",
   tracks_h='What will you build?',
@@ -619,7 +616,7 @@ def page(lang):
 <link rel="alternate" hreflang="x-default" href="https://protorobot.cz/hackathon/">
 <meta name="theme-color" content="#FF5A00">
 <meta name="color-scheme" content="light">
-<link rel="preload" as="image" href="/img/1/gal/l-8996.webp" imagesrcset="/img/1/gal/g-8996.webp 900w, /img/1/gal/l-8996.webp 1800w" imagesizes="(max-width:820px) 100vw, 43vw">
+<link rel="preload" as="image" media="not all and (max-width:820px)" href="/img/1/gal/l-8996.webp" imagesrcset="/img/1/gal/g-8996.webp 900w, /img/1/gal/l-8996.webp 1800w" imagesizes="43vw">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{html.escape(t["title"])}">
@@ -657,10 +654,13 @@ def page(lang):
     </div>
     <p class="note">{t["note"]}</p>
   </div>
-  <a class="demo" href="{t["trust_href"]}#photos">
-    <img src="/img/1/gal/l-8996.webp" srcset="/img/1/gal/g-8996.webp 900w, /img/1/gal/l-8996.webp 1800w" sizes="(max-width:820px) 100vw, 43vw" width="1800" height="1200" fetchpriority="high" alt="{t["demo"]}">
-    <span>#1 · {t["trust_a"]} <span aria-hidden="true">→</span></span>
-  </a>
+  <figure class="demo">
+    <picture>
+      <source media="(max-width:820px)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'/%3E">
+      <img src="/img/1/gal/l-8996.webp" srcset="/img/1/gal/g-8996.webp 900w, /img/1/gal/l-8996.webp 1800w" sizes="43vw" width="1800" height="1200" fetchpriority="high" alt="{t["demo"]}">
+    </picture>
+    <figcaption>{t["demo_credit"]}</figcaption>
+  </figure>
 </div>
 
 <section class="sec" aria-labelledby="why-h">

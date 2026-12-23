@@ -19,6 +19,9 @@ class Page(HTMLParser):
         self.ids, self.links, self.main_links = [], set(), set()
         self.forms, self.controls, self.fallbacks = {}, [], set()
         self.details, self.sections = [], []
+        self.intro = []
+        self.in_intro = False
+        self.image_preloads = []
         self.kind = self.fallback = None
         self.main = False
         self.feed((ROOT / prefix.lstrip("/") / "hackathon/index.html").read_text(encoding="utf-8"))
@@ -28,10 +31,16 @@ class Page(HTMLParser):
         a = dict(attrs)
         if "id" in a:
             self.ids.append(a["id"])
+        if tag == "link" and a.get("rel") == "preload" and a.get("as") == "image":
+            self.image_preloads.append(a)
         if tag == "main":
             self.main = True
+            self.in_intro = True
         if tag == "section":
+            self.in_intro = False
             self.sections.append(a.get("id"))
+        if self.in_intro:
+            self.intro.append((tag, a))
         if tag == "details":
             self.details.append(a.get("id"))
         if tag == "form":
@@ -65,6 +74,26 @@ class BuildSeasonTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.pages = {prefix: Page(prefix) for prefix in ("/", "/en/")}
+
+    def test_intro_actions_and_archive(self):
+        for prefix, page in self.pages.items():
+            with self.subTest(prefix=prefix):
+                links = [a["href"] for tag, a in page.intro if tag == "a"]
+                self.assertEqual(links, ["#prereg-sec", "#partners"])
+                self.assertIn("figcaption", [tag for tag, _ in page.intro])
+                self.assertIn(prefix + "1/", page.main_links)
+
+    def test_mobile_skips_archive_photo(self):
+        for prefix, page in self.pages.items():
+            with self.subTest(prefix=prefix):
+                mobile = "(max-width:820px)"
+                sources = [a for tag, a in page.intro if tag == "source" and a.get("media") == mobile]
+                self.assertTrue(any(a["srcset"].startswith("data:image/") for a in sources))
+                photos = {a["src"] for tag, a in page.intro if tag == "img"}
+                self.assertIn("/img/1/gal/l-8996.webp", photos)
+                for preload in page.image_preloads:
+                    if preload.get("href") in photos:
+                        self.assertEqual(preload.get("media"), "not all and " + mobile)
 
     def test_form_contract_and_fallbacks(self):
         for prefix, page in self.pages.items():

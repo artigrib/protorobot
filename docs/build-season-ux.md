@@ -19,7 +19,9 @@ The previous optional profile puts the first sharing checkbox 2,006 pixels below
 
 ## Page and data constraints
 
-Use the real Brno robotic hand demo with an archive credit. Keep January workshops distinct from the main programme. Exact hackathon dates, workshop access, prizes and residency hosts are not confirmed. Preserve the existing form endpoint, language-specific privacy links, input names, submission lock, timeout, hidden equipment rules and contact fallback. Do not add trackers, local storage or additional required answers.
+Keep the introduction focused on pre-registration and company participation. At widths up to 820 px, show the tracks immediately after the introduction and skip downloading the photo. On wider screens, show the REVEL Robotics hand with a dated Brno caption and no link. The community note under “Who it is for” links to the Brno archive.
+
+Keep January workshops distinct from the main programme. Exact hackathon dates, workshop access, prizes and residency hosts are not confirmed. Preserve the existing form endpoint, language-specific privacy links, input names, submission lock, timeout, hidden equipment rules and contact fallback. Do not add trackers, local storage or additional required answers.
 
 The participant form precedes the company section. Both form anchors remain usable without JavaScript. Keep the detailed experience questions optional and allow an optional radio answer to be cleared. Maintain the shared header and footer through the existing generator.
 
