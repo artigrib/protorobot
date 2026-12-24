@@ -213,7 +213,8 @@ def workshop_card(place, lang, labels):
         links.append(link(url, labels["maps"]))
     if place["mail"]:
         links.append(f'<span class="mail">{escape(place["mail"])}</span>')
-    sources = " · ".join(link(url, title) for title, url in place["src"])
+    references = info.get("src", place.get("src", []))
+    sources = " · ".join(link(url, title) for title, url in references)
     source_note = f'<div class="src">{escape(labels["src"])}: {sources}</div>' if sources else ""
     lore = f'<p class="lore">{escape(info["lore"])}</p>' if info["lore"] else ""
     area, kind = info["area"], info["kind"]

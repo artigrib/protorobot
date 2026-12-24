@@ -58,6 +58,12 @@ TEXT = {
 }
 
 
+def source_link(link, lang):
+    if isinstance(link, str):
+        return urlparse(link).hostname, link
+    return link[lang], link['url']
+
+
 def overview(prague, brno):
     # Reuse the detailed listings, without assigning fictional street coordinates.
     places = []
@@ -71,10 +77,10 @@ def overview(prague, brno):
             places.append(entry)
     other = json.loads((ROOT / 'places.json').read_text(encoding='utf-8'))
     for item in other:
-        item.update(q=item['street'] + ', ' + item['city'] + ', Česko', lat=None, lon=None,
-                    src=[(urlparse(link).hostname, link) for link in item['extra']], mail='')
+        item.update(q=item['street'] + ', ' + item['city'] + ', Česko', lat=None, lon=None, mail='')
         for i, lang in enumerate(('cs', 'en')):
-            item[lang].update(area=item['street'], kind=TYPES[item['type']][i], lore='')
+            item[lang].update(area=item['street'], kind=TYPES[item['type']][i], lore='',
+                              src=[source_link(link, lang) for link in item['extra']])
         places.append(item)
     # National IDs are separate from the numbered municipal maps.
     for n, place in enumerate(places, 1):

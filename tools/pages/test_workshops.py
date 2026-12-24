@@ -167,6 +167,12 @@ class WorkshopTests(unittest.TestCase):
                     card = self.pages[path].cards[f'm{item["n"]}']
                     self.assertIn(row["web"], card["links"])
                     self.assertTrue(any("google.com/maps/" in url for url in card["links"]))
+                    for link in row["extra"]:
+                        if isinstance(link, dict):
+                            self.assertTrue(link[lang])
+                            link = link["url"]
+                        self.assertRegex(link, r"^https?://")
+                        self.assertIn(link, card["links"])
 
     def test_city_pins_and_existing_deep_links(self):
         country = self.pages["dilny/cesko"]
@@ -199,6 +205,8 @@ class WorkshopTests(unittest.TestCase):
         self.assertNotIn("laser", places["HYB4 Cirkulární dílna"])
         self.assertIn("cnc", places["Sdílená dílna PONK"])
         self.assertTrue({"print", "laser", "solder"} <= places["Otevřená dílna · SVČ Rosice"])
+        self.assertTrue({"print", "laser", "cnc", "solder"} <= places["SIT Port Dílna"])
+        self.assertTrue({"cnc", "laser", "weld"} <= places["Fajna Dilna"])
 
     def test_equipment_search_in_both_languages(self):
         for path, page in self.pages.items():

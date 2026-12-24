@@ -89,6 +89,7 @@ Historical notes and access descriptions can mention tools a workshop does not h
 The national map at `/dilny/cesko/` counts matching places per region. Selecting a region filters the list.
 It reuses the Prague and Brno records from `gen.py` and adds `tools/pages/regions/places.json`.
 When adding a place, include its region code, address, website, access rules and equipment in both languages.
+The `extra` list accepts URLs or objects with `url`, `cs` and `en` fields for named links, such as fees or booking.
 Use `workshop` for hands-on access, `course` for organised classes and `service` for staff-operated equipment.
 Append new records to preserve numbered links. For a new Prague or Brno location include a `pin` object
 with its city-specific `n`, latitude `lat` and longitude `lon`. Brno reserves number 5 for the relocation notice.

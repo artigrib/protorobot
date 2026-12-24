@@ -8,8 +8,16 @@
     "type": "workshop",
     "web": "https://www.dilnavboleslavi.cz/jak-to-funguje",
     "extra": [
-      "https://www.dilnavboleslavi.cz/vybaveni",
-      "https://www.dilnavboleslavi.cz/kontakt"
+      {
+        "url": "https://www.dilnavboleslavi.cz/vybaveni",
+        "cs": "vybavení",
+        "en": "equipment"
+      },
+      {
+        "url": "https://www.dilnavboleslavi.cz/kontakt",
+        "cs": "kontakt",
+        "en": "contact"
+      }
     ],
     "cs": {
       "who": "Termín si domluvte předem. Po zaškolení můžete využít jednorázový vstup nebo měsíční členství.",
@@ -304,14 +312,22 @@
     "acc": "members",
     "type": "workshop",
     "web": "https://sitport.cz/services/d%C3%ADlna",
-    "extra": [],
+    "extra": [
+      "https://www.techtower.cz/prostory/prototypova-dilna/"
+    ],
     "cs": {
       "who": "Pro zájemce o vývoj prototypů. Před první návštěvou napište týmu SIT Port a domluvte se na využití vybavení.",
       "gear": [
         "3D tisk FDM a MSLA",
+        "CO₂ laser",
         "CNC pro DPS",
-        "pájení",
+        "osazovací automat na DPS",
+        "pájecí stanice",
         "osciloskopy",
+        "multimetry",
+        "ultrazvuková čistička",
+        "vrtačky",
+        "brusky",
         "ruční nářadí"
       ]
     },
@@ -319,9 +335,15 @@
       "who": "For people building prototypes. Email SIT Port before your first visit to arrange access to equipment.",
       "gear": [
         "FDM and MSLA 3D printing",
+        "CO₂ laser",
         "PCB CNC",
-        "soldering",
+        "PCB pick-and-place machine",
+        "soldering stations",
         "oscilloscopes",
+        "multimeters",
+        "ultrasonic cleaner",
+        "drills",
+        "grinders",
         "hand tools"
       ]
     }
@@ -446,8 +468,16 @@
     "type": "workshop",
     "web": "https://www.3dprinthub.cz/",
     "extra": [
-      "https://www.3dprinthub.cz/rezervace/",
-      "https://www.3dprinthub.cz/kontakt/"
+      {
+        "url": "https://www.3dprinthub.cz/rezervace/",
+        "cs": "rezervace",
+        "en": "booking"
+      },
+      {
+        "url": "https://www.3dprinthub.cz/kontakt/",
+        "cs": "kontakt",
+        "en": "contact"
+      }
     ],
     "cs": {
       "who": "Otevřená digitální dílna nabízí také zakázkový tisk. Předem si domluvte, na kterém stroji chcete pracovat.",
@@ -979,24 +1009,46 @@
     "acc": "members",
     "type": "workshop",
     "web": "https://fajnadilna.cz/",
-    "extra": [],
+    "extra": [
+      {
+        "url": "https://fajnadilna.cz/jak-to-funguje/uzivani-a-tarify/",
+        "cs": "tarify",
+        "en": "fees"
+      },
+      {
+        "url": "https://fajnadilna.cz/dilny/cnc-stroje/",
+        "cs": "CNC a laser",
+        "en": "CNC and laser"
+      },
+      {
+        "url": "https://fajnadilna.cz/dilny/kovodilna/",
+        "cs": "kovodílna",
+        "en": "metal workshop"
+      }
+    ],
     "cs": {
-      "who": "Pro samostatnou práci podepište smlouvu, absolvujte zaškolení a rezervujte si dílnu. Můžete přijít i na jednorázový workshop.",
+      "who": "Pro samostatnou práci je nutná smlouva, roční poplatek a zaškolení. Termín si rezervujte předem. V nabídce jsou také jednorázové workshopy.",
       "gear": [
         "3D tisk",
         "3D skenování",
-        "CNC",
-        "kovodílna",
+        "CNC frézka",
+        "laserové gravírování",
+        "soustruh na kov",
+        "svařování MIG/MAG a TIG",
+        "stojanová vrtačka",
         "truhlárna"
       ]
     },
     "en": {
-      "who": "For independent work, sign a user agreement, complete training and book the workshop. One-off classes are also available.",
+      "who": "Independent work requires a user agreement, an annual fee and training. Book a time in advance. One-off classes are also available.",
       "gear": [
         "3D printing",
         "3D scanning",
-        "CNC",
-        "metalworking",
+        "CNC router",
+        "laser engraving",
+        "metal lathe",
+        "MIG/MAG and TIG welding",
+        "drill press",
         "woodworking"
       ]
     }
@@ -1091,8 +1143,16 @@
     "type": "workshop",
     "web": "https://www.jesenickatovarna.cz/sdilena-dilna",
     "extra": [
-      "https://www.jesenickatovarna.cz/sdilena-dilna/vybaveni",
-      "https://www.jesenickatovarna.cz/o-nas/kontakty"
+      {
+        "url": "https://www.jesenickatovarna.cz/sdilena-dilna/vybaveni",
+        "cs": "vybavení",
+        "en": "equipment"
+      },
+      {
+        "url": "https://www.jesenickatovarna.cz/o-nas/kontakty",
+        "cs": "kontakt",
+        "en": "contact"
+      }
     ],
     "cs": {
       "who": "Dílna v Jesenici u Rakovníka pro dospělé. Termín si domluvte předem a přineste doklad totožnosti. Za hodinovou sazbu mohou na jednom projektu pracovat dva lidé.",
@@ -1124,8 +1184,16 @@
     "type": "workshop",
     "web": "https://www.sptm.cz/3d-tiskov%C3%A9-centrum-nymburk",
     "extra": [
-      "https://www.sptm.cz/bmn",
-      "https://www.sptm.cz/kontakty"
+      {
+        "url": "https://www.sptm.cz/bmn",
+        "cs": "klubovna",
+        "en": "clubhouse"
+      },
+      {
+        "url": "https://www.sptm.cz/kontakty",
+        "cs": "kontakt",
+        "en": "contact"
+      }
     ],
     "cs": {
       "who": "Členové spolku mohou využít FDM tisk pro vlastní projekty. Domluvte si přístup předem, klubovna má zadní vchod. Spolek nabízí i tisk a gravírování na zakázku.",
@@ -1213,8 +1281,16 @@
     "type": "workshop",
     "web": "https://www.prf.jcu.cz/cz/fakulta/katedry/katedra-informatiky/laboratore",
     "extra": [
-      "https://www.prf.jcu.cz/cz/fakulta/katedry/katedra-informatiky/lide-a-kontakty",
-      "https://www.prf.jcu.cz/cz/fakulta/aktualne/budova-i-je-zkolaudovana-nove-v-ni-sidli-informatici"
+      {
+        "url": "https://www.prf.jcu.cz/cz/fakulta/katedry/katedra-informatiky/lide-a-kontakty",
+        "cs": "kontakty na katedru",
+        "en": "department contacts"
+      },
+      {
+        "url": "https://www.prf.jcu.cz/cz/fakulta/aktualne/budova-i-je-zkolaudovana-nove-v-ni-sidli-informatici",
+        "cs": "budova I",
+        "en": "building I"
+      }
     ],
     "cs": {
       "who": "Studenti se mohou zapojit do výzkumných projektů nebo v laboratoři pracovat na závěrečné práci. Záměr i místo setkání si předem domluvte s katedrou.",
@@ -1360,8 +1436,16 @@
     "type": "workshop",
     "web": "https://www.knihovnauk.cz/pro-ctenare/dilny/",
     "extra": [
-      "https://www.knihovnauk.cz/pro-ctenare/dilny/blueprint-seznam-vybaveni/",
-      "https://www.knihovnauk.cz/oddeleni-a-pobocky/"
+      {
+        "url": "https://www.knihovnauk.cz/pro-ctenare/dilny/blueprint-seznam-vybaveni/",
+        "cs": "vybavení",
+        "en": "equipment"
+      },
+      {
+        "url": "https://www.knihovnauk.cz/oddeleni-a-pobocky/",
+        "cs": "oddělení a pobočky",
+        "en": "branches"
+      }
     ],
     "cs": {
       "who": "Pro uživatele knihovny. Návštěvu si domluvte e-mailem. Před prvním použitím strojů vás personál krátce zaškolí přímo v dílně.",
@@ -1451,8 +1535,16 @@
     "type": "course",
     "web": "https://iqlandia.cz/iqfablab",
     "extra": [
-      "https://iqlandia.cz/skoly/pred-navstevou",
-      "https://iqlandia.cz/obecne-informace/kudy-k-nam"
+      {
+        "url": "https://iqlandia.cz/skoly/pred-navstevou",
+        "cs": "před návštěvou",
+        "en": "plan a visit"
+      },
+      {
+        "url": "https://iqlandia.cz/obecne-informace/kudy-k-nam",
+        "cs": "kudy k nám",
+        "en": "directions"
+      }
     ],
     "cs": {
       "who": "Programy pro školy, učitele a firmy se objednávají předem. Dílna je ve 3. podlaží Centra Babylon.",
