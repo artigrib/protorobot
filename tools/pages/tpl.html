@@ -82,6 +82,19 @@ h1 b{font-weight:700}
 .finder{margin:var(--s2) 0 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px var(--s3);align-items:end}
 .finder fieldset{border:0;min-width:0}
 .finder legend,.query-label{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
+.equipment{grid-column:1/-1}
+.equipment legend{float:left;line-height:44px;margin:0 18px 0 0}
+.equipment legend span{color:var(--grey-text);font-weight:400}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+.tool{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--grey-line);border-radius:24px;font-size:15px;cursor:pointer}
+.tool input{width:16px;height:16px;accent-color:var(--orange);cursor:pointer}
+.tool:hover,.tool:has(:checked){border-color:var(--black)}
+.tool:has(:checked){background:var(--black);color:var(--white)}
+.tool:has(:focus-visible){outline:3px solid var(--black);outline-offset:3px}
+@media(max-width:840px){
+  .equipment legend{float:none;line-height:1.35;margin-bottom:8px}
+  .tool{font-size:14px;padding:0 11px;gap:6px}
+}
 .query{display:flex;align-items:center;gap:12px;background:white;border-radius:30px;padding:0 16px;box-shadow:inset 0 0 0 1.5px}
 .query input{min-width:0;width:100%;height:48px;color:inherit;font:inherit;font-size:17px;border:none;background:none;outline:none}
 .query input::placeholder{color:var(--grey-text);opacity:1}
@@ -207,7 +220,9 @@ section{margin-top:var(--s4)}
 .region circle{fill:var(--black);stroke:white;stroke-width:3}
 .region-count,.region-name{font-family:var(--font);font-weight:650;text-anchor:middle;pointer-events:none}
 .region-count{font-size:27px;fill:white}
-.region-name{font-size:21px;letter-spacing:-.025em;paint-order:stroke;stroke:white;stroke-width:4;stroke-linejoin:round;fill:black}
+.region-name{font-size:21px;letter-spacing:-.025em;paint-order:stroke;stroke:white;stroke-width:4;stroke-linejoin:round;fill:black;cursor:pointer;pointer-events:visiblePainted}
+.region-name .short{display:none}
+.region-name.unavailable{cursor:default;fill:var(--grey-text)}
 .region[aria-disabled=true]{cursor:default}
 .region[aria-disabled=true] path{fill:#f4f4f4}
 .region[aria-disabled=true] circle{fill:#767676}
@@ -216,7 +231,10 @@ section{margin-top:var(--s4)}
 .region:focus-visible circle{stroke:black;stroke-width:6;fill:var(--orange)}
 .region:focus-visible .region-count{fill:black}
 @container(max-width:480px){
-  .region-name{display:none}
+  .region-name{font-size:30px;transform:translateY(15px)}
+  .region-name[data-for="CZ010"]{transform:translate(-5px,4px)}
+  .region-name tspan:first-child{display:none}
+  .region-name .short{display:inline}
   .region circle{r:33px}
   .region-count{font-size:35px;transform:translateY(3px)}
 }
@@ -284,6 +302,10 @@ section{margin-top:var(--s4)}
       <label class="choice" data-access="members"><input type="checkbox" name="access" value="members"><span class="sw"></span>{{members_label}}</label>
       <label class="choice" data-access="students"><input type="checkbox" name="access" value="students"><span class="sw"></span>{{students_label}}</label>
     </div>
+  </fieldset>
+  <fieldset class="equipment">
+    <legend>{{equipment_label}} <span>({{equipment_note}})</span></legend>
+    <div class="tools">{{equipment_filter}}</div>
   </fieldset>
   <div class="actions">
     {{mode_filter}}
@@ -364,6 +386,7 @@ P.filter(p=>!D.national&&p.lat!=null&&p.lon!=null).forEach(p=>{
 const finder=document.getElementById("finder");
 const search=document.getElementById("workshop-search");
 const choices=[...finder.querySelectorAll('[name="access"]')];
+const tools=[...finder.querySelectorAll('[name="tool"]')];
 const jump=finder.querySelector(".jump");
 const reset=finder.querySelector('[type="reset"]');
 const list=document.getElementById("places");
@@ -376,6 +399,7 @@ const cityLinks=[...document.querySelectorAll(".cities a:not([aria-current])")].
 const region=document.getElementById("region");
 const handsOn=document.getElementById("hands-on");
 const regions=[...svg.querySelectorAll(".region")];
+const captions=new Map([...svg.querySelectorAll(".region-name")].map(label=>[label.dataset.for,label]));
 
 // Match both languages without accents. Fold common task names and machine names
 // together, but don't treat a 3D scanner or embroidery machine as a printer or mill.
@@ -394,7 +418,7 @@ function fold(value){
 
 const entries=P.map(p=>{
   const raw=normalize(p.search);
-  return {card:document.getElementById("m"+p.n),pin:pins[p.n],region:p.region,mode:p.mode,access:p.acc,keywords:raw+" "+fold(raw)};
+  return {card:document.getElementById("m"+p.n),pin:pins[p.n],region:p.region,mode:p.mode,tools:p.tools,access:p.acc,keywords:raw+" "+fold(raw)};
 });
 function highlight(entry,on){
   entry.card.classList.toggle("on",on);
@@ -420,11 +444,12 @@ for(const group of regions){
     if(group.getAttribute("aria-disabled")==="true")return;
     const code=group.dataset.region;
     region.value=region.value===code?"":code;
-    apply();
+    apply(true);
     if(region.value&&matchMedia("(max-width:939px)").matches)jump.click();
     else if(heading.getBoundingClientRect().top<88)heading.scrollIntoView({block:"start"});
   }
   group.addEventListener("click",selectRegion);
+  captions.get(group.dataset.region).addEventListener("click",selectRegion);
   group.addEventListener("keydown",event=>{
     if(event.key==="Enter"||event.key===" "){
       event.preventDefault();
@@ -433,14 +458,16 @@ for(const group of regions){
   });
 }
 
-function apply(){
+function apply(updateURL=false){
   const terms=fold(normalize(search.value)).split(" ").filter(Boolean);
   const selected=choices.filter(input=>input.checked).map(input=>input.value);
+  const required=tools.filter(input=>input.checked).map(input=>input.value);
   let count=0,mapped=0;
   const counts={};
   for(const entry of entries){
     const match=(!selected.length||selected.includes(entry.access)) &&
       (!handsOn?.checked||entry.mode==="workshop") &&
+      required.every(tool=>entry.tools.includes(tool)) &&
       terms.every(term=>entry.keywords.includes(term));
     if(match&&entry.region)counts[entry.region]=(counts[entry.region]||0)+1;
     const show=match&&(!region?.value||entry.region===region.value);
@@ -461,9 +488,10 @@ function apply(){
     group.setAttribute("aria-label",group.dataset.name+" · "+n);
     group.setAttribute("aria-pressed",String(active));
     group.setAttribute("aria-disabled",String(!n&&!active));
+    captions.get(code).classList.toggle("unavailable",!n&&!active);
     group.setAttribute("tabindex",n||active?"0":"-1");
   }
-  reset.hidden=!search.value&&!selected.length&&!region?.value&&!handsOn?.checked;
+  reset.hidden=!search.value&&!selected.length&&!required.length&&!region?.value&&!handsOn?.checked;
   jump.hidden=count===0;
   results.hidden=D.national?!Object.keys(counts).length:count===0;
   mapPanel.hidden=!D.national&&mapped===0;
@@ -475,18 +503,25 @@ function apply(){
   const params=new URLSearchParams();
   if(search.value.trim())params.set("q",search.value.trim());
   for(const access of selected)params.append("access",access);
+  for(const tool of required)params.append("tool",tool);
   for(const [link,path] of cityLinks)link.href=path+(params.toString()?"#find?"+params:"");
   if(region){
     heading.textContent=region.value?region.selectedOptions[0].textContent:defaultHeading;
     if(region.value)params.set("region",region.value);
     if(handsOn.checked)params.set("hands","1");
   }
+  const fragment=params.toString()?"#find?"+params:"";
   for(const link of languageLinks){
-    link.dataset.filters=params.toString()?"#find?"+params:"";
-    link.hash=link.dataset.filters;
+    link.dataset.filters=fragment;
+    link.hash=fragment;
+  }
+  // Keep the current selection shareable without adding a history step per keystroke.
+  if(updateURL && location.hash!==fragment){
+    history.replaceState(history.state,"",location.pathname+location.search+fragment);
   }
 }
-if(location.hash.startsWith("#find?")){
+function restoreFilters(){
+  if(!location.hash.startsWith("#find?"))return;
   const params=new URLSearchParams(location.hash.slice(6));
   search.value=params.get("q")||"";
   if(region){
@@ -495,20 +530,31 @@ if(location.hash.startsWith("#find?")){
     handsOn.checked=params.get("hands")==="1";
   }
   for(const input of choices)input.checked=params.getAll("access").includes(input.value);
-  history.replaceState(history.state,"",location.pathname+location.search);
+  for(const input of tools)input.checked=params.getAll("tool").includes(input.value);
 }
-finder.addEventListener("input",apply);
+finder.addEventListener("input",()=>apply(true));
 finder.addEventListener("reset",()=>{
-  requestAnimationFrame(()=>{apply();search.focus()});
+  requestAnimationFrame(()=>{apply(true);search.focus()});
 });
 finder.addEventListener("submit",e=>{
   e.preventDefault();
   if(!jump.hidden)jump.click();
 });
+const edit=list.querySelector(".text-action");
+for(const [link,target] of [[jump,heading],[edit,search]]){
+  link.addEventListener("click",e=>{
+    if(!location.hash.startsWith("#find?")||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:"start"});
+  });
+}
 finder.hidden=false;
-list.querySelector(".text-action").hidden=false;
+edit.hidden=false;
+restoreFilters();
 apply();
-window.addEventListener("pageshow",apply);
+window.addEventListener("hashchange",()=>{restoreFilters();apply()});
+window.addEventListener("pageshow",()=>apply());
 </script>
 </body>
 </html>

@@ -82,6 +82,19 @@ h1 b{font-weight:700}
 .finder{margin:var(--s2) 0 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px var(--s3);align-items:end}
 .finder fieldset{border:0;min-width:0}
 .finder legend,.query-label{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
+.equipment{grid-column:1/-1}
+.equipment legend{float:left;line-height:44px;margin:0 18px 0 0}
+.equipment legend span{color:var(--grey-text);font-weight:400}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+.tool{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--grey-line);border-radius:24px;font-size:15px;cursor:pointer}
+.tool input{width:16px;height:16px;accent-color:var(--orange);cursor:pointer}
+.tool:hover,.tool:has(:checked){border-color:var(--black)}
+.tool:has(:checked){background:var(--black);color:var(--white)}
+.tool:has(:focus-visible){outline:3px solid var(--black);outline-offset:3px}
+@media(max-width:840px){
+  .equipment legend{float:none;line-height:1.35;margin-bottom:8px}
+  .tool{font-size:14px;padding:0 11px;gap:6px}
+}
 .query{display:flex;align-items:center;gap:12px;background:white;border-radius:30px;padding:0 16px;box-shadow:inset 0 0 0 1.5px}
 .query input{min-width:0;width:100%;height:48px;color:inherit;font:inherit;font-size:17px;border:none;background:none;outline:none}
 .query input::placeholder{color:var(--grey-text);opacity:1}
@@ -207,7 +220,9 @@ section{margin-top:var(--s4)}
 .region circle{fill:var(--black);stroke:white;stroke-width:3}
 .region-count,.region-name{font-family:var(--font);font-weight:650;text-anchor:middle;pointer-events:none}
 .region-count{font-size:27px;fill:white}
-.region-name{font-size:21px;letter-spacing:-.025em;paint-order:stroke;stroke:white;stroke-width:4;stroke-linejoin:round;fill:black}
+.region-name{font-size:21px;letter-spacing:-.025em;paint-order:stroke;stroke:white;stroke-width:4;stroke-linejoin:round;fill:black;cursor:pointer;pointer-events:visiblePainted}
+.region-name .short{display:none}
+.region-name.unavailable{cursor:default;fill:var(--grey-text)}
 .region[aria-disabled=true]{cursor:default}
 .region[aria-disabled=true] path{fill:#f4f4f4}
 .region[aria-disabled=true] circle{fill:#767676}
@@ -216,7 +231,10 @@ section{margin-top:var(--s4)}
 .region:focus-visible circle{stroke:black;stroke-width:6;fill:var(--orange)}
 .region:focus-visible .region-count{fill:black}
 @container(max-width:480px){
-  .region-name{display:none}
+  .region-name{font-size:30px;transform:translateY(15px)}
+  .region-name[data-for="CZ010"]{transform:translate(-5px,4px)}
+  .region-name tspan:first-child{display:none}
+  .region-name .short{display:inline}
   .region circle{r:33px}
   .region-count{font-size:35px;transform:translateY(3px)}
 }
@@ -281,7 +299,7 @@ section{margin-top:var(--s4)}
 <main id="main">
 <div class="hero">
   <div>
-    <div class="kicker"><svg viewBox="0 0 560 140" aria-hidden="true"><rect x="0" y="58" width="372" height="24" fill="#FF5A00"/><circle cx="442" cy="70" r="70" fill="#FF5A00"/></svg><b>9 aktivních míst</b> · ověřeno 30. 10. 2026</div>
+    <div class="kicker"><svg viewBox="0 0 560 140" aria-hidden="true"><rect x="0" y="58" width="372" height="24" fill="#FF5A00"/><circle cx="442" cy="70" r="70" fill="#FF5A00"/></svg><b>10 aktivních míst</b> · doplněno 24. 12. 2026</div>
     <h1><b>Kde stavět</b> v Praze</h1>
   </div>
   <nav class="cities" aria-label="Oblast">
@@ -307,6 +325,10 @@ section{margin-top:var(--s4)}
       <label class="choice" data-access="members"><input type="checkbox" name="access" value="members"><span class="sw"></span>Členství nebo přihláška</label>
       <label class="choice" data-access="students"><input type="checkbox" name="access" value="students"><span class="sw"></span>Studenti</label>
     </div>
+  </fieldset>
+  <fieldset class="equipment">
+    <legend>Vybavení <span>(vše vybrané)</span></legend>
+    <div class="tools"><label class="tool"><input type="checkbox" name="tool" value="print">3D tisk</label><label class="tool"><input type="checkbox" name="tool" value="laser">Laser</label><label class="tool"><input type="checkbox" name="tool" value="cnc">CNC</label><label class="tool"><input type="checkbox" name="tool" value="solder">Pájení</label><label class="tool"><input type="checkbox" name="tool" value="weld">Svařování</label></div>
   </fieldset>
   <div class="actions">
     
@@ -440,6 +462,18 @@ section{margin-top:var(--s4)}
     <div class="links"><a href="https://makerinstitute.cz" target="_blank" rel="noopener">web</a><span class="mail">info@makerinstitute.cz</span></div>
     <div class="src">zdroje: <a href="https://makerinstitute.cz/" target="_blank" rel="noopener">makerinstitute.cz</a></div>
   </div>
+</article>
+<article class="card" id="m10" data-access="public">
+  <div class="num">10</div>
+  <div><h3 tabindex="-1">Sdílená dílna PONK</h3><div class="meta">Dílna · Holešovice, Přístavní 49</div></div>
+  <div class="body">
+    <span class="access">Pro veřejnost</span>
+    <p>Vstup z průjezdu do dvora během otevírací doby. Před prací podepište bezpečnostní souhlas. Platí se hotově za hodinu, za CNC a laser je příplatek.</p>
+    <div class="tags"><span class="tag">práce se dřevem a kovem</span><span class="tag">CNC</span><span class="tag">laser</span><span class="tag">kovářská výheň</span></div>
+    
+    <div class="links"><a href="https://ponk.space/cs/" target="_blank" rel="noopener">web</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Hole%C5%A1ovice%2C%20P%C5%99%C3%ADstavn%C3%AD%2049%2C%20Praha%2C%20%C4%8Cesko" target="_blank" rel="noopener">Mapy</a></div>
+    
+  </div>
 </article></div>
   </section>
 </div>
@@ -465,7 +499,7 @@ section{margin-top:var(--s4)}
 <!--/chrome:footer-->
 
 <script>
-const D={"places": [{"n": 1, "name": "brmlab", "lat": 50.0835, "lon": 14.4803, "acc": "members", "search": "brmlab Praha 3, Pod Kapličkou 3155/20 hackerspace 3D tisk výroba DPS elektronika biolab Praha 3, Pod Kapličkou 3155/20 hackerspace 3D printing PCB making electronics biolab"}, {"n": 2, "name": "Polytechnická dílna NTK", "lat": 50.1039, "lon": 14.3905, "acc": "public", "search": "Polytechnická dílna NTK Praha 6, Technická 6, přízemí NTK veřejná dílna v knihovně 3D tisk Prusa XL, MK4 laser Epilog elektronika dílna dřevo a kov 3D sken svařování Praha 6, Technická 6, NTK ground floor public library workshop 3D printing (Prusa XL, MK4) Epilog laser electronics wood and metal shop 3D scanner welding"}, {"n": 3, "name": "HW Lab Praha", "lat": 50.0629, "lon": 14.4285, "acc": "public", "search": "HW Lab Praha Praha 4, Kongresové centrum, vchod 11 městský makerspace 3D tisk Prusa, Formlabs, Bambu laser xTool 55 W pájení a horký vzduch osciloskop nářadí CNC výšivka Praha 4, Prague Congress Centre, entrance 11 city makerspace 3D printing (Prusa, Formlabs, Bambu) xTool 55 W laser soldering and hot air oscilloscope power tools CNC embroidery"}, {"n": 4, "name": "HYB4 Cirkulární dílna", "lat": 50.0874, "lon": 14.4317, "acc": "public", "search": "HYB4 Cirkulární dílna Praha 1, Kampus Hybernská komunitní dílna pájení vrtačky pily frézka bruska kompresor Praha 1, Kampus Hybernská community workshop soldering drills saws milling machine grinder compressor"}, {"n": 5, "name": "PrusaLab", "lat": 50.1063, "lon": 14.4405, "acc": "members", "search": "PrusaLab Praha 7, Partyzánská 188/7a prototypové centrum 3D tisk CNC frézování laser výroba DPS vakuové lití Praha 7, Partyzánská 188/7a prototyping centre 3D printing CNC milling laser PCB making vacuum casting"}, {"n": 6, "name": "TAKT Praha", "lat": 50.0868, "lon": 14.4635, "acc": "members", "search": "TAKT Praha Žižkov, Jeseniova 212 hackerspace 3D tisk elektronika Žižkov, Jeseniova 212 hackerspace 3D printing electronics"}, {"n": 7, "name": "MacGyver, bastlíři Silicon Hill", "lat": 50.081, "lon": 14.392, "acc": "students", "search": "MacGyver, bastlíři Silicon Hill Praha 6, koleje Strahov, blok 9 studentský klub ČVUT pájecí stanice ultrazvuková čistička pila na DPS ruční nářadí Praha 6, Strahov dorms, block 9 ČVUT student club soldering stations ultrasonic cleaner PCB saw hand tools"}, {"n": 8, "name": "HWLab FIT ČVUT", "lat": 50.1052, "lon": 14.3935, "acc": "students", "search": "HWLab FIT ČVUT Praha 6, Thákurova 7, budova A, 10. patro univerzitní laboratoř osciloskopy logické analyzátory FPGA mikropájení leptání DPS Praha 6, Thákurova 7, building A, 10th floor university lab oscilloscopes logic analysers FPGA micro soldering PCB etching"}, {"n": 9, "name": "Maker Institute", "lat": null, "lon": null, "acc": "public", "search": "Maker Institute Dejvice, adresa labu neuvedena vzdělávací makerspace workshopy Dejvice, lab address not published education makerspace workshops"}], "districts": ["Holešovice", "Dejvice", "Strahov", "Staré Město", "Žižkov", "Vinohrady", "Smíchov", "Nusle", "Karlín"], "of": "z", "offsets": {"2": [-53, -14], "8": [57, -5]}, "box": {"lon0": 14.372, "lon1": 14.498, "lat0": 50.054, "lat1": 50.122}, "rivers": [{"name": "VLTAVA", "lat": 50.0745, "lon": 14.4065, "rot": -80, "pts": [[50.054, 14.4165], [50.06, 14.416], [50.0665, 14.4165], [50.0725, 14.4135], [50.079, 14.412], [50.0865, 14.4115], [50.091, 14.414], [50.0935, 14.42], [50.0948, 14.429], [50.0968, 14.4375], [50.101, 14.448], [50.1045, 14.4605], [50.109, 14.461], [50.111, 14.452], [50.1135, 14.438], [50.114, 14.424], [50.1125, 14.408], [50.115, 14.396], [50.122, 14.392]]}], "dpos": [[50.1055, 14.421], [50.0985, 14.39], [50.074, 14.391], [50.0905, 14.424], [50.08, 14.46], [50.0725, 14.447], [50.067, 14.399], [50.059, 14.442], [50.096, 14.46]]};
+const D={"places": [{"n": 1, "name": "brmlab", "lat": 50.0835, "lon": 14.4803, "acc": "members", "tools": ["print"], "search": "brmlab Praha 3, Pod Kapličkou 3155/20 hackerspace 3D tisk výroba DPS elektronika biolab Praha 3, Pod Kapličkou 3155/20 hackerspace 3D printing PCB making electronics biolab"}, {"n": 2, "name": "Polytechnická dílna NTK", "lat": 50.1039, "lon": 14.3905, "acc": "public", "tools": ["print", "laser", "weld"], "search": "Polytechnická dílna NTK Praha 6, Technická 6, přízemí NTK veřejná dílna v knihovně 3D tisk Prusa XL, MK4 laser Epilog elektronika dílna dřevo a kov 3D sken svařování Praha 6, Technická 6, NTK ground floor public library workshop 3D printing (Prusa XL, MK4) Epilog laser electronics wood and metal shop 3D scanner welding"}, {"n": 3, "name": "HW Lab Praha", "lat": 50.0629, "lon": 14.4285, "acc": "public", "tools": ["print", "laser", "solder"], "search": "HW Lab Praha Praha 4, Kongresové centrum, vchod 11 městský makerspace 3D tisk Prusa, Formlabs, Bambu laser xTool 55 W pájení a horký vzduch osciloskop nářadí CNC výšivka Praha 4, Prague Congress Centre, entrance 11 city makerspace 3D printing (Prusa, Formlabs, Bambu) xTool 55 W laser soldering and hot air oscilloscope power tools CNC embroidery"}, {"n": 4, "name": "HYB4 Cirkulární dílna", "lat": 50.0874, "lon": 14.4317, "acc": "public", "tools": ["solder"], "search": "HYB4 Cirkulární dílna Praha 1, Kampus Hybernská komunitní dílna pájení vrtačky pily frézka bruska kompresor Praha 1, Kampus Hybernská community workshop soldering drills saws milling machine grinder compressor"}, {"n": 5, "name": "PrusaLab", "lat": 50.1063, "lon": 14.4405, "acc": "members", "tools": ["print", "laser", "cnc"], "search": "PrusaLab Praha 7, Partyzánská 188/7a prototypové centrum 3D tisk CNC frézování laser výroba DPS vakuové lití Praha 7, Partyzánská 188/7a prototyping centre 3D printing CNC milling laser PCB making vacuum casting"}, {"n": 6, "name": "TAKT Praha", "lat": 50.0868, "lon": 14.4635, "acc": "members", "tools": ["print"], "search": "TAKT Praha Žižkov, Jeseniova 212 hackerspace 3D tisk elektronika Žižkov, Jeseniova 212 hackerspace 3D printing electronics"}, {"n": 7, "name": "MacGyver, bastlíři Silicon Hill", "lat": 50.081, "lon": 14.392, "acc": "students", "tools": ["solder"], "search": "MacGyver, bastlíři Silicon Hill Praha 6, koleje Strahov, blok 9 studentský klub ČVUT pájecí stanice ultrazvuková čistička pila na DPS ruční nářadí Praha 6, Strahov dorms, block 9 ČVUT student club soldering stations ultrasonic cleaner PCB saw hand tools"}, {"n": 8, "name": "HWLab FIT ČVUT", "lat": 50.1052, "lon": 14.3935, "acc": "students", "tools": ["solder"], "search": "HWLab FIT ČVUT Praha 6, Thákurova 7, budova A, 10. patro univerzitní laboratoř osciloskopy logické analyzátory FPGA mikropájení leptání DPS Praha 6, Thákurova 7, building A, 10th floor university lab oscilloscopes logic analysers FPGA micro soldering PCB etching"}, {"n": 9, "name": "Maker Institute", "lat": null, "lon": null, "acc": "public", "tools": [], "search": "Maker Institute Dejvice, adresa labu neuvedena vzdělávací makerspace workshopy Dejvice, lab address not published education makerspace workshops"}, {"n": 10, "name": "Sdílená dílna PONK", "lat": 50.10439, "lon": 14.45483, "acc": "public", "tools": ["laser", "cnc"], "search": "Sdílená dílna PONK Holešovice, Přístavní 49 Dílna práce se dřevem a kovem CNC laser kovářská výheň Holešovice, Přístavní 49 Workshop woodworking and metalworking CNC laser forge"}], "districts": ["Holešovice", "Dejvice", "Strahov", "Staré Město", "Žižkov", "Vinohrady", "Smíchov", "Nusle", "Karlín"], "of": "z", "offsets": {"2": [-53, -14], "8": [57, -5]}, "box": {"lon0": 14.372, "lon1": 14.498, "lat0": 50.054, "lat1": 50.122}, "rivers": [{"name": "VLTAVA", "lat": 50.0745, "lon": 14.4065, "rot": -80, "pts": [[50.054, 14.4165], [50.06, 14.416], [50.0665, 14.4165], [50.0725, 14.4135], [50.079, 14.412], [50.0865, 14.4115], [50.091, 14.414], [50.0935, 14.42], [50.0948, 14.429], [50.0968, 14.4375], [50.101, 14.448], [50.1045, 14.4605], [50.109, 14.461], [50.111, 14.452], [50.1135, 14.438], [50.114, 14.424], [50.1125, 14.408], [50.115, 14.396], [50.122, 14.392]]}], "dpos": [[50.1055, 14.421], [50.0985, 14.39], [50.074, 14.391], [50.0905, 14.424], [50.08, 14.46], [50.0725, 14.447], [50.067, 14.399], [50.059, 14.442], [50.096, 14.46]]};
 const P=D.places;
 const BOX=Object.assign({w:1000,h:760},D.box);
 const X=lon=>(lon-BOX.lon0)/(BOX.lon1-BOX.lon0)*BOX.w;
@@ -499,6 +533,7 @@ P.filter(p=>!D.national&&p.lat!=null&&p.lon!=null).forEach(p=>{
 const finder=document.getElementById("finder");
 const search=document.getElementById("workshop-search");
 const choices=[...finder.querySelectorAll('[name="access"]')];
+const tools=[...finder.querySelectorAll('[name="tool"]')];
 const jump=finder.querySelector(".jump");
 const reset=finder.querySelector('[type="reset"]');
 const list=document.getElementById("places");
@@ -511,6 +546,7 @@ const cityLinks=[...document.querySelectorAll(".cities a:not([aria-current])")].
 const region=document.getElementById("region");
 const handsOn=document.getElementById("hands-on");
 const regions=[...svg.querySelectorAll(".region")];
+const captions=new Map([...svg.querySelectorAll(".region-name")].map(label=>[label.dataset.for,label]));
 
 // Match both languages without accents. Fold common task names and machine names
 // together, but don't treat a 3D scanner or embroidery machine as a printer or mill.
@@ -529,7 +565,7 @@ function fold(value){
 
 const entries=P.map(p=>{
   const raw=normalize(p.search);
-  return {card:document.getElementById("m"+p.n),pin:pins[p.n],region:p.region,mode:p.mode,access:p.acc,keywords:raw+" "+fold(raw)};
+  return {card:document.getElementById("m"+p.n),pin:pins[p.n],region:p.region,mode:p.mode,tools:p.tools,access:p.acc,keywords:raw+" "+fold(raw)};
 });
 function highlight(entry,on){
   entry.card.classList.toggle("on",on);
@@ -555,11 +591,12 @@ for(const group of regions){
     if(group.getAttribute("aria-disabled")==="true")return;
     const code=group.dataset.region;
     region.value=region.value===code?"":code;
-    apply();
+    apply(true);
     if(region.value&&matchMedia("(max-width:939px)").matches)jump.click();
     else if(heading.getBoundingClientRect().top<88)heading.scrollIntoView({block:"start"});
   }
   group.addEventListener("click",selectRegion);
+  captions.get(group.dataset.region).addEventListener("click",selectRegion);
   group.addEventListener("keydown",event=>{
     if(event.key==="Enter"||event.key===" "){
       event.preventDefault();
@@ -568,14 +605,16 @@ for(const group of regions){
   });
 }
 
-function apply(){
+function apply(updateURL=false){
   const terms=fold(normalize(search.value)).split(" ").filter(Boolean);
   const selected=choices.filter(input=>input.checked).map(input=>input.value);
+  const required=tools.filter(input=>input.checked).map(input=>input.value);
   let count=0,mapped=0;
   const counts={};
   for(const entry of entries){
     const match=(!selected.length||selected.includes(entry.access)) &&
       (!handsOn?.checked||entry.mode==="workshop") &&
+      required.every(tool=>entry.tools.includes(tool)) &&
       terms.every(term=>entry.keywords.includes(term));
     if(match&&entry.region)counts[entry.region]=(counts[entry.region]||0)+1;
     const show=match&&(!region?.value||entry.region===region.value);
@@ -596,9 +635,10 @@ function apply(){
     group.setAttribute("aria-label",group.dataset.name+" · "+n);
     group.setAttribute("aria-pressed",String(active));
     group.setAttribute("aria-disabled",String(!n&&!active));
+    captions.get(code).classList.toggle("unavailable",!n&&!active);
     group.setAttribute("tabindex",n||active?"0":"-1");
   }
-  reset.hidden=!search.value&&!selected.length&&!region?.value&&!handsOn?.checked;
+  reset.hidden=!search.value&&!selected.length&&!required.length&&!region?.value&&!handsOn?.checked;
   jump.hidden=count===0;
   results.hidden=D.national?!Object.keys(counts).length:count===0;
   mapPanel.hidden=!D.national&&mapped===0;
@@ -610,18 +650,25 @@ function apply(){
   const params=new URLSearchParams();
   if(search.value.trim())params.set("q",search.value.trim());
   for(const access of selected)params.append("access",access);
+  for(const tool of required)params.append("tool",tool);
   for(const [link,path] of cityLinks)link.href=path+(params.toString()?"#find?"+params:"");
   if(region){
     heading.textContent=region.value?region.selectedOptions[0].textContent:defaultHeading;
     if(region.value)params.set("region",region.value);
     if(handsOn.checked)params.set("hands","1");
   }
+  const fragment=params.toString()?"#find?"+params:"";
   for(const link of languageLinks){
-    link.dataset.filters=params.toString()?"#find?"+params:"";
-    link.hash=link.dataset.filters;
+    link.dataset.filters=fragment;
+    link.hash=fragment;
+  }
+  // Keep the current selection shareable without adding a history step per keystroke.
+  if(updateURL && location.hash!==fragment){
+    history.replaceState(history.state,"",location.pathname+location.search+fragment);
   }
 }
-if(location.hash.startsWith("#find?")){
+function restoreFilters(){
+  if(!location.hash.startsWith("#find?"))return;
   const params=new URLSearchParams(location.hash.slice(6));
   search.value=params.get("q")||"";
   if(region){
@@ -630,20 +677,31 @@ if(location.hash.startsWith("#find?")){
     handsOn.checked=params.get("hands")==="1";
   }
   for(const input of choices)input.checked=params.getAll("access").includes(input.value);
-  history.replaceState(history.state,"",location.pathname+location.search);
+  for(const input of tools)input.checked=params.getAll("tool").includes(input.value);
 }
-finder.addEventListener("input",apply);
+finder.addEventListener("input",()=>apply(true));
 finder.addEventListener("reset",()=>{
-  requestAnimationFrame(()=>{apply();search.focus()});
+  requestAnimationFrame(()=>{apply(true);search.focus()});
 });
 finder.addEventListener("submit",e=>{
   e.preventDefault();
   if(!jump.hidden)jump.click();
 });
+const edit=list.querySelector(".text-action");
+for(const [link,target] of [[jump,heading],[edit,search]]){
+  link.addEventListener("click",e=>{
+    if(!location.hash.startsWith("#find?")||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:"start"});
+  });
+}
 finder.hidden=false;
-list.querySelector(".text-action").hidden=false;
+edit.hidden=false;
+restoreFilters();
 apply();
-window.addEventListener("pageshow",apply);
+window.addEventListener("hashchange",()=>{restoreFilters();apply()});
+window.addEventListener("pageshow",()=>apply());
 </script>
 </body>
 </html>

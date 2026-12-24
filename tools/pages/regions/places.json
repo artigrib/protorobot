@@ -1048,5 +1048,893 @@
         "PLA"
       ]
     }
+  },
+  {
+    "region": "CZ010",
+    "city": "Praha",
+    "name": "Sdílená dílna PONK",
+    "street": "Holešovice, Přístavní 49",
+    "acc": "public",
+    "type": "workshop",
+    "web": "https://ponk.space/cs/",
+    "extra": [],
+    "cs": {
+      "who": "Vstup z průjezdu do dvora během otevírací doby. Před prací podepište bezpečnostní souhlas. Platí se hotově za hodinu, za CNC a laser je příplatek.",
+      "gear": [
+        "práce se dřevem a kovem",
+        "CNC",
+        "laser",
+        "kovářská výheň"
+      ]
+    },
+    "en": {
+      "who": "Enter through the passage into the courtyard during opening hours. Sign the safety agreement before starting. Pay cash by the hour, with an extra fee for CNC and laser time.",
+      "gear": [
+        "woodworking and metalworking",
+        "CNC",
+        "laser",
+        "forge"
+      ]
+    },
+    "pin": {
+      "n": 10,
+      "lat": 50.10439,
+      "lon": 14.45483
+    }
+  },
+  {
+    "region": "CZ020",
+    "city": "Jesenice",
+    "name": "Jesenická továrna",
+    "street": "Oráčovská 10, 270 33",
+    "acc": "public",
+    "type": "workshop",
+    "web": "https://www.jesenickatovarna.cz/sdilena-dilna",
+    "extra": [
+      "https://www.jesenickatovarna.cz/sdilena-dilna/vybaveni",
+      "https://www.jesenickatovarna.cz/o-nas/kontakty"
+    ],
+    "cs": {
+      "who": "Dílna v Jesenici u Rakovníka pro dospělé. Termín si domluvte předem a přineste doklad totožnosti. Za hodinovou sazbu mohou na jednom projektu pracovat dva lidé.",
+      "gear": [
+        "dřevodílna",
+        "frézka",
+        "pásová pila",
+        "stojanová vrtačka",
+        "kotoučová bruska"
+      ]
+    },
+    "en": {
+      "who": "Adults can book this workshop in Jesenice near Rakovník. Bring photo ID. The hourly fee covers up to two people working on the same project.",
+      "gear": [
+        "woodworking",
+        "wood router",
+        "band saw",
+        "drill press",
+        "disc sander"
+      ]
+    }
+  },
+  {
+    "region": "CZ020",
+    "city": "Nymburk",
+    "name": "3D tiskové centrum · SPTM",
+    "street": "Sadová 2115",
+    "acc": "members",
+    "type": "workshop",
+    "web": "https://www.sptm.cz/3d-tiskov%C3%A9-centrum-nymburk",
+    "extra": [
+      "https://www.sptm.cz/bmn",
+      "https://www.sptm.cz/kontakty"
+    ],
+    "cs": {
+      "who": "Členové spolku mohou využít FDM tisk pro vlastní projekty. Domluvte si přístup předem, klubovna má zadní vchod. Spolek nabízí i tisk a gravírování na zakázku.",
+      "gear": [
+        "3D tisk FDM a SLA",
+        "laserové řezání a gravírování",
+        "3D skenování"
+      ]
+    },
+    "en": {
+      "who": "Members can use FDM printers for personal projects. Arrange access in advance and use the rear entrance to the clubhouse. The association also takes printing and engraving orders.",
+      "gear": [
+        "FDM and SLA 3D printing",
+        "laser cutting and engraving",
+        "3D scanning"
+      ]
+    }
+  },
+  {
+    "region": "CZ020",
+    "city": "Úvaly",
+    "name": "Makeři · MDDM Úvaly",
+    "street": "Vítězslava Nováka 372",
+    "acc": "public",
+    "type": "course",
+    "web": "https://www.mddmuvaly.cz/krouzky/2532-makeri-technicke-badatelstvi-a-polytechnika",
+    "extra": [
+      "https://www.mddmuvaly.cz/kontakty"
+    ],
+    "cs": {
+      "who": "Páteční kroužek od 10 let. Přihlaste se u MDDM a ověřte si volná místa. Na vlastní projekt si přineste materiál a součástky, s postupem pomohou lektoři.",
+      "gear": [
+        "robotika",
+        "elektronika",
+        "3D tisk",
+        "laserová řezačka",
+        "programování"
+      ]
+    },
+    "en": {
+      "who": "Friday club for ages 10 and up. Check availability and register with MDDM. Bring your own parts and materials for a project and get help from the instructors.",
+      "gear": [
+        "robotics",
+        "electronics",
+        "3D printing",
+        "laser cutter",
+        "programming"
+      ]
+    }
+  },
+  {
+    "region": "CZ031",
+    "city": "Vimperk",
+    "name": "3D tisk ve světě RC modelů · DDM Vimperk",
+    "street": "Smetanova 405",
+    "acc": "public",
+    "type": "course",
+    "web": "https://www.ddmprachatice.cz/krouzky/5699-3d-tisk-ve-svete-rc-modelu-novinka",
+    "extra": [
+      "https://www.ddmprachatice.cz/adresy-pracovist"
+    ],
+    "cs": {
+      "who": "V bezplatném kroužku pro zájemce od 11 do 15 let si účastníci vytisknou a zprovozní RC auto. Pro školní rok 2026/27 přijímá DDM náhradníky.",
+      "gear": [
+        "3D tisk",
+        "RC modely",
+        "drony"
+      ]
+    },
+    "en": {
+      "who": "A free club for ages 11–15. Participants print and assemble a working radio-controlled car. The centre has a waiting list for the 2026/27 school year.",
+      "gear": [
+        "3D printing",
+        "RC models",
+        "drones"
+      ]
+    }
+  },
+  {
+    "region": "CZ031",
+    "city": "České Budějovice",
+    "name": "Laboratoř Embedded systémů a aplikovaného výzkumu · PřF JU",
+    "street": "Na Sádkách, budova I, Katedra informatiky JU",
+    "acc": "students",
+    "type": "workshop",
+    "web": "https://www.prf.jcu.cz/cz/fakulta/katedry/katedra-informatiky/laboratore",
+    "extra": [
+      "https://www.prf.jcu.cz/cz/fakulta/katedry/katedra-informatiky/lide-a-kontakty",
+      "https://www.prf.jcu.cz/cz/fakulta/aktualne/budova-i-je-zkolaudovana-nove-v-ni-sidli-informatici"
+    ],
+    "cs": {
+      "who": "Studenti se mohou zapojit do výzkumných projektů nebo v laboratoři pracovat na závěrečné práci. Záměr i místo setkání si předem domluvte s katedrou.",
+      "gear": [
+        "mikrokontroléry",
+        "elektronika",
+        "senzory",
+        "3D tisk FFF a SLS",
+        "laserové řezání a gravírování"
+      ]
+    },
+    "en": {
+      "who": "Students can join a research project or work on a thesis in the lab. Contact the department to discuss your project and confirm where to meet.",
+      "gear": [
+        "microcontrollers",
+        "electronics",
+        "sensors",
+        "FFF and SLS 3D printing",
+        "laser cutting and engraving"
+      ]
+    }
+  },
+  {
+    "region": "CZ032",
+    "city": "Plzeň",
+    "name": "3D tisk · Hudební a internetová knihovna",
+    "street": "Táborská 22, Slovany",
+    "acc": "members",
+    "type": "service",
+    "web": "https://knihovna.plzen.eu/sluzby/pocitace-a-internet/3d-tisk/",
+    "extra": [],
+    "cs": {
+      "who": "Pro registrované čtenáře a pouze k nekomerčnímu využití. Přineste soubor STL na flash disku nebo SD kartě. Tisk zajišťuje knihovník za 2 Kč za každý započatý gram.",
+      "gear": [
+        "3D tisk PLA",
+        "Prusa MINI"
+      ]
+    },
+    "en": {
+      "who": "Registered readers can order non-commercial prints. Bring an STL file on a USB drive or SD card. Staff operate the printer and charge CZK 2 per gram, rounded up.",
+      "gear": [
+        "PLA 3D printing",
+        "Prusa MINI"
+      ]
+    }
+  },
+  {
+    "region": "CZ032",
+    "city": "Plzeň",
+    "name": "Digitální elektronika · SVČ Radovánek",
+    "street": "Sady Pětatřicátníků 3, učebna 12A",
+    "acc": "public",
+    "type": "course",
+    "web": "https://radovanek.cz/krouzky/krouzek/12511-digitalni-elektronika",
+    "extra": [],
+    "cs": {
+      "who": "Placený kroužek pro začátečníky od 10 do 16 let. Přihláška platí na celý školní rok. S lektorem si můžete domluvit první ukázkovou lekci zdarma.",
+      "gear": [
+        "digitální elektronika",
+        "elektronické součástky",
+        "programování mikroprocesorů"
+      ]
+    },
+    "en": {
+      "who": "A paid club for beginners aged 10–16. Registration covers the school year. Contact the instructor to arrange a free trial class.",
+      "gear": [
+        "digital electronics",
+        "electronic components",
+        "microprocessor programming"
+      ]
+    }
+  },
+  {
+    "region": "CZ032",
+    "city": "Rokycany",
+    "name": "3D tisk pro dospělé · DDM Rokycany",
+    "street": "Čechova 1155",
+    "acc": "public",
+    "type": "course",
+    "web": "https://www.ddmrokycany.cz/krouzky/917-3d-tisk-kurz-pro-dospele",
+    "extra": [
+      "https://www.ddmrokycany.cz/kontakty"
+    ],
+    "cs": {
+      "who": "Placený kurz pro dospělé od 18 let se koná v úterý večer. V průběhu kurzu si navrhnete vlastní model a vytisknete ho. Přihlášky podávejte přes DDM.",
+      "gear": [
+        "3D tisk",
+        "3D modelování",
+        "Tinkercad",
+        "Blender",
+        "PrusaSlicer"
+      ]
+    },
+    "en": {
+      "who": "A paid Tuesday evening course for ages 18 and up. Participants design and print their own models. Register through the centre.",
+      "gear": [
+        "3D printing",
+        "3D modelling",
+        "Tinkercad",
+        "Blender",
+        "PrusaSlicer"
+      ]
+    }
+  },
+  {
+    "region": "CZ041",
+    "city": "Karlovy Vary",
+    "name": "Sdílená dílna KV",
+    "street": "Závodu míru 891/111, Stará Role",
+    "acc": "public",
+    "type": "workshop",
+    "web": "https://sdkv.cz/",
+    "extra": [],
+    "cs": {
+      "who": "V bývalé porcelánce můžete pracovat na vlastních projektech. Termín si domluvte předem telefonicky nebo e-mailem. Hodina stojí 300 Kč, pro studenty s ISIC 150 Kč.",
+      "gear": [
+        "kovodílna",
+        "svařování",
+        "truhlárna",
+        "soustružení",
+        "lakovna",
+        "kovářská výheň"
+      ]
+    },
+    "en": {
+      "who": "Work on your own project in a former porcelain factory. Book a time by phone or email. The hourly rate is CZK 300, or CZK 150 for students with an ISIC card.",
+      "gear": [
+        "metalworking",
+        "welding",
+        "woodworking",
+        "lathe",
+        "paint shop",
+        "forge"
+      ]
+    }
+  },
+  {
+    "region": "CZ042",
+    "city": "Ústí nad Labem",
+    "name": "Blueprint · Knihovna Ústeckého kraje",
+    "street": "W. Churchilla 3",
+    "acc": "members",
+    "type": "workshop",
+    "web": "https://www.knihovnauk.cz/pro-ctenare/dilny/",
+    "extra": [
+      "https://www.knihovnauk.cz/pro-ctenare/dilny/blueprint-seznam-vybaveni/",
+      "https://www.knihovnauk.cz/oddeleni-a-pobocky/"
+    ],
+    "cs": {
+      "who": "Pro uživatele knihovny. Návštěvu si domluvte e-mailem. Před prvním použitím strojů vás personál krátce zaškolí přímo v dílně.",
+      "gear": [
+        "3D tisk Prusa a tisk z pryskyřice",
+        "řezací plotr",
+        "termolis",
+        "ruční a aku nářadí"
+      ]
+    },
+    "en": {
+      "who": "Library users can arrange a visit by email. Staff provide a short introduction in the workshop before you start using the equipment.",
+      "gear": [
+        "Prusa and resin 3D printing",
+        "cutting plotter",
+        "heat press",
+        "hand and cordless tools"
+      ]
+    }
+  },
+  {
+    "region": "CZ042",
+    "city": "Ústí nad Labem",
+    "name": "Středisko prostorových realizací · FUD UJEP",
+    "street": "Pasteurova 9",
+    "acc": "students",
+    "type": "workshop",
+    "web": "https://fud.ujep.cz/odborna-pracoviste/katedra-vytvarne-praxe/stredisko-prostorovych-realizaci/",
+    "extra": [
+      "https://fud.ujep.cz/dilny/kovodilna-truhlarna-sadrovna/"
+    ],
+    "cs": {
+      "who": "Dílny pro školní projekty studentů FUD. Před prací je nutné bezpečnostní školení. S výrobou modelu mohou pomoci odborní pracovníci.",
+      "gear": [
+        "CNC frézka",
+        "3D tisk",
+        "pájení",
+        "svařování",
+        "obrábění kovů",
+        "truhlárna"
+      ]
+    },
+    "en": {
+      "who": "For FUD students working on course projects. Safety training is required before starting. Workshop staff can help with making models.",
+      "gear": [
+        "CNC mill",
+        "3D printing",
+        "soldering",
+        "welding",
+        "metalworking",
+        "woodworking"
+      ]
+    }
+  },
+  {
+    "region": "CZ051",
+    "city": "Liberec",
+    "name": "3D kroužek · SPŠSE a VOŠ Liberec",
+    "street": "Masarykova 460/3",
+    "acc": "students",
+    "type": "workshop",
+    "web": "https://unie.pslib.cz/krouzky/3d-krouzek",
+    "extra": [],
+    "cs": {
+      "who": "Studenti mohou během bezplatného kroužku pracovat i na vlastních projektech a maturitních pracích. Účast si domluvte s vyučujícím.",
+      "gear": [
+        "3D tisk Prusa, Anycubic, MakerBot",
+        "3D skenování",
+        "CAD"
+      ]
+    },
+    "en": {
+      "who": "Students can use the lab for their own projects and final assignments during the free club sessions. Contact the teacher to join.",
+      "gear": [
+        "Prusa, Anycubic and MakerBot 3D printing",
+        "3D scanning",
+        "CAD"
+      ]
+    }
+  },
+  {
+    "region": "CZ051",
+    "city": "Liberec",
+    "name": "iQFABLAB · iQLANDIA",
+    "street": "Nitranská 415/1, Centrum Babylon",
+    "acc": "members",
+    "type": "course",
+    "web": "https://iqlandia.cz/iqfablab",
+    "extra": [
+      "https://iqlandia.cz/skoly/pred-navstevou",
+      "https://iqlandia.cz/obecne-informace/kudy-k-nam"
+    ],
+    "cs": {
+      "who": "Programy pro školy, učitele a firmy se objednávají předem. Dílna je ve 3. podlaží Centra Babylon.",
+      "gear": [
+        "3D tisk",
+        "laserové řezání a gravírování",
+        "řezací plotr",
+        "robotika",
+        "elektronika"
+      ]
+    },
+    "en": {
+      "who": "Schools, teachers and companies can book a guided programme in advance. The workshop is on level 3 of Centrum Babylon.",
+      "gear": [
+        "3D printing",
+        "laser cutting and engraving",
+        "cutting plotter",
+        "robotics",
+        "electronics"
+      ]
+    }
+  },
+  {
+    "region": "CZ051",
+    "city": "Lomnice nad Popelkou",
+    "name": "Fajn dílna · SVČ Sluníčko",
+    "street": "Komenského 1037",
+    "acc": "public",
+    "type": "workshop",
+    "web": "https://svclomnice.cz/zajmove-krouzky/fajn-dilna/",
+    "extra": [
+      "https://svclomnice.cz/kontakt/"
+    ],
+    "cs": {
+      "who": "Ve středu můžete v dřevodílně pracovat na vlastním projektu. Zavolejte předem a domluvte si prohlídku i výběr nářadí. Platí se za hodinu.",
+      "gear": [
+        "dřevodílna",
+        "nářadí pro práci se dřevem"
+      ]
+    },
+    "en": {
+      "who": "Work on your own project on Wednesdays. Call ahead to visit the workshop and discuss tools for your build. The centre charges by the hour.",
+      "gear": [
+        "woodworking",
+        "woodworking tools"
+      ]
+    }
+  },
+  {
+    "region": "CZ052",
+    "city": "Dobruška",
+    "name": "Raspberry Pi, ESP32 a 3D tisk · SPŠ ELIT",
+    "street": "Čs. odboje 670",
+    "acc": "students",
+    "type": "course",
+    "web": "https://spselitdobruska.cz/pro-studenty/krouzky",
+    "extra": [
+      "https://spselitdobruska.cz/kontakty"
+    ],
+    "cs": {
+      "who": "Bezplatný kroužek pro studenty školy všech ročníků v učebně Lab V. Přineste vlastní SD kartu. Součástí je návrh a tisk krabiček pro elektroniku.",
+      "gear": [
+        "Raspberry Pi",
+        "ESP32",
+        "3D tisk",
+        "elektronika"
+      ]
+    },
+    "en": {
+      "who": "Free club for students in all years at the school, held in Lab V. Bring your own SD card. Activities include designing and printing enclosures for electronics.",
+      "gear": [
+        "Raspberry Pi",
+        "ESP32",
+        "3D printing",
+        "electronics"
+      ]
+    }
+  },
+  {
+    "region": "CZ052",
+    "city": "Trutnov",
+    "name": "Vědárium · Bastlířská elektro dílna",
+    "street": "Palackého 107",
+    "acc": "public",
+    "type": "workshop",
+    "web": "https://www.vedarium.cz/",
+    "extra": [],
+    "cs": {
+      "who": "Mimo časy kroužků můžete přijít do herny. Pájení a 3D tisk jsou v tarifu Pokročilý. Za výtisk se platí zvlášť. Vlastní projekt předem proberte s lektorem.",
+      "gear": [
+        "pájení",
+        "montáž elektroniky",
+        "3D modelování",
+        "3D tisk"
+      ]
+    },
+    "en": {
+      "who": "Drop in outside club hours. Soldering and 3D printing are in the advanced tier, with a separate charge for prints. Check with an instructor before bringing your own project.",
+      "gear": [
+        "soldering",
+        "electronics assembly",
+        "3D modelling",
+        "3D printing"
+      ]
+    }
+  },
+  {
+    "region": "CZ053",
+    "city": "Litomyšl",
+    "name": "Dílna Litomyšl",
+    "street": "vlakové nádraží",
+    "acc": "public",
+    "type": "workshop",
+    "web": "https://www.litomysl.cz/aktuality/z_nadrazni_vytopny_je_dilna_pro_kutily",
+    "extra": [
+      "https://mzp.gov.cz/system/files/2026-06/OCEO-Tvor_oprav_sdilej_Proc_vase_obec_potrebuje_makerspace_brozura-20260608.pdf#page=16"
+    ],
+    "cs": {
+      "who": "Veřejná dílna v bývalé výtopně u nádraží. Můžete vyrábět vlastní díly i opravovat. Přineste si materiál a před cestou ověřte aktuální otevírací dobu.",
+      "gear": [
+        "vrtačky",
+        "brusky",
+        "pilky",
+        "pilníky",
+        "drobné obrábění kovů"
+      ]
+    },
+    "en": {
+      "who": "Public workshop in the former engine shed by the railway station. You can make parts or carry out repairs. Bring your own materials and check current hours before visiting.",
+      "gear": [
+        "drills",
+        "grinders",
+        "saws",
+        "files",
+        "light metalworking"
+      ]
+    }
+  },
+  {
+    "region": "CZ053",
+    "city": "Pardubice",
+    "name": "Sdílený Atelier · Dílna",
+    "street": "Na Spravedlnosti 1533",
+    "acc": "public",
+    "type": "workshop",
+    "web": "https://www.sdilenyatelier.cz/",
+    "extra": [
+      "https://www.sdilenyatelier.cz/kontakty/",
+      "https://www.topardubicko.cz/en/for-tourists/services/-/shared-studio-pardubice"
+    ],
+    "cs": {
+      "who": "Čas v dílně na dřevo si domluvte předem. K dispozici je ruční nářadí. Podmínky 3D tisku ověřte při rezervaci.",
+      "gear": [
+        "práce se dřevem",
+        "ruční nářadí",
+        "3D tisk"
+      ]
+    },
+    "en": {
+      "who": "Reserve time in the woodworking shop in advance. Hand tools are available. Ask about 3D printing arrangements when booking.",
+      "gear": [
+        "woodworking",
+        "hand tools",
+        "3D printing"
+      ]
+    }
+  },
+  {
+    "region": "CZ053",
+    "city": "Česká Třebová",
+    "name": "Kreativní dílna · Městská knihovna Česká Třebová",
+    "street": "Pražského 452",
+    "acc": "public",
+    "type": "course",
+    "web": "https://www.moderniknihovna.cz/cs/sluzby/projekty/kreativni-dilna",
+    "extra": [
+      "https://moderniknihovna.cz/cs/",
+      "https://www.moderniknihovna.cz/cs/o-nas/clanky-k-nove-budove/zacina-pribeh-nove-knihovny-3-cast"
+    ],
+    "cs": {
+      "who": "V programu knihovny si vyberte dílnu v 1. patře a ověřte přihlášení i cenu. Na kurzech 3D modelování můžete navrhnout vlastní součástku.",
+      "gear": [
+        "3D modelování",
+        "3D tisk",
+        "robotika",
+        "programování"
+      ]
+    },
+    "en": {
+      "who": "Choose a scheduled first-floor workshop in the library calendar and check registration and fees. The 3D modelling sessions let you design your own part.",
+      "gear": [
+        "3D modelling",
+        "3D printing",
+        "robotics",
+        "programming"
+      ]
+    }
+  },
+  {
+    "region": "CZ063",
+    "city": "Havlíčkův Brod",
+    "name": "3D tisk, VR a drony · Gymnázium Havlíčkův Brod",
+    "street": "Štáflova 2063",
+    "acc": "students",
+    "type": "workshop",
+    "web": "https://www.ghb.cz/2026/09/04/nabidka-nepovinnych-aktivit-pro-skolni-rok-2026-2027/",
+    "extra": [
+      "https://www.ghb.cz/kontakt/"
+    ],
+    "cs": {
+      "who": "Pro studenty gymnázia v rámci kroužku. Vlastní projekty jsou vítány a po zaškolení lze tiskárny používat samostatně.",
+      "gear": [
+        "3D tisk Bambu Lab P1S a A1",
+        "3D skenování",
+        "robotika LEGO",
+        "drony",
+        "Fusion 360"
+      ]
+    },
+    "en": {
+      "who": "School students can bring their own projects to the club. After training they can use the printers independently.",
+      "gear": [
+        "Bambu Lab P1S and A1 3D printing",
+        "3D scanning",
+        "LEGO robotics",
+        "drones",
+        "Fusion 360"
+      ]
+    }
+  },
+  {
+    "region": "CZ063",
+    "city": "Velká Bíteš",
+    "name": "Klub 3D tisku · Městská knihovna Velká Bíteš",
+    "street": "Masarykovo náměstí 67",
+    "acc": "public",
+    "type": "course",
+    "web": "https://www.knihovnabites.cz/kontakt",
+    "extra": [
+      "https://www.bitessko.com/udalosti/nezarazeno/8079-klub-3d-tisku",
+      "https://vikendo.cz/events/klub-3d-tisku"
+    ],
+    "cs": {
+      "who": "Na setkáních klubu se děti i dospělí učí připravit model a obsluhovat tiskárnu. Termín dalšího setkání si ověřte u technologické dílny knihovny.",
+      "gear": [
+        "3D tisk",
+        "3D modelování",
+        "příprava modelů k tisku"
+      ]
+    },
+    "en": {
+      "who": "Club sessions teach children and adults how to prepare a model and operate the printer. Ask the library’s technology workshop for the next date.",
+      "gear": [
+        "3D printing",
+        "3D modelling",
+        "slicing"
+      ]
+    }
+  },
+  {
+    "region": "CZ064",
+    "city": "Brno",
+    "name": "Kreatárium · KJM Líšeň",
+    "street": "Líšeň, Jírova 2",
+    "acc": "public",
+    "type": "workshop",
+    "web": "https://www.kjm.cz/pobocky/lisen",
+    "extra": [],
+    "cs": {
+      "who": "Placená dílna pro veřejnost v pondělí a ve čtvrtek. Rezervace online, telefonicky nebo e-mailem. Laser od 15 let. Mladší mohou ostatní stroje používat s dospělým.",
+      "gear": [
+        "laserové řezání a gravírování TOOCA L1",
+        "3D tisk",
+        "řezací plotr Cricut Maker 4",
+        "lis"
+      ]
+    },
+    "en": {
+      "who": "Paid public sessions on Mondays and Thursdays. Book online, by phone or by email. The laser is for ages 15 and up. Younger visitors can use the other machines with an adult.",
+      "gear": [
+        "laser cutting and engraving (TOOCA L1)",
+        "3D printing",
+        "Cricut Maker 4 cutting plotter",
+        "press"
+      ]
+    },
+    "pin": {
+      "n": 6,
+      "lat": 49.20794,
+      "lon": 16.68605
+    }
+  },
+  {
+    "region": "CZ064",
+    "city": "Hodonín",
+    "name": "InnoLab · SVČ Dúbrava",
+    "street": "Horní Valy 3655/2, Klub mladých",
+    "acc": "public",
+    "type": "workshop",
+    "web": "https://www.svcdubrava.cz/novinky/v-hodonine-se-otevrela-kreativni-polytechnicka-dilna-innolab",
+    "extra": [
+      "https://www.svcdubrava.cz/"
+    ],
+    "cs": {
+      "who": "Do sdílené dílny můžete přijít s vlastním návrhem prototypu i bez technických zkušeností. Termín si předem ověřte u SVČ Dúbrava.",
+      "gear": [
+        "3D tisk",
+        "3D skenování",
+        "laserové řezání a gravírování"
+      ]
+    },
+    "en": {
+      "who": "Bring a prototype idea to the shared workshop. Beginners are welcome. Check opening times with SVČ Dúbrava before visiting.",
+      "gear": [
+        "3D printing",
+        "3D scanning",
+        "laser cutting and engraving"
+      ]
+    }
+  },
+  {
+    "region": "CZ064",
+    "city": "Rosice",
+    "name": "Otevřená dílna · SVČ Rosice",
+    "street": "Kaštanová ev. č. 231",
+    "acc": "public",
+    "type": "workshop",
+    "web": "https://www.svcrubiko.cz/otevrena-dilna/",
+    "extra": [],
+    "cs": {
+      "who": "V hodinách pro veřejnost stačí přijít. Vstup je zdarma a obsluha vás zaškolí. Za 3D tisk na zakázku zaplatíte podle spotřeby materiálu.",
+      "gear": [
+        "3D tisk",
+        "laserové gravírování",
+        "pájecí stanice",
+        "dřevodílna"
+      ]
+    },
+    "en": {
+      "who": "Drop in during public hours for free entry and an introduction to the machines. You can also order 3D prints for the cost of materials.",
+      "gear": [
+        "3D printing",
+        "laser engraving",
+        "soldering stations",
+        "woodworking"
+      ]
+    }
+  },
+  {
+    "region": "CZ071",
+    "city": "Olomouc",
+    "name": "FABRICKA",
+    "street": "Balcárkova 35",
+    "acc": "public",
+    "type": "workshop",
+    "web": "https://fabricka.cz/",
+    "extra": [],
+    "cs": {
+      "who": "Dílny jsou přístupné veřejnosti po předchozí domluvě telefonem nebo e-mailem. Na větší projekt si přineste vlastní materiál.",
+      "gear": [
+        "3D tisk",
+        "laserové řezání a gravírování",
+        "pájení elektroniky",
+        "svařování",
+        "práce se dřevem a kovem"
+      ]
+    },
+    "en": {
+      "who": "Open to the public by appointment. Call or email first and bring your own materials for larger projects.",
+      "gear": [
+        "3D printing",
+        "laser cutting and engraving",
+        "electronics soldering",
+        "welding",
+        "woodworking and metalworking"
+      ]
+    }
+  },
+  {
+    "region": "CZ071",
+    "city": "Prostějov",
+    "name": "Městská knihovna Prostějov",
+    "street": "Skálovo nám. 6",
+    "acc": "members",
+    "type": "service",
+    "web": "https://knihovnapv.webnode.cz/sluzby/3d-tisk/",
+    "extra": [],
+    "cs": {
+      "who": "Pouze pro registrované čtenáře a nekomerční účely. Vlastní model STL předem konzultujte ve studovně nebo e-mailem. Tisk zajišťují knihovníci.",
+      "gear": [
+        "3D tisk Prusa MINI+ a MK4S",
+        "PLA"
+      ]
+    },
+    "en": {
+      "who": "Library members only, for non-commercial use. Discuss your STL file with staff by email or in the study room. Librarians run the printers.",
+      "gear": [
+        "3D printing on Prusa MINI+ and MK4S",
+        "PLA"
+      ]
+    }
+  },
+  {
+    "region": "CZ072",
+    "city": "Kroměříž",
+    "name": "Knihovna Kroměřížska",
+    "street": "Slovanské nám. 3920",
+    "acc": "public",
+    "type": "service",
+    "web": "https://www.knihkm.cz/sluzby/3d-tisk-laserove-gravirovani-rezaci-plotr-termolis.html",
+    "extra": [
+      "https://www.knihkm.cz/knihovna/kontakty.html"
+    ],
+    "cs": {
+      "who": "Nekomerční 3D tisk zajišťuje obsluha v oddělení pro dospělé. Soubor STL pošlete e-mailem. Limit je 7 hodin tisku. Gravírku a plotr lze vyzkoušet po domluvě.",
+      "gear": [
+        "3D tisk Prusa MK4",
+        "PLA",
+        "laserové gravírování",
+        "řezací plotr"
+      ]
+    },
+    "en": {
+      "who": "Email an STL file to the adult department for non-commercial printing by staff. Prints are limited to 7 hours. Ask ahead to try the engraver and cutting plotter.",
+      "gear": [
+        "3D printing on Prusa MK4",
+        "PLA",
+        "laser engraving",
+        "cutting plotter"
+      ]
+    }
+  },
+  {
+    "region": "CZ080",
+    "city": "Nový Jičín",
+    "name": "T-klub · Městská knihovna Nový Jičín",
+    "street": "Husova 2",
+    "acc": "public",
+    "type": "service",
+    "web": "https://knihovnanovyjicin.cz/sluzby/3d-tisk/",
+    "extra": [],
+    "cs": {
+      "who": "Přineste soubor STL do T-klubu k osobní konzultaci. Tiskárnu obsluhuje knihovník. Platí se za materiál, jeden model se může tisknout nejvýše 7 hodin.",
+      "gear": [
+        "3D tisk Prusa i3 MK3S",
+        "PETG"
+      ]
+    },
+    "en": {
+      "who": "Bring an STL file to T-klub for a required in-person consultation. Staff run the printer. You pay for materials, with a 7-hour limit per model.",
+      "gear": [
+        "3D printing on Prusa i3 MK3S",
+        "PETG"
+      ]
+    }
+  },
+  {
+    "region": "CZ080",
+    "city": "Ostrava",
+    "name": "FEI Innovation Hub · VŠB-TUO",
+    "street": "17. listopadu 2172/15, Poruba",
+    "acc": "students",
+    "type": "workshop",
+    "web": "https://www.fei.vsb.cz/cs/fakulta/novinky/detail-aktuality/?reportId=50723",
+    "extra": [],
+    "cs": {
+      "who": "Studenti FEI tu mohou pracovat na vlastních projektech i soutěžních úlohách. Přístup si domluvte s fakultou. Veřejnost se může zapojit do pořádaných aktivit.",
+      "gear": [
+        "3D tisk Prusa",
+        "pájení elektroniky",
+        "měření a generování signálů",
+        "vestavěné systémy"
+      ]
+    },
+    "en": {
+      "who": "FEI students can develop personal and competition projects here. Arrange access through the faculty. Public participation is through organised activities.",
+      "gear": [
+        "3D printing on Prusa machines",
+        "electronics soldering",
+        "signal measurement and generation",
+        "embedded systems"
+      ]
+    }
   }
 ]

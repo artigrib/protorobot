@@ -101,7 +101,7 @@ class WorkshopTests(unittest.TestCase):
         for path, page in self.pages.items():
             with self.subTest(path=path):
                 if not path.endswith("cesko"):
-                    self.assertEqual(len(page.places), 4 if path.endswith("brno") else 9)
+                    self.assertEqual(len(page.places), 5 if path.endswith("brno") else 10)
                 self.assertCountEqual(page.cards.keys(), [f'm{p["n"]}' for p in page.places])
                 for place in page.places:
                     card = page.cards[f'm{place["n"]}']
@@ -168,6 +168,38 @@ class WorkshopTests(unittest.TestCase):
                     self.assertIn(row["web"], card["links"])
                     self.assertTrue(any("google.com/maps/" in url for url in card["links"]))
 
+    def test_city_pins_and_existing_deep_links(self):
+        country = self.pages["dilny/cesko"]
+        self.assertIn("FabLab Brno", country.cards["m10"]["name"])
+        self.assertIn("Knihovna Třinec", country.cards["m50"]["name"])
+        for path, number, name in (("dilny", 10, "Sdílená dílna PONK"),
+                                   ("dilny/brno", 6, "Kreatárium · KJM Líšeň")):
+            for prefix in ("", "en/"):
+                page = self.pages[prefix + path]
+                local = next(p for p in page.places if p["n"] == number)
+                self.assertEqual(local["name"], name)
+                national = next(p for p in country.places if p["name"] == name)
+                self.assertEqual(national["tools"], local["tools"])
+                self.assertEqual(national["acc"], local["acc"])
+                box = page.data["box"]
+                for axis in ("lat", "lon"):
+                    self.assertLess(box[axis + "0"], local[axis])
+                    self.assertLess(local[axis], box[axis + "1"])
+                self.assertEqual(len(page.data["dpos"]), len(page.data["districts"]))
+
+    def test_equipment_facets(self):
+        for path, page in self.pages.items():
+            with self.subTest(path=path):
+                tools = [a["value"] for a in page.controls
+                         if a.get("name") == "tool" and a.get("type") == "checkbox"]
+                self.assertCountEqual(tools, {t for place in page.places for t in place["tools"]})
+                self.assertEqual(set(tools), {"print", "laser", "cnc", "solder", "weld"})
+        places = {p["name"]: set(p["tools"]) for p in self.pages["dilny/cesko"].places}
+        self.assertNotIn("cnc", places["HW Lab Praha"])  # CNC embroidery only
+        self.assertNotIn("laser", places["HYB4 Cirkulární dílna"])
+        self.assertIn("cnc", places["Sdílená dílna PONK"])
+        self.assertTrue({"print", "laser", "solder"} <= places["Otevřená dílna · SVČ Rosice"])
+
     def test_equipment_search_in_both_languages(self):
         for path, page in self.pages.items():
             with self.subTest(path=path):
@@ -181,7 +213,7 @@ class WorkshopTests(unittest.TestCase):
                         self.assertIn(term, keywords[3])
                 else:
                     # HYB4's description explicitly rules out both tools.
-                    self.assertEqual({n for n, s in keywords.items() if "laser" in s}, {2, 3, 5})
+                    self.assertEqual({n for n, s in keywords.items() if "laser" in s}, {2, 3, 5, 10})
                     self.assertNotIn("3d", keywords[4])
                     self.assertIn("maker institute", keywords[9])
 

@@ -82,6 +82,19 @@ h1 b{font-weight:700}
 .finder{margin:var(--s2) 0 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px var(--s3);align-items:end}
 .finder fieldset{border:0;min-width:0}
 .finder legend,.query-label{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
+.equipment{grid-column:1/-1}
+.equipment legend{float:left;line-height:44px;margin:0 18px 0 0}
+.equipment legend span{color:var(--grey-text);font-weight:400}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+.tool{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--grey-line);border-radius:24px;font-size:15px;cursor:pointer}
+.tool input{width:16px;height:16px;accent-color:var(--orange);cursor:pointer}
+.tool:hover,.tool:has(:checked){border-color:var(--black)}
+.tool:has(:checked){background:var(--black);color:var(--white)}
+.tool:has(:focus-visible){outline:3px solid var(--black);outline-offset:3px}
+@media(max-width:840px){
+  .equipment legend{float:none;line-height:1.35;margin-bottom:8px}
+  .tool{font-size:14px;padding:0 11px;gap:6px}
+}
 .query{display:flex;align-items:center;gap:12px;background:white;border-radius:30px;padding:0 16px;box-shadow:inset 0 0 0 1.5px}
 .query input{min-width:0;width:100%;height:48px;color:inherit;font:inherit;font-size:17px;border:none;background:none;outline:none}
 .query input::placeholder{color:var(--grey-text);opacity:1}
@@ -207,7 +220,9 @@ section{margin-top:var(--s4)}
 .region circle{fill:var(--black);stroke:white;stroke-width:3}
 .region-count,.region-name{font-family:var(--font);font-weight:650;text-anchor:middle;pointer-events:none}
 .region-count{font-size:27px;fill:white}
-.region-name{font-size:21px;letter-spacing:-.025em;paint-order:stroke;stroke:white;stroke-width:4;stroke-linejoin:round;fill:black}
+.region-name{font-size:21px;letter-spacing:-.025em;paint-order:stroke;stroke:white;stroke-width:4;stroke-linejoin:round;fill:black;cursor:pointer;pointer-events:visiblePainted}
+.region-name .short{display:none}
+.region-name.unavailable{cursor:default;fill:var(--grey-text)}
 .region[aria-disabled=true]{cursor:default}
 .region[aria-disabled=true] path{fill:#f4f4f4}
 .region[aria-disabled=true] circle{fill:#767676}
@@ -216,7 +231,10 @@ section{margin-top:var(--s4)}
 .region:focus-visible circle{stroke:black;stroke-width:6;fill:var(--orange)}
 .region:focus-visible .region-count{fill:black}
 @container(max-width:480px){
-  .region-name{display:none}
+  .region-name{font-size:30px;transform:translateY(15px)}
+  .region-name[data-for="CZ010"]{transform:translate(-5px,4px)}
+  .region-name tspan:first-child{display:none}
+  .region-name .short{display:inline}
   .region circle{r:33px}
   .region-count{font-size:35px;transform:translateY(3px)}
 }
@@ -281,7 +299,7 @@ section{margin-top:var(--s4)}
 <main id="main">
 <div class="hero">
   <div>
-    <div class="kicker"><svg viewBox="0 0 560 140" aria-hidden="true"><rect x="0" y="58" width="372" height="24" fill="#FF5A00"/><circle cx="442" cy="70" r="70" fill="#FF5A00"/></svg><b>50 míst</b> · 14 krajů</div>
+    <div class="kicker"><svg viewBox="0 0 560 140" aria-hidden="true"><rect x="0" y="58" width="372" height="24" fill="#FF5A00"/><circle cx="442" cy="70" r="70" fill="#FF5A00"/></svg><b>80 míst</b> · 14 krajů</div>
     <h1><b>Kde stavět</b> v Česku</h1>
   </div>
   <nav class="cities" aria-label="Oblast">
@@ -310,6 +328,10 @@ section{margin-top:var(--s4)}
       <label class="choice" data-access="members"><input type="checkbox" name="access" value="members"><span class="sw"></span>Členství nebo přihláška</label>
       <label class="choice" data-access="students"><input type="checkbox" name="access" value="students"><span class="sw"></span>Studenti</label>
     </div>
+  </fieldset>
+  <fieldset class="equipment">
+    <legend>Vybavení <span>(vše vybrané)</span></legend>
+    <div class="tools"><label class="tool"><input type="checkbox" name="tool" value="print">3D tisk</label><label class="tool"><input type="checkbox" name="tool" value="laser">Laser</label><label class="tool"><input type="checkbox" name="tool" value="cnc">CNC</label><label class="tool"><input type="checkbox" name="tool" value="solder">Pájení</label><label class="tool"><input type="checkbox" name="tool" value="weld">Svařování</label></div>
   </fieldset>
   <div class="actions">
     <label class="hands-on"><input type="checkbox" id="hands-on">Jen dílny pro vlastní práci</label>
@@ -396,20 +418,20 @@ section{margin-top:var(--s4)}
   <circle cx="357" cy="239" r="26"/>
   <text class="region-count" x="357" y="248"></text>
 </g>
-<text class="region-name" x="391" y="325" aria-hidden="true">Středočeský</text>
-<text class="region-name" x="342" y="487" aria-hidden="true">Jihočeský</text>
-<text class="region-name" x="178" y="368" aria-hidden="true">Plzeňský</text>
-<text class="region-name" x="104" y="257" aria-hidden="true">Karlovarský</text>
-<text class="region-name" x="259" y="176" aria-hidden="true">Ústecký</text>
-<text class="region-name" x="437" y="135" aria-hidden="true">Liberecký</text>
-<text class="region-name" x="557" y="204" aria-hidden="true">Královéhradecký</text>
-<text class="region-name" x="612" y="317" aria-hidden="true">Pardubický</text>
-<text class="region-name" x="531" y="420" aria-hidden="true">Vysočina</text>
-<text class="region-name" x="663" y="505" aria-hidden="true">Jihomoravský</text>
-<text class="region-name" x="734" y="363" aria-hidden="true">Olomoucký</text>
-<text class="region-name" x="823" y="472" aria-hidden="true">Zlínský</text>
-<text class="region-name" x="872" y="328" aria-hidden="true">Moravskoslezský</text>
-<text class="region-name" x="290" y="245" aria-hidden="true">Praha</text></svg>
+<text class="region-name" x="391" y="325" data-for="CZ020" aria-hidden="true"><tspan>Středočeský</tspan><tspan class="short">STČ</tspan></text>
+<text class="region-name" x="342" y="487" data-for="CZ031" aria-hidden="true"><tspan>Jihočeský</tspan><tspan class="short">JHČ</tspan></text>
+<text class="region-name" x="178" y="368" data-for="CZ032" aria-hidden="true"><tspan>Plzeňský</tspan><tspan class="short">PLK</tspan></text>
+<text class="region-name" x="104" y="257" data-for="CZ041" aria-hidden="true"><tspan>Karlovarský</tspan><tspan class="short">KVK</tspan></text>
+<text class="region-name" x="259" y="176" data-for="CZ042" aria-hidden="true"><tspan>Ústecký</tspan><tspan class="short">ULK</tspan></text>
+<text class="region-name" x="437" y="135" data-for="CZ051" aria-hidden="true"><tspan>Liberecký</tspan><tspan class="short">LBK</tspan></text>
+<text class="region-name" x="557" y="204" data-for="CZ052" aria-hidden="true"><tspan>Královéhradecký</tspan><tspan class="short">HKK</tspan></text>
+<text class="region-name" x="612" y="317" data-for="CZ053" aria-hidden="true"><tspan>Pardubický</tspan><tspan class="short">PAK</tspan></text>
+<text class="region-name" x="531" y="420" data-for="CZ063" aria-hidden="true"><tspan>Vysočina</tspan><tspan class="short">VYS</tspan></text>
+<text class="region-name" x="663" y="505" data-for="CZ064" aria-hidden="true"><tspan>Jihomoravský</tspan><tspan class="short">JHM</tspan></text>
+<text class="region-name" x="734" y="363" data-for="CZ071" aria-hidden="true"><tspan>Olomoucký</tspan><tspan class="short">OLK</tspan></text>
+<text class="region-name" x="823" y="472" data-for="CZ072" aria-hidden="true"><tspan>Zlínský</tspan><tspan class="short">ZLK</tspan></text>
+<text class="region-name" x="872" y="328" data-for="CZ080" aria-hidden="true"><tspan>Moravskoslezský</tspan><tspan class="short">MSK</tspan></text>
+<text class="region-name" x="290" y="245" data-for="CZ010" aria-hidden="true"><tspan>Praha</tspan><tspan class="short">PHA</tspan></text></svg>
       <div class="mapnote">Čísla ukazují počet míst v každém kraji. Vyberte kraj na mapě nebo v nabídce. <a href="https://github.com/jlacko/powerbi-cesko" target="_blank" rel="noopener">Hranice krajů · Jindra Lacko</a></div>
     </div>
     <p id="unmapped" hidden>V seznamu je i dílna bez zveřejněné adresy.</p>
@@ -1018,6 +1040,366 @@ section{margin-top:var(--s4)}
     <div class="links"><a href="https://knihovnatrinec.cz/dospeli/3d-tisk/" target="_blank" rel="noopener">web</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Lidick%C3%A1%20541%2C%20T%C5%99inec%2C%20%C4%8Cesko" target="_blank" rel="noopener">Mapy</a></div>
     
   </div>
+</article>
+<article class="card" id="m51" data-access="public">
+  <div class="num">51</div>
+  <div><h3 tabindex="-1">Sdílená dílna PONK</h3><div class="meta">Praha, Holešovice, Přístavní 49 · Dílna</div></div>
+  <div class="body">
+    <span class="access">Pro veřejnost</span>
+    <p>Vstup z průjezdu do dvora během otevírací doby. Před prací podepište bezpečnostní souhlas. Platí se hotově za hodinu, za CNC a laser je příplatek.</p>
+    <div class="tags"><span class="tag">práce se dřevem a kovem</span><span class="tag">CNC</span><span class="tag">laser</span><span class="tag">kovářská výheň</span></div>
+    
+    <div class="links"><a href="https://ponk.space/cs/" target="_blank" rel="noopener">web</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Hole%C5%A1ovice%2C%20P%C5%99%C3%ADstavn%C3%AD%2049%2C%20Praha%2C%20%C4%8Cesko" target="_blank" rel="noopener">Mapy</a></div>
+    
+  </div>
+</article>
+<article class="card" id="m52" data-access="public">
+  <div class="num">52</div>
+  <div><h3 tabindex="-1">Jesenická továrna</h3><div class="meta">Jesenice, Oráčovská 10, 270 33 · Dílna · Středočeský kraj</div></div>
+  <div class="body">
+    <span class="access">Pro veřejnost</span>
+    <p>Dílna v Jesenici u Rakovníka pro dospělé. Termín si domluvte předem a přineste doklad totožnosti. Za hodinovou sazbu mohou na jednom projektu pracovat dva lidé.</p>
+    <div class="tags"><span class="tag">dřevodílna</span><span class="tag">frézka</span><span class="tag">pásová pila</span><span class="tag">stojanová vrtačka</span><span class="tag">kotoučová bruska</span></div>
+    
+    <div class="links"><a href="https://www.jesenickatovarna.cz/sdilena-dilna" target="_blank" rel="noopener">web</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Or%C3%A1%C4%8Dovsk%C3%A1%2010%2C%20270%2033%2C%20Jesenice%2C%20%C4%8Cesko" target="_blank" rel="noopener">Mapy</a></div>
+    <div class="src">zdroje: <a href="https://www.jesenickatovarna.cz/sdilena-dilna/vybaveni" target="_blank" rel="noopener">www.jesenickatovarna.cz</a> · <a href="https://www.jesenickatovarna.cz/o-nas/kontakty" target="_blank" rel="noopener">www.jesenickatovarna.cz</a></div>
+  </div>
+</article>
+<article class="card" id="m53" data-access="members">
+  <div class="num">53</div>
+  <div><h3 tabindex="-1">3D tiskové centrum · SPTM</h3><div class="meta">Nymburk, Sadová 2115 · Dílna · Středočeský kraj</div></div>
+  <div class="body">
+    <span class="access">Členové a na přihlášku</span>
+    <p>Členové spolku mohou využít FDM tisk pro vlastní projekty. Domluvte si přístup předem, klubovna má zadní vchod. Spolek nabízí i tisk a gravírování na zakázku.</p>
+    <div class="tags"><span class="tag">3D tisk FDM a SLA</span><span class="tag">laserové řezání a gravírování</span><span class="tag">3D skenování</span></div>
+    
+    <div class="links"><a href="https://www.sptm.cz/3d-tiskov%C3%A9-centrum-nymburk" target="_blank" rel="noopener">web</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Sadov%C3%A1%202115%2C%20Nymburk%2C%20%C4%8Cesko" target="_blank" rel="noopener">Mapy</a></div>
+    <div class="src">zdroje: <a href="https://www.sptm.cz/bmn" target="_blank" rel="noopener">www.sptm.cz</a> · <a href="https://www.sptm.cz/kontakty" target="_blank" rel="noopener">www.sptm.cz</a></div>
+  </div>
+</article>
+<article class="card" id="m54" data-access="public">
+  <div class="num">54</div>
+  <div><h3 tabindex="-1">Makeři · MDDM Úvaly</h3><div class="meta">Úvaly, Vítězslava Nováka 372 · Kurzy a kroužky · Středočeský kraj</div></div>
+  <div class="body">
+    <span class="access">Pro veřejnost</span>
+    <p>Páteční kroužek od 10 let. Přihlaste se u MDDM a ověřte si volná místa. Na vlastní projekt si přineste materiál a součástky, s postupem pomohou lektoři.</p>
+    <div class="tags"><span class="tag">robotika</span><span class="tag">elektronika</span><span class="tag">3D tisk</span><span class="tag">laserová řezačka</span><span class="tag">programování</span></div>
+    
+    <div class="links"><a href="https://www.mddmuvaly.cz/krouzky/2532-makeri-technicke-badatelstvi-a-polytechnika" target="_blank" rel="noopener">web</a><a href="https://www.google.com/maps/search/?api=1&amp;query=V%C3%ADt%C4%9Bzslava%20Nov%C3%A1ka%20372%2C%20%C3%9Avaly%2C%20%C4%8Cesko" target="_blank" rel="noopener">Mapy</a></div>
+    <div class="src">zdroje: <a href="https://www.mddmuvaly.cz/kontakty" target="_blank" rel="noopener">www.mddmuvaly.cz</a></div>
+  </div>
+</article>
+<article class="card" id="m55" data-access="public">
+  <div class="num">55</div>
+  <div><h3 tabindex="-1">3D tisk ve světě RC modelů · DDM Vimperk</h3><div class="meta">Vimperk, Smetanova 405 · Kurzy a kroužky · Jihočeský kraj</div></div>
+  <div class="body">
+    <span class="access">Pro veřejnost</span>
+    <p>V bezplatném kroužku pro zájemce od 11 do 15 let si účastníci vytisknou a zprovozní RC auto. Pro školní rok 2026/27 přijímá DDM náhradníky.</p>
+    <div class="tags"><span class="tag">3D tisk</span><span class="tag">RC modely</span><span class="tag">drony</span></div>
+    
+    <div class="links"><a href="https://www.ddmprachatice.cz/krouzky/5699-3d-tisk-ve-svete-rc-modelu-novinka" target="_blank" rel="noopener">web</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Smetanova%20405%2C%20Vimperk%2C%20%C4%8Cesko" target="_blank" rel="noopener">Mapy</a></div>
+    <div class="src">zdroje: <a href="https://www.ddmprachatice.cz/adresy-pracovist" target="_blank" rel="noopener">www.ddmprachatice.cz</a></div>
+  </div>
+</article>
+<article class="card" id="m56" data-access="students">
+  <div class="num">56</div>
+  <div><h3 tabindex="-1">Laboratoř Embedded systémů a aplikovaného výzkumu · PřF JU</h3><div class="meta">České Budějovice, Na Sádkách, budova I, Katedra informatiky JU · Dílna · Jihočeský kraj</div></div>
+  <div class="body">
+    <span class="access">Studenti</span>
+    <p>Studenti se mohou zapojit do výzkumných projektů nebo v laboratoři pracovat na závěrečné práci. Záměr i místo setkání si předem domluvte s katedrou.</p>
+    <div class="tags"><span class="tag">mikrokontroléry</span><span class="tag">elektronika</span><span class="tag">senzory</span><span class="tag">3D tisk FFF a SLS</span><span class="tag">laserové řezání a gravírování</span></div>
+    
+    <div class="links"><a href="https://www.prf.jcu.cz/cz/fakulta/katedry/katedra-informatiky/laboratore" target="_blank" rel="noopener">web</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Na%20S%C3%A1dk%C3%A1ch%2C%20budova%20I%2C%20Katedra%20informatiky%20JU%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice%2C%20%C4%8Cesko" target="_blank" rel="noopener">Mapy</a></div>
+    <div class="src">zdroje: <a href="https://www.prf.jcu.cz/cz/fakulta/katedry/katedra-informatiky/lide-a-kontakty" target="_blank" rel="noopener">www.prf.jcu.cz</a> · <a href="https://www.prf.jcu.cz/cz/fakulta/aktualne/budova-i-je-zkolaudovana-nove-v-ni-sidli-informatici" target="_blank" rel="noopener">www.prf.jcu.cz</a></div>
+  </div>
+</article>
+<article class="card" id="m57" data-access="members">
+  <div class="num">57</div>
+  <div><h3 tabindex="-1">3D tisk · Hudební a internetová knihovna</h3><div class="meta">Plzeň, Táborská 22, Slovany · Zakázková výroba · Plzeňský kraj</div></div>
+  <div class="body">
+    <span class="access">Členové a na přihlášku</span>
+    <p>Pro registrované čtenáře a pouze k nekomerčnímu využití. Přineste soubor STL na flash disku nebo SD kartě. Tisk zajišťuje knihovník za 2 Kč za každý započatý gram.</p>
+    <div class="tags"><span class="tag">3D tisk PLA</span><span class="tag">Prusa MINI</span></div>
+    
+    <div class="links"><a href="https://knihovna.plzen.eu/sluzby/pocitace-a-internet/3d-tisk/" target="_blank" rel="noopener">web</a><a href="https://www.google.com/maps/search/?api=1&amp;query=T%C3%A1borsk%C3%A1%2022%2C%20Slovany%2C%20Plze%C5%88%2C%20%C4%8Cesko" target="_blank" rel="noopener">Mapy</a></div>
+    
+  </div>
+</article>
+<article class="card" id="m58" data-access="public">
+  <div class="num">58</div>
+  <div><h3 tabindex="-1">Digitální elektronika · SVČ Radovánek</h3><div class="meta">Plzeň, Sady Pětatřicátníků 3, učebna 12A · Kurzy a kroužky · Plzeňský kraj</div></div>
+  <div class="body">
+    <span class="access">Pro veřejnost</span>
+    <p>Placený kroužek pro začátečníky od 10 do 16 let. Přihláška platí na celý školní rok. S lektorem si můžete domluvit první ukázkovou lekci zdarma.</p>
+    <div class="tags"><span class="tag">digitální elektronika</span><span class="tag">elektronické součástky</span><span class="tag">programování mikroprocesorů</span></div>
+    
+    <div class="links"><a href="https://radovanek.cz/krouzky/krouzek/12511-digitalni-elektronika" target="_blank" rel="noopener">web</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Sady%20P%C4%9Btat%C5%99ic%C3%A1tn%C3%ADk%C5%AF%203%2C%20u%C4%8Debna%2012A%2C%20Plze%C5%88%2C%20%C4%8Cesko" target="_blank" rel="noopener">Mapy</a></div>
+    
+  </div>
+</article>
+<article class="card" id="m59" data-access="public">
+  <div class="num">59</div>
+  <div><h3 tabindex="-1">3D tisk pro dospělé · DDM Rokycany</h3><div class="meta">Rokycany, Čechova 1155 · Kurzy a kroužky · Plzeňský kraj</div></div>
+  <div class="body">
+    <span class="access">Pro veřejnost</span>
+    <p>Placený kurz pro dospělé od 18 let se koná v úterý večer. V průběhu kurzu si navrhnete vlastní model a vytisknete ho. Přihlášky podávejte přes DDM.</p>
+    <div class="tags"><span class="tag">3D tisk</span><span class="tag">3D modelování</span><span class="tag">Tinkercad</span><span class="tag">Blender</span><span class="tag">PrusaSlicer</span></div>
+    
+    <div class="links"><a href="https://www.ddmrokycany.cz/krouzky/917-3d-tisk-kurz-pro-dospele" target="_blank" rel="noopener">web</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%C4%8Cechova%201155%2C%20Rokycany%2C%20%C4%8Cesko" target="_blank" rel="noopener">Mapy</a></div>
+    <div class="src">zdroje: <a href="https://www.ddmrokycany.cz/kontakty" target="_blank" rel="noopener">www.ddmrokycany.cz</a></div>
+  </div>
+</article>
+<article class="card" id="m60" data-access="public">
+  <div class="num">60</div>
+  <div><h3 tabindex="-1">Sdílená dílna KV</h3><div class="meta">Karlovy Vary, Závodu míru 891/111, Stará Role · Dílna · Karlovarský kraj</div></div>
+  <div class="body">
+    <span class="access">Pro veřejnost</span>
+    <p>V bývalé porcelánce můžete pracovat na vlastních projektech. Termín si domluvte předem telefonicky nebo e-mailem. Hodina stojí 300 Kč, pro studenty s ISIC 150 Kč.</p>
+    <div class="tags"><span class="tag">kovodílna</span><span class="tag">svařování</span><span class="tag">truhlárna</span><span class="tag">soustružení</span><span class="tag">lakovna</span><span class="tag">kovářská výheň</span></div>
+    
+    <div class="links"><a href="https://sdkv.cz/" target="_blank" rel="noopener">web</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Z%C3%A1vodu%20m%C3%ADru%20891%2F111%2C%20Star%C3%A1%20Role%2C%20Karlovy%20Vary%2C%20%C4%8Cesko" target="_blank" rel="noopener">Mapy</a></div>
+    
+  </div>
+</article>
+<article class="card" id="m61" data-access="members">
+  <div class="num">61</div>
+  <div><h3 tabindex="-1">Blueprint · Knihovna Ústeckého kraje</h3><div class="meta">Ústí nad Labem, W. Churchilla 3 · Dílna · Ústecký kraj</div></div>
+  <div class="body">
+    <span class="access">Členové a na přihlášku</span>
+    <p>Pro uživatele knihovny. Návštěvu si domluvte e-mailem. Před prvním použitím strojů vás personál krátce zaškolí přímo v dílně.</p>
+    <div class="tags"><span class="tag">3D tisk Prusa a tisk z pryskyřice</span><span class="tag">řezací plotr</span><span class="tag">termolis</span><span class="tag">ruční a aku nářadí</span></div>
+    
+    <div class="links"><a href="https://www.knihovnauk.cz/pro-ctenare/dilny/" target="_blank" rel="noopener">web</a><a href="https://www.google.com/maps/search/?api=1&amp;query=W.%20Churchilla%203%2C%20%C3%9Ast%C3%AD%20nad%20Labem%2C%20%C4%8Cesko" target="_blank" rel="noopener">Mapy</a></div>
+    <div class="src">zdroje: <a href="https://www.knihovnauk.cz/pro-ctenare/dilny/blueprint-seznam-vybaveni/" target="_blank" rel="noopener">www.knihovnauk.cz</a> · <a href="https://www.knihovnauk.cz/oddeleni-a-pobocky/" target="_blank" rel="noopener">www.knihovnauk.cz</a></div>
+  </div>
+</article>
+<article class="card" id="m62" data-access="students">
+  <div class="num">62</div>
+  <div><h3 tabindex="-1">Středisko prostorových realizací · FUD UJEP</h3><div class="meta">Ústí nad Labem, Pasteurova 9 · Dílna · Ústecký kraj</div></div>
+  <div class="body">
+    <span class="access">Studenti</span>
+    <p>Dílny pro školní projekty studentů FUD. Před prací je nutné bezpečnostní školení. S výrobou modelu mohou pomoci odborní pracovníci.</p>
+    <div class="tags"><span class="tag">CNC frézka</span><span class="tag">3D tisk</span><span class="tag">pájení</span><span class="tag">svařování</span><span class="tag">obrábění kovů</span><span class="tag">truhlárna</span></div>
+    
+    <div class="links"><a href="https://fud.ujep.cz/odborna-pracoviste/katedra-vytvarne-praxe/stredisko-prostorovych-realizaci/" target="_blank" rel="noopener">web</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Pasteurova%209%2C%20%C3%9Ast%C3%AD%20nad%20Labem%2C%20%C4%8Cesko" target="_blank" rel="noopener">Mapy</a></div>
+    <div class="src">zdroje: <a href="https://fud.ujep.cz/dilny/kovodilna-truhlarna-sadrovna/" target="_blank" rel="noopener">fud.ujep.cz</a></div>
+  </div>
+</article>
+<article class="card" id="m63" data-access="students">
+  <div class="num">63</div>
+  <div><h3 tabindex="-1">3D kroužek · SPŠSE a VOŠ Liberec</h3><div class="meta">Liberec, Masarykova 460/3 · Dílna · Liberecký kraj</div></div>
+  <div class="body">
+    <span class="access">Studenti</span>
+    <p>Studenti mohou během bezplatného kroužku pracovat i na vlastních projektech a maturitních pracích. Účast si domluvte s vyučujícím.</p>
+    <div class="tags"><span class="tag">3D tisk Prusa, Anycubic, MakerBot</span><span class="tag">3D skenování</span><span class="tag">CAD</span></div>
+    
+    <div class="links"><a href="https://unie.pslib.cz/krouzky/3d-krouzek" target="_blank" rel="noopener">web</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Masarykova%20460%2F3%2C%20Liberec%2C%20%C4%8Cesko" target="_blank" rel="noopener">Mapy</a></div>
+    
+  </div>
+</article>
+<article class="card" id="m64" data-access="members">
+  <div class="num">64</div>
+  <div><h3 tabindex="-1">iQFABLAB · iQLANDIA</h3><div class="meta">Liberec, Nitranská 415/1, Centrum Babylon · Kurzy a kroužky · Liberecký kraj</div></div>
+  <div class="body">
+    <span class="access">Členové a na přihlášku</span>
+    <p>Programy pro školy, učitele a firmy se objednávají předem. Dílna je ve 3. podlaží Centra Babylon.</p>
+    <div class="tags"><span class="tag">3D tisk</span><span class="tag">laserové řezání a gravírování</span><span class="tag">řezací plotr</span><span class="tag">robotika</span><span class="tag">elektronika</span></div>
+    
+    <div class="links"><a href="https://iqlandia.cz/iqfablab" target="_blank" rel="noopener">web</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Nitransk%C3%A1%20415%2F1%2C%20Centrum%20Babylon%2C%20Liberec%2C%20%C4%8Cesko" target="_blank" rel="noopener">Mapy</a></div>
+    <div class="src">zdroje: <a href="https://iqlandia.cz/skoly/pred-navstevou" target="_blank" rel="noopener">iqlandia.cz</a> · <a href="https://iqlandia.cz/obecne-informace/kudy-k-nam" target="_blank" rel="noopener">iqlandia.cz</a></div>
+  </div>
+</article>
+<article class="card" id="m65" data-access="public">
+  <div class="num">65</div>
+  <div><h3 tabindex="-1">Fajn dílna · SVČ Sluníčko</h3><div class="meta">Lomnice nad Popelkou, Komenského 1037 · Dílna · Liberecký kraj</div></div>
+  <div class="body">
+    <span class="access">Pro veřejnost</span>
+    <p>Ve středu můžete v dřevodílně pracovat na vlastním projektu. Zavolejte předem a domluvte si prohlídku i výběr nářadí. Platí se za hodinu.</p>
+    <div class="tags"><span class="tag">dřevodílna</span><span class="tag">nářadí pro práci se dřevem</span></div>
+    
+    <div class="links"><a href="https://svclomnice.cz/zajmove-krouzky/fajn-dilna/" target="_blank" rel="noopener">web</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Komensk%C3%A9ho%201037%2C%20Lomnice%20nad%20Popelkou%2C%20%C4%8Cesko" target="_blank" rel="noopener">Mapy</a></div>
+    <div class="src">zdroje: <a href="https://svclomnice.cz/kontakt/" target="_blank" rel="noopener">svclomnice.cz</a></div>
+  </div>
+</article>
+<article class="card" id="m66" data-access="students">
+  <div class="num">66</div>
+  <div><h3 tabindex="-1">Raspberry Pi, ESP32 a 3D tisk · SPŠ ELIT</h3><div class="meta">Dobruška, Čs. odboje 670 · Kurzy a kroužky · Královéhradecký kraj</div></div>
+  <div class="body">
+    <span class="access">Studenti</span>
+    <p>Bezplatný kroužek pro studenty školy všech ročníků v učebně Lab V. Přineste vlastní SD kartu. Součástí je návrh a tisk krabiček pro elektroniku.</p>
+    <div class="tags"><span class="tag">Raspberry Pi</span><span class="tag">ESP32</span><span class="tag">3D tisk</span><span class="tag">elektronika</span></div>
+    
+    <div class="links"><a href="https://spselitdobruska.cz/pro-studenty/krouzky" target="_blank" rel="noopener">web</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%C4%8Cs.%20odboje%20670%2C%20Dobru%C5%A1ka%2C%20%C4%8Cesko" target="_blank" rel="noopener">Mapy</a></div>
+    <div class="src">zdroje: <a href="https://spselitdobruska.cz/kontakty" target="_blank" rel="noopener">spselitdobruska.cz</a></div>
+  </div>
+</article>
+<article class="card" id="m67" data-access="public">
+  <div class="num">67</div>
+  <div><h3 tabindex="-1">Vědárium · Bastlířská elektro dílna</h3><div class="meta">Trutnov, Palackého 107 · Dílna · Královéhradecký kraj</div></div>
+  <div class="body">
+    <span class="access">Pro veřejnost</span>
+    <p>Mimo časy kroužků můžete přijít do herny. Pájení a 3D tisk jsou v tarifu Pokročilý. Za výtisk se platí zvlášť. Vlastní projekt předem proberte s lektorem.</p>
+    <div class="tags"><span class="tag">pájení</span><span class="tag">montáž elektroniky</span><span class="tag">3D modelování</span><span class="tag">3D tisk</span></div>
+    
+    <div class="links"><a href="https://www.vedarium.cz/" target="_blank" rel="noopener">web</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Palack%C3%A9ho%20107%2C%20Trutnov%2C%20%C4%8Cesko" target="_blank" rel="noopener">Mapy</a></div>
+    
+  </div>
+</article>
+<article class="card" id="m68" data-access="public">
+  <div class="num">68</div>
+  <div><h3 tabindex="-1">Dílna Litomyšl</h3><div class="meta">Litomyšl, vlakové nádraží · Dílna · Pardubický kraj</div></div>
+  <div class="body">
+    <span class="access">Pro veřejnost</span>
+    <p>Veřejná dílna v bývalé výtopně u nádraží. Můžete vyrábět vlastní díly i opravovat. Přineste si materiál a před cestou ověřte aktuální otevírací dobu.</p>
+    <div class="tags"><span class="tag">vrtačky</span><span class="tag">brusky</span><span class="tag">pilky</span><span class="tag">pilníky</span><span class="tag">drobné obrábění kovů</span></div>
+    
+    <div class="links"><a href="https://www.litomysl.cz/aktuality/z_nadrazni_vytopny_je_dilna_pro_kutily" target="_blank" rel="noopener">web</a><a href="https://www.google.com/maps/search/?api=1&amp;query=vlakov%C3%A9%20n%C3%A1dra%C5%BE%C3%AD%2C%20Litomy%C5%A1l%2C%20%C4%8Cesko" target="_blank" rel="noopener">Mapy</a></div>
+    <div class="src">zdroje: <a href="https://mzp.gov.cz/system/files/2026-06/OCEO-Tvor_oprav_sdilej_Proc_vase_obec_potrebuje_makerspace_brozura-20260608.pdf#page=16" target="_blank" rel="noopener">mzp.gov.cz</a></div>
+  </div>
+</article>
+<article class="card" id="m69" data-access="public">
+  <div class="num">69</div>
+  <div><h3 tabindex="-1">Sdílený Atelier · Dílna</h3><div class="meta">Pardubice, Na Spravedlnosti 1533 · Dílna · Pardubický kraj</div></div>
+  <div class="body">
+    <span class="access">Pro veřejnost</span>
+    <p>Čas v dílně na dřevo si domluvte předem. K dispozici je ruční nářadí. Podmínky 3D tisku ověřte při rezervaci.</p>
+    <div class="tags"><span class="tag">práce se dřevem</span><span class="tag">ruční nářadí</span><span class="tag">3D tisk</span></div>
+    
+    <div class="links"><a href="https://www.sdilenyatelier.cz/" target="_blank" rel="noopener">web</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Na%20Spravedlnosti%201533%2C%20Pardubice%2C%20%C4%8Cesko" target="_blank" rel="noopener">Mapy</a></div>
+    <div class="src">zdroje: <a href="https://www.sdilenyatelier.cz/kontakty/" target="_blank" rel="noopener">www.sdilenyatelier.cz</a> · <a href="https://www.topardubicko.cz/en/for-tourists/services/-/shared-studio-pardubice" target="_blank" rel="noopener">www.topardubicko.cz</a></div>
+  </div>
+</article>
+<article class="card" id="m70" data-access="public">
+  <div class="num">70</div>
+  <div><h3 tabindex="-1">Kreativní dílna · Městská knihovna Česká Třebová</h3><div class="meta">Česká Třebová, Pražského 452 · Kurzy a kroužky · Pardubický kraj</div></div>
+  <div class="body">
+    <span class="access">Pro veřejnost</span>
+    <p>V programu knihovny si vyberte dílnu v 1. patře a ověřte přihlášení i cenu. Na kurzech 3D modelování můžete navrhnout vlastní součástku.</p>
+    <div class="tags"><span class="tag">3D modelování</span><span class="tag">3D tisk</span><span class="tag">robotika</span><span class="tag">programování</span></div>
+    
+    <div class="links"><a href="https://www.moderniknihovna.cz/cs/sluzby/projekty/kreativni-dilna" target="_blank" rel="noopener">web</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Pra%C5%BEsk%C3%A9ho%20452%2C%20%C4%8Cesk%C3%A1%20T%C5%99ebov%C3%A1%2C%20%C4%8Cesko" target="_blank" rel="noopener">Mapy</a></div>
+    <div class="src">zdroje: <a href="https://moderniknihovna.cz/cs/" target="_blank" rel="noopener">moderniknihovna.cz</a> · <a href="https://www.moderniknihovna.cz/cs/o-nas/clanky-k-nove-budove/zacina-pribeh-nove-knihovny-3-cast" target="_blank" rel="noopener">www.moderniknihovna.cz</a></div>
+  </div>
+</article>
+<article class="card" id="m71" data-access="students">
+  <div class="num">71</div>
+  <div><h3 tabindex="-1">3D tisk, VR a drony · Gymnázium Havlíčkův Brod</h3><div class="meta">Havlíčkův Brod, Štáflova 2063 · Dílna · Kraj Vysočina</div></div>
+  <div class="body">
+    <span class="access">Studenti</span>
+    <p>Pro studenty gymnázia v rámci kroužku. Vlastní projekty jsou vítány a po zaškolení lze tiskárny používat samostatně.</p>
+    <div class="tags"><span class="tag">3D tisk Bambu Lab P1S a A1</span><span class="tag">3D skenování</span><span class="tag">robotika LEGO</span><span class="tag">drony</span><span class="tag">Fusion 360</span></div>
+    
+    <div class="links"><a href="https://www.ghb.cz/2026/09/04/nabidka-nepovinnych-aktivit-pro-skolni-rok-2026-2027/" target="_blank" rel="noopener">web</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%C5%A0t%C3%A1flova%202063%2C%20Havl%C3%AD%C4%8Dk%C5%AFv%20Brod%2C%20%C4%8Cesko" target="_blank" rel="noopener">Mapy</a></div>
+    <div class="src">zdroje: <a href="https://www.ghb.cz/kontakt/" target="_blank" rel="noopener">www.ghb.cz</a></div>
+  </div>
+</article>
+<article class="card" id="m72" data-access="public">
+  <div class="num">72</div>
+  <div><h3 tabindex="-1">Klub 3D tisku · Městská knihovna Velká Bíteš</h3><div class="meta">Velká Bíteš, Masarykovo náměstí 67 · Kurzy a kroužky · Kraj Vysočina</div></div>
+  <div class="body">
+    <span class="access">Pro veřejnost</span>
+    <p>Na setkáních klubu se děti i dospělí učí připravit model a obsluhovat tiskárnu. Termín dalšího setkání si ověřte u technologické dílny knihovny.</p>
+    <div class="tags"><span class="tag">3D tisk</span><span class="tag">3D modelování</span><span class="tag">příprava modelů k tisku</span></div>
+    
+    <div class="links"><a href="https://www.knihovnabites.cz/kontakt" target="_blank" rel="noopener">web</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Masarykovo%20n%C3%A1m%C4%9Bst%C3%AD%2067%2C%20Velk%C3%A1%20B%C3%ADte%C5%A1%2C%20%C4%8Cesko" target="_blank" rel="noopener">Mapy</a></div>
+    <div class="src">zdroje: <a href="https://www.bitessko.com/udalosti/nezarazeno/8079-klub-3d-tisku" target="_blank" rel="noopener">www.bitessko.com</a> · <a href="https://vikendo.cz/events/klub-3d-tisku" target="_blank" rel="noopener">vikendo.cz</a></div>
+  </div>
+</article>
+<article class="card" id="m73" data-access="public">
+  <div class="num">73</div>
+  <div><h3 tabindex="-1">Kreatárium · KJM Líšeň</h3><div class="meta">Brno, Líšeň, Jírova 2 · Dílna · Jihomoravský kraj</div></div>
+  <div class="body">
+    <span class="access">Pro veřejnost</span>
+    <p>Placená dílna pro veřejnost v pondělí a ve čtvrtek. Rezervace online, telefonicky nebo e-mailem. Laser od 15 let. Mladší mohou ostatní stroje používat s dospělým.</p>
+    <div class="tags"><span class="tag">laserové řezání a gravírování TOOCA L1</span><span class="tag">3D tisk</span><span class="tag">řezací plotr Cricut Maker 4</span><span class="tag">lis</span></div>
+    
+    <div class="links"><a href="https://www.kjm.cz/pobocky/lisen" target="_blank" rel="noopener">web</a><a href="https://www.google.com/maps/search/?api=1&amp;query=L%C3%AD%C5%A1e%C5%88%2C%20J%C3%ADrova%202%2C%20Brno%2C%20%C4%8Cesko" target="_blank" rel="noopener">Mapy</a></div>
+    
+  </div>
+</article>
+<article class="card" id="m74" data-access="public">
+  <div class="num">74</div>
+  <div><h3 tabindex="-1">InnoLab · SVČ Dúbrava</h3><div class="meta">Hodonín, Horní Valy 3655/2, Klub mladých · Dílna · Jihomoravský kraj</div></div>
+  <div class="body">
+    <span class="access">Pro veřejnost</span>
+    <p>Do sdílené dílny můžete přijít s vlastním návrhem prototypu i bez technických zkušeností. Termín si předem ověřte u SVČ Dúbrava.</p>
+    <div class="tags"><span class="tag">3D tisk</span><span class="tag">3D skenování</span><span class="tag">laserové řezání a gravírování</span></div>
+    
+    <div class="links"><a href="https://www.svcdubrava.cz/novinky/v-hodonine-se-otevrela-kreativni-polytechnicka-dilna-innolab" target="_blank" rel="noopener">web</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Horn%C3%AD%20Valy%203655%2F2%2C%20Klub%20mlad%C3%BDch%2C%20Hodon%C3%ADn%2C%20%C4%8Cesko" target="_blank" rel="noopener">Mapy</a></div>
+    <div class="src">zdroje: <a href="https://www.svcdubrava.cz/" target="_blank" rel="noopener">www.svcdubrava.cz</a></div>
+  </div>
+</article>
+<article class="card" id="m75" data-access="public">
+  <div class="num">75</div>
+  <div><h3 tabindex="-1">Otevřená dílna · SVČ Rosice</h3><div class="meta">Rosice, Kaštanová ev. č. 231 · Dílna · Jihomoravský kraj</div></div>
+  <div class="body">
+    <span class="access">Pro veřejnost</span>
+    <p>V hodinách pro veřejnost stačí přijít. Vstup je zdarma a obsluha vás zaškolí. Za 3D tisk na zakázku zaplatíte podle spotřeby materiálu.</p>
+    <div class="tags"><span class="tag">3D tisk</span><span class="tag">laserové gravírování</span><span class="tag">pájecí stanice</span><span class="tag">dřevodílna</span></div>
+    
+    <div class="links"><a href="https://www.svcrubiko.cz/otevrena-dilna/" target="_blank" rel="noopener">web</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Ka%C5%A1tanov%C3%A1%20ev.%20%C4%8D.%20231%2C%20Rosice%2C%20%C4%8Cesko" target="_blank" rel="noopener">Mapy</a></div>
+    
+  </div>
+</article>
+<article class="card" id="m76" data-access="public">
+  <div class="num">76</div>
+  <div><h3 tabindex="-1">FABRICKA</h3><div class="meta">Olomouc, Balcárkova 35 · Dílna · Olomoucký kraj</div></div>
+  <div class="body">
+    <span class="access">Pro veřejnost</span>
+    <p>Dílny jsou přístupné veřejnosti po předchozí domluvě telefonem nebo e-mailem. Na větší projekt si přineste vlastní materiál.</p>
+    <div class="tags"><span class="tag">3D tisk</span><span class="tag">laserové řezání a gravírování</span><span class="tag">pájení elektroniky</span><span class="tag">svařování</span><span class="tag">práce se dřevem a kovem</span></div>
+    
+    <div class="links"><a href="https://fabricka.cz/" target="_blank" rel="noopener">web</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Balc%C3%A1rkova%2035%2C%20Olomouc%2C%20%C4%8Cesko" target="_blank" rel="noopener">Mapy</a></div>
+    
+  </div>
+</article>
+<article class="card" id="m77" data-access="members">
+  <div class="num">77</div>
+  <div><h3 tabindex="-1">Městská knihovna Prostějov</h3><div class="meta">Prostějov, Skálovo nám. 6 · Zakázková výroba · Olomoucký kraj</div></div>
+  <div class="body">
+    <span class="access">Členové a na přihlášku</span>
+    <p>Pouze pro registrované čtenáře a nekomerční účely. Vlastní model STL předem konzultujte ve studovně nebo e-mailem. Tisk zajišťují knihovníci.</p>
+    <div class="tags"><span class="tag">3D tisk Prusa MINI+ a MK4S</span><span class="tag">PLA</span></div>
+    
+    <div class="links"><a href="https://knihovnapv.webnode.cz/sluzby/3d-tisk/" target="_blank" rel="noopener">web</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Sk%C3%A1lovo%20n%C3%A1m.%206%2C%20Prost%C4%9Bjov%2C%20%C4%8Cesko" target="_blank" rel="noopener">Mapy</a></div>
+    
+  </div>
+</article>
+<article class="card" id="m78" data-access="public">
+  <div class="num">78</div>
+  <div><h3 tabindex="-1">Knihovna Kroměřížska</h3><div class="meta">Kroměříž, Slovanské nám. 3920 · Zakázková výroba · Zlínský kraj</div></div>
+  <div class="body">
+    <span class="access">Pro veřejnost</span>
+    <p>Nekomerční 3D tisk zajišťuje obsluha v oddělení pro dospělé. Soubor STL pošlete e-mailem. Limit je 7 hodin tisku. Gravírku a plotr lze vyzkoušet po domluvě.</p>
+    <div class="tags"><span class="tag">3D tisk Prusa MK4</span><span class="tag">PLA</span><span class="tag">laserové gravírování</span><span class="tag">řezací plotr</span></div>
+    
+    <div class="links"><a href="https://www.knihkm.cz/sluzby/3d-tisk-laserove-gravirovani-rezaci-plotr-termolis.html" target="_blank" rel="noopener">web</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Slovansk%C3%A9%20n%C3%A1m.%203920%2C%20Krom%C4%9B%C5%99%C3%AD%C5%BE%2C%20%C4%8Cesko" target="_blank" rel="noopener">Mapy</a></div>
+    <div class="src">zdroje: <a href="https://www.knihkm.cz/knihovna/kontakty.html" target="_blank" rel="noopener">www.knihkm.cz</a></div>
+  </div>
+</article>
+<article class="card" id="m79" data-access="public">
+  <div class="num">79</div>
+  <div><h3 tabindex="-1">T-klub · Městská knihovna Nový Jičín</h3><div class="meta">Nový Jičín, Husova 2 · Zakázková výroba · Moravskoslezský kraj</div></div>
+  <div class="body">
+    <span class="access">Pro veřejnost</span>
+    <p>Přineste soubor STL do T-klubu k osobní konzultaci. Tiskárnu obsluhuje knihovník. Platí se za materiál, jeden model se může tisknout nejvýše 7 hodin.</p>
+    <div class="tags"><span class="tag">3D tisk Prusa i3 MK3S</span><span class="tag">PETG</span></div>
+    
+    <div class="links"><a href="https://knihovnanovyjicin.cz/sluzby/3d-tisk/" target="_blank" rel="noopener">web</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Husova%202%2C%20Nov%C3%BD%20Ji%C4%8D%C3%ADn%2C%20%C4%8Cesko" target="_blank" rel="noopener">Mapy</a></div>
+    
+  </div>
+</article>
+<article class="card" id="m80" data-access="students">
+  <div class="num">80</div>
+  <div><h3 tabindex="-1">FEI Innovation Hub · VŠB-TUO</h3><div class="meta">Ostrava, 17. listopadu 2172/15, Poruba · Dílna · Moravskoslezský kraj</div></div>
+  <div class="body">
+    <span class="access">Studenti</span>
+    <p>Studenti FEI tu mohou pracovat na vlastních projektech i soutěžních úlohách. Přístup si domluvte s fakultou. Veřejnost se může zapojit do pořádaných aktivit.</p>
+    <div class="tags"><span class="tag">3D tisk Prusa</span><span class="tag">pájení elektroniky</span><span class="tag">měření a generování signálů</span><span class="tag">vestavěné systémy</span></div>
+    
+    <div class="links"><a href="https://www.fei.vsb.cz/cs/fakulta/novinky/detail-aktuality/?reportId=50723" target="_blank" rel="noopener">web</a><a href="https://www.google.com/maps/search/?api=1&amp;query=17.%20listopadu%202172%2F15%2C%20Poruba%2C%20Ostrava%2C%20%C4%8Cesko" target="_blank" rel="noopener">Mapy</a></div>
+    
+  </div>
 </article></div>
   </section>
 </div>
@@ -1043,7 +1425,7 @@ section{margin-top:var(--s4)}
 <!--/chrome:footer-->
 
 <script>
-const D={"places": [{"n": 1, "name": "brmlab", "lat": 50.0835, "lon": 14.4803, "acc": "members", "region": "CZ010", "mode": "workshop", "search": "brmlab Praha 3, Pod Kapličkou 3155/20 hackerspace 3D tisk výroba DPS elektronika biolab Praha 3, Pod Kapličkou 3155/20 hackerspace 3D printing PCB making electronics biolab Praha Praha Prague"}, {"n": 2, "name": "Polytechnická dílna NTK", "lat": 50.1039, "lon": 14.3905, "acc": "public", "region": "CZ010", "mode": "workshop", "search": "Polytechnická dílna NTK Praha 6, Technická 6, přízemí NTK veřejná dílna v knihovně 3D tisk Prusa XL, MK4 laser Epilog elektronika dílna dřevo a kov 3D sken svařování Praha 6, Technická 6, NTK ground floor public library workshop 3D printing (Prusa XL, MK4) Epilog laser electronics wood and metal shop 3D scanner welding Praha Praha Prague"}, {"n": 3, "name": "HW Lab Praha", "lat": 50.0629, "lon": 14.4285, "acc": "public", "region": "CZ010", "mode": "workshop", "search": "HW Lab Praha Praha 4, Kongresové centrum, vchod 11 městský makerspace 3D tisk Prusa, Formlabs, Bambu laser xTool 55 W pájení a horký vzduch osciloskop nářadí CNC výšivka Praha 4, Prague Congress Centre, entrance 11 city makerspace 3D printing (Prusa, Formlabs, Bambu) xTool 55 W laser soldering and hot air oscilloscope power tools CNC embroidery Praha Praha Prague"}, {"n": 4, "name": "HYB4 Cirkulární dílna", "lat": 50.0874, "lon": 14.4317, "acc": "public", "region": "CZ010", "mode": "workshop", "search": "HYB4 Cirkulární dílna Praha 1, Kampus Hybernská komunitní dílna pájení vrtačky pily frézka bruska kompresor Praha 1, Kampus Hybernská community workshop soldering drills saws milling machine grinder compressor Praha Praha Prague"}, {"n": 5, "name": "PrusaLab", "lat": 50.1063, "lon": 14.4405, "acc": "members", "region": "CZ010", "mode": "service", "search": "PrusaLab Praha 7, Partyzánská 188/7a Zakázková výroba 3D tisk CNC frézování laser výroba DPS vakuové lití Praha 7, Partyzánská 188/7a Staff-run service 3D printing CNC milling laser PCB making vacuum casting Praha Praha Prague"}, {"n": 6, "name": "TAKT Praha", "lat": 50.0868, "lon": 14.4635, "acc": "members", "region": "CZ010", "mode": "workshop", "search": "TAKT Praha Žižkov, Jeseniova 212 hackerspace 3D tisk elektronika Žižkov, Jeseniova 212 hackerspace 3D printing electronics Praha Praha Prague"}, {"n": 7, "name": "MacGyver, bastlíři Silicon Hill", "lat": 50.081, "lon": 14.392, "acc": "students", "region": "CZ010", "mode": "workshop", "search": "MacGyver, bastlíři Silicon Hill Praha 6, koleje Strahov, blok 9 studentský klub ČVUT pájecí stanice ultrazvuková čistička pila na DPS ruční nářadí Praha 6, Strahov dorms, block 9 ČVUT student club soldering stations ultrasonic cleaner PCB saw hand tools Praha Praha Prague"}, {"n": 8, "name": "HWLab FIT ČVUT", "lat": 50.1052, "lon": 14.3935, "acc": "students", "region": "CZ010", "mode": "workshop", "search": "HWLab FIT ČVUT Praha 6, Thákurova 7, budova A, 10. patro univerzitní laboratoř osciloskopy logické analyzátory FPGA mikropájení leptání DPS Praha 6, Thákurova 7, building A, 10th floor university lab oscilloscopes logic analysers FPGA micro soldering PCB etching Praha Praha Prague"}, {"n": 9, "name": "Maker Institute", "lat": null, "lon": null, "acc": "public", "region": "CZ010", "mode": "course", "search": "Maker Institute Dejvice, adresa labu neuvedena Kurzy a kroužky workshopy Dejvice, lab address not published Classes workshops Praha Praha Prague"}, {"n": 10, "name": "FabLab Brno", "lat": 49.2298, "lon": 16.5718, "acc": "members", "region": "CZ064", "mode": "workshop", "search": "FabLab Brno Královo Pole, Technologický park, Purkyňova 649/127 otevřená digitální dílna (JIC) 3D tisk laser CNC frézka řezací plotr elektronika a IoT mechanická dílna Královo Pole, Technology Park, Purkyňova 649/127 open digital workshop (JIC) 3D printing laser CNC mill vinyl cutter electronics and IoT mechanical workshop Brno Jihomoravský kraj South Moravia"}, {"n": 11, "name": "base48", "lat": 49.2227, "lon": 16.5938, "acc": "members", "region": "CZ064", "mode": "workshop", "search": "base48 Královo Pole, dvůr Palackého třída 742/82, vchod i z Mojmírova nám. 17 hackerspace farma 3D tiskáren elektrolab s osciloskopy CNC svařování dřevodílna cyklodílna autodílna se zvedákem Královo Pole, courtyard at Palackého třída 742/82, also from Mojmírovo nám. 17 hackerspace 3D printer farm electro lab with oscilloscopes CNC welding wood shop bike shop car workshop with a lift Brno Jihomoravský kraj South Moravia"}, {"n": 12, "name": "Makerspace KJM, IN-centrum", "lat": 49.1951, "lon": 16.6085, "acc": "public", "region": "CZ064", "mode": "workshop", "search": "Makerspace KJM, IN-centrum střed, náměstí Svobody 15, 2. patro Kleinova paláce veřejný makerspace v knihovně 3D tisk (Prusa MK3S+ a MK4S) VR Meta Quest 2 roboti Ozobot kurzy digitálních dovedností centre, náměstí Svobody 15, 2nd floor of Klein Palace public library makerspace 3D printing (Prusa MK3S+ and MK4S) VR Meta Quest 2 Ozobot robots digital skills courses Brno Jihomoravský kraj South Moravia"}, {"n": 13, "name": "strojLAB, FSI VUT", "lat": 49.2262, "lon": 16.5755, "acc": "students", "region": "CZ064", "mode": "workshop", "search": "strojLAB, FSI VUT Královo Pole, hlavní budova FSI, Technická 2896/2 univerzitní FabLab 3D tisk pájení prototypování aditivní technologie Královo Pole, FME main building, Technická 2896/2 university FabLab 3D printing soldering prototyping additive technologies Brno Jihomoravský kraj South Moravia"}, {"n": 14, "name": "Dílna v garáži", "lat": null, "lon": null, "acc": "public", "region": "CZ020", "mode": "workshop", "search": "Dílna v garáži nám. sv. Václava 60/12, Stará Boleslav Dílna práce se dřevem pásová pila stolní vrtačka brusky nám. sv. Václava 60/12, Stará Boleslav Workshop woodworking band saw drill press sanders Brandýs nad Labem-Stará Boleslav Středočeský kraj Central Bohemia"}, {"n": 15, "name": "Maker Space · Otevřený Mlýn", "lat": null, "lon": null, "acc": "public", "region": "CZ020", "mode": "workshop", "search": "Maker Space · Otevřený Mlýn K Zahradě 1 Dílna 3D tisk laserová řezačka robotické stavebnice elektrodílna K Zahradě 1 Workshop 3D printing laser cutter robotics kits electronics workbench Kačice Středočeský kraj Central Bohemia"}, {"n": 16, "name": "Laboratoř B-120 · FBMI ČVUT", "lat": null, "lon": null, "acc": "students", "region": "CZ020", "mode": "workshop", "search": "Laboratoř B-120 · FBMI ČVUT nám. Sítná 3105 Dílna 3D tisk FDM a SLA CO₂ laser sběr dat ze senzorů nám. Sítná 3105 Workshop FDM and SLA 3D printing CO₂ laser sensor data acquisition Kladno Středočeský kraj Central Bohemia"}, {"n": 17, "name": "Makerspace SPŠ Kolín", "lat": null, "lon": null, "acc": "public", "region": "CZ020", "mode": "workshop", "search": "Makerspace SPŠ Kolín Heverova 191 Dílna 3D tisk laser CNC soustruh frézka Heverova 191 Workshop 3D printing laser CNC lathe milling machine Kolín Středočeský kraj Central Bohemia"}, {"n": 18, "name": "Vzdělávací technické centrum Na Hejdovce · ŠAVŠ", "lat": null, "lon": null, "acc": "public", "region": "CZ020", "mode": "course", "search": "Vzdělávací technické centrum Na Hejdovce · ŠAVŠ náměstí Míru 27 Kurzy a kroužky 3D tisk CAD automatizace robotika náměstí Míru 27 Classes 3D printing CAD automation robotics Mladá Boleslav Středočeský kraj Central Bohemia"}, {"n": 19, "name": "3D dílna · DDM Písek", "lat": null, "lon": null, "acc": "public", "region": "CZ031", "mode": "course", "search": "3D dílna · DDM Písek Putimská 155 Kurzy a kroužky 3D tisk řezání a gravírování CO₂ laserem řezací plotr Putimská 155 Classes 3D printing CO₂ laser cutting and engraving vinyl cutter Písek Jihočeský kraj South Bohemia"}, {"n": 20, "name": "Technické kroužky · SPŠ Tábor", "lat": null, "lon": null, "acc": "students", "region": "CZ031", "mode": "course", "search": "Technické kroužky · SPŠ Tábor Komenského 1670 Kurzy a kroužky 3D tisk Arduino pájení výroba plošných spojů CNC obrábění Komenského 1670 Classes 3D printing Arduino soldering PCB fabrication CNC machining Tábor Jihočeský kraj South Bohemia"}, {"n": 21, "name": "3DMAC", "lat": null, "lon": null, "acc": "public", "region": "CZ031", "mode": "service", "search": "3DMAC K. Štěcha 1207/8 Zakázková výroba 3D tisk laserové řezání gravírování 3D modelování K. Štěcha 1207/8 Staff-run service 3D printing laser cutting engraving 3D modelling České Budějovice Jihočeský kraj South Bohemia"}, {"n": 22, "name": "DuklaLabs SPŠSE", "lat": null, "lon": null, "acc": "students", "region": "CZ031", "mode": "workshop", "search": "DuklaLabs SPŠSE Dukelská 13 Dílna 3D tisk CO₂ laser pájení opravy DPS Dukelská 13 Workshop 3D printing CO₂ laser soldering PCB repair České Budějovice Jihočeský kraj South Bohemia"}, {"n": 23, "name": "Makerspace FEL ZČU", "lat": null, "lon": null, "acc": "students", "region": "CZ032", "mode": "workshop", "search": "Makerspace FEL ZČU Univerzitní 26 Dílna 3D tisk laser CNC frézka elektronika osciloskopy Univerzitní 26 Workshop 3D printing laser CNC mill electronics oscilloscopes Plzeň Plzeňský kraj Plzeň"}, {"n": 24, "name": "SIT Port Dílna", "lat": null, "lon": null, "acc": "members", "region": "CZ032", "mode": "workshop", "search": "SIT Port Dílna TechTower, Koterovská 152 Dílna 3D tisk FDM a MSLA CNC pro DPS pájení osciloskopy ruční nářadí TechTower, Koterovská 152 Workshop FDM and MSLA 3D printing PCB CNC soldering oscilloscopes hand tools Plzeň Plzeňský kraj Plzeň"}, {"n": 25, "name": "VARY&TE FabLab", "lat": null, "lon": null, "acc": "members", "region": "CZ041", "mode": "course", "search": "VARY&TE FabLab Dykova 1090/19, Stará Role Kurzy a kroužky 3D tisk 3D modelování robotika Dykova 1090/19, Stará Role Classes 3D printing 3D modelling robotics Karlovy Vary Karlovarský kraj Karlovy Vary"}, {"n": 26, "name": "Klubovna · Městská knihovna Ostrov", "lat": null, "lon": null, "acc": "members", "region": "CZ041", "mode": "workshop", "search": "Klubovna · Městská knihovna Ostrov Zámecký park 224 Dílna 3D tisk virtuální realita Zámecký park 224 Workshop 3D printing virtual reality Ostrov Karlovarský kraj Karlovy Vary"}, {"n": 27, "name": "Sdílna ITV", "lat": null, "lon": null, "acc": "public", "region": "CZ042", "mode": "workshop", "search": "Sdílna ITV Sovova 480/2 Dílna 3D tisk práce se dřevem práce s kovem Sovova 480/2 Workshop 3D printing woodworking metalworking Litoměřice Ústecký kraj Ústí nad Labem"}, {"n": 28, "name": "OtočTo – SWAP Teplice", "lat": null, "lon": null, "acc": "public", "region": "CZ042", "mode": "workshop", "search": "OtočTo – SWAP Teplice Palackého 27, Trnovany Dílna 3D tisk opravy elektroniky vrtání broušení Palackého 27, Trnovany Workshop 3D printing electronics repair drilling grinding Teplice Ústecký kraj Ústí nad Labem"}, {"n": 29, "name": "3DPrintHub", "lat": null, "lon": null, "acc": "public", "region": "CZ042", "mode": "workshop", "search": "3DPrintHub Resslova 1760/2 Dílna 3D tisk FDM a SLA 3D skenování laserové gravírování Resslova 1760/2 Workshop FDM and SLA 3D printing 3D scanning laser engraving Ústí nad Labem Ústecký kraj Ústí nad Labem"}, {"n": 30, "name": "DigiLab ICUK a UJEP", "lat": null, "lon": null, "acc": "public", "region": "CZ042", "mode": "workshop", "search": "DigiLab ICUK a UJEP Pasteurova 3334/7, CEMMTECH Dílna 3D tisk pájení elektronika Arduino Raspberry Pi senzory Pasteurova 3334/7, CEMMTECH Workshop 3D printing soldering electronics Arduino Raspberry Pi sensors Ústí nad Labem Ústecký kraj Ústí nad Labem"}, {"n": 31, "name": "Krajská vědecká knihovna v Liberci", "lat": null, "lon": null, "acc": "members", "region": "CZ051", "mode": "service", "search": "Krajská vědecká knihovna v Liberci Rumjancevova 1362/1 Zakázková výroba 3D tisk Prusa i3 MK3S PLA PETG Rumjancevova 1362/1 Staff-run service Prusa i3 MK3S 3D printing PLA PETG Liberec Liberecký kraj Liberec"}, {"n": 32, "name": "TULab", "lat": null, "lon": null, "acc": "students", "region": "CZ051", "mode": "workshop", "search": "TULab Hálkova 6, budova A Dílna 3D tisk laser CNC ruční nářadí Hálkova 6, budova A Workshop 3D printing laser CNC hand tools Liberec Liberecký kraj Liberec"}, {"n": 33, "name": "Žlutá ponorka – Elektro laboratoř", "lat": null, "lon": null, "acc": "public", "region": "CZ051", "mode": "course", "search": "Žlutá ponorka – Elektro laboratoř Husova 77 Kurzy a kroužky elektronika pájení měřicí přístroje 3D tisk Husova 77 Classes electronics soldering test equipment 3D printing Turnov Liberecký kraj Liberec"}, {"n": 34, "name": "Kreativní 3D dílna · Knihovna města Hradce Králové", "lat": null, "lon": null, "acc": "public", "region": "CZ052", "mode": "workshop", "search": "Kreativní 3D dílna · Knihovna města Hradce Králové Wonkova 1262/1a Dílna 3D tisk z filamentu a pryskyřice Fusion 360 Blender Wonkova 1262/1a Workshop filament and resin 3D printing Fusion 360 Blender Hradec Králové Královéhradecký kraj Hradec Králové"}, {"n": 35, "name": "SFÉRA · Dílna Kovu/Elektra", "lat": null, "lon": null, "acc": "public", "region": "CZ053", "mode": "course", "search": "SFÉRA · Dílna Kovu/Elektra Automatické mlýny 1962 Kurzy a kroužky pájení vrtačky brusky řezání plechu Automatické mlýny 1962 Classes soldering drills grinders sheet metal cutting Pardubice Pardubický kraj Pardubice"}, {"n": 36, "name": "ScienceLab / FabLab Technecium", "lat": null, "lon": null, "acc": "students", "region": "CZ053", "mode": "workshop", "search": "ScienceLab / FabLab Technecium Mozartova 449 Dílna pájení elektronika CNC frézka laser 3D tisk 3D skenování Mozartova 449 Workshop soldering electronics CNC mill laser 3D printing 3D scanning Pardubice Pardubický kraj Pardubice"}, {"n": 37, "name": "Půda · Městská knihovna Polička", "lat": null, "lon": null, "acc": "public", "region": "CZ053", "mode": "workshop", "search": "Půda · Městská knihovna Polička Palackého náměstí 64 Dílna robotika 3D tisk CNC frézka CO₂ laser Palackého náměstí 64 Workshop robotics 3D printing CNC mill CO₂ laser Polička Pardubický kraj Pardubice"}, {"n": 38, "name": "Krajská knihovna Vysočiny", "lat": null, "lon": null, "acc": "public", "region": "CZ063", "mode": "service", "search": "Krajská knihovna Vysočiny Žižkova 4344 Zakázková výroba 3D tisk PLA PETG Žižkova 4344 Staff-run service 3D printing PLA PETG Havlíčkův Brod Kraj Vysočina Vysočina"}, {"n": 39, "name": "Laboratoř výrobních procesů · VŠPJ", "lat": null, "lon": null, "acc": "students", "region": "CZ063", "mode": "workshop", "search": "Laboratoř výrobních procesů · VŠPJ Tolstého 16 Dílna CNC frézka soustružení obrábění kovů CAM Tolstého 16 Workshop CNC mill lathe metalworking CAM Jihlava Kraj Vysočina Vysočina"}, {"n": 40, "name": "Prototypová výroba · SPŠ Žďár nad Sázavou", "lat": null, "lon": null, "acc": "members", "region": "CZ063", "mode": "service", "search": "Prototypová výroba · SPŠ Žďár nad Sázavou Studentská 1 Zakázková výroba 3D tisk FDM ABS+ Studentská 1 Staff-run service FDM 3D printing ABS+ Žďár nad Sázavou Kraj Vysočina Vysočina"}, {"n": 41, "name": "TeenLab · Městská knihovna Břeclav", "lat": null, "lon": null, "acc": "members", "region": "CZ064", "mode": "workshop", "search": "TeenLab · Městská knihovna Břeclav Národních hrdinů 16/9 Dílna 3D tisk 3D modelování virtuální realita Národních hrdinů 16/9 Workshop 3D printing 3D modelling virtual reality Břeclav Jihomoravský kraj South Moravia"}, {"n": 42, "name": "DigiLab · Městská knihovna Hodonín", "lat": null, "lon": null, "acc": "public", "region": "CZ064", "mode": "workshop", "search": "DigiLab · Městská knihovna Hodonín Národní třída 36 Dílna 3D tisk robotika mBot Ozobot LEGO SPIKE drony Národní třída 36 Workshop 3D printing robotics mBot Ozobot LEGO SPIKE drones Hodonín Jihomoravský kraj South Moravia"}, {"n": 43, "name": "Geniátor · klub FabLab", "lat": null, "lon": null, "acc": "public", "region": "CZ071", "mode": "workshop", "search": "Geniátor · klub FabLab 1. máje 803/1 Dílna 3D tisk laser ruční nářadí 1. máje 803/1 Workshop 3D printing laser hand tools Olomouc Olomoucký kraj Olomouc"}, {"n": 44, "name": "IN-HUB Přerov · Kreativní dílny", "lat": null, "lon": null, "acc": "public", "region": "CZ071", "mode": "workshop", "search": "IN-HUB Přerov · Kreativní dílny Bratrská 2 Dílna 3D tisk prototypování Bratrská 2 Workshop 3D printing prototyping Přerov Olomoucký kraj Olomouc"}, {"n": 45, "name": "ICM Uherské Hradiště", "lat": null, "lon": null, "acc": "public", "region": "CZ072", "mode": "service", "search": "ICM Uherské Hradiště Masarykovo náměstí 21 Zakázková výroba 3D tisk PLA Masarykovo náměstí 21 Staff-run service 3D printing PLA Uherské Hradiště Zlínský kraj Zlín"}, {"n": 46, "name": "Krajská knihovna Františka Bartoše ve Zlíně", "lat": null, "lon": null, "acc": "public", "region": "CZ072", "mode": "service", "search": "Krajská knihovna Františka Bartoše ve Zlíně Vavrečkova 7040 Zakázková výroba 3D tisk PLA Vavrečkova 7040 Staff-run service 3D printing PLA Zlín Zlínský kraj Zlín"}, {"n": 47, "name": "Kreativní dílna ROBOTA · UTB", "lat": null, "lon": null, "acc": "public", "region": "CZ072", "mode": "workshop", "search": "Kreativní dílna ROBOTA · UTB Vavrečkova 7029 Dílna 3D tisk 3D skenování laser plotr robotika LEGO Vavrečkova 7029 Workshop 3D printing 3D scanning laser cutting plotter LEGO robotics Zlín Zlínský kraj Zlín"}, {"n": 48, "name": "Fajna Dilna", "lat": null, "lon": null, "acc": "members", "region": "CZ080", "mode": "workshop", "search": "Fajna Dilna Hlubinská 1183/6 Dílna 3D tisk 3D skenování CNC kovodílna truhlárna Hlubinská 1183/6 Workshop 3D printing 3D scanning CNC metalworking woodworking Ostrava Moravskoslezský kraj Moravian-Silesian"}, {"n": 49, "name": "Makerspace · Moravskoslezská vědecká knihovna v Ostravě", "lat": null, "lon": null, "acc": "public", "region": "CZ080", "mode": "service", "search": "Makerspace · Moravskoslezská vědecká knihovna v Ostravě Prokešovo náměstí 7 Zakázková výroba 3D tisk PLA Prokešovo náměstí 7 Staff-run service 3D printing PLA Ostrava Moravskoslezský kraj Moravian-Silesian"}, {"n": 50, "name": "Knihovna Třinec", "lat": null, "lon": null, "acc": "public", "region": "CZ080", "mode": "service", "search": "Knihovna Třinec Lidická 541 Zakázková výroba 3D tisk PLA Lidická 541 Staff-run service 3D printing PLA Třinec Moravskoslezský kraj Moravian-Silesian"}], "districts": [], "of": "z", "national": true};
+const D={"places": [{"n": 1, "name": "brmlab", "lat": 50.0835, "lon": 14.4803, "acc": "members", "tools": ["print"], "region": "CZ010", "mode": "workshop", "search": "brmlab Praha 3, Pod Kapličkou 3155/20 hackerspace 3D tisk výroba DPS elektronika biolab Praha 3, Pod Kapličkou 3155/20 hackerspace 3D printing PCB making electronics biolab Praha Praha Prague"}, {"n": 2, "name": "Polytechnická dílna NTK", "lat": 50.1039, "lon": 14.3905, "acc": "public", "tools": ["print", "laser", "weld"], "region": "CZ010", "mode": "workshop", "search": "Polytechnická dílna NTK Praha 6, Technická 6, přízemí NTK veřejná dílna v knihovně 3D tisk Prusa XL, MK4 laser Epilog elektronika dílna dřevo a kov 3D sken svařování Praha 6, Technická 6, NTK ground floor public library workshop 3D printing (Prusa XL, MK4) Epilog laser electronics wood and metal shop 3D scanner welding Praha Praha Prague"}, {"n": 3, "name": "HW Lab Praha", "lat": 50.0629, "lon": 14.4285, "acc": "public", "tools": ["print", "laser", "solder"], "region": "CZ010", "mode": "workshop", "search": "HW Lab Praha Praha 4, Kongresové centrum, vchod 11 městský makerspace 3D tisk Prusa, Formlabs, Bambu laser xTool 55 W pájení a horký vzduch osciloskop nářadí CNC výšivka Praha 4, Prague Congress Centre, entrance 11 city makerspace 3D printing (Prusa, Formlabs, Bambu) xTool 55 W laser soldering and hot air oscilloscope power tools CNC embroidery Praha Praha Prague"}, {"n": 4, "name": "HYB4 Cirkulární dílna", "lat": 50.0874, "lon": 14.4317, "acc": "public", "tools": ["solder"], "region": "CZ010", "mode": "workshop", "search": "HYB4 Cirkulární dílna Praha 1, Kampus Hybernská komunitní dílna pájení vrtačky pily frézka bruska kompresor Praha 1, Kampus Hybernská community workshop soldering drills saws milling machine grinder compressor Praha Praha Prague"}, {"n": 5, "name": "PrusaLab", "lat": 50.1063, "lon": 14.4405, "acc": "members", "tools": ["print", "laser", "cnc"], "region": "CZ010", "mode": "service", "search": "PrusaLab Praha 7, Partyzánská 188/7a Zakázková výroba 3D tisk CNC frézování laser výroba DPS vakuové lití Praha 7, Partyzánská 188/7a Staff-run service 3D printing CNC milling laser PCB making vacuum casting Praha Praha Prague"}, {"n": 6, "name": "TAKT Praha", "lat": 50.0868, "lon": 14.4635, "acc": "members", "tools": ["print"], "region": "CZ010", "mode": "workshop", "search": "TAKT Praha Žižkov, Jeseniova 212 hackerspace 3D tisk elektronika Žižkov, Jeseniova 212 hackerspace 3D printing electronics Praha Praha Prague"}, {"n": 7, "name": "MacGyver, bastlíři Silicon Hill", "lat": 50.081, "lon": 14.392, "acc": "students", "tools": ["solder"], "region": "CZ010", "mode": "workshop", "search": "MacGyver, bastlíři Silicon Hill Praha 6, koleje Strahov, blok 9 studentský klub ČVUT pájecí stanice ultrazvuková čistička pila na DPS ruční nářadí Praha 6, Strahov dorms, block 9 ČVUT student club soldering stations ultrasonic cleaner PCB saw hand tools Praha Praha Prague"}, {"n": 8, "name": "HWLab FIT ČVUT", "lat": 50.1052, "lon": 14.3935, "acc": "students", "tools": ["solder"], "region": "CZ010", "mode": "workshop", "search": "HWLab FIT ČVUT Praha 6, Thákurova 7, budova A, 10. patro univerzitní laboratoř osciloskopy logické analyzátory FPGA mikropájení leptání DPS Praha 6, Thákurova 7, building A, 10th floor university lab oscilloscopes logic analysers FPGA micro soldering PCB etching Praha Praha Prague"}, {"n": 9, "name": "Maker Institute", "lat": null, "lon": null, "acc": "public", "tools": [], "region": "CZ010", "mode": "course", "search": "Maker Institute Dejvice, adresa labu neuvedena Kurzy a kroužky workshopy Dejvice, lab address not published Classes workshops Praha Praha Prague"}, {"n": 10, "name": "FabLab Brno", "lat": 49.2298, "lon": 16.5718, "acc": "members", "tools": ["print", "laser", "cnc"], "region": "CZ064", "mode": "workshop", "search": "FabLab Brno Královo Pole, Technologický park, Purkyňova 649/127 otevřená digitální dílna (JIC) 3D tisk laser CNC frézka řezací plotr elektronika a IoT mechanická dílna Královo Pole, Technology Park, Purkyňova 649/127 open digital workshop (JIC) 3D printing laser CNC mill vinyl cutter electronics and IoT mechanical workshop Brno Jihomoravský kraj South Moravia"}, {"n": 11, "name": "base48", "lat": 49.2227, "lon": 16.5938, "acc": "members", "tools": ["print", "cnc", "weld"], "region": "CZ064", "mode": "workshop", "search": "base48 Královo Pole, dvůr Palackého třída 742/82, vchod i z Mojmírova nám. 17 hackerspace farma 3D tiskáren elektrolab s osciloskopy CNC svařování dřevodílna cyklodílna autodílna se zvedákem Královo Pole, courtyard at Palackého třída 742/82, also from Mojmírovo nám. 17 hackerspace 3D printer farm electro lab with oscilloscopes CNC welding wood shop bike shop car workshop with a lift Brno Jihomoravský kraj South Moravia"}, {"n": 12, "name": "Makerspace KJM, IN-centrum", "lat": 49.1951, "lon": 16.6085, "acc": "public", "tools": ["print"], "region": "CZ064", "mode": "workshop", "search": "Makerspace KJM, IN-centrum střed, náměstí Svobody 15, 2. patro Kleinova paláce veřejný makerspace v knihovně 3D tisk (Prusa MK3S+ a MK4S) VR Meta Quest 2 roboti Ozobot kurzy digitálních dovedností centre, náměstí Svobody 15, 2nd floor of Klein Palace public library makerspace 3D printing (Prusa MK3S+ and MK4S) VR Meta Quest 2 Ozobot robots digital skills courses Brno Jihomoravský kraj South Moravia"}, {"n": 13, "name": "strojLAB, FSI VUT", "lat": 49.2262, "lon": 16.5755, "acc": "students", "tools": ["print", "solder"], "region": "CZ064", "mode": "workshop", "search": "strojLAB, FSI VUT Královo Pole, hlavní budova FSI, Technická 2896/2 univerzitní FabLab 3D tisk pájení prototypování aditivní technologie Královo Pole, FME main building, Technická 2896/2 university FabLab 3D printing soldering prototyping additive technologies Brno Jihomoravský kraj South Moravia"}, {"n": 14, "name": "Dílna v garáži", "lat": null, "lon": null, "acc": "public", "tools": [], "region": "CZ020", "mode": "workshop", "search": "Dílna v garáži nám. sv. Václava 60/12, Stará Boleslav Dílna práce se dřevem pásová pila stolní vrtačka brusky nám. sv. Václava 60/12, Stará Boleslav Workshop woodworking band saw drill press sanders Brandýs nad Labem-Stará Boleslav Středočeský kraj Central Bohemia"}, {"n": 15, "name": "Maker Space · Otevřený Mlýn", "lat": null, "lon": null, "acc": "public", "tools": ["print", "laser"], "region": "CZ020", "mode": "workshop", "search": "Maker Space · Otevřený Mlýn K Zahradě 1 Dílna 3D tisk laserová řezačka robotické stavebnice elektrodílna K Zahradě 1 Workshop 3D printing laser cutter robotics kits electronics workbench Kačice Středočeský kraj Central Bohemia"}, {"n": 16, "name": "Laboratoř B-120 · FBMI ČVUT", "lat": null, "lon": null, "acc": "students", "tools": ["print", "laser"], "region": "CZ020", "mode": "workshop", "search": "Laboratoř B-120 · FBMI ČVUT nám. Sítná 3105 Dílna 3D tisk FDM a SLA CO₂ laser sběr dat ze senzorů nám. Sítná 3105 Workshop FDM and SLA 3D printing CO₂ laser sensor data acquisition Kladno Středočeský kraj Central Bohemia"}, {"n": 17, "name": "Makerspace SPŠ Kolín", "lat": null, "lon": null, "acc": "public", "tools": ["print", "laser", "cnc"], "region": "CZ020", "mode": "workshop", "search": "Makerspace SPŠ Kolín Heverova 191 Dílna 3D tisk laser CNC soustruh frézka Heverova 191 Workshop 3D printing laser CNC lathe milling machine Kolín Středočeský kraj Central Bohemia"}, {"n": 18, "name": "Vzdělávací technické centrum Na Hejdovce · ŠAVŠ", "lat": null, "lon": null, "acc": "public", "tools": ["print"], "region": "CZ020", "mode": "course", "search": "Vzdělávací technické centrum Na Hejdovce · ŠAVŠ náměstí Míru 27 Kurzy a kroužky 3D tisk CAD automatizace robotika náměstí Míru 27 Classes 3D printing CAD automation robotics Mladá Boleslav Středočeský kraj Central Bohemia"}, {"n": 19, "name": "3D dílna · DDM Písek", "lat": null, "lon": null, "acc": "public", "tools": ["print", "laser"], "region": "CZ031", "mode": "course", "search": "3D dílna · DDM Písek Putimská 155 Kurzy a kroužky 3D tisk řezání a gravírování CO₂ laserem řezací plotr Putimská 155 Classes 3D printing CO₂ laser cutting and engraving vinyl cutter Písek Jihočeský kraj South Bohemia"}, {"n": 20, "name": "Technické kroužky · SPŠ Tábor", "lat": null, "lon": null, "acc": "students", "tools": ["print", "cnc", "solder"], "region": "CZ031", "mode": "course", "search": "Technické kroužky · SPŠ Tábor Komenského 1670 Kurzy a kroužky 3D tisk Arduino pájení výroba plošných spojů CNC obrábění Komenského 1670 Classes 3D printing Arduino soldering PCB fabrication CNC machining Tábor Jihočeský kraj South Bohemia"}, {"n": 21, "name": "3DMAC", "lat": null, "lon": null, "acc": "public", "tools": ["print", "laser"], "region": "CZ031", "mode": "service", "search": "3DMAC K. Štěcha 1207/8 Zakázková výroba 3D tisk laserové řezání gravírování 3D modelování K. Štěcha 1207/8 Staff-run service 3D printing laser cutting engraving 3D modelling České Budějovice Jihočeský kraj South Bohemia"}, {"n": 22, "name": "DuklaLabs SPŠSE", "lat": null, "lon": null, "acc": "students", "tools": ["print", "laser", "solder"], "region": "CZ031", "mode": "workshop", "search": "DuklaLabs SPŠSE Dukelská 13 Dílna 3D tisk CO₂ laser pájení opravy DPS Dukelská 13 Workshop 3D printing CO₂ laser soldering PCB repair České Budějovice Jihočeský kraj South Bohemia"}, {"n": 23, "name": "Makerspace FEL ZČU", "lat": null, "lon": null, "acc": "students", "tools": ["print", "laser", "cnc"], "region": "CZ032", "mode": "workshop", "search": "Makerspace FEL ZČU Univerzitní 26 Dílna 3D tisk laser CNC frézka elektronika osciloskopy Univerzitní 26 Workshop 3D printing laser CNC mill electronics oscilloscopes Plzeň Plzeňský kraj Plzeň"}, {"n": 24, "name": "SIT Port Dílna", "lat": null, "lon": null, "acc": "members", "tools": ["print", "cnc", "solder"], "region": "CZ032", "mode": "workshop", "search": "SIT Port Dílna TechTower, Koterovská 152 Dílna 3D tisk FDM a MSLA CNC pro DPS pájení osciloskopy ruční nářadí TechTower, Koterovská 152 Workshop FDM and MSLA 3D printing PCB CNC soldering oscilloscopes hand tools Plzeň Plzeňský kraj Plzeň"}, {"n": 25, "name": "VARY&TE FabLab", "lat": null, "lon": null, "acc": "members", "tools": ["print"], "region": "CZ041", "mode": "course", "search": "VARY&TE FabLab Dykova 1090/19, Stará Role Kurzy a kroužky 3D tisk 3D modelování robotika Dykova 1090/19, Stará Role Classes 3D printing 3D modelling robotics Karlovy Vary Karlovarský kraj Karlovy Vary"}, {"n": 26, "name": "Klubovna · Městská knihovna Ostrov", "lat": null, "lon": null, "acc": "members", "tools": ["print"], "region": "CZ041", "mode": "workshop", "search": "Klubovna · Městská knihovna Ostrov Zámecký park 224 Dílna 3D tisk virtuální realita Zámecký park 224 Workshop 3D printing virtual reality Ostrov Karlovarský kraj Karlovy Vary"}, {"n": 27, "name": "Sdílna ITV", "lat": null, "lon": null, "acc": "public", "tools": ["print"], "region": "CZ042", "mode": "workshop", "search": "Sdílna ITV Sovova 480/2 Dílna 3D tisk práce se dřevem práce s kovem Sovova 480/2 Workshop 3D printing woodworking metalworking Litoměřice Ústecký kraj Ústí nad Labem"}, {"n": 28, "name": "OtočTo – SWAP Teplice", "lat": null, "lon": null, "acc": "public", "tools": ["print"], "region": "CZ042", "mode": "workshop", "search": "OtočTo – SWAP Teplice Palackého 27, Trnovany Dílna 3D tisk opravy elektroniky vrtání broušení Palackého 27, Trnovany Workshop 3D printing electronics repair drilling grinding Teplice Ústecký kraj Ústí nad Labem"}, {"n": 29, "name": "3DPrintHub", "lat": null, "lon": null, "acc": "public", "tools": ["print", "laser"], "region": "CZ042", "mode": "workshop", "search": "3DPrintHub Resslova 1760/2 Dílna 3D tisk FDM a SLA 3D skenování laserové gravírování Resslova 1760/2 Workshop FDM and SLA 3D printing 3D scanning laser engraving Ústí nad Labem Ústecký kraj Ústí nad Labem"}, {"n": 30, "name": "DigiLab ICUK a UJEP", "lat": null, "lon": null, "acc": "public", "tools": ["print", "solder"], "region": "CZ042", "mode": "workshop", "search": "DigiLab ICUK a UJEP Pasteurova 3334/7, CEMMTECH Dílna 3D tisk pájení elektronika Arduino Raspberry Pi senzory Pasteurova 3334/7, CEMMTECH Workshop 3D printing soldering electronics Arduino Raspberry Pi sensors Ústí nad Labem Ústecký kraj Ústí nad Labem"}, {"n": 31, "name": "Krajská vědecká knihovna v Liberci", "lat": null, "lon": null, "acc": "members", "tools": ["print"], "region": "CZ051", "mode": "service", "search": "Krajská vědecká knihovna v Liberci Rumjancevova 1362/1 Zakázková výroba 3D tisk Prusa i3 MK3S PLA PETG Rumjancevova 1362/1 Staff-run service Prusa i3 MK3S 3D printing PLA PETG Liberec Liberecký kraj Liberec"}, {"n": 32, "name": "TULab", "lat": null, "lon": null, "acc": "students", "tools": ["print", "laser", "cnc"], "region": "CZ051", "mode": "workshop", "search": "TULab Hálkova 6, budova A Dílna 3D tisk laser CNC ruční nářadí Hálkova 6, budova A Workshop 3D printing laser CNC hand tools Liberec Liberecký kraj Liberec"}, {"n": 33, "name": "Žlutá ponorka – Elektro laboratoř", "lat": null, "lon": null, "acc": "public", "tools": ["print", "solder"], "region": "CZ051", "mode": "course", "search": "Žlutá ponorka – Elektro laboratoř Husova 77 Kurzy a kroužky elektronika pájení měřicí přístroje 3D tisk Husova 77 Classes electronics soldering test equipment 3D printing Turnov Liberecký kraj Liberec"}, {"n": 34, "name": "Kreativní 3D dílna · Knihovna města Hradce Králové", "lat": null, "lon": null, "acc": "public", "tools": ["print"], "region": "CZ052", "mode": "workshop", "search": "Kreativní 3D dílna · Knihovna města Hradce Králové Wonkova 1262/1a Dílna 3D tisk z filamentu a pryskyřice Fusion 360 Blender Wonkova 1262/1a Workshop filament and resin 3D printing Fusion 360 Blender Hradec Králové Královéhradecký kraj Hradec Králové"}, {"n": 35, "name": "SFÉRA · Dílna Kovu/Elektra", "lat": null, "lon": null, "acc": "public", "tools": ["solder"], "region": "CZ053", "mode": "course", "search": "SFÉRA · Dílna Kovu/Elektra Automatické mlýny 1962 Kurzy a kroužky pájení vrtačky brusky řezání plechu Automatické mlýny 1962 Classes soldering drills grinders sheet metal cutting Pardubice Pardubický kraj Pardubice"}, {"n": 36, "name": "ScienceLab / FabLab Technecium", "lat": null, "lon": null, "acc": "students", "tools": ["print", "laser", "cnc", "solder"], "region": "CZ053", "mode": "workshop", "search": "ScienceLab / FabLab Technecium Mozartova 449 Dílna pájení elektronika CNC frézka laser 3D tisk 3D skenování Mozartova 449 Workshop soldering electronics CNC mill laser 3D printing 3D scanning Pardubice Pardubický kraj Pardubice"}, {"n": 37, "name": "Půda · Městská knihovna Polička", "lat": null, "lon": null, "acc": "public", "tools": ["print", "laser", "cnc"], "region": "CZ053", "mode": "workshop", "search": "Půda · Městská knihovna Polička Palackého náměstí 64 Dílna robotika 3D tisk CNC frézka CO₂ laser Palackého náměstí 64 Workshop robotics 3D printing CNC mill CO₂ laser Polička Pardubický kraj Pardubice"}, {"n": 38, "name": "Krajská knihovna Vysočiny", "lat": null, "lon": null, "acc": "public", "tools": ["print"], "region": "CZ063", "mode": "service", "search": "Krajská knihovna Vysočiny Žižkova 4344 Zakázková výroba 3D tisk PLA PETG Žižkova 4344 Staff-run service 3D printing PLA PETG Havlíčkův Brod Kraj Vysočina Vysočina"}, {"n": 39, "name": "Laboratoř výrobních procesů · VŠPJ", "lat": null, "lon": null, "acc": "students", "tools": ["cnc"], "region": "CZ063", "mode": "workshop", "search": "Laboratoř výrobních procesů · VŠPJ Tolstého 16 Dílna CNC frézka soustružení obrábění kovů CAM Tolstého 16 Workshop CNC mill lathe metalworking CAM Jihlava Kraj Vysočina Vysočina"}, {"n": 40, "name": "Prototypová výroba · SPŠ Žďár nad Sázavou", "lat": null, "lon": null, "acc": "members", "tools": ["print"], "region": "CZ063", "mode": "service", "search": "Prototypová výroba · SPŠ Žďár nad Sázavou Studentská 1 Zakázková výroba 3D tisk FDM ABS+ Studentská 1 Staff-run service FDM 3D printing ABS+ Žďár nad Sázavou Kraj Vysočina Vysočina"}, {"n": 41, "name": "TeenLab · Městská knihovna Břeclav", "lat": null, "lon": null, "acc": "members", "tools": ["print"], "region": "CZ064", "mode": "workshop", "search": "TeenLab · Městská knihovna Břeclav Národních hrdinů 16/9 Dílna 3D tisk 3D modelování virtuální realita Národních hrdinů 16/9 Workshop 3D printing 3D modelling virtual reality Břeclav Jihomoravský kraj South Moravia"}, {"n": 42, "name": "DigiLab · Městská knihovna Hodonín", "lat": null, "lon": null, "acc": "public", "tools": ["print"], "region": "CZ064", "mode": "workshop", "search": "DigiLab · Městská knihovna Hodonín Národní třída 36 Dílna 3D tisk robotika mBot Ozobot LEGO SPIKE drony Národní třída 36 Workshop 3D printing robotics mBot Ozobot LEGO SPIKE drones Hodonín Jihomoravský kraj South Moravia"}, {"n": 43, "name": "Geniátor · klub FabLab", "lat": null, "lon": null, "acc": "public", "tools": ["print", "laser"], "region": "CZ071", "mode": "workshop", "search": "Geniátor · klub FabLab 1. máje 803/1 Dílna 3D tisk laser ruční nářadí 1. máje 803/1 Workshop 3D printing laser hand tools Olomouc Olomoucký kraj Olomouc"}, {"n": 44, "name": "IN-HUB Přerov · Kreativní dílny", "lat": null, "lon": null, "acc": "public", "tools": ["print"], "region": "CZ071", "mode": "workshop", "search": "IN-HUB Přerov · Kreativní dílny Bratrská 2 Dílna 3D tisk prototypování Bratrská 2 Workshop 3D printing prototyping Přerov Olomoucký kraj Olomouc"}, {"n": 45, "name": "ICM Uherské Hradiště", "lat": null, "lon": null, "acc": "public", "tools": ["print"], "region": "CZ072", "mode": "service", "search": "ICM Uherské Hradiště Masarykovo náměstí 21 Zakázková výroba 3D tisk PLA Masarykovo náměstí 21 Staff-run service 3D printing PLA Uherské Hradiště Zlínský kraj Zlín"}, {"n": 46, "name": "Krajská knihovna Františka Bartoše ve Zlíně", "lat": null, "lon": null, "acc": "public", "tools": ["print"], "region": "CZ072", "mode": "service", "search": "Krajská knihovna Františka Bartoše ve Zlíně Vavrečkova 7040 Zakázková výroba 3D tisk PLA Vavrečkova 7040 Staff-run service 3D printing PLA Zlín Zlínský kraj Zlín"}, {"n": 47, "name": "Kreativní dílna ROBOTA · UTB", "lat": null, "lon": null, "acc": "public", "tools": ["print", "laser"], "region": "CZ072", "mode": "workshop", "search": "Kreativní dílna ROBOTA · UTB Vavrečkova 7029 Dílna 3D tisk 3D skenování laser plotr robotika LEGO Vavrečkova 7029 Workshop 3D printing 3D scanning laser cutting plotter LEGO robotics Zlín Zlínský kraj Zlín"}, {"n": 48, "name": "Fajna Dilna", "lat": null, "lon": null, "acc": "members", "tools": ["print", "cnc"], "region": "CZ080", "mode": "workshop", "search": "Fajna Dilna Hlubinská 1183/6 Dílna 3D tisk 3D skenování CNC kovodílna truhlárna Hlubinská 1183/6 Workshop 3D printing 3D scanning CNC metalworking woodworking Ostrava Moravskoslezský kraj Moravian-Silesian"}, {"n": 49, "name": "Makerspace · Moravskoslezská vědecká knihovna v Ostravě", "lat": null, "lon": null, "acc": "public", "tools": ["print"], "region": "CZ080", "mode": "service", "search": "Makerspace · Moravskoslezská vědecká knihovna v Ostravě Prokešovo náměstí 7 Zakázková výroba 3D tisk PLA Prokešovo náměstí 7 Staff-run service 3D printing PLA Ostrava Moravskoslezský kraj Moravian-Silesian"}, {"n": 50, "name": "Knihovna Třinec", "lat": null, "lon": null, "acc": "public", "tools": ["print"], "region": "CZ080", "mode": "service", "search": "Knihovna Třinec Lidická 541 Zakázková výroba 3D tisk PLA Lidická 541 Staff-run service 3D printing PLA Třinec Moravskoslezský kraj Moravian-Silesian"}, {"n": 51, "name": "Sdílená dílna PONK", "lat": null, "lon": null, "acc": "public", "tools": ["laser", "cnc"], "region": "CZ010", "mode": "workshop", "search": "Sdílená dílna PONK Holešovice, Přístavní 49 Dílna práce se dřevem a kovem CNC laser kovářská výheň Holešovice, Přístavní 49 Workshop woodworking and metalworking CNC laser forge Praha Praha Prague"}, {"n": 52, "name": "Jesenická továrna", "lat": null, "lon": null, "acc": "public", "tools": [], "region": "CZ020", "mode": "workshop", "search": "Jesenická továrna Oráčovská 10, 270 33 Dílna dřevodílna frézka pásová pila stojanová vrtačka kotoučová bruska Oráčovská 10, 270 33 Workshop woodworking wood router band saw drill press disc sander Jesenice Středočeský kraj Central Bohemia"}, {"n": 53, "name": "3D tiskové centrum · SPTM", "lat": null, "lon": null, "acc": "members", "tools": ["print", "laser"], "region": "CZ020", "mode": "workshop", "search": "3D tiskové centrum · SPTM Sadová 2115 Dílna 3D tisk FDM a SLA laserové řezání a gravírování 3D skenování Sadová 2115 Workshop FDM and SLA 3D printing laser cutting and engraving 3D scanning Nymburk Středočeský kraj Central Bohemia"}, {"n": 54, "name": "Makeři · MDDM Úvaly", "lat": null, "lon": null, "acc": "public", "tools": ["print", "laser"], "region": "CZ020", "mode": "course", "search": "Makeři · MDDM Úvaly Vítězslava Nováka 372 Kurzy a kroužky robotika elektronika 3D tisk laserová řezačka programování Vítězslava Nováka 372 Classes robotics electronics 3D printing laser cutter programming Úvaly Středočeský kraj Central Bohemia"}, {"n": 55, "name": "3D tisk ve světě RC modelů · DDM Vimperk", "lat": null, "lon": null, "acc": "public", "tools": ["print"], "region": "CZ031", "mode": "course", "search": "3D tisk ve světě RC modelů · DDM Vimperk Smetanova 405 Kurzy a kroužky 3D tisk RC modely drony Smetanova 405 Classes 3D printing RC models drones Vimperk Jihočeský kraj South Bohemia"}, {"n": 56, "name": "Laboratoř Embedded systémů a aplikovaného výzkumu · PřF JU", "lat": null, "lon": null, "acc": "students", "tools": ["print", "laser"], "region": "CZ031", "mode": "workshop", "search": "Laboratoř Embedded systémů a aplikovaného výzkumu · PřF JU Na Sádkách, budova I, Katedra informatiky JU Dílna mikrokontroléry elektronika senzory 3D tisk FFF a SLS laserové řezání a gravírování Na Sádkách, budova I, Katedra informatiky JU Workshop microcontrollers electronics sensors FFF and SLS 3D printing laser cutting and engraving České Budějovice Jihočeský kraj South Bohemia"}, {"n": 57, "name": "3D tisk · Hudební a internetová knihovna", "lat": null, "lon": null, "acc": "members", "tools": ["print"], "region": "CZ032", "mode": "service", "search": "3D tisk · Hudební a internetová knihovna Táborská 22, Slovany Zakázková výroba 3D tisk PLA Prusa MINI Táborská 22, Slovany Staff-run service PLA 3D printing Prusa MINI Plzeň Plzeňský kraj Plzeň"}, {"n": 58, "name": "Digitální elektronika · SVČ Radovánek", "lat": null, "lon": null, "acc": "public", "tools": [], "region": "CZ032", "mode": "course", "search": "Digitální elektronika · SVČ Radovánek Sady Pětatřicátníků 3, učebna 12A Kurzy a kroužky digitální elektronika elektronické součástky programování mikroprocesorů Sady Pětatřicátníků 3, učebna 12A Classes digital electronics electronic components microprocessor programming Plzeň Plzeňský kraj Plzeň"}, {"n": 59, "name": "3D tisk pro dospělé · DDM Rokycany", "lat": null, "lon": null, "acc": "public", "tools": ["print"], "region": "CZ032", "mode": "course", "search": "3D tisk pro dospělé · DDM Rokycany Čechova 1155 Kurzy a kroužky 3D tisk 3D modelování Tinkercad Blender PrusaSlicer Čechova 1155 Classes 3D printing 3D modelling Tinkercad Blender PrusaSlicer Rokycany Plzeňský kraj Plzeň"}, {"n": 60, "name": "Sdílená dílna KV", "lat": null, "lon": null, "acc": "public", "tools": ["weld"], "region": "CZ041", "mode": "workshop", "search": "Sdílená dílna KV Závodu míru 891/111, Stará Role Dílna kovodílna svařování truhlárna soustružení lakovna kovářská výheň Závodu míru 891/111, Stará Role Workshop metalworking welding woodworking lathe paint shop forge Karlovy Vary Karlovarský kraj Karlovy Vary"}, {"n": 61, "name": "Blueprint · Knihovna Ústeckého kraje", "lat": null, "lon": null, "acc": "members", "tools": ["print"], "region": "CZ042", "mode": "workshop", "search": "Blueprint · Knihovna Ústeckého kraje W. Churchilla 3 Dílna 3D tisk Prusa a tisk z pryskyřice řezací plotr termolis ruční a aku nářadí W. Churchilla 3 Workshop Prusa and resin 3D printing cutting plotter heat press hand and cordless tools Ústí nad Labem Ústecký kraj Ústí nad Labem"}, {"n": 62, "name": "Středisko prostorových realizací · FUD UJEP", "lat": null, "lon": null, "acc": "students", "tools": ["print", "cnc", "solder", "weld"], "region": "CZ042", "mode": "workshop", "search": "Středisko prostorových realizací · FUD UJEP Pasteurova 9 Dílna CNC frézka 3D tisk pájení svařování obrábění kovů truhlárna Pasteurova 9 Workshop CNC mill 3D printing soldering welding metalworking woodworking Ústí nad Labem Ústecký kraj Ústí nad Labem"}, {"n": 63, "name": "3D kroužek · SPŠSE a VOŠ Liberec", "lat": null, "lon": null, "acc": "students", "tools": ["print"], "region": "CZ051", "mode": "workshop", "search": "3D kroužek · SPŠSE a VOŠ Liberec Masarykova 460/3 Dílna 3D tisk Prusa, Anycubic, MakerBot 3D skenování CAD Masarykova 460/3 Workshop Prusa, Anycubic and MakerBot 3D printing 3D scanning CAD Liberec Liberecký kraj Liberec"}, {"n": 64, "name": "iQFABLAB · iQLANDIA", "lat": null, "lon": null, "acc": "members", "tools": ["print", "laser"], "region": "CZ051", "mode": "course", "search": "iQFABLAB · iQLANDIA Nitranská 415/1, Centrum Babylon Kurzy a kroužky 3D tisk laserové řezání a gravírování řezací plotr robotika elektronika Nitranská 415/1, Centrum Babylon Classes 3D printing laser cutting and engraving cutting plotter robotics electronics Liberec Liberecký kraj Liberec"}, {"n": 65, "name": "Fajn dílna · SVČ Sluníčko", "lat": null, "lon": null, "acc": "public", "tools": [], "region": "CZ051", "mode": "workshop", "search": "Fajn dílna · SVČ Sluníčko Komenského 1037 Dílna dřevodílna nářadí pro práci se dřevem Komenského 1037 Workshop woodworking woodworking tools Lomnice nad Popelkou Liberecký kraj Liberec"}, {"n": 66, "name": "Raspberry Pi, ESP32 a 3D tisk · SPŠ ELIT", "lat": null, "lon": null, "acc": "students", "tools": ["print"], "region": "CZ052", "mode": "course", "search": "Raspberry Pi, ESP32 a 3D tisk · SPŠ ELIT Čs. odboje 670 Kurzy a kroužky Raspberry Pi ESP32 3D tisk elektronika Čs. odboje 670 Classes Raspberry Pi ESP32 3D printing electronics Dobruška Královéhradecký kraj Hradec Králové"}, {"n": 67, "name": "Vědárium · Bastlířská elektro dílna", "lat": null, "lon": null, "acc": "public", "tools": ["print", "solder"], "region": "CZ052", "mode": "workshop", "search": "Vědárium · Bastlířská elektro dílna Palackého 107 Dílna pájení montáž elektroniky 3D modelování 3D tisk Palackého 107 Workshop soldering electronics assembly 3D modelling 3D printing Trutnov Královéhradecký kraj Hradec Králové"}, {"n": 68, "name": "Dílna Litomyšl", "lat": null, "lon": null, "acc": "public", "tools": [], "region": "CZ053", "mode": "workshop", "search": "Dílna Litomyšl vlakové nádraží Dílna vrtačky brusky pilky pilníky drobné obrábění kovů vlakové nádraží Workshop drills grinders saws files light metalworking Litomyšl Pardubický kraj Pardubice"}, {"n": 69, "name": "Sdílený Atelier · Dílna", "lat": null, "lon": null, "acc": "public", "tools": ["print"], "region": "CZ053", "mode": "workshop", "search": "Sdílený Atelier · Dílna Na Spravedlnosti 1533 Dílna práce se dřevem ruční nářadí 3D tisk Na Spravedlnosti 1533 Workshop woodworking hand tools 3D printing Pardubice Pardubický kraj Pardubice"}, {"n": 70, "name": "Kreativní dílna · Městská knihovna Česká Třebová", "lat": null, "lon": null, "acc": "public", "tools": ["print"], "region": "CZ053", "mode": "course", "search": "Kreativní dílna · Městská knihovna Česká Třebová Pražského 452 Kurzy a kroužky 3D modelování 3D tisk robotika programování Pražského 452 Classes 3D modelling 3D printing robotics programming Česká Třebová Pardubický kraj Pardubice"}, {"n": 71, "name": "3D tisk, VR a drony · Gymnázium Havlíčkův Brod", "lat": null, "lon": null, "acc": "students", "tools": ["print"], "region": "CZ063", "mode": "workshop", "search": "3D tisk, VR a drony · Gymnázium Havlíčkův Brod Štáflova 2063 Dílna 3D tisk Bambu Lab P1S a A1 3D skenování robotika LEGO drony Fusion 360 Štáflova 2063 Workshop Bambu Lab P1S and A1 3D printing 3D scanning LEGO robotics drones Fusion 360 Havlíčkův Brod Kraj Vysočina Vysočina"}, {"n": 72, "name": "Klub 3D tisku · Městská knihovna Velká Bíteš", "lat": null, "lon": null, "acc": "public", "tools": ["print"], "region": "CZ063", "mode": "course", "search": "Klub 3D tisku · Městská knihovna Velká Bíteš Masarykovo náměstí 67 Kurzy a kroužky 3D tisk 3D modelování příprava modelů k tisku Masarykovo náměstí 67 Classes 3D printing 3D modelling slicing Velká Bíteš Kraj Vysočina Vysočina"}, {"n": 73, "name": "Kreatárium · KJM Líšeň", "lat": null, "lon": null, "acc": "public", "tools": ["print", "laser"], "region": "CZ064", "mode": "workshop", "search": "Kreatárium · KJM Líšeň Líšeň, Jírova 2 Dílna laserové řezání a gravírování TOOCA L1 3D tisk řezací plotr Cricut Maker 4 lis Líšeň, Jírova 2 Workshop laser cutting and engraving (TOOCA L1) 3D printing Cricut Maker 4 cutting plotter press Brno Jihomoravský kraj South Moravia"}, {"n": 74, "name": "InnoLab · SVČ Dúbrava", "lat": null, "lon": null, "acc": "public", "tools": ["print", "laser"], "region": "CZ064", "mode": "workshop", "search": "InnoLab · SVČ Dúbrava Horní Valy 3655/2, Klub mladých Dílna 3D tisk 3D skenování laserové řezání a gravírování Horní Valy 3655/2, Klub mladých Workshop 3D printing 3D scanning laser cutting and engraving Hodonín Jihomoravský kraj South Moravia"}, {"n": 75, "name": "Otevřená dílna · SVČ Rosice", "lat": null, "lon": null, "acc": "public", "tools": ["print", "laser", "solder"], "region": "CZ064", "mode": "workshop", "search": "Otevřená dílna · SVČ Rosice Kaštanová ev. č. 231 Dílna 3D tisk laserové gravírování pájecí stanice dřevodílna Kaštanová ev. č. 231 Workshop 3D printing laser engraving soldering stations woodworking Rosice Jihomoravský kraj South Moravia"}, {"n": 76, "name": "FABRICKA", "lat": null, "lon": null, "acc": "public", "tools": ["print", "laser", "solder", "weld"], "region": "CZ071", "mode": "workshop", "search": "FABRICKA Balcárkova 35 Dílna 3D tisk laserové řezání a gravírování pájení elektroniky svařování práce se dřevem a kovem Balcárkova 35 Workshop 3D printing laser cutting and engraving electronics soldering welding woodworking and metalworking Olomouc Olomoucký kraj Olomouc"}, {"n": 77, "name": "Městská knihovna Prostějov", "lat": null, "lon": null, "acc": "members", "tools": ["print"], "region": "CZ071", "mode": "service", "search": "Městská knihovna Prostějov Skálovo nám. 6 Zakázková výroba 3D tisk Prusa MINI+ a MK4S PLA Skálovo nám. 6 Staff-run service 3D printing on Prusa MINI+ and MK4S PLA Prostějov Olomoucký kraj Olomouc"}, {"n": 78, "name": "Knihovna Kroměřížska", "lat": null, "lon": null, "acc": "public", "tools": ["print", "laser"], "region": "CZ072", "mode": "service", "search": "Knihovna Kroměřížska Slovanské nám. 3920 Zakázková výroba 3D tisk Prusa MK4 PLA laserové gravírování řezací plotr Slovanské nám. 3920 Staff-run service 3D printing on Prusa MK4 PLA laser engraving cutting plotter Kroměříž Zlínský kraj Zlín"}, {"n": 79, "name": "T-klub · Městská knihovna Nový Jičín", "lat": null, "lon": null, "acc": "public", "tools": ["print"], "region": "CZ080", "mode": "service", "search": "T-klub · Městská knihovna Nový Jičín Husova 2 Zakázková výroba 3D tisk Prusa i3 MK3S PETG Husova 2 Staff-run service 3D printing on Prusa i3 MK3S PETG Nový Jičín Moravskoslezský kraj Moravian-Silesian"}, {"n": 80, "name": "FEI Innovation Hub · VŠB-TUO", "lat": null, "lon": null, "acc": "students", "tools": ["print", "solder"], "region": "CZ080", "mode": "workshop", "search": "FEI Innovation Hub · VŠB-TUO 17. listopadu 2172/15, Poruba Dílna 3D tisk Prusa pájení elektroniky měření a generování signálů vestavěné systémy 17. listopadu 2172/15, Poruba Workshop 3D printing on Prusa machines electronics soldering signal measurement and generation embedded systems Ostrava Moravskoslezský kraj Moravian-Silesian"}], "districts": [], "of": "z", "national": true};
 const P=D.places;
 const BOX=Object.assign({w:1000,h:760},D.box);
 const X=lon=>(lon-BOX.lon0)/(BOX.lon1-BOX.lon0)*BOX.w;
@@ -1077,6 +1459,7 @@ P.filter(p=>!D.national&&p.lat!=null&&p.lon!=null).forEach(p=>{
 const finder=document.getElementById("finder");
 const search=document.getElementById("workshop-search");
 const choices=[...finder.querySelectorAll('[name="access"]')];
+const tools=[...finder.querySelectorAll('[name="tool"]')];
 const jump=finder.querySelector(".jump");
 const reset=finder.querySelector('[type="reset"]');
 const list=document.getElementById("places");
@@ -1089,6 +1472,7 @@ const cityLinks=[...document.querySelectorAll(".cities a:not([aria-current])")].
 const region=document.getElementById("region");
 const handsOn=document.getElementById("hands-on");
 const regions=[...svg.querySelectorAll(".region")];
+const captions=new Map([...svg.querySelectorAll(".region-name")].map(label=>[label.dataset.for,label]));
 
 // Match both languages without accents. Fold common task names and machine names
 // together, but don't treat a 3D scanner or embroidery machine as a printer or mill.
@@ -1107,7 +1491,7 @@ function fold(value){
 
 const entries=P.map(p=>{
   const raw=normalize(p.search);
-  return {card:document.getElementById("m"+p.n),pin:pins[p.n],region:p.region,mode:p.mode,access:p.acc,keywords:raw+" "+fold(raw)};
+  return {card:document.getElementById("m"+p.n),pin:pins[p.n],region:p.region,mode:p.mode,tools:p.tools,access:p.acc,keywords:raw+" "+fold(raw)};
 });
 function highlight(entry,on){
   entry.card.classList.toggle("on",on);
@@ -1133,11 +1517,12 @@ for(const group of regions){
     if(group.getAttribute("aria-disabled")==="true")return;
     const code=group.dataset.region;
     region.value=region.value===code?"":code;
-    apply();
+    apply(true);
     if(region.value&&matchMedia("(max-width:939px)").matches)jump.click();
     else if(heading.getBoundingClientRect().top<88)heading.scrollIntoView({block:"start"});
   }
   group.addEventListener("click",selectRegion);
+  captions.get(group.dataset.region).addEventListener("click",selectRegion);
   group.addEventListener("keydown",event=>{
     if(event.key==="Enter"||event.key===" "){
       event.preventDefault();
@@ -1146,14 +1531,16 @@ for(const group of regions){
   });
 }
 
-function apply(){
+function apply(updateURL=false){
   const terms=fold(normalize(search.value)).split(" ").filter(Boolean);
   const selected=choices.filter(input=>input.checked).map(input=>input.value);
+  const required=tools.filter(input=>input.checked).map(input=>input.value);
   let count=0,mapped=0;
   const counts={};
   for(const entry of entries){
     const match=(!selected.length||selected.includes(entry.access)) &&
       (!handsOn?.checked||entry.mode==="workshop") &&
+      required.every(tool=>entry.tools.includes(tool)) &&
       terms.every(term=>entry.keywords.includes(term));
     if(match&&entry.region)counts[entry.region]=(counts[entry.region]||0)+1;
     const show=match&&(!region?.value||entry.region===region.value);
@@ -1174,9 +1561,10 @@ function apply(){
     group.setAttribute("aria-label",group.dataset.name+" · "+n);
     group.setAttribute("aria-pressed",String(active));
     group.setAttribute("aria-disabled",String(!n&&!active));
+    captions.get(code).classList.toggle("unavailable",!n&&!active);
     group.setAttribute("tabindex",n||active?"0":"-1");
   }
-  reset.hidden=!search.value&&!selected.length&&!region?.value&&!handsOn?.checked;
+  reset.hidden=!search.value&&!selected.length&&!required.length&&!region?.value&&!handsOn?.checked;
   jump.hidden=count===0;
   results.hidden=D.national?!Object.keys(counts).length:count===0;
   mapPanel.hidden=!D.national&&mapped===0;
@@ -1188,18 +1576,25 @@ function apply(){
   const params=new URLSearchParams();
   if(search.value.trim())params.set("q",search.value.trim());
   for(const access of selected)params.append("access",access);
+  for(const tool of required)params.append("tool",tool);
   for(const [link,path] of cityLinks)link.href=path+(params.toString()?"#find?"+params:"");
   if(region){
     heading.textContent=region.value?region.selectedOptions[0].textContent:defaultHeading;
     if(region.value)params.set("region",region.value);
     if(handsOn.checked)params.set("hands","1");
   }
+  const fragment=params.toString()?"#find?"+params:"";
   for(const link of languageLinks){
-    link.dataset.filters=params.toString()?"#find?"+params:"";
-    link.hash=link.dataset.filters;
+    link.dataset.filters=fragment;
+    link.hash=fragment;
+  }
+  // Keep the current selection shareable without adding a history step per keystroke.
+  if(updateURL && location.hash!==fragment){
+    history.replaceState(history.state,"",location.pathname+location.search+fragment);
   }
 }
-if(location.hash.startsWith("#find?")){
+function restoreFilters(){
+  if(!location.hash.startsWith("#find?"))return;
   const params=new URLSearchParams(location.hash.slice(6));
   search.value=params.get("q")||"";
   if(region){
@@ -1208,20 +1603,31 @@ if(location.hash.startsWith("#find?")){
     handsOn.checked=params.get("hands")==="1";
   }
   for(const input of choices)input.checked=params.getAll("access").includes(input.value);
-  history.replaceState(history.state,"",location.pathname+location.search);
+  for(const input of tools)input.checked=params.getAll("tool").includes(input.value);
 }
-finder.addEventListener("input",apply);
+finder.addEventListener("input",()=>apply(true));
 finder.addEventListener("reset",()=>{
-  requestAnimationFrame(()=>{apply();search.focus()});
+  requestAnimationFrame(()=>{apply(true);search.focus()});
 });
 finder.addEventListener("submit",e=>{
   e.preventDefault();
   if(!jump.hidden)jump.click();
 });
+const edit=list.querySelector(".text-action");
+for(const [link,target] of [[jump,heading],[edit,search]]){
+  link.addEventListener("click",e=>{
+    if(!location.hash.startsWith("#find?")||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:"start"});
+  });
+}
 finder.hidden=false;
-list.querySelector(".text-action").hidden=false;
+edit.hidden=false;
+restoreFilters();
 apply();
-window.addEventListener("pageshow",apply);
+window.addEventListener("hashchange",()=>{restoreFilters();apply()});
+window.addEventListener("pageshow",()=>apply());
 </script>
 </body>
 </html>

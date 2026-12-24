@@ -90,14 +90,18 @@ The national map at `/dilny/cesko/` counts matching places per region. Selecting
 It reuses the Prague and Brno records from `gen.py` and adds `tools/pages/regions/places.json`.
 When adding a place, include its region code, address, website, access rules and equipment in both languages.
 Use `workshop` for hands-on access, `course` for organised classes and `service` for staff-operated equipment.
+Append new records to preserve numbered links. For a new Prague or Brno location include a `pin` object
+with its city-specific `n`, latitude `lat` and longitude `lon`. Brno reserves number 5 for the relocation notice.
 The SVG boundaries in `regions/paths.json` are adapted from Jindra Lacko's regional map (see `regions/LICENSE.txt`).
 
 City maps use approximate positions. A workshop without a published address stays in the list without a pin.
 Selecting several access categories shows their union. Clearing them includes all categories.
-The area switch carries search and access filters in a URL fragment. The language switch also keeps the region and hands-on selection.
+Equipment checkboxes require all selected machines. They use equipment tags, independent of the text search.
+Share the filtered view by copying the URL, e.g. `/dilny/cesko/#find?access=public&tool=print&tool=solder&hands=1`.
+The area switch carries search, access and equipment filters. The language switch also keeps the region and hands-on selection.
 
-Check both languages after editing the data. A public laser search in Prague should find NTK and HW Lab.
-Public 3D printing in Brno should find KJM. Check that clearing filters restores the full list and that
+Check both languages after editing the data. A public laser search in Prague should find NTK, HW Lab and PONK.
+Public 3D printing in Brno should find both KJM branches. Check that clearing filters restores the full list and that
 the Brno relocation notice at `#m5` remains separate from the results.
 
 ## Editing tips

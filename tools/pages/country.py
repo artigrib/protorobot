@@ -29,6 +29,13 @@ TYPES = {
     'service': ('Zakázková výroba', 'Staff-run service'),
 }
 
+SHORT = {
+    'CZ010': 'PHA', 'CZ020': 'STČ', 'CZ031': 'JHČ', 'CZ032': 'PLK',
+    'CZ041': 'KVK', 'CZ042': 'ULK', 'CZ051': 'LBK', 'CZ052': 'HKK',
+    'CZ053': 'PAK', 'CZ063': 'VYS', 'CZ064': 'JHM', 'CZ071': 'OLK',
+    'CZ072': 'ZLK', 'CZ080': 'MSK',
+}
+
 TEXT = {
     'cs': dict(title='Kde stavět v Česku | PROTO ROBOT',
                desc='Najděte dílnu, fablab nebo 3D tisk ve všech 14 krajích Česka. Vyberte si podle města, vybavení a podmínek vstupu.',
@@ -76,6 +83,16 @@ def overview(prague, brno):
     return dict(P=places, dir='dilny/cesko', geo=dict(national=True), **labels)
 
 
+def city_pins(places, city):
+    """Project new national entries onto a city map without changing existing IDs."""
+    for place in places:
+        if place['city'] == city and 'pin' in place:
+            local = dict(place)
+            del local['region']
+            local.update(local.pop('pin'))
+            yield local
+
+
 def region_name(code, lang):
     return REGIONS[code][lang == 'en']
 
@@ -99,7 +116,7 @@ def drawing(lang):
         tx, ty = (290, 245) if code == 'CZ010' else (x, y+50)
         if code == 'CZ020':
             tx = 391
-        captions.append(f'<text class="region-name" x="{tx}" y="{ty}" aria-hidden="true">{caption}</text>')
+        captions.append(f'''<text class="region-name" x="{tx}" y="{ty}" data-for="{code}" aria-hidden="true"><tspan>{caption}</tspan><tspan class="short">{SHORT[code]}</tspan></text>''')
         svg.append(f'''<g class="region" data-region="{code}" data-name="{name}" role="button" aria-label="{name}" aria-pressed="false" tabindex="0" aria-controls="cards">
   <title>{name}</title><path d="{paths[code]}" fill-rule="evenodd"/>
   <circle cx="{x}" cy="{y}" r="26"/>

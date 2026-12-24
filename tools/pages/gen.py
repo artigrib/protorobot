@@ -17,7 +17,8 @@ T = {
   show_list="Seznam", reset="Zrušit filtry", edit="Upravit filtry", results="Nalezeno",
   empty="Žádná dílna neodpovídá výběru. Zkuste jiné vybavení nebo změňte přístup.",
   unmapped="V seznamu je i dílna bez zveřejněné adresy.",
-  checked="ověřeno 30. 10. 2026", active="aktivních míst",
+  checked="doplněno 24. 12. 2026", active="aktivních míst",
+  equipment_label="Vybavení", equipment_note="vše vybrané",
   hmap="Mapa", mapnote="Schéma není v měřítku. Výběrem čísla přejdete na detail dílny. Odkaz Mapy ukáže cestu, pokud známe adresu.",
   hlist="Místa", of="z", hlore="Pražská maker scéna v čase",
   web="web", maps="Mapy", src="zdroje",
@@ -45,7 +46,8 @@ T = {
   show_list="View list", reset="Clear filters", edit="Edit filters", results="Showing",
   empty="No matching workshops. Try different equipment or change the access filter.",
   unmapped="The list includes a workshop with no published address.",
-  checked="checked 30 Oct 2026", active="active places",
+  checked="updated 24 Dec 2026", active="active places",
+  equipment_label="Equipment", equipment_note="match all",
   hmap="Map", mapnote="Select a number to see workshop details. The map is schematic. Use the Maps link for directions where an address is available.",
   hlist="Places", of="of", hlore="Prague's maker scene over time",
   web="website", maps="Maps", src="sources",
@@ -127,10 +129,10 @@ P_BRNO = [
 PRAHA_GEO = dict(offsets={2:[-53,-14],8:[57,-5]},box=dict(lon0=14.372,lon1=14.498,lat0=50.054,lat1=50.122),
   rivers=[dict(name="VLTAVA",lat=50.0745,lon=14.4065,rot=-80,pts=[[50.054,14.4165],[50.060,14.4160],[50.0665,14.4165],[50.0725,14.4135],[50.0790,14.4120],[50.0865,14.4115],[50.0910,14.4140],[50.0935,14.4200],[50.0948,14.4290],[50.0968,14.4375],[50.1010,14.4480],[50.1045,14.4605],[50.1090,14.4610],[50.1110,14.4520],[50.1135,14.4380],[50.1140,14.4240],[50.1125,14.4080],[50.1150,14.3960],[50.1220,14.3920]])],
   dpos=[[50.1055,14.4210],[50.0985,14.3900],[50.0740,14.3910],[50.0905,14.4240],[50.0800,14.4600],[50.0725,14.4470],[50.0670,14.3990],[50.0590,14.4420],[50.0960,14.4600]])
-BRNO_GEO = dict(offsets={1:[-72,20],4:[31,15]},box=dict(lon0=16.540,lon1=16.650,lat0=49.170,lat1=49.245),
+BRNO_GEO = dict(offsets={1:[-72,20],2:[28,0],4:[31,15]},box=dict(lon0=16.540,lon1=16.702,lat0=49.170,lat1=49.245),
   rivers=[dict(name="SVRATKA",lat=49.1880,lon=16.5870,rot=-55,pts=[[49.245,16.548],[49.236,16.552],[49.228,16.552],[49.219,16.558],[49.211,16.566],[49.204,16.572],[49.197,16.578],[49.191,16.585],[49.184,16.594],[49.178,16.604],[49.172,16.615],[49.170,16.625]]),
           dict(name="SVITAVA",lat=49.2160,lon=16.6285,rot=-85,pts=[[49.245,16.622],[49.236,16.626],[49.227,16.629],[49.218,16.629],[49.209,16.631],[49.200,16.632],[49.191,16.634],[49.182,16.636],[49.172,16.636]])],
-  dpos=[[49.2320,16.5870],[49.2130,16.5690],[49.2040,16.5990],[49.2040,16.6180],[49.1870,16.6060],[49.2230,16.6130],[49.1950,16.5760],[49.2350,16.5640]])
+  dpos=[[49.2320,16.5870],[49.2130,16.5690],[49.2040,16.5990],[49.2040,16.6180],[49.1870,16.6060],[49.2230,16.6130],[49.1950,16.5760],[49.2350,16.5640],[49.2170,16.6770]])
 CITIES = {
  "praha": dict(P=P_PRAHA, geo=PRAHA_GEO, dir="dilny",
    cs=dict(districts=["Holešovice","Dejvice","Strahov","Staré Město","Žižkov","Vinohrady","Smíchov","Nusle","Karlín"]),
@@ -138,20 +140,20 @@ CITIES = {
  "brno": dict(P=P_BRNO, geo=BRNO_GEO, dir="dilny/brno",
    notice_id="m5", notice_url="https://stehovani.fablabbrno.cz/hobbylab/",
    cs=dict(title="Kde stavět v Brně: FabLab, hackerspace a dílny | PROTO ROBOT", desc="Mapa brněnských dílen, kde se dá tisknout, pájet, řezat laserem a stavět roboty: FabLab Brno, base48, makerspace v knihovně, strojLAB na VUT. Kdo tam smí a co tam je.",
-     h1b="v Brně", active="aktivní místa", hlore="Brněnská maker scéna v čase", checked="ověřeno 13. 11. 2026",
+     h1b="v Brně", hlore="Brněnská maker scéna v čase",
      notice_title="Hobbylab se stěhuje", notice_link="Oznámení FabLabu Brno", notice_date="ověřeno 20. 12. 2026",
      notice="Dílna v Rousínově ukončila provoz 18. prosince 2026. Stroje se přesouvají na brněnské výstaviště. Novou společnou dílnu tam FabLab Brno plánuje otevřít na jaře 2027.",
-     districts=["Královo Pole","Žabovřesky","střed","Zábrdovice","Štýřice","Černá Pole","Pisárky","Medlánky"],
+     districts=["Královo Pole","Žabovřesky","střed","Zábrdovice","Štýřice","Černá Pole","Pisárky","Medlánky","Líšeň"],
      timeline=[("2010","Vzniká base48, druhý český hackerspace. Spolek zapsán 6. srpna, jméno podle čísla domu, kde začínal.",""),
        ("2016","Vzniká Hobbylab, řemeslná dílna na dřevo a kov. Na FSI VUT se otevírá studentům strojLAB.",""),
        ("2017","JIC otevírá FabLab Brno v Technologickém parku: 182 m², stroje za 3 miliony od kraje a Honeywellu.",""),
        ("2019","Z FabLabu vyjíždí FabLab Experience, pojízdná dílna o 44 m² s laserem, tiskárnami a robotickou rukou. Hobbylab se stěhuje do Rousínova.",""),
        ("2026","strojLAB otevírá nový prostor v hlavní budově FSI. Knihovna Jiřího Mahena provozuje makerspace v IN-centru na náměstí Svobody.","now")]),
    en=dict(title="Where to build in Brno: FabLab, hackerspace and workshops | PROTO ROBOT", desc="A map of Brno workshops where you can 3D print, solder, laser cut and build robots: FabLab Brno, base48, the library makerspace, strojLAB at VUT. Who can use them and what they have.",
-     h1b="in Brno", hlore="Brno's maker scene over time", checked="checked 13 Nov 2026",
+     h1b="in Brno", hlore="Brno's maker scene over time",
      notice_title="Hobbylab is moving", notice_link="FabLab Brno announcement", notice_date="checked 20 Dec 2026",
      notice="The Rousínov workshop closed on 18 December 2026. Its equipment is moving to the Brno Exhibition Centre, where FabLab Brno plans to open a shared workshop in spring 2027.",
-     districts=["Královo Pole","Žabovřesky","centre","Zábrdovice","Štýřice","Černá Pole","Pisárky","Medlánky"],
+     districts=["Královo Pole","Žabovřesky","centre","Zábrdovice","Štýřice","Černá Pole","Pisárky","Medlánky","Líšeň"],
      timeline=[("2010","base48 opens, the second Czech hackerspace. Registered on 6 August, named after the house number where it started.",""),
        ("2016","Hobbylab opens, a craft workshop for wood and metal. strojLAB opens to students at FME VUT.",""),
        ("2017","JIC opens FabLab Brno in the Technology Park: 182 m², CZK 3M of machines funded by the region and Honeywell.",""),
@@ -161,6 +163,25 @@ CITIES = {
 }
 
 CITIES["cesko"] = country.overview(P_PRAHA, P_BRNO)
+P_PRAHA.extend(country.city_pins(CITIES["cesko"]["P"], "Praha"))
+P_BRNO.extend(country.city_pins(CITIES["cesko"]["P"], "Brno"))
+
+# Czech and English labels, then the keyword used in the English equipment tags.
+EQUIPMENT = {
+    "print": ("3D tisk", "3D printing", "3d print"),
+    "laser": ("Laser", "Laser", "laser"),
+    "cnc": ("CNC", "CNC", "cnc"),
+    "solder": ("Pájení", "Soldering", "solder"),
+    "weld": ("Svařování", "Welding", "weld"),
+}
+
+
+def equipment_tags(place):
+    # Match the bilingual equipment list only. An embroidery machine does not
+    # satisfy the CNC shortcut, nor does a 3D scanner imply access to a printer.
+    tags = [s.casefold() for s in place["en"]["gear"]]
+    return [key for key, (_, _, token) in EQUIPMENT.items()
+            if any(token in tag and "embroidery" not in tag for tag in tags)]
 
 
 def workshop_data(place):
@@ -171,6 +192,7 @@ def workshop_data(place):
         info = place[lang]
         terms.extend([info["area"], info["kind"], *info["gear"]])
     data = {key: place[key] for key in ("n", "name", "lat", "lon", "acc")}
+    data["tools"] = equipment_tags(place)
     if "region" in place:
         data.update(region=place["region"], mode=place["type"])
         terms.extend((place["city"], *country.REGIONS[place["region"]][:2]))
@@ -243,6 +265,10 @@ for city, C in CITIES.items():
     rep["country_label"] = "Celé Česko" if lang == "cs" else "Czechia"
     rep["cities"] = "Oblast" if lang == "cs" else "Area"
     rep["region_filter"] = country.filters(t,lang) if national else ""
+    rep["equipment_filter"] = "".join(
+        f'<label class="tool"><input type="checkbox" name="tool" value="{key}">{names[lang == "en"]}</label>'
+        for key, names in EQUIPMENT.items() if any(key in p["tools"] for p in data)
+    )
     rep["mode_filter"] = (f'<label class="hands-on"><input type="checkbox" id="hands-on">{t["own"]}</label>'
                           if national else "")
     rep["map_height"] = "600" if national else "760"
