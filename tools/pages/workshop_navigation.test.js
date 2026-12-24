@@ -501,6 +501,10 @@ function exercisePage(html,path,Params,extraCity=false){
   checkMatches("knihovna laser",brno?[]:[2]);
   checkMatches("library makerspace VR",brno?[3]:[]);
   checkMatches("library workshop CNC",[]);
+  // Manufacturing/material abbreviations are complete tokens, not parts of brands.
+  for(const query of ["ABS","abs","ABS 3D tisk","PLA","PETG","FDM","SLA","MSLA","SLS","CAD","CAM","TPU","ASA"])checkMatches(query,[]);
+  checkMatches("FPGA",brno?[]:[8]);
+  checkMatches("IoT",brno?[1]:[]);
   checkMatches("library workshop embroidery",[]);
   // Access phrases describe the published access category, not price or unrestricted entry.
   for(const query of ["public access","access for the public","access for public","veřejný přístup","přístup pro veřejnost"]){
