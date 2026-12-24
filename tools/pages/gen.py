@@ -181,7 +181,7 @@ P_BRNO.extend(country.city_pins(CITIES["cesko"]["P"], "Brno"))
 EQUIPMENT = {
     "print": ("3D tisk", "3D printing", "3d print"),
     "laser": ("Laser", "Laser", "laser"),
-    "cnc": ("CNC", "CNC", "cnc"),
+    "cnc": ("CNC obrábění", "CNC machining", "cnc"),
     "solder": ("Pájení", "Soldering", "solder"),
     "weld": ("Svařování", "Welding", "weld"),
 }

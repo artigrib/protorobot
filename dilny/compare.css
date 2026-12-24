@@ -164,8 +164,8 @@ html:has(#comparison[open]) { overflow:hidden }
 @media(max-width:680px) {
   #comparison { --pad:14px;max-height:95dvh;width:calc(100vw - 12px);border-radius:18px }
   .compare-head { gap:6px;flex-wrap:wrap }
-  .compare-head h2 { font-size:24px;flex:1;min-width:0 }
-  #comparison #compare-copy { order:4;font-size:14px;min-height:44px }
+  .compare-head h2 { font-size:24px }
+  #comparison #compare-copy { padding-inline:12px;font-size:14px }
   .compare-info { padding-block:8px 12px;font-size:13px }
   .compare-grid { --row-width:92px;--place-width:clamp(186px,55vw,235px) }
   #comparison th,#comparison td { padding:12px 10px;font-size:14px }
@@ -177,6 +177,10 @@ html:has(#comparison[open]) { overflow:hidden }
   #selection-bar { font-size:14px;gap:12px;padding-left:14px }
   #selection-bar button { font-size:13px }
   #compare-open { padding-inline:14px;gap:5px }
+}
+@media(max-width:520px) {
+  .compare-head h2 { flex-basis:100% }
+  #comparison #compare-copy { margin-right:auto }
 }
 @media(max-width:380px) {
   #selection-bar { gap:9px;padding-left:12px }
