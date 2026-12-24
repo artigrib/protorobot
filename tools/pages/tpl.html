@@ -326,8 +326,8 @@ const list=document.getElementById("places");
 const edit=list.querySelector(".text-action");
 const results=document.querySelector(".results");
 const mapPanel=document.querySelector(".map-panel");
-const otherCity=document.querySelector(".cities a:not([aria-current])");
-const cityPath=otherCity.getAttribute("href");
+const otherCities=[...document.querySelectorAll(".cities a:not([aria-current])")]
+  .map(link=>[link,link.getAttribute("href")]);
 const currentCity=document.querySelector(".cities a[aria-current]");
 const currentCityPath=currentCity.getAttribute("href");
 
@@ -476,13 +476,13 @@ function apply(){
   if(focusLost||(count===0&&(results.contains(active)||active===jump))||
     (reset.hidden&&active===reset)||(clearAccess.hidden&&active===clearAccess))search.focus();
 
-  // Both city links keep the filter fragment. Selecting the current city
+  // All area links keep the filter fragment. Selecting the current city
   // must not discard the shareable URL or the current page query string.
   const params=new URLSearchParams();
   if(search.value.trim())params.set("q",search.value.trim());
   for(const access of selected)params.append("access",access);
   const fragment=params.toString()?"#find?"+params:"";
-  otherCity.href=cityPath+fragment;
+  for(const [link,path] of otherCities)link.href=path+fragment;
   currentCity.href=currentCityPath+location.search+fragment;
   return fragment;
 }

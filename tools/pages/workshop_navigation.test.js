@@ -2,7 +2,7 @@
 const {test}=require("node:test");
 const fs=require("node:fs");
 const path=require("node:path");
-function exercisePage(html,path,Params){
+function exercisePage(html,path,Params,extraCity=false){
   const check=(condition,message)=>{if(!condition)throw Error(path+": "+message)};
   const listSection=html.match(/<section id="places"[\s\S]*?<\/section>/)[0];
   check(listSection.includes('id="unmapped"'),"address note belongs to list");
@@ -37,9 +37,12 @@ function exercisePage(html,path,Params){
     get("m"+p.n).querySelector(".access").textContent=card.match(/<span class="access">([^<]+)<\/span>/)[1];
   }
   const finder=get("finder"),search=get("workshop-search"),list=get("places"),panel=new Element("panel"),results=new Element("results"),city=new Element("city"),currentCity=new Element("currentCity"),skip=new Element("skip");
+  const country=new Element("country");country.attrs.href=path.startsWith("en/")?"/en/dilny/cesko/":"/dilny/cesko/";
+  const countryPath=country.attrs.href;
   list.dataset.mapAction=label;city.attrs.href="/other/";currentCity.attrs.href="/";finder.inputs=["public","members","students"].map(value=>Object.assign(new Element("checkbox"),{value,checked:false}));
   const document={getElementById:get,createElement:t=>new Element(t),createElementNS:(ns,t)=>new Element(t),get activeElement(){return active},
-    querySelector:k=>({".skip":skip,".results":results,".map-panel":panel,".cities a:not([aria-current])":city,".cities a[aria-current]":currentCity}[k])};
+    querySelectorAll:k=>k===".cities a:not([aria-current])"?(extraCity?[country,city]:[city]):[],
+    querySelector:k=>({".skip":skip,".results":results,".map-panel":panel,".cities a:not([aria-current])":extraCity?country:city,".cities a[aria-current]":currentCity}[k])};
   const location={hash:"#find?q=laser&access=public",pathname:"/",search:"?ref=test"};
   const events={},writes=[],state={keep:true};
   const history={state,replaceState(next,title,url){
@@ -52,6 +55,7 @@ function exercisePage(html,path,Params){
   check(search.value==="laser"&&finder.inputs[0].checked,"direct filter URL restored");
   check(location.hash==="#find?q=laser&access=public"&&writes.length===0,"initial URL retained");
   check(currentCity.href==="/?ref=test"+location.hash,"current city keeps direct filter URL and query string");
+  if(extraCity)check(country.href===countryPath+location.hash&&city.href==="/other/"+location.hash,"all destinations keep direct filter URL");
   // Skipping the header must not replace the filter fragment with #main.
   check(skip.click().defaultPrevented&&active===get("main")&&active.scrolled,"filtered skip link focuses main without discarding filters");
   check(location.hash==="#find?q=laser&access=public"&&writes.length===0,"skip preserves shareable filter URL and history");
@@ -66,11 +70,13 @@ function exercisePage(html,path,Params){
   search.value="";finder.inputs.forEach(input=>input.checked=false);finder.fire("input");
   check(location.hash===""&&writes.at(-1)==="/?ref=test","clearing filters preserves query string");
   check(city.href==="/other/"&&currentCity.href==="/?ref=test","clearing filters removes both city fragments");
+  if(extraCity)check(country.href===countryPath,"clearing filters removes country fragment");
   check(!skip.click().defaultPrevented,"unfiltered skip link keeps native navigation");
   search.value="pájení & CNC";finder.inputs[1].checked=true;finder.fire("input");
   const saved=location.hash;
   check(saved==="#find?q=p%C3%A1jen%C3%AD+%26+CNC&access=members"&&city.href==="/other/"+saved,"current URL and city link agree");
   check(currentCity.href==="/?ref=test"+saved,"current city shares edited filters");
+  if(extraCity)check(country.href===countryPath+saved,"country shares edited filters");
   const writeCount=writes.length;
   finder.fire("input");
   check(writes.length===writeCount,"unchanged filter does not rewrite URL");
@@ -592,6 +598,7 @@ function exercisePage(html,path,Params){
   check(search.value==="laser"&&finder.inputs.every(input=>!input.checked),"recovery preserves equipment and clears only access");
   check(active===search&&clearAccess.hidden,"recovery returns focus and hides action");
   check(location.hash==="#find?q=laser"&&city.href==="/other/#find?q=laser"&&currentCity.href==="/?ref=test#find?q=laser","recovery preserves shareable search across cities");
+  if(extraCity)check(country.href===countryPath+"#find?q=laser","recovery preserves shareable search for country");
   check(JSON.stringify(places.filter((p,i)=>!entries[i].card.hidden).map(p=>p.n))===JSON.stringify(brno?[1]:[2,3,5]),"recovery restores matching cards");
   checkMatches("not-a-real-tool-987",[],["public"]);
   check(clearAccess.hidden,"no access recovery for unknown equipment");
@@ -614,6 +621,7 @@ function exercisePage(html,path,Params){
     check(entries.every(entry=>!entry.card.hidden)&&!results.hidden&&!panel.hidden,"empty URL restores all cards and map");
     check(entries.filter(entry=>entry.pin).every(entry=>entry.pin.attrs["aria-hidden"]==="false"&&entry.pin.attrs.tabindex==="0"),"empty URL restores all map pins");
     check(city.href==="/other/"&&currentCity.href==="/?ref=test","empty URL clears both city filter links");
+    if(extraCity)check(country.href===countryPath,"empty URL clears country filter link");
     check(location.hash===""&&writes.length===beforeHistory,"history restoration does not rewrite URL");
   }
   checkUnfilteredHistory();
@@ -626,6 +634,9 @@ function exercisePage(html,path,Params){
 }
 for(const page of ["dilny/index.html","dilny/brno/index.html","en/dilny/index.html","en/dilny/brno/index.html"]){
   test(page+" search, map/list focus, unlocated workshop and badge contrast",()=>{
-    exercisePage(fs.readFileSync(path.join(__dirname,"../..",page),"utf8"),page,URLSearchParams);
+    const html=fs.readFileSync(path.join(__dirname,"../..",page),"utf8");
+    exercisePage(html,page,URLSearchParams);
+    // The country overview introduces another destination before the other city.
+    exercisePage(html,page,URLSearchParams,true);
   });
 }
