@@ -215,7 +215,7 @@ function exercisePage(html,path,Params,extraCity=false){
   for(const query of ["3D scan","3D scanning","3D scanner","3D skener","3-D skenování","3D skenovat"])
     checkMatches(query,brno?[]:[2]);
   checkMatches("3D tisk",brno?[3]:[2,3],["public"]);
-  for(const query of ["laser cutter","laser cutters","laser cutting machine","laser cutting machines","laserová řezačka","laserové řezačky","laserové řezání","řezat laserem","laser cutting","laser cut","laser řezání"]){
+  for(const query of ["laser cutter","laser cutters","laser cutting machine","laser cutting machines","laserová řezačka","laserové řezačky","laserové řezání","řezat laserem","laser cutting","laser cut","laser řezání","cut with a laser","cutting with a laser","cut using a laser","řezat pomocí laseru","řezání pomocí laseru"]){
     checkMatches(query,brno?[1]:[2,3,5]);
     checkMatches(query,brno?[]:[2,3],["public"]);
   }
