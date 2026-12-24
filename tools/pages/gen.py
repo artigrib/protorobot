@@ -178,6 +178,10 @@ def workshop_data(place, city_names):
     terms.extend(city_names)
     # Explicit venue names are searchable without indexing unrelated historical prose.
     terms.extend(place.get("aliases", []))
+    # Match the machining label without conflating CNC embroidery with machining.
+    if any("cnc" in tag.casefold().split() and "embroidery" not in tag.casefold()
+           for tag in place["en"]["gear"]):
+        terms.append("CNC machining")
     data["search"] = " ".join(terms)
     return data
 

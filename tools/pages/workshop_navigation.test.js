@@ -210,6 +210,15 @@ function exercisePage(html,path,Params,extraCity=false){
     checkMatches(query,brno?[1]:[5]);
     checkMatches(query,[],["public"]);
   }
+  for(const query of ["CNC machining","CNC obrábění","cnc obrabeni","CNC-machining"]){
+    checkMatches(query,brno?[1,2]:[5]);
+    checkMatches(query,brno?[1,2]:[5],["members"]);
+    checkMatches(query,[],["public"]);
+    checkMatches(query,[],["students"]);
+  }
+  checkMatches("CNC machining laser",brno?[1]:[5]);
+  checkMatches("CNC machining embroidery",[]);
+  checkMatches("CNC embroidery",brno?[]:[3]);
   checkMatches("fréza osciloskop",[]);
   checkMatches("CNC fréza laser",brno?[1]:[5]);
   for(const query of ["3D scan","3D scanning","3D scanner","3D skener","3-D skenování","3D skenovat"])
