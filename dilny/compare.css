@@ -1,0 +1,194 @@
+/* Workshop comparison, shared by the country and city directories. */
+.compare-pick,#selection-bar button,#comparison button,#compare-lang {
+  font:inherit;
+  color:inherit;
+  background:none;
+  border:none;
+  cursor:pointer;
+  min-height:44px;
+}
+.links .compare-pick {
+  margin-left:auto;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:0 16px;
+  font-size:15px;
+  font-weight:550;
+  border-radius:30px;
+  box-shadow:inset 0 0 0 1.5px currentColor;
+}
+.compare-pick::before { content:"+";font-size:21px;line-height:1 }
+.compare-pick[aria-pressed=true]::before { content:"✓";font-size:16px }
+.links .compare-pick[aria-pressed=true] { color:white;background:black;box-shadow:none }
+@media(hover:hover) {
+  .links .compare-pick:hover { background:var(--orange);color:black;box-shadow:none }
+}
+.card.chosen .num { outline:2px solid black;outline-offset:3px }
+html:has(#selection-bar:not([hidden])) { scroll-padding-bottom:100px }
+body:has(#selection-bar:not([hidden])) { padding-bottom:calc(88px + env(safe-area-inset-bottom)) }
+#selection-bar {
+  position:fixed;
+  z-index:52;
+  inset:auto 0 calc(16px + env(safe-area-inset-bottom));
+  width:max-content;
+  max-width:calc(100% - 20px);
+  margin:auto;
+  display:flex;
+  align-items:center;
+  gap:22px;
+  padding:8px 8px 8px 22px;
+  background:black;
+  color:white;
+  border-radius:36px;
+  box-shadow:0 5px 25px #0003;
+  font-size:16px;
+}
+#selection-bar b { font-variant-numeric:tabular-nums }
+#selection-bar button { font-size:14px;text-decoration:underline;text-underline-offset:.2em }
+#selection-bar :focus-visible { outline-color:white }
+#compare-open,#comparison #compare-copy {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  min-height:44px;
+  padding:0 18px;
+  font-weight:600;
+  color:black;
+  background:var(--orange);
+  border-radius:30px;
+}
+#compare-open span { font-size:21px }
+#compare-open:hover { background:white }
+html:has(#comparison[open]) { overflow:hidden }
+#comparison {
+  --pad:26px;
+  margin:auto;
+  width:min(1140px,96vw);
+  max-width:none;
+  max-height:90vh;
+  max-height:90dvh;
+  border:0;
+  border-radius:24px;
+  color:black;
+  background:var(--grey);
+  overflow:hidden;
+}
+#comparison[open] { display:flex;flex-direction:column }
+#comparison::backdrop { background:rgba(0,0,0,.6) }
+.compare-head,.compare-info { display:flex;align-items:center;gap:12px;padding:var(--pad) }
+.compare-head { padding-bottom:0 }
+.compare-head h2 { margin-right:auto;font-size:clamp(28px,3vw,46px);font-weight:550;line-height:1.04;letter-spacing:-.04em }
+#comparison #compare-copy { font-size:15px }
+#comparison #compare-copy:hover { background:black;color:white }
+#comparison #compare-close,#compare-lang,#comparison th button {
+  display:inline-grid;
+  place-items:center;
+  width:44px;
+  flex:none;
+  border-radius:50%;
+  font-size:26px;
+  line-height:1;
+  background:black;
+  color:white;
+}
+#compare-lang { font-size:15px }
+#comparison #compare-close:hover,#compare-lang:hover,#comparison th button:hover { color:black;background:var(--orange) }
+.compare-info { padding-block:12px 18px;flex-wrap:wrap;font-size:14px;color:var(--grey-text);gap:4px 16px }
+#copy-status { color:black;font-weight:600 }
+#copy-manual { flex-basis:100%;width:100%;margin-top:5px;padding:9px 12px;font-size:16px;border:1px solid;border-radius:10px }
+.compare-grid {
+  overflow:auto;
+  overscroll-behavior:contain;
+  max-width:100%;
+  border-top:1px solid;
+  scroll-padding-left:var(--row-width);
+  --row-width:145px;
+  --place-width:240px;
+}
+.compare-grid:focus-visible { outline-offset:-3px }
+#comparison table {
+  width:100%;
+  min-width:calc(var(--row-width) + var(--place-width) * var(--columns));
+  table-layout:fixed;
+  border-spacing:0;
+  font-size:16px;
+  text-align:left;
+  background:white;
+}
+#comparison td,#comparison th {
+  vertical-align:top;
+  padding:14px 18px;
+  overflow-wrap:anywhere;
+  border-bottom:1px solid var(--grey-line);
+  border-right:1px solid var(--grey-line);
+}
+#comparison th:first-child {
+  position:sticky;
+  left:0;
+  z-index:1;
+  width:var(--row-width);
+  font-size:15px;
+  font-weight:550;
+  background:var(--grey);
+  padding-left:var(--pad);
+}
+#comparison thead th {
+  position:sticky;
+  top:0;
+  z-index:2;
+  background:white;
+  font-size:20px;
+  line-height:1.2;
+  letter-spacing:-.025em;
+  font-weight:650;
+  border-bottom:1px solid;
+}
+#comparison thead th:first-child { z-index:3;letter-spacing:normal }
+#comparison th button {
+  float:right;
+  margin:-9px -11px -4px 4px;
+  background:none;
+  color:black;
+  font-size:21px;
+}
+#comparison .meta { color:black;font-size:15px;margin-top:0 }
+#comparison .access,#comparison .tags,#comparison .links { margin-top:0 }
+#comparison .tag { background:var(--grey);max-width:100% }
+#comparison .feature>* { padding-block:9px;font-size:15px;vertical-align:middle }
+#comparison .feature td { color:var(--grey-text) }
+#comparison .feature .available { color:black;font-weight:550 }
+.available::before { content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--orange);margin-right:8px }
+#comparison .links { gap:8px 15px }
+@media(max-width:680px) {
+  #comparison { --pad:14px;max-height:95dvh;width:calc(100vw - 12px);border-radius:18px }
+  .compare-head { gap:6px;flex-wrap:wrap }
+  .compare-head h2 { font-size:24px;flex:1;min-width:0 }
+  #comparison #compare-copy { order:4;font-size:14px;min-height:44px }
+  .compare-info { padding-block:8px 12px;font-size:13px }
+  .compare-grid { --row-width:92px;--place-width:clamp(186px,55vw,235px) }
+  #comparison th,#comparison td { padding:12px 10px;font-size:14px }
+  #comparison th:first-child { padding-left:10px;font-size:13px }
+  #comparison thead th { font-size:16px }
+  #comparison th button { margin-right:-8px }
+  #comparison .access { font-size:11px }
+  #comparison .meta,#comparison .feature>* { font-size:14px }
+  #selection-bar { font-size:14px;gap:12px;padding-left:14px }
+  #selection-bar button { font-size:13px }
+  #compare-open { padding-inline:14px;gap:5px }
+}
+@media(max-width:380px) {
+  #selection-bar { gap:9px;padding-left:12px }
+  #compare-open span { display:none }
+}
+@media(max-height:500px) {
+  #comparison { --pad:10px;max-height:97dvh }
+  .compare-head h2 { font-size:23px }
+  .compare-info { padding-block:4px 8px }
+  #comparison thead th { position:static }
+  #comparison thead th:first-child { position:sticky;top:auto }
+}
+@media(forced-colors:active) {
+  #selection-bar,.links .compare-pick,#comparison button,#compare-open { border:1px solid }
+}

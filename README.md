@@ -91,7 +91,8 @@ It reuses the Prague and Brno records from `gen.py` and adds `tools/pages/region
 When adding a place, include its region code, address, website, access rules and equipment in both languages.
 The `extra` list accepts URLs or objects with `url`, `cs` and `en` fields for named links, such as fees or booking.
 Use `workshop` for hands-on access, `course` for organised classes and `service` for staff-operated equipment.
-Append new records to preserve numbered links. For a new Prague or Brno location include a `pin` object
+Assign each record a permanent positive integer `uid` above the highest existing one. Never recycle an ID.
+The national directory uses this number for its card and shared selections. For a new Prague or Brno location include a `pin` object
 with its city-specific `n`, latitude `lat` and longitude `lon`. Brno reserves number 5 for the relocation notice.
 The SVG boundaries in `regions/paths.json` are adapted from Jindra Lacko's regional map (see `regions/LICENSE.txt`).
 
@@ -100,6 +101,13 @@ Selecting several access categories shows their union. Clearing them includes al
 Equipment checkboxes require all selected machines. They use equipment tags, independent of the text search.
 Share the filtered view by copying the URL, e.g. `/dilny/cesko/#find?access=public&tool=print&tool=solder&hands=1`.
 The area switch carries search, access and equipment filters. The language switch also keeps the region and hands-on selection.
+
+The comparison controls in `dilny/compare.js` and `dilny/compare.css` enhance the generated cards.
+Each `pick` parameter in the URL fragment is a national ID, even on city pages. Selection order determines column order.
+The selection survives filter changes and travels with area and language links. It is not stored on a server.
+Copy link opens the national comparison without any of the sender's search filters.
+For example, `/dilny/cesko/#find?pick=3&pick=10&pick=24&compare=1` compares HW Lab Praha, FabLab Brno and SIT Port.
+Check that changing language keeps the comparison open, removing one place updates the link and closing it retains the selection.
 
 Check both languages after editing the data. A public laser search in Prague should find NTK, HW Lab and PONK.
 Public 3D printing in Brno should find both KJM branches. Check that clearing filters restores the full list and that

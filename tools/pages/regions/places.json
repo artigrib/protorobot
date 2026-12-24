@@ -1,5 +1,6 @@
 [
   {
+    "uid": 14,
     "region": "CZ020",
     "city": "Brandýs nad Labem-Stará Boleslav",
     "name": "Dílna v garáži",
@@ -39,6 +40,7 @@
     }
   },
   {
+    "uid": 15,
     "region": "CZ020",
     "city": "Kačice",
     "name": "Maker Space · Otevřený Mlýn",
@@ -69,6 +71,7 @@
     }
   },
   {
+    "uid": 16,
     "region": "CZ020",
     "city": "Kladno",
     "name": "Laboratoř B-120 · FBMI ČVUT",
@@ -97,6 +100,7 @@
     }
   },
   {
+    "uid": 17,
     "region": "CZ020",
     "city": "Kolín",
     "name": "Makerspace SPŠ Kolín",
@@ -127,6 +131,7 @@
     }
   },
   {
+    "uid": 18,
     "region": "CZ020",
     "city": "Mladá Boleslav",
     "name": "Vzdělávací technické centrum Na Hejdovce · ŠAVŠ",
@@ -157,6 +162,7 @@
     }
   },
   {
+    "uid": 19,
     "region": "CZ031",
     "city": "Písek",
     "name": "3D dílna · DDM Písek",
@@ -183,6 +189,7 @@
     }
   },
   {
+    "uid": 20,
     "region": "CZ031",
     "city": "Tábor",
     "name": "Technické kroužky · SPŠ Tábor",
@@ -213,6 +220,7 @@
     }
   },
   {
+    "uid": 21,
     "region": "CZ031",
     "city": "České Budějovice",
     "name": "3DMAC",
@@ -243,6 +251,7 @@
     }
   },
   {
+    "uid": 22,
     "region": "CZ031",
     "city": "České Budějovice",
     "name": "DuklaLabs SPŠSE",
@@ -273,6 +282,7 @@
     }
   },
   {
+    "uid": 23,
     "region": "CZ032",
     "city": "Plzeň",
     "name": "Makerspace FEL ZČU",
@@ -305,6 +315,7 @@
     }
   },
   {
+    "uid": 24,
     "region": "CZ032",
     "city": "Plzeň",
     "name": "SIT Port Dílna",
@@ -349,6 +360,7 @@
     }
   },
   {
+    "uid": 25,
     "region": "CZ041",
     "city": "Karlovy Vary",
     "name": "VARY&TE FabLab",
@@ -378,6 +390,7 @@
     }
   },
   {
+    "uid": 26,
     "region": "CZ041",
     "city": "Ostrov",
     "name": "Klubovna · Městská knihovna Ostrov",
@@ -404,6 +417,7 @@
     }
   },
   {
+    "uid": 27,
     "region": "CZ042",
     "city": "Litoměřice",
     "name": "Sdílna ITV",
@@ -430,6 +444,7 @@
     }
   },
   {
+    "uid": 28,
     "region": "CZ042",
     "city": "Teplice",
     "name": "OtočTo – SWAP Teplice",
@@ -460,6 +475,7 @@
     }
   },
   {
+    "uid": 29,
     "region": "CZ042",
     "city": "Ústí nad Labem",
     "name": "3DPrintHub",
@@ -497,6 +513,7 @@
     }
   },
   {
+    "uid": 30,
     "region": "CZ042",
     "city": "Ústí nad Labem",
     "name": "DigiLab ICUK a UJEP",
@@ -529,6 +546,7 @@
     }
   },
   {
+    "uid": 31,
     "region": "CZ051",
     "city": "Liberec",
     "name": "Krajská vědecká knihovna v Liberci",
@@ -555,6 +573,7 @@
     }
   },
   {
+    "uid": 32,
     "region": "CZ051",
     "city": "Liberec",
     "name": "TULab",
@@ -583,6 +602,7 @@
     }
   },
   {
+    "uid": 33,
     "region": "CZ051",
     "city": "Turnov",
     "name": "Žlutá ponorka – Elektro laboratoř",
@@ -613,6 +633,7 @@
     }
   },
   {
+    "uid": 34,
     "region": "CZ052",
     "city": "Hradec Králové",
     "name": "Kreativní 3D dílna · Knihovna města Hradce Králové",
@@ -639,6 +660,7 @@
     }
   },
   {
+    "uid": 35,
     "region": "CZ053",
     "city": "Pardubice",
     "name": "SFÉRA · Dílna Kovu/Elektra",
@@ -667,6 +689,7 @@
     }
   },
   {
+    "uid": 36,
     "region": "CZ053",
     "city": "Pardubice",
     "name": "ScienceLab / FabLab Technecium",
@@ -701,6 +724,7 @@
     }
   },
   {
+    "uid": 37,
     "region": "CZ053",
     "city": "Polička",
     "name": "Půda · Městská knihovna Polička",
@@ -732,6 +756,7 @@
     }
   },
   {
+    "uid": 38,
     "region": "CZ063",
     "city": "Havlíčkův Brod",
     "name": "Krajská knihovna Vysočiny",
@@ -758,6 +783,7 @@
     }
   },
   {
+    "uid": 39,
     "region": "CZ063",
     "city": "Jihlava",
     "name": "Laboratoř výrobních procesů · VŠPJ",
@@ -788,6 +814,7 @@
     }
   },
   {
+    "uid": 40,
     "region": "CZ063",
     "city": "Žďár nad Sázavou",
     "name": "Prototypová výroba · SPŠ Žďár nad Sázavou",
@@ -814,6 +841,7 @@
     }
   },
   {
+    "uid": 41,
     "region": "CZ064",
     "city": "Břeclav",
     "name": "TeenLab · Městská knihovna Břeclav",
@@ -840,6 +868,7 @@
     }
   },
   {
+    "uid": 42,
     "region": "CZ064",
     "city": "Hodonín",
     "name": "DigiLab · Městská knihovna Hodonín",
@@ -872,6 +901,7 @@
     }
   },
   {
+    "uid": 43,
     "region": "CZ071",
     "city": "Olomouc",
     "name": "Geniátor · klub FabLab",
@@ -900,6 +930,7 @@
     }
   },
   {
+    "uid": 44,
     "region": "CZ071",
     "city": "Přerov",
     "name": "IN-HUB Přerov · Kreativní dílny",
@@ -924,6 +955,7 @@
     }
   },
   {
+    "uid": 45,
     "region": "CZ072",
     "city": "Uherské Hradiště",
     "name": "ICM Uherské Hradiště",
@@ -948,6 +980,7 @@
     }
   },
   {
+    "uid": 46,
     "region": "CZ072",
     "city": "Zlín",
     "name": "Krajská knihovna Františka Bartoše ve Zlíně",
@@ -972,6 +1005,7 @@
     }
   },
   {
+    "uid": 47,
     "region": "CZ072",
     "city": "Zlín",
     "name": "Kreativní dílna ROBOTA · UTB",
@@ -1002,6 +1036,7 @@
     }
   },
   {
+    "uid": 48,
     "region": "CZ080",
     "city": "Ostrava",
     "name": "Fajna Dilna",
@@ -1054,6 +1089,7 @@
     }
   },
   {
+    "uid": 49,
     "region": "CZ080",
     "city": "Ostrava",
     "name": "Makerspace · Moravskoslezská vědecká knihovna v Ostravě",
@@ -1078,6 +1114,7 @@
     }
   },
   {
+    "uid": 50,
     "region": "CZ080",
     "city": "Třinec",
     "name": "Knihovna Třinec",
@@ -1102,6 +1139,7 @@
     }
   },
   {
+    "uid": 51,
     "region": "CZ010",
     "city": "Praha",
     "name": "Sdílená dílna PONK",
@@ -1135,6 +1173,7 @@
     }
   },
   {
+    "uid": 52,
     "region": "CZ020",
     "city": "Jesenice",
     "name": "Jesenická továrna",
@@ -1176,6 +1215,7 @@
     }
   },
   {
+    "uid": 53,
     "region": "CZ020",
     "city": "Nymburk",
     "name": "3D tiskové centrum · SPTM",
@@ -1213,6 +1253,7 @@
     }
   },
   {
+    "uid": 54,
     "region": "CZ020",
     "city": "Úvaly",
     "name": "Makeři · MDDM Úvaly",
@@ -1245,6 +1286,7 @@
     }
   },
   {
+    "uid": 55,
     "region": "CZ031",
     "city": "Vimperk",
     "name": "3D tisk ve světě RC modelů · DDM Vimperk",
@@ -1273,6 +1315,7 @@
     }
   },
   {
+    "uid": 56,
     "region": "CZ031",
     "city": "České Budějovice",
     "name": "Laboratoř Embedded systémů a aplikovaného výzkumu · PřF JU",
@@ -1314,6 +1357,7 @@
     }
   },
   {
+    "uid": 57,
     "region": "CZ032",
     "city": "Plzeň",
     "name": "3D tisk · Hudební a internetová knihovna",
@@ -1338,6 +1382,7 @@
     }
   },
   {
+    "uid": 58,
     "region": "CZ032",
     "city": "Plzeň",
     "name": "Digitální elektronika · SVČ Radovánek",
@@ -1364,6 +1409,7 @@
     }
   },
   {
+    "uid": 59,
     "region": "CZ032",
     "city": "Rokycany",
     "name": "3D tisk pro dospělé · DDM Rokycany",
@@ -1396,6 +1442,7 @@
     }
   },
   {
+    "uid": 60,
     "region": "CZ041",
     "city": "Karlovy Vary",
     "name": "Sdílená dílna KV",
@@ -1428,6 +1475,7 @@
     }
   },
   {
+    "uid": 61,
     "region": "CZ042",
     "city": "Ústí nad Labem",
     "name": "Blueprint · Knihovna Ústeckého kraje",
@@ -1467,6 +1515,7 @@
     }
   },
   {
+    "uid": 62,
     "region": "CZ042",
     "city": "Ústí nad Labem",
     "name": "Středisko prostorových realizací · FUD UJEP",
@@ -1501,6 +1550,7 @@
     }
   },
   {
+    "uid": 63,
     "region": "CZ051",
     "city": "Liberec",
     "name": "3D kroužek · SPŠSE a VOŠ Liberec",
@@ -1527,6 +1577,7 @@
     }
   },
   {
+    "uid": 64,
     "region": "CZ051",
     "city": "Liberec",
     "name": "iQFABLAB · iQLANDIA",
@@ -1568,6 +1619,7 @@
     }
   },
   {
+    "uid": 65,
     "region": "CZ051",
     "city": "Lomnice nad Popelkou",
     "name": "Fajn dílna · SVČ Sluníčko",
@@ -1594,6 +1646,7 @@
     }
   },
   {
+    "uid": 66,
     "region": "CZ052",
     "city": "Dobruška",
     "name": "Raspberry Pi, ESP32 a 3D tisk · SPŠ ELIT",
@@ -1624,6 +1677,7 @@
     }
   },
   {
+    "uid": 67,
     "region": "CZ052",
     "city": "Trutnov",
     "name": "Vědárium · Bastlířská elektro dílna",
@@ -1652,6 +1706,7 @@
     }
   },
   {
+    "uid": 68,
     "region": "CZ053",
     "city": "Litomyšl",
     "name": "Dílna Litomyšl",
@@ -1684,6 +1739,7 @@
     }
   },
   {
+    "uid": 69,
     "region": "CZ053",
     "city": "Pardubice",
     "name": "Sdílený Atelier · Dílna",
@@ -1713,6 +1769,7 @@
     }
   },
   {
+    "uid": 70,
     "region": "CZ053",
     "city": "Česká Třebová",
     "name": "Kreativní dílna · Městská knihovna Česká Třebová",
@@ -1744,6 +1801,7 @@
     }
   },
   {
+    "uid": 71,
     "region": "CZ063",
     "city": "Havlíčkův Brod",
     "name": "3D tisk, VR a drony · Gymnázium Havlíčkův Brod",
@@ -1776,6 +1834,7 @@
     }
   },
   {
+    "uid": 72,
     "region": "CZ063",
     "city": "Velká Bíteš",
     "name": "Klub 3D tisku · Městská knihovna Velká Bíteš",
@@ -1805,6 +1864,7 @@
     }
   },
   {
+    "uid": 73,
     "region": "CZ064",
     "city": "Brno",
     "name": "Kreatárium · KJM Líšeň",
@@ -1838,6 +1898,7 @@
     }
   },
   {
+    "uid": 74,
     "region": "CZ064",
     "city": "Hodonín",
     "name": "InnoLab · SVČ Dúbrava",
@@ -1866,6 +1927,7 @@
     }
   },
   {
+    "uid": 75,
     "region": "CZ064",
     "city": "Rosice",
     "name": "Otevřená dílna · SVČ Rosice",
@@ -1894,6 +1956,7 @@
     }
   },
   {
+    "uid": 76,
     "region": "CZ071",
     "city": "Olomouc",
     "name": "FABRICKA",
@@ -1924,6 +1987,7 @@
     }
   },
   {
+    "uid": 77,
     "region": "CZ071",
     "city": "Prostějov",
     "name": "Městská knihovna Prostějov",
@@ -1948,6 +2012,7 @@
     }
   },
   {
+    "uid": 78,
     "region": "CZ072",
     "city": "Kroměříž",
     "name": "Knihovna Kroměřížska",
@@ -1978,6 +2043,7 @@
     }
   },
   {
+    "uid": 79,
     "region": "CZ080",
     "city": "Nový Jičín",
     "name": "T-klub · Městská knihovna Nový Jičín",
@@ -2002,6 +2068,7 @@
     }
   },
   {
+    "uid": 80,
     "region": "CZ080",
     "city": "Ostrava",
     "name": "FEI Innovation Hub · VŠB-TUO",

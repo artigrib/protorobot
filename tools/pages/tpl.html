@@ -256,6 +256,8 @@ section{margin-top:var(--s4)}
   .region-count{fill:Canvas}
 }
 </style>
+<link rel="stylesheet" href="/dilny/compare.css?v=1">
+<script src="/dilny/compare.js?v=1" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">{{skip}}</a>
@@ -337,6 +339,43 @@ section{margin-top:var(--s4)}
 </div>
 {{move_notice}}
 
+<div id="selection-bar" hidden>
+  <span role="status" aria-atomic="true">{{picked}} <b id="pick-count"></b></span>
+  <button type="button" id="compare-clear">{{clear_picks}}</button>
+  <a id="compare-open" href="{{homehref}}dilny/cesko/" aria-haspopup="dialog">{{pick}} <span aria-hidden="true">→</span></a>
+</div>
+<dialog id="comparison" aria-labelledby="comparison-title" aria-describedby="compare-help"
+        data-pick="{{pick}}" data-picked="{{picked}}" data-remove="{{unpick}}"
+        data-yes="{{yes}}" data-unknown="{{unknown}}" data-copied="{{copied}}" data-manual="{{copy_manual}}">
+  <div class="compare-head">
+    <h2 id="comparison-title">{{compare}}</h2>
+    <button type="button" id="compare-copy">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M4 13a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2"/></svg>
+      {{copy_link}}
+    </button>
+    <a id="compare-lang" href="{{alt}}" hreflang="{{altlang}}" lang="{{altlang}}" aria-label="{{altname}}">{{altlabel}}</a>
+    <button type="button" id="compare-close" aria-label="{{close}}" autofocus>×</button>
+  </div>
+  <div class="compare-info">
+    <span id="compare-help">{{compare_note}}</span>
+    <span id="compare-more">{{compare_more}}</span>
+    <span id="copy-status" role="status"></span>
+    <input id="copy-manual" type="url" aria-label="{{copy_link}}" readonly hidden>
+  </div>
+  <div class="compare-grid" role="region" aria-labelledby="comparison-title" tabindex="0">
+    <table aria-labelledby="comparison-title">
+      <thead><tr id="compare-names"><th scope="col">{{hlist}}</th></tr></thead>
+      <tbody>
+        <tr data-field="meta"><th scope="row">{{location}}</th></tr>
+        <tr data-field="access"><th scope="row">{{access_label}}</th></tr>
+        <tr data-field="conditions"><th scope="row">{{conditions}}</th></tr>
+        <tr data-field="tags"><th scope="row">{{equipment_label}}</th></tr>
+        <tr data-field="links"><th scope="row">{{links}}</th></tr>
+      </tbody>
+    </table>
+  </div>
+</dialog>
+
 <section aria-labelledby="h-lore">
   <div class="sechead"><h2 id="h-lore">{{hlore}}</h2></div>
   <div class="timeline">{{timeline}}</div>
@@ -392,7 +431,7 @@ const reset=finder.querySelector('[type="reset"]');
 const list=document.getElementById("places");
 const heading=document.getElementById("h-list");
 const defaultHeading=heading.textContent;
-const languageLinks=document.querySelectorAll(".sh__lang, .sf a[hreflang]");
+const languageLinks=document.querySelectorAll(".sh__lang, .sf a[hreflang], #compare-lang");
 const results=document.querySelector(".results");
 const mapPanel=document.querySelector(".map-panel");
 const cityLinks=[...document.querySelectorAll(".cities a:not([aria-current])")].map(link=>[link,link.getAttribute("href")]);
@@ -400,6 +439,10 @@ const region=document.getElementById("region");
 const handsOn=document.getElementById("hands-on");
 const regions=[...svg.querySelectorAll(".region")];
 const captions=new Map([...svg.querySelectorAll(".region-name")].map(label=>[label.dataset.for,label]));
+// City numbers belong to a single map. Selection always uses national IDs.
+const picked=new Set();
+const knownIds=new Set(D.ids.map(String));
+const comparison=document.getElementById("comparison");
 
 // Match both languages without accents. Fold common task names and machine names
 // together, but don't treat a 3D scanner or embroidery machine as a printer or mill.
@@ -504,12 +547,14 @@ function apply(updateURL=false){
   if(search.value.trim())params.set("q",search.value.trim());
   for(const access of selected)params.append("access",access);
   for(const tool of required)params.append("tool",tool);
+  for(const uid of picked)params.append("pick",uid);
   for(const [link,path] of cityLinks)link.href=path+(params.toString()?"#find?"+params:"");
   if(region){
     heading.textContent=region.value?region.selectedOptions[0].textContent:defaultHeading;
     if(region.value)params.set("region",region.value);
     if(handsOn.checked)params.set("hands","1");
   }
+  if(comparison.open&&picked.size)params.set("compare","1");
   const fragment=params.toString()?"#find?"+params:"";
   for(const link of languageLinks){
     link.dataset.filters=fragment;
@@ -521,8 +566,10 @@ function apply(updateURL=false){
   }
 }
 function restoreFilters(){
+  picked.clear();
   if(!location.hash.startsWith("#find?"))return;
   const params=new URLSearchParams(location.hash.slice(6));
+  for(const uid of params.getAll("pick"))if(knownIds.has(uid))picked.add(uid);
   search.value=params.get("q")||"";
   if(region){
     region.value=params.get("region")||"";

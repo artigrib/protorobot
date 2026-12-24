@@ -193,6 +193,43 @@ class WorkshopTests(unittest.TestCase):
                     self.assertLess(local[axis], box[axis + "1"])
                 self.assertEqual(len(page.data["dpos"]), len(page.data["districts"]))
 
+    def test_selection_ids_across_maps_and_languages(self):
+        country = self.pages["dilny/cesko"].places
+        by_name = {p["name"]: p["uid"] for p in country}
+        self.assertEqual(len(by_name), len(country))
+        for path, page in self.pages.items():
+            with self.subTest(path=path):
+                uids = [p["uid"] for p in page.places]
+                self.assertEqual(len(uids), len(set(uids)))
+                self.assertCountEqual(page.data["ids"], by_name.values())
+                for uid in page.data["ids"]:
+                    self.assertIs(type(uid), int)
+                for place in page.places:
+                    self.assertIs(type(place["uid"]), int)
+                    self.assertEqual(place["uid"], by_name[place["name"]])
+                if path.endswith("cesko"):
+                    self.assertTrue(all(p["n"] == p["uid"] for p in page.places))
+                else:
+                    self.assertTrue(any(p["n"] != p["uid"] for p in page.places))
+                if path.endswith("brno"):
+                    local_ids = {p["n"]: p["uid"] for p in page.places}
+                    self.assertEqual(local_ids[1], 10)
+                    self.assertNotIn(5, local_ids)  # m5 is the relocation notice.
+
+    def test_comparison_controls(self):
+        for path, page in self.pages.items():
+            with self.subTest(path=path):
+                self.assertIn("hidden", page.elements["selection-bar"][1])
+                tag, attrs = page.elements["comparison"]
+                self.assertEqual(tag, "dialog")
+                self.assertEqual(attrs["aria-labelledby"], "comparison-title")
+                self.assertRegex(page.elements["comparison-title"][0], r"^h[1-6]$")
+                self.assertEqual(page.elements["compare-open"][0], "a")
+                for key in ("compare-clear", "compare-copy"):
+                    tag, attrs = page.elements[key]
+                    self.assertEqual(tag, "button")
+                    self.assertEqual(attrs["type"], "button")
+
     def test_equipment_facets(self):
         for path, page in self.pages.items():
             with self.subTest(path=path):

@@ -82,9 +82,14 @@ def overview(prague, brno):
             item[lang].update(area=item['street'], kind=TYPES[item['type']][i], lore='',
                               src=[source_link(link, lang) for link in item['extra']])
         places.append(item)
-    # National IDs are separate from the numbered municipal maps.
-    for n, place in enumerate(places, 1):
-        place['n'] = n
+    # Keep shared links valid when the source records are moved or reordered.
+    seen = set()
+    for place in places:
+        uid = place['uid']
+        if type(uid) is not int or uid <= 0 or uid in seen:
+            raise ValueError(f"Invalid or duplicate workshop uid {uid} for {place['name']}")
+        seen.add(uid)
+        place['n'] = uid
     labels = {lang: dict(values, districts=[], timeline=[]) for lang, values in TEXT.items()}
     return dict(P=places, dir='dilny/cesko', geo=dict(national=True), **labels)
 
