@@ -224,6 +224,17 @@ function exercisePage(html,path,Params,extraCity=false){
   for(const query of ["3D scan","3D scanning","3D scanner","3D skener","3-D skenování","3D skenovat"])
     checkMatches(query,brno?[]:[2]);
   checkMatches("3D tisk",brno?[3]:[2,3],["public"]);
+
+  // Czech task word order and inflections must not hide documented laser cutters.
+  for(const query of ["laserem řezat","laserem rezat","laserovou řezačku","laserovou řezačkou","laserových řezaček"]){
+    checkMatches(query,brno?[1]:[2,3,5]);
+    checkMatches(query,brno?[]:[2,3],["public"]);
+    checkMatches(query,brno?[1]:[5],["members"]);
+    checkMatches(query,[],["students"]);
+  }
+  checkMatches("laserovou řezačkou CNC",brno?[1]:[3,5]);
+  checkMatches("laserem řezat pájení",brno?[]:[3]);
+  checkMatches("laserové gravírování",[]);
   for(const query of ["laser cutter","laser cutters","laser cutting machine","laser cutting machines","laserová řezačka","laserové řezačky","laserové řezání","řezat laserem","laser cutting","laser cut","laser řezání","cut with a laser","cutting with a laser","cut using a laser","řezat pomocí laseru","řezání pomocí laseru"]){
     checkMatches(query,brno?[1]:[2,3,5]);
     checkMatches(query,brno?[]:[2,3],["public"]);
