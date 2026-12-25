@@ -528,6 +528,19 @@ function exercisePage(html,path,Params,extraCity=false){
   checkMatches("National Library of Technology CNC",[]);
   checkMatches("Jiří Mahen Library 3D printing",brno?[3]:[]);
   checkMatches("Knihovna Jiřího Mahena laser",[]);
+  // Czech declensions and explicit task phrases match the existing electronics labels.
+  for(const query of ["electronics","elektronika","elektroniku","elektroniky","elektronice","elektronikou",
+    "work with electronics","working with electronics","práce s elektronikou","pracovat s elektronikou"]){
+    checkMatches(query,brno?[1]:[1,2,6]);
+    checkMatches(query,brno?[]:[2],["public"]);
+    checkMatches(query,brno?[1]:[1,6],["members"]);
+    checkMatches(query,[],["students"]);
+  }
+  checkMatches("elektroniku laser",brno?[1]:[2]);
+  checkMatches("work with electronics laser",brno?[1]:[2]);
+  checkMatches("elektroniku CNC",brno?[1]:[]);
+  checkMatches("electronics lab",brno?[2]:[]);
+  checkMatches("electronics lab laser",[]);
   // Find library workshops by venue type in either language, without inferring tools.
   for(const query of ["library","libraries","knihovna","knihovny","knihovně",
     "library workshop","library workshops","library makerspace","library makerspaces",
