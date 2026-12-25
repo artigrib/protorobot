@@ -255,7 +255,7 @@ function exercisePage(html,path,Params,extraCity=false){
   for(const query of ["PCB making","printed circuit board making","výroba DPS","výroba plošných spojů","výroba plošného spoje"])
     checkMatches(query,brno?[]:[1,5]);
   // Fabrication is distinct from a PCB saw or etching station.
-  for(const query of ["PCB fabrication","PCB manufacturing","PCB production","fabricate PCBs","manufacturing printed circuit boards","vyrobit DPS","výrobu plošných spojů"]){
+  for(const query of ["PCB fabrication","PCB manufacturing","PCB production","fabricate PCBs","manufacturing printed circuit boards","vyrobit DPS","výrobu plošných spojů","výroba desek plošných spojů","výrobu desky plošných spojů","production of printed circuit boards","fabrication of PCBs","manufacturing of printed circuit boards"]){
     checkMatches(query,brno?[]:[1,5]);
     checkMatches(query,brno?[]:[1,5],["members"]);
     checkMatches(query,[],["students"]);
