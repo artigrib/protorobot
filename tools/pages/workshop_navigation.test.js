@@ -431,8 +431,17 @@ function exercisePage(html,path,Params,extraCity=false){
     checkMatches(query,brno?[]:[2],["public"]);
     checkMatches(query,[],["members"]);
   }
-  for(const query of ["welding","svařování","svařovat","weld"])
+  for(const query of ["welding","svařování","svařovat","weld","svařováním","sváření","svářením","svářet"]){
     checkMatches(query,brno?[2]:[2]);
+    checkMatches(query,brno?[]:[2],["public"]);
+    checkMatches(query,brno?[2]:[],["members"]);
+    checkMatches(query,[],["students"]);
+  }
+  checkMatches("svářet TIG",brno?[]:[2]);
+  checkMatches("sváření CNC",brno?[2]:[]);
+  checkMatches("svářením laser",brno?[]:[2]);
+  checkMatches("sváření osciloskop",brno?[2]:[]);
+  checkMatches("sváření pájení",[]);
   if(!brno){
     const card=html.match(/<article class="card" id="m2"[\s\S]*?<\/article>/)[0];
     check(card.includes(path.startsWith("en/")?"on request":"na vyžádání"),"welding availability is explicit");
