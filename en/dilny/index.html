@@ -498,6 +498,8 @@ function fold(value){
     .replace(/\b(?:electro\s*lab|electronics? (?:labs?|laborator(?:y|ies))|elektrolab|elektronick(?:a|e|ou) laborator|laborator elektroniky)\b/g,"electrolab")
     // Electronics as a documented capability is distinct from the lab venue type above.
     .replace(/\b(?:work(?:ing)? with electronics|prace s elektronikou|pracovat s elektronikou|elektronik(?:a|y|u|ou)|elektronice)\b/g,"electronics")
+    // Expand the documented IoT capability without implying general electronics support.
+    .replace(/\b(?:internet of things|internet(?:u|em)? veci)\b/g,"iot")
     .replace(/\b(?:oscilloscopes?|osciloskop(?:y|u|em|um|ech)?)\b/g,"oscilloscope")
     .replace(/\b(?:ultrasonic (?:cleaners?|cleaning|baths?)|ultrazvukov(?:a|e|ou|ych) (?:cistick(?:a|y|u|ou|ach)|cisteni|lazen|lazne))\b/g,"ultrasoniccleaner")
     .replace(/\b(?:logic analy[sz]ers?|logick(?:y|e|ych|ym) analyzator(?:y|u|em|um|ech)?)\b/g,"logic analyzer")

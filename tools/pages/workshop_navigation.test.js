@@ -573,6 +573,16 @@ function exercisePage(html,path,Params,extraCity=false){
   checkMatches("AI",[]);
   checkMatches("FPGA",brno?[]:[8]);
   checkMatches("IoT",brno?[1]:[]);
+  for(const query of ["Internet of Things","internet-of-things","internet věcí","internetu věcí","internetem věcí"]){
+    checkMatches(query,brno?[1]:[]);
+    checkMatches(query,brno?[1]:[],["members"]);
+    checkMatches(query,[],["public"]);
+    checkMatches(query,[],["students"]);
+    checkMatches(query+" laser",brno?[1]:[]);
+    checkMatches(query+" VR",[]);
+  }
+  checkMatches("internet",[]);
+
   checkMatches("library workshop embroidery",[]);
   // Access phrases describe the published access category, not price or unrestricted entry.
   for(const query of ["public access","access for the public","access for public","veřejný přístup","přístup pro veřejnost"]){
