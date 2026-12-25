@@ -579,6 +579,19 @@ function exercisePage(html,path,Params,extraCity=false){
     checkMatches(query,[],["public"]);
     checkMatches(query,[],["students"]);
   }
+  // Generic workshop words must not exclude public makerspaces or other venue types.
+  for(const query of ["public workshop","public workshops","workshops open to the public",
+    "workshop for the public","veřejná dílna","veřejné dílny","veřejnou dílnu","dílny pro veřejnost"]){
+    checkMatches(query,brno?[3]:[2,3,4,9]);
+    checkMatches(query,brno?[3]:[2,3,4,9],["public"]);
+    checkMatches(query,[],["members"]);
+  }
+  for(const query of ["laser public workshop","laser in public workshops","laser ve veřejné dílně"]){
+    checkMatches(query,brno?[]:[2,3]);
+  }
+  checkMatches("3D printing public workshops",brno?[3]:[2,3]);
+  checkMatches("free public workshops",[]);
+  checkMatches("public library workshop",brno?[3]:[2]);
   // Short access phrases in equipment searches must behave like explicit access categories.
   for(const query of ["laser for the public","laser for public","laser pro veřejnost"]){
     checkMatches(query,brno?[]:[2,3]);

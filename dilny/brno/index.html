@@ -519,7 +519,10 @@ function apply(){
   // Capture focus before hiding results: history navigation can change filters
   // while a card, map pin or finder action has keyboard focus.
   const active=document.activeElement;
-  const terms=fold(normalize(search.value)).split(" ").filter(Boolean)
+  const terms=fold(normalize(search.value))
+    // The directory includes all workshops; generic venue words must not narrow an access search.
+    .replace(/\b(?:(?:in )?public workshops?|workshops? (?:public|open to (?:the )?public)|(?:v(?:e)? )?verejn(?:a|e|ou|ych) diln(?:a|y|u|e|ach)|diln(?:a|y|u|e|ach) public)\b/g,"public")
+    .split(" ").filter(Boolean)
     // A natural-language conjunction between search terms is not equipment.
     // Fold named phrases first (e.g. "wood and metal shop").
     .filter((term,i,all)=>term!=="and"||i===0||i===all.length-1)
