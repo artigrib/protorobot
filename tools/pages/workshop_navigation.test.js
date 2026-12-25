@@ -582,6 +582,19 @@ function exercisePage(html,path,Params,extraCity=false){
     checkMatches(query+" VR",[]);
   }
   checkMatches("internet",[]);
+  // A prototyping centre and a workshop listing prototyping both match the task.
+  for(const query of ["prototyping","prototypování","prototypováním","prototypovat"]){
+    checkMatches(query,brno?[4]:[5]);
+    checkMatches(query,brno?[]:[5],["members"]);
+    checkMatches(query,brno?[4]:[],["students"]);
+    checkMatches(query,[],["public"]);
+    checkMatches(query+" 3D tisk",brno?[4]:[5]);
+    checkMatches(query+" laser",brno?[]:[5]);
+    checkMatches(query+" VR",[]);
+  }
+  // The generic task must not turn a university lab into a prototyping centre.
+  checkMatches("prototyping centre",brno?[]:[5]);
+  checkMatches("prototypové centrum",brno?[]:[5]);
 
   checkMatches("library workshop embroidery",[]);
   // Access phrases describe the published access category, not price or unrestricted entry.
