@@ -543,6 +543,21 @@ function exercisePage(html,path,Params,extraCity=false){
   checkMatches("library workshop CNC",[]);
   // Manufacturing/material abbreviations are complete tokens, not parts of brands.
   for(const query of ["ABS","abs","ABS 3D tisk","PLA","PETG","FDM","SLA","MSLA","SLS","CAD","CAM","TPU","ASA"])checkMatches(query,[]);
+  // Short electronics acronyms must not match names, ordinary words or PCB labels.
+  for(const query of ["AI","ai","PC","pc","IR","ir","3D printing AI","PC soldering","IR laser"]){
+    checkMatches(query,[]);
+    for(const access of ["public","members","students"])checkMatches(query,[],[access]);
+  }
+  // An explicitly indexed acronym must remain discoverable if equipment data changes.
+  const firstEntry=entries[0], originalKeywords=firstEntry.keywords;
+  firstEntry.keywords+=" ai pc ir";
+  try{
+    for(const query of ["AI","PC","IR","ai pc ir"]){
+      checkMatches(query,[places[0].n]);
+      checkMatches(query,[places[0].n],[firstEntry.access]);
+    }
+  }finally{firstEntry.keywords=originalKeywords}
+  checkMatches("AI",[]);
   checkMatches("FPGA",brno?[]:[8]);
   checkMatches("IoT",brno?[1]:[]);
   checkMatches("library workshop embroidery",[]);

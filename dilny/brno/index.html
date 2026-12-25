@@ -531,7 +531,7 @@ function apply(){
     // Count equipment matches before restricting access, for targeted recovery.
     // Match technical acronyms and numbered districts as whole words.
     // ABS must not match Formlabs; VUT must not match ČVUT.
-    const matchesQuery=terms.every(term=>/^(?:vr|ar|cvut|vut|abs|pla|petg|tpu|asa|fdm|sla|msla|sls|cad|cam|fpga|iot|praguedistrict\d+)$/.test(term)
+    const matchesQuery=terms.every(term=>/^(?:vr|ar|ai|pc|ir|cvut|vut|abs|pla|petg|tpu|asa|fdm|sla|msla|sls|cad|cam|fpga|iot|praguedistrict\d+)$/.test(term)
         ?entry.keywords.split(" ").includes(term):entry.keywords.includes(term));
     if(matchesQuery)queryMatches++;
     const show=matchesQuery&&(!selected.length||selected.includes(entry.access));
