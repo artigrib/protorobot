@@ -104,6 +104,24 @@ test('malformed ID is rejected without creating a tab or sending mail', () => {
   assert.equal(mail.length, 0);
 });
 
+test('retired questions stay in the sheet but appear in mail only when answered', () => {
+  const { sheets, mail, post } = fixture();
+  for (const fields of [{}, { hours_per_week: ' ', stack_other: null },
+                        { hours_per_week: '5-10' }, { stack_other: 'Webots' }]) {
+    assert.ok(post({ ...fields, captain: 'no', stack: 'ros2' }).ok);
+    const rows = sheets.Ucastnici.rows;
+    const body = mail.at(-1).body;
+    assert.match(body, /^captain: no$/m);
+    assert.match(body, /^stack: ros2$/m);
+    for (const key of ['hours_per_week', 'stack_other']) {
+      const value = (fields[key] || '').trim();
+      assert.equal(rows.at(-1)[rows[0].indexOf(key)], value);
+      const lines = body.split('\n').filter(line => line.startsWith(key + ':'));
+      assert.deepEqual(lines, value ? [key + ': ' + value] : []);
+    }
+  }
+});
+
 test('declining equipment omits stale details from both destinations', () => {
   const { sheets, mail, post } = fixture();
   const details = { bring_hw_what: 'motors', bring_hw_other: 'secret' };
@@ -118,4 +136,26 @@ test('declining equipment omits stale details from both destinations', () => {
   assert.equal(no[head.indexOf('consent_partners')], '');
   assert.doesNotMatch(mail[0].body, /bring_hw_what|bring_hw_other|motors|secret/);
   assert.match(mail[1].body, /secret/);
+});
+
+test('equipment access stays separate from willingness and project items', () => {
+  const { sheets, mail, post } = fixture();
+  const data = { hw_access: 'cnc, motors', hw_access_other: 'laser cutter',
+                 bring_hw_what: 'motors', bring_hw_other: 'weekends' };
+  for (const bring_hw of ['yes', 'maybe', 'no', '', undefined]) {
+    assert.ok(post({ ...data, bring_hw }).ok);
+    const rows = sheets.Ucastnici.rows;
+    const value = key => rows.at(-1)[rows[0].indexOf(key)];
+    const willing = bring_hw === 'yes' || bring_hw === 'maybe';
+    assert.equal(value('hw_access'), data.hw_access);
+    assert.equal(value('hw_access_other'), data.hw_access_other);
+    assert.equal(value('bring_hw'), bring_hw || '');
+    assert.equal(value('bring_hw_what'), willing ? 'motors' : '');
+    assert.equal(value('bring_hw_other'), willing ? 'weekends' : '');
+    assert.match(mail.at(-1).body, /hw_access: cnc, motors/);
+    assert.equal(mail.at(-1).body.includes('weekends'), willing);
+  }
+  assert.ok(post({ form: 'partner', ...data, bring_hw: 'yes' }).ok);
+  assert.ok(!sheets.Partneri.rows[0].includes('hw_access'));
+  assert.doesNotMatch(mail.at(-1).body, /cnc|laser cutter|weekends/);
 });
