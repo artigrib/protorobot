@@ -15,13 +15,18 @@
   const finder = document.getElementById('finder');
   const cityLink = finder && document.querySelector('.cities a:not([aria-current])');
   const languageLinks = [...document.querySelectorAll('.sh__lang, .sf a[hreflang]')]
-    .map(link => ({ link, path: link.getAttribute('href') }));
+    .map(link => ({ link, path: link.getAttribute('href').split('#')[0] }));
   const syncSection = () => {
     const id = location.hash.slice(1);
     const known = id && (document.getElementById(id) || document.getElementById('rec-' + id));
     const filters = cityLink?.hash;
     const fragment = filters?.startsWith('#find?') ? filters : (known ? location.hash : '');
-    for (const { link, path } of languageLinks) link.setAttribute('href', path + fragment);
+    for (const { link, path } of languageLinks) {
+      // The national workshop finder can carry region and comparison state
+      // that is deliberately absent from the city navigation links.
+      const explicit = link.dataset?.filters;
+      link.setAttribute('href', path + (explicit?.startsWith('#find?') ? explicit : fragment));
+    }
   };
   syncSection();
   addEventListener('hashchange', syncSection);

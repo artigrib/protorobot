@@ -6,7 +6,7 @@ const { resolve } = require('node:path');
 const { runInNewContext } = require('node:vm');
 const source = readFileSync(resolve(__dirname, '../../site.js'), 'utf8');
 
-function fixture(path, { workshop = true, hash = '', filters = '' } = {}) {
+function fixture(path, { workshop = true, hash = '', filters = '', explicit = null } = {}) {
   const frames = [];
   const page = new EventTarget();
   const location = { hash };
@@ -22,7 +22,8 @@ function fixture(path, { workshop = true, hash = '', filters = '' } = {}) {
   finder.addEventListener('reset', () => frames.push(() => { city.hash = ''; }));
   page.addEventListener('pageshow', () => { city.hash = next; });
   const links = Array.from({ length: 2 }, () => Object.assign(node(), {
-    href: path,
+    href: path + (explicit || ''),
+    dataset: explicit === null ? {} : { filters: explicit },
     getAttribute() { return this.href; },
     setAttribute(name, value) { assert.equal(name, 'href'); this.href = value; }
   }));
@@ -56,6 +57,7 @@ function fixture(path, { workshop = true, hash = '', filters = '' } = {}) {
   return {
     check(suffix) { assert.deepEqual(links.map(a => a.href), [path + suffix, path + suffix]); },
     input(value) { next = value; emit(finder, 'input'); },
+    explicit(value) { links.forEach(a => { a.dataset.filters = value; }); },
     reset() { next = ''; emit(finder, 'reset'); frames.splice(0).forEach(cb => cb()); },
     restore(value) { next = value; emit(page, 'pageshow'); },
     navigate(value) { location.hash = value; emit(page, 'hashchange'); },
@@ -89,4 +91,24 @@ test('keeps the existing section and recording behavior without filters', () => 
   f.check('');
   const brno = fixture('/en/dilny/brno/', { hash: '#m5' });
   brno.check('#m5');
+});
+
+test('national and city workshop links preserve full finder state without a duplicate fragment', () => {
+  for (const path of ['/en/dilny/cesko/', '/dilny/cesko/', '/en/dilny/', '/dilny/']) {
+    const shared = '#find?q=laser&access=public&tool=laser&pick=one';
+    const full = shared + '&region=JM&hands=1&compare=1';
+    const f = fixture(path, { filters: shared, explicit: full });
+    f.check(full);
+    f.navigate('#h-list');
+    f.check(full);
+    const changed = '#find?region=PR&hands=1';
+    f.explicit(changed);
+    f.input('');
+    f.check(changed);
+    f.explicit('');
+    f.reset();
+    f.check('#h-list');
+    f.navigate('');
+    f.check('');
+  }
 });
