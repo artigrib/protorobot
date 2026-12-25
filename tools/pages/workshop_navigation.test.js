@@ -225,6 +225,17 @@ function exercisePage(html,path,Params,extraCity=false){
     checkMatches(query,brno?[]:[2]);
   checkMatches("3D tisk",brno?[3]:[2,3],["public"]);
 
+  // Czech declension of printing must keep documented equipment discoverable.
+  for(const query of ["3D tiskem","3D tisku","3D tisky","3D tiskům","3D tiscích"]){
+    checkMatches(query,brno?[1,2,3,4]:[1,2,3,5,6]);
+    checkMatches(query,brno?[3]:[2,3],["public"]);
+    checkMatches(query,brno?[1,2]:[1,5,6],["members"]);
+    checkMatches(query,brno?[4]:[],["students"]);
+  }
+  checkMatches("3D tiskem laser",brno?[1]:[2,3,5]);
+  checkMatches("3D tiskem skener",brno?[]:[2]);
+
+
   // Czech task word order and inflections must not hide documented laser cutters.
   for(const query of ["laserem řezat","laserem rezat","laserovou řezačku","laserovou řezačkou","laserových řezaček"]){
     checkMatches(query,brno?[1]:[2,3,5]);

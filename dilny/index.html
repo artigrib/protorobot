@@ -489,7 +489,7 @@ function fold(value){
     .replace(/\b(?:library (?:workshops?|makerspaces?)|(?:workshops?|makerspaces?) in (?:a |the )?library|knihovni (?:diln[ayue]|makerspace)|(?:diln[ayue]|makerspace) v knihovne)\b/g,"libraryworkshop")
     .replace(/\b(?:libraries|knihovn(?:a|y|u|e|ou|ach|am|ami))\b/g,"library")
     .replace(/\b3\s*d\s*(?=print|tisk|scan|sken)/g,"3d ")
-    .replace(/\b(?:printers?|printing|tiskar[a-z]*|tisknout|tisk)\b/g,"print")
+    .replace(/\b(?:printers?|printing|tiskar[a-z]*|tisknout|tisk(?:u|em|y|um)?|tiscich)\b/g,"print")
     // CNC machining is a distinct capability; generic CNC can also mean embroidery.
     .replace(/\bcnc (?:machining|obrabeni)\b/g,"cncmachining")
     .replace(/\b(?:mills?|milling(?: machines?)?|frezk[a-z]*|frezovan[a-z]*|frezovat|frez(?:a|y|u|e|ou|am|ach|ami)?|frezovaci stroj(?:e|u|em|ich)?)\b/g,"mill")
