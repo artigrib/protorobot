@@ -422,9 +422,9 @@ function fold(value){
     .replace(/\b(?:ctu|czech technical university(?: in)?|ceske vysoke uceni technicke(?: v)?)\b/g,"cvut")
     .replace(/\b(?:brno university of technology|vysoke uceni technicke(?: v)?)\b/g,"vut")
     // Natural access phrases map to published categories, not free or unrestricted entry.
-    .replace(/\b(?:public access|access for (?:the )?public|verejny pristup|pristup pro verejnost)\b/g,"public")
+    .replace(/\b(?:public access|(?:access )?for (?:the )?public|verejny pristup|(?:pristup )?pro verejnost)\b/g,"public")
     .replace(/\b(?:student access|(?:access )?for students|(?:pristup )?pro studenty|studentsky pristup)\b/g,"students")
-    .replace(/\b(?:(?:member(?:s|ship)? access|access for members|access by (?:membership|application))|pristup pro cleny|clensky pristup|pristup na prihlasku)\b/g,"membership")
+    .replace(/\b(?:(?:member(?:s|ship)? access|(?:access )?for members|access by (?:membership|application))|(?:pristup )?pro cleny|clensky pristup|pristup na prihlasku)\b/g,"membership")
     // Library workshop and library makerspace describe the same documented venue type.
     .replace(/\b(?:library (?:workshops?|makerspaces?)|(?:workshops?|makerspaces?) in (?:a |the )?library|knihovni (?:diln[ayue]|makerspace)|(?:diln[ayue]|makerspace) v knihovne)\b/g,"libraryworkshop")
     .replace(/\b(?:libraries|knihovn(?:a|y|u|e|ou|ach|am|ami))\b/g,"library")

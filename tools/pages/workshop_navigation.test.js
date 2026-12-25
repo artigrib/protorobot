@@ -555,6 +555,21 @@ function exercisePage(html,path,Params,extraCity=false){
     checkMatches(query,[],["public"]);
     checkMatches(query,[],["students"]);
   }
+  // Short access phrases in equipment searches must behave like explicit access categories.
+  for(const query of ["laser for the public","laser for public","laser pro veřejnost"]){
+    checkMatches(query,brno?[]:[2,3]);
+    checkMatches(query,brno?[]:[2,3],["public"]);
+    checkMatches(query,[],["members"]);
+  }
+  for(const query of ["laser for members","laser pro členy"]){
+    checkMatches(query,brno?[1]:[5]);
+    checkMatches(query,brno?[1]:[5],["members"]);
+    checkMatches(query,[],["public"]);
+  }
+  for(const query of ["CNC for members","CNC pro členy"])
+    checkMatches(query,brno?[1,2]:[5]);
+  checkMatches("free for members",[]);
+  checkMatches("free for the public",[]);
   checkMatches("member access CNC",brno?[1,2]:[5]);
   checkMatches("přístup pro členy laser",brno?[1]:[5]);
   checkMatches("members only",[]);
