@@ -241,6 +241,40 @@ const list=document.getElementById("list");
 const calendar=document.getElementById("soon");
 document.getElementById("count").textContent=D.items.length;
 
+const languageLinks=[...document.querySelectorAll(".sh__lang, .sf a[hreflang]")]
+  .map(link=>[link,link.getAttribute("href").split("#")[0]]);
+
+// Keep the catalogue state in a fragment: it is not sent to the server.
+function restoreFilters(){
+  if(location.hash&&!location.hash.startsWith("#find?"))return;
+  const params=new URLSearchParams(location.hash.slice(6));
+  query.value=params.get("q")||"";
+  function restoreSelect(select,key,fallback){
+    const value=params.get(key);
+    select.value=[...select.options].some(option=>option.value===value)?value:fallback;
+  }
+  restoreSelect(category,"category","all");
+  restoreSelect(availability,"availability","listed");
+}
+function syncFilterLinks(updateURL){
+  const params=new URLSearchParams();
+  if(query.value.trim())params.set("q",query.value.trim());
+  if(category.value!=="all")params.set("category",category.value);
+  if(availability.value!=="listed")params.set("availability",availability.value);
+  const fragment=params.toString()?"#find?"+params:"";
+  if(updateURL&&(fragment||location.hash.startsWith("#find?"))&&location.hash!==fragment)
+    history.replaceState(history.state,"",location.pathname+location.search+fragment);
+  const anchor=!location.hash.startsWith("#find?")&&document.getElementById(location.hash.slice(1))?location.hash:"";
+  for(const [link,path] of languageLinks){
+    link.dataset.filters=fragment;
+    link.setAttribute("href",path+(fragment||anchor));
+  }
+}
+function restoreAndRender(){
+  restoreFilters();
+  render();
+}
+
 function dateCard({g,date,kind,time}){
   return `<a class="dl" href="${esc(g.url)}" target="_blank" rel="noopener">
     <time class="d" datetime="${date}">${fmt(date)}</time>
@@ -259,7 +293,7 @@ function programmeRow(g){
   return `<div class="row${g.closed?" closed":""}"><div><h3><a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.name)}</a></h3>${g.amount?`<span class="amt">${esc(g.amount)}</span>`:""}</div><p>${esc(g.text)}${checked}</p>${timing(g)}</div>`;
 }
 
-function render(){
+function render(updateURL=false){
   const {items,dates}=selectGrants(D.items,query.value,category.value,availability.value);
   document.getElementById("matches").textContent=items.length+" / "+D.items.length;
   document.getElementById("no-results").hidden=items.length!==0;
@@ -270,9 +304,10 @@ function render(){
     const group=items.filter(g=>g.cat===key);
     return group.length?`<section class="grp" aria-label="${esc(label)}"><h2>${esc(label)}</h2>${group.map(programmeRow).join("")}</section>`:"";
   }).join("");
+  syncFilterLinks(updateURL);
 }
 function applyFilters(){
-  render();
+  render(true);
   const first=document.getElementById(list.childElementCount?"dates":"no-results");
   if(first.getBoundingClientRect().top<form.getBoundingClientRect().bottom){
     first.scrollIntoView({block:"start",behavior:"instant"});
@@ -281,8 +316,9 @@ function applyFilters(){
 form.addEventListener("input",applyFilters);
 form.addEventListener("submit",e=>{e.preventDefault();list.querySelector("a")?.focus()});
 form.addEventListener("reset",()=>requestAnimationFrame(()=>{applyFilters();query.focus()}));
-window.addEventListener("pageshow",render);
-render();
+window.addEventListener("pageshow",restoreAndRender);
+window.addEventListener("hashchange",restoreAndRender);
+restoreAndRender();
 form.hidden=false;
 </script>
 </body>

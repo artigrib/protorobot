@@ -122,6 +122,7 @@ Run `python3 tools/pages/gen_granty.py .` to build both languages, then
 `node --test tools/pages/grant_search.test.js` to check the filters and calendar.
 Search matches the name, category, amount and description in either language without accents.
 Search, type and availability apply to the list and the next 90 days together.
+The catalogue preserves all three filters in a `#find?` fragment on reload and when switching languages. Ordinary section links remain valid; clearing filters removes the filter fragment. Run `node --test tools/pages/grant_navigation.test.js` for offline navigation regression tests.
 
 The default excludes closed programmes. A listing is not proof that applications are open.
 Use ROLLING for ongoing programmes without dates. For rolling applications with scheduled
