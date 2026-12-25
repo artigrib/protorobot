@@ -288,7 +288,9 @@ function selectGrants(programmes,query,category,availability){
   const items=programmes.filter(g=>
     (category==="all"||g.cat===category) &&
     (availability==="all"||(availability==="listed"?!g.closed:g.availability===availability)) &&
-    words.every(word=>g.search.includes(word)));
+    // Short technology acronyms must not match unrelated words such as training or campaign.
+    words.every(word=>/^(?:ai|ar|vr)$/.test(word)
+      ?g.search.split(" ").includes(word):g.search.includes(word)));
   const dates=items.flatMap(g=>g.events.map(([date,kind,time])=>({g,date,kind,time})));
   dates.sort((a,b)=>a.date.localeCompare(b.date)||(a.time||"24:00").localeCompare(b.time||"24:00"));
   return {items,dates};

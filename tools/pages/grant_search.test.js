@@ -89,3 +89,17 @@ for (const page of ["granty/index.html", "en/granty/index.html"]) {
     assert.equal(find("NRB", "cz", "paused").items.length, 1);
   });
 }
+
+for (const page of ["granty/index.html", "en/granty/index.html"]) {
+  test(page + " matches AI, AR and VR as acronyms, not substrings", () => {
+    const find = catalogue(page);
+    for (const query of ["AI", "AR", "VR", "ai", "ar", "vr"]) {
+      const expected = find("", "all", "all").items.filter(g => g.search.split(" ").includes(query.toLowerCase()));
+      assert.deepEqual(find(query, "all", "all").items.map(g => g.name), expected.map(g => g.name));
+    }
+    assert.equal(find("AI", "support", "all").items.some(g => g.name === "Pražský inovační institut"), false);
+    assert.equal(find("AI", "hw", "all").items.some(g => g.name === "JLC Hardware Accelerator"), false);
+    assert.equal(find("AI Factories", "compute", "rolling").items.some(g => g.name === "EuroHPC AI Factories"), true);
+    assert.equal(find("JLC", "hw", "dated").dates.length, 1);
+  });
+}
