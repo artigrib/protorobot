@@ -451,6 +451,8 @@ function apply(){
   const terms=fold(normalize(search.value))
     // The directory includes all workshops; generic venue words must not narrow an access search.
     .replace(/\b(?:(?:in )?public workshops?|workshops? (?:public|open to (?:the )?public)|(?:v(?:e)? )?verejn(?:a|e|ou|ych) diln(?:a|y|u|e|ach)|diln(?:a|y|u|e|ach) public)\b/g,"public")
+    // Explicit student/member access queries use the same directory-wide semantics.
+    .replace(/\b(?:workshops?|diln(?:a|y|u|e|ach)) (students|membership)\b/g,"$1")
     .split(" ").filter(Boolean)
     // A natural-language conjunction between search terms is not equipment.
     // Fold named phrases first (e.g. "wood and metal shop").

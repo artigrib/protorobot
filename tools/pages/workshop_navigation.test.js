@@ -615,6 +615,23 @@ function exercisePage(html,path,Params,extraCity=false){
   checkMatches("3D printing public workshops",brno?[3]:[2,3]);
   checkMatches("free public workshops",[]);
   checkMatches("public library workshop",brno?[3]:[2]);
+  // Explicit workshop access queries are not a filter on the venue type.
+  for(const query of ["workshop for students","workshops for students","dílna pro studenty","dílny pro studenty"]){
+    checkMatches(query,brno?[4]:[7,8]);
+    checkMatches(query,brno?[4]:[7,8],["students"]);
+    checkMatches(query,[],["public"]);
+    checkMatches(query+" pájení",brno?[4]:[7,8]);
+    checkMatches("free "+query,[]);
+  }
+  for(const query of ["workshop for members","workshops for members","dílna pro členy","dílny pro členy"]){
+    checkMatches(query,brno?[1,2]:[1,5,6]);
+    checkMatches(query,brno?[1,2]:[1,5,6],["members"]);
+    checkMatches(query,[],["students"]);
+    checkMatches(query+" laser",brno?[1]:[5]);
+    checkMatches("free "+query,[]);
+  }
+  checkMatches("library workshop for students",[]);
+  checkMatches("library workshop for members",[]);
   // Short access phrases in equipment searches must behave like explicit access categories.
   for(const query of ["laser for the public","laser for public","laser pro veřejnost"]){
     checkMatches(query,brno?[]:[2,3]);
