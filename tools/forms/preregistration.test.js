@@ -104,6 +104,24 @@ test('malformed ID is rejected without creating a tab or sending mail', () => {
   assert.equal(mail.length, 0);
 });
 
+test('retired questions stay in the sheet but appear in mail only when answered', () => {
+  const { sheets, mail, post } = fixture();
+  for (const fields of [{}, { hours_per_week: ' ', stack_other: null },
+                        { hours_per_week: '5-10' }, { stack_other: 'Webots' }]) {
+    assert.ok(post({ ...fields, captain: 'no', stack: 'ros2' }).ok);
+    const rows = sheets.Ucastnici.rows;
+    const body = mail.at(-1).body;
+    assert.match(body, /^captain: no$/m);
+    assert.match(body, /^stack: ros2$/m);
+    for (const key of ['hours_per_week', 'stack_other']) {
+      const value = (fields[key] || '').trim();
+      assert.equal(rows.at(-1)[rows[0].indexOf(key)], value);
+      const lines = body.split('\n').filter(line => line.startsWith(key + ':'));
+      assert.deepEqual(lines, value ? [key + ': ' + value] : []);
+    }
+  }
+});
+
 test('declining equipment omits stale details from both destinations', () => {
   const { sheets, mail, post } = fixture();
   const details = { bring_hw_what: 'motors', bring_hw_other: 'secret' };

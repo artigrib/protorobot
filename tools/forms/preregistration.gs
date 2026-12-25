@@ -62,11 +62,15 @@ function doPost(e) {
 
     if (NOTIFY) {
       try {
+        // Retired questions still have columns for submissions from older forms.
+        var mailFields = answers.filter(function (k) {
+          return (k !== 'hours_per_week' && k !== 'stack_other') || clean(d[k]) !== '';
+        });
         MailApp.sendEmail({
           to: Session.getEffectiveUser().getEmail(),
           replyTo: email,
           subject: 'Build Season: ' + (d.form === 'partner' ? 'partner' : 'predregistrace') + ' / ' + clean(d.name),
-          body: answers.map(function (k) { return k + ': ' + String(d[k] == null ? '' : d[k]).slice(0, 2000); }).join('\n') + '\n\n' + ss.getUrl()
+          body: mailFields.map(function (k) { return k + ': ' + String(d[k] == null ? '' : d[k]).slice(0, 2000); }).join('\n') + '\n\n' + ss.getUrl()
         });
       } catch (mailErr) { /* the row is saved; a failed e-mail must not fail the form */ }
     }
