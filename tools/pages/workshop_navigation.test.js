@@ -404,7 +404,7 @@ function exercisePage(html,path,Params,extraCity=false){
   checkMatches("compressor",brno?[]:[4]);
   checkMatches("kompresor",brno?[]:[4]);
   // Hot-air soldering is explicitly listed at HW Lab Praha, not every soldering bench.
-  for(const query of ["hot air soldering","hot-air soldering","horkovzdušné pájení","pájení horkým vzduchem","pájet horkým vzduchem","horký vzduch"]){
+  for(const query of ["hot air soldering","hot-air soldering","soldering with hot air","solder with hot air","soldering using hot air","solder using hot air","pájení pomocí horkého vzduchu","pájet pomocí horkého vzduchu","horkovzdušné pájení","pájení horkým vzduchem","pájet horkým vzduchem","horký vzduch"]){
     checkMatches(query,brno?[]:[3]);
     checkMatches(query,brno?[]:[3],["public"]);
     checkMatches(query,[],["students"]);
