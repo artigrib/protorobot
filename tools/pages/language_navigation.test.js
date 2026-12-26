@@ -31,6 +31,10 @@ function fixture(path, { workshop = true, hash = '', filters = '', explicit = nu
   const header = Object.assign(node(), {
     querySelector(selector) {
       return { '.sh__burger': button, '.sh__menu': menu }[selector] || null;
+    },
+    querySelectorAll(selector) {
+      assert.equal(selector, '.sh__nav a, .sh__sub a, .sh__cta');
+      return []; // Desktop menu focus is exercised separately in menu_focus.test.js.
     }
   });
   const document = Object.assign(node(), {
@@ -61,7 +65,7 @@ function fixture(path, { workshop = true, hash = '', filters = '', explicit = nu
     reset() { next = ''; emit(finder, 'reset'); frames.splice(0).forEach(cb => cb()); },
     restore(value) { next = value; emit(page, 'pageshow'); },
     navigate(value) { location.hash = value; emit(page, 'hashchange'); },
-    activate(value) { location.hash = value; links.forEach(a => emit(a, 'click')); }
+    activate(value, event = 'click') { location.hash = value; links.forEach(a => emit(a, event)); }
   };
 }
 
@@ -110,5 +114,17 @@ test('national and city workshop links preserve full finder state without a dupl
     f.check('#h-list');
     f.navigate('');
     f.check('');
+  }
+});
+
+test('refreshes both language links before keyboard and pointer navigation', () => {
+  for (const path of ['/en/0/', '/0/']) {
+    const f = fixture(path, { workshop: false });
+    for (const event of ['focus', 'pointerdown', 'click']) {
+      f.activate('#photos', event);
+      f.check('#photos');
+      f.activate('#unknown', event);
+      f.check('');
+    }
   }
 });
