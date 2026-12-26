@@ -158,3 +158,32 @@ test('narrowing does not steal focus or recover an ordinary blur', () => {
   f.header.emit('focusout', { target: f.peer, relatedTarget: f.language });
   assert.equal(f.document.activeElement, f.language);
 });
+
+test('widening a closed menu transfers burger focus to the current desktop link', () => {
+  const f = fixture(); f.btn.focus(); f.resize(true);
+  assert.equal(f.document.activeElement, f.current);
+  assert.equal(f.menu.hidden, true);
+  assert.equal(f.main.inert, false);
+  assert.equal(f.wrap.inert, true);
+});
+
+test('widening a closed menu recovers focus when CSS hides the burger first', () => {
+  const f = fixture(); f.btn.focus();
+  f.wide.matches = true; f.btn.hidden = true; f.body.focus();
+  f.header.emit('focusout', { target: f.btn, relatedTarget: null });
+  f.resize(true);
+  assert.equal(f.document.activeElement, f.current);
+  assert.equal(f.menu.hidden, true);
+});
+
+test('widening a closed menu uses a visible fallback and never steals unrelated focus', () => {
+  const f = fixture(); f.current.hidden = true; f.btn.focus(); f.resize(true);
+  assert.equal(f.document.activeElement, f.first);
+  for (const target of ['language', 'main', 'body']) {
+    const g = fixture(); g[target].focus(); g.resize(true);
+    assert.equal(g.document.activeElement, g[target]);
+  }
+  const g = fixture(); g.wide.matches = true; g.btn.hidden = true; g.language.focus();
+  g.header.emit('focusout', { target: g.btn, relatedTarget: g.language });
+  assert.equal(g.document.activeElement, g.language);
+});

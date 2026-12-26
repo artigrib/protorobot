@@ -72,11 +72,18 @@
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) { setOpen(false); btn.focus(); } });
   const desktopLinks = [...sh.querySelectorAll('.sh__nav a, .sh__sub a, .sh__cta')];
+  const focusDesktop = (href = null) => {
+    const visible = desktopLinks.filter(link => link.getClientRects().length);
+    const peer = href && visible.find(link => link.getAttribute('href') === href);
+    (peer || visible.find(link => link.hasAttribute('aria-current')) || visible[0])?.focus({ preventScroll: true });
+  };
   // Some browsers blur a link hidden by the media query before dispatching
   // its change event. Recover only focus lost from the disappearing controls.
   sh.addEventListener('focusout', e => {
     if (!wide.matches && !e.relatedTarget && desktopLinks.includes(e.target) && !e.target.getClientRects().length) {
       btn.focus({ preventScroll: true });
+    } else if (wide.matches && !isOpen() && !e.relatedTarget && e.target === btn && !btn.getClientRects().length) {
+      focusDesktop();
     }
   });
   wide.addEventListener?.('change', () => {
@@ -84,16 +91,18 @@
       if (desktopLinks.includes(document.activeElement)) btn.focus({ preventScroll: true });
       return;
     }
-    if (!isOpen()) return;
+    if (!isOpen()) {
+      if (document.activeElement === btn) focusDesktop();
+      return;
+    }
     // The burger and mobile links disappear at this breakpoint. Capture the
     // focused destination before closing, then move focus to a visible peer.
     const active = document.activeElement;
     const fromMenu = menu.contains(active);
     const needsFocus = fromMenu || active === btn || active === document.body || !active;
-    const visible = desktopLinks.filter(link => link.getClientRects().length);
-    const peer = fromMenu && visible.find(link => link.getAttribute('href') === active.getAttribute('href'));
+    const href = fromMenu ? active.getAttribute('href') : null;
     setOpen(false);
-    if (needsFocus) (peer || visible.find(link => link.hasAttribute('aria-current')) || visible[0])?.focus();
+    if (needsFocus) focusDesktop(href);
   });
 
   /* ---------- over a hero the bar is clear; past it, and on pages without one, it is solid ---------- */
