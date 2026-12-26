@@ -15,11 +15,12 @@ function fixture(page,hash=""){
     writes.push(url);
     location.hash=url.includes("#")?url.slice(url.indexOf("#")):"";
   }};
+  let active=null;
   const node=()=>({value:"",hidden:false,events:{},dataset:{},
     addEventListener(type,cb){(this.events[type]??=[]).push(cb);},
     fire(type){for(const cb of this.events[type]||[])cb({preventDefault(){}});},
     getBoundingClientRect(){return {top:100,bottom:0};},
-    focus(){this.focused=true;},
+    focus(){this.focused=true;active=this;},
     querySelector(){return null;},
     scrollIntoView(){}
   });
@@ -37,11 +38,21 @@ function fixture(page,hash=""){
     link.getAttribute=()=>link.href;
     link.setAttribute=(name,value)=>{assert.equal(name,"href");link.href=value;};
   }
-  const document={getElementById:id=>nodes[id]||null,querySelectorAll:()=>links};
+  for(const container of [nodes.list,nodes.soon]){
+    let html="";
+    container.link=null;container.writes=0;
+    container.contains=element=>element===container||!!element&&element===container.link;
+    Object.defineProperty(container,"innerHTML",{
+      get(){return html;},
+      set(value){if(container.contains(active))active=null;html=value;container.writes++;
+        container.link=value.includes("<a ")?node():null;}
+    });
+  }
+  const document={getElementById:id=>nodes[id]||null,querySelectorAll:()=>links,get activeElement(){return active;}};
   const window={addEventListener(type,cb){events[type]=cb;}};
   class Clock extends Date{constructor(...args){super(...(args.length?args:["2026-12-21T11:00:00Z"]));}}
   new Function("document","window","location","history","requestAnimationFrame","Date",source)(document,window,location,history,cb=>frames.push(cb),Clock);
-  return {query,category,availability,nodes,writes,location,
+  return {query,category,availability,nodes,writes,location,resetButton:reset,get active(){return active;},
     checkLinks(fragment){assert.deepEqual(links.map(link=>link.href),[path+fragment,path+fragment]);},
     input(){form.fire("input");},
     reset(){query.value="";category.value="all";availability.value="listed";form.fire("reset");frames.splice(0).forEach(cb=>cb());},
@@ -75,5 +86,26 @@ for(const page of ["granty/index.html","en/granty/index.html"]){
     f.navigate("#find?category=hw&availability=closed");f.checkLinks("#find?category=hw&availability=closed");
     assert.deepEqual([f.query.value,f.category.value,f.availability.value],["","hw","closed"]);
     f.navigate("");assert.deepEqual([f.query.value,f.category.value,f.availability.value],["","all","listed"]);f.checkLinks("");
+  });
+}
+
+for(const page of ["granty/index.html","en/granty/index.html"]){
+  test(page+" keeps result focus on unchanged renders and recovers when results disappear",()=>{
+    const f=fixture(page,"#find?q=JLC");
+    for(const container of [f.nodes.list,f.nodes.soon]){
+      const link=container.link, writes=container.writes;
+      assert.ok(link);link.focus();
+      f.navigate("#dates");f.restore();
+      assert.equal(container.writes,writes);
+      assert.equal(f.active,link);
+      f.navigate("#find?q=nonexistent-programme-123");
+      assert.equal(f.active,f.query);
+      f.navigate("#find?q=JLC");
+    }
+    f.resetButton.focus();f.navigate("");
+    assert.equal(f.resetButton.hidden,true);
+    assert.equal(f.active,f.query);
+    f.category.focus();f.navigate("#find?q=JLC");
+    assert.equal(f.active,f.category);
   });
 }

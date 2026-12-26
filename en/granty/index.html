@@ -304,6 +304,7 @@ const availability=document.getElementById("availability");
 const reset=form.querySelector("button");
 const list=document.getElementById("list");
 const calendar=document.getElementById("soon");
+let previousCalendar,previousList;
 document.getElementById("count").textContent=D.items.length;
 
 const languageLinks=[...document.querySelectorAll(".sh__lang, .sf a[hreflang]")]
@@ -359,16 +360,25 @@ function programmeRow(g){
 }
 
 function render(updateURL=false){
+  const active=document.activeElement;
   const {items,dates}=selectGrants(D.items,query.value,category.value,availability.value);
   document.getElementById("matches").textContent=items.length+" / "+D.items.length;
   document.getElementById("no-results").hidden=items.length!==0;
   document.getElementById("dates").hidden=items.length===0;
   reset.hidden=!query.value&&category.value==="all"&&availability.value==="listed";
-  calendar.innerHTML=dates.length?dates.map(dateCard).join(""):`<p class="empty">${esc(D.t.none)}</p>`;
-  list.innerHTML=D.cats.map(([key,label])=>{
+  const calendarHTML=dates.length?dates.map(dateCard).join(""):`<p class="empty">${esc(D.t.none)}</p>`;
+  const listHTML=D.cats.map(([key,label])=>{
     const group=items.filter(g=>g.cat===key);
     return group.length?`<section class="grp" aria-label="${esc(label)}"><h2>${esc(label)}</h2>${group.map(programmeRow).join("")}</section>`:"";
   }).join("");
+  // An unchanged render (e.g. a section link or page restore) must not replace focused links.
+  const calendarChanged=calendarHTML!==previousCalendar;
+  const listChanged=listHTML!==previousList;
+  const focusLost=(reset.hidden&&active===reset)||
+    (calendarChanged&&calendar.contains(active))||(listChanged&&list.contains(active));
+  if(calendarChanged){calendar.innerHTML=calendarHTML;previousCalendar=calendarHTML;}
+  if(listChanged){list.innerHTML=listHTML;previousList=listHTML;}
+  if(focusLost)query.focus();
   syncFilterLinks(updateURL);
 }
 function applyFilters(){
