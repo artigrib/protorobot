@@ -24,7 +24,7 @@
 .sh__cta{background:var(--sh-orange);color:#000}
 .sh__cta:hover{background:#000;color:#fff}
 /* one Luma button per screen: the home hero has its own */
-.sh--home.sh--overhero .sh__cta{display:none}
+.sh--home.sh--overhero .sh__cta:not(:focus){display:none}
 .sh__cta-s{display:none}
 .sh__burger{display:none;width:var(--sh-pill);padding:0;flex:none}
 .sh__burger span{position:relative;width:18px;height:12px}
