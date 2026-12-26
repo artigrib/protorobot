@@ -438,3 +438,56 @@ for (const path of ['0/', 'en/0/']) {
     assert.equal(button['aria-pressed'], 'false');
   });
 }
+
+for (const path of ['0/', 'en/0/']) {
+  test(path + ' uses supported fullscreen API and leaves unrelated fullscreen alone', async () => {
+    const p = player(path, chapter);
+    const button = p.root.querySelector('.vp__fs');
+    const calls = [];
+    p.root.requestFullscreen = () => { calls.push('enter'); };
+    p.document.exitFullscreen = () => { calls.push('exit'); };
+    p.video.webkitEnterFullscreen = () => { calls.push('native enter'); };
+    p.video.webkitExitFullscreen = () => { calls.push('native exit'); };
+    await button.onclick();
+    p.document.fullscreenElement = p.root;
+    await button.onclick();
+    p.document.fullscreenElement = new Element();
+    await button.onclick();
+    p.document.fullscreenElement = null;
+    p.document.fullscreenEnabled = false;
+    await button.onclick();
+    p.video.dispatchEvent(new Event('webkitbeginfullscreen'));
+    await button.onclick();
+    p.video.dispatchEvent(new Event('webkitendfullscreen'));
+    delete p.root.requestFullscreen;
+    await button.onclick();
+    assert.deepEqual(calls, ['enter', 'exit', 'native enter', 'native exit', 'native enter']);
+    assert.equal(button['aria-pressed'], 'false');
+    assert.equal(p.video.plays, 0);
+    assert.equal(p.location.hash, chapter);
+  });
+
+  test(path + ' handles denied fullscreen requests without changing playback or pressed state', async () => {
+    const p = player(path, chapter);
+    const button = p.root.querySelector('.vp__fs');
+    const deny = () => Promise.reject(new Error('Fullscreen denied'));
+    p.root.requestFullscreen = deny;
+    await button.onclick();
+    assert.equal(button['aria-pressed'], 'false');
+    p.document.fullscreenElement = p.root;
+    p.document.dispatchEvent(new Event('fullscreenchange'));
+    p.document.exitFullscreen = deny;
+    await button.onclick();
+    assert.equal(button['aria-pressed'], 'true');
+    p.document.fullscreenElement = null;
+    p.document.dispatchEvent(new Event('fullscreenchange'));
+    p.document.fullscreenEnabled = false;
+    p.video.webkitEnterFullscreen = () => { throw new Error('Fullscreen denied'); };
+    await button.onclick();
+    delete p.video.webkitEnterFullscreen;
+    await button.onclick();
+    assert.equal(button['aria-pressed'], 'false');
+    assert.equal(p.video.plays, 0);
+    assert.equal(p.location.hash, chapter);
+  });
+}

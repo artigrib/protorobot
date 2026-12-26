@@ -195,10 +195,14 @@
   v.addEventListener('webkitbeginfullscreen', () => { nativeFullscreen = true; syncFullscreen(); });
   v.addEventListener('webkitendfullscreen', () => { nativeFullscreen = false; syncFullscreen(); });
   syncFullscreen();
-  const fs = () => {
-    if (document.fullscreenElement) return document.exitFullscreen();
-    if (root.requestFullscreen) return root.requestFullscreen();
-    if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); /* iOS */
+  const fs = async () => {
+    try {
+      if (document.fullscreenElement === root) await document.exitFullscreen();
+      else if (nativeFullscreen) v.webkitExitFullscreen?.();
+      else if (document.fullscreenElement) return; // Do not exit another component's fullscreen.
+      else if (document.fullscreenEnabled !== false && root.requestFullscreen) await root.requestFullscreen();
+      else v.webkitEnterFullscreen?.(); // iOS, including browsers with a disabled standard API.
+    } catch { /* A denied fullscreen request must not interrupt playback. */ }
   };
   fsButton.onclick = fs; v.ondblclick = fs;
   const wake = () => { root.classList.remove('is-idle'); clearTimeout(idleT); idleT = setTimeout(() => root.classList.add('is-idle'), 2500); };
