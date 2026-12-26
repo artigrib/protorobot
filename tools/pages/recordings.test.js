@@ -102,7 +102,7 @@ function player(path, hash) {
   runInNewContext(read('site.js'), context);
   runInNewContext(read('0/recordings.js'), context);
   window.dispatchEvent(new Event('pageshow'));
-  return { video, location, cards, section, root, talks: window.PR_LECTURES,
+  return { video, location, cards, section, root, document, talks: window.PR_LECTURES,
     visitSection(id) {
       const anchor = Object.assign(new Element('a'), { href: '#' + id });
       document.closest = () => anchor;
@@ -409,5 +409,32 @@ for (const path of ['0/', 'en/0/']) {
     range.matches = selector => selector === 'input[type=range]';
     assert.equal(p.key('ArrowRight', { repeat: true }, range), false);
     assert.equal(p.location.hash, chapter);
+  });
+}
+
+for (const path of ['0/', 'en/0/']) {
+  test(path + ' exposes actual fullscreen state, including native video fullscreen', () => {
+    const p = player(path, chapter);
+    const button = p.root.querySelector('.vp__fs');
+    assert.equal(button['aria-pressed'], 'false');
+    let requests = 0;
+    p.root.requestFullscreen = () => { requests++; };
+    button.onclick();
+    assert.equal(requests, 1);
+    assert.equal(button['aria-pressed'], 'false', 'a request alone is not fullscreen');
+    p.document.fullscreenElement = p.root;
+    p.document.dispatchEvent(new Event('fullscreenchange'));
+    assert.equal(button['aria-pressed'], 'true');
+    p.document.fullscreenElement = null;
+    p.document.dispatchEvent(new Event('fullscreenchange'));
+    assert.equal(button['aria-pressed'], 'false');
+    p.document.fullscreenElement = new Element();
+    p.document.dispatchEvent(new Event('fullscreenchange'));
+    assert.equal(button['aria-pressed'], 'false');
+    p.document.fullscreenElement = null;
+    p.video.dispatchEvent(new Event('webkitbeginfullscreen'));
+    assert.equal(button['aria-pressed'], 'true');
+    p.video.dispatchEvent(new Event('webkitendfullscreen'));
+    assert.equal(button['aria-pressed'], 'false');
   });
 }

@@ -186,12 +186,21 @@
   };
   v.addEventListener('ratechange', syncSpeed);
   syncSpeed();
+  const fsButton = q('.vp__fs');
+  let nativeFullscreen = false;
+  function syncFullscreen() {
+    fsButton.setAttribute('aria-pressed', String(document.fullscreenElement === root || nativeFullscreen));
+  }
+  document.addEventListener('fullscreenchange', syncFullscreen);
+  v.addEventListener('webkitbeginfullscreen', () => { nativeFullscreen = true; syncFullscreen(); });
+  v.addEventListener('webkitendfullscreen', () => { nativeFullscreen = false; syncFullscreen(); });
+  syncFullscreen();
   const fs = () => {
     if (document.fullscreenElement) return document.exitFullscreen();
     if (root.requestFullscreen) return root.requestFullscreen();
     if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); /* iOS */
   };
-  q('.vp__fs').onclick = fs; v.ondblclick = fs;
+  fsButton.onclick = fs; v.ondblclick = fs;
   const wake = () => { root.classList.remove('is-idle'); clearTimeout(idleT); idleT = setTimeout(() => root.classList.add('is-idle'), 2500); };
   root.addEventListener('pointermove', wake); root.addEventListener('touchstart', wake, { passive: true });
   root.addEventListener('keydown', e => {
