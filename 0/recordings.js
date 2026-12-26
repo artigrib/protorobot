@@ -82,6 +82,8 @@
       showChapters(talk, i);
       cards.forEach((c, k) => c.classList.toggle('is-on', k === i));
       root.classList.remove('has-played');
+      // Replacing src resets paused without dispatching a pause event.
+      syncPlayback();
     }
     // A later choice supersedes any pending seek, even across video changes.
     pendingStart = v.readyState || !seconds ? null : seconds;
@@ -109,10 +111,20 @@
   }
 
   q('.vp__big').onclick = toggle; q('.vp__play').onclick = toggle; v.onclick = toggle;
+  function syncPlayback() {
+    const playing = !v.paused;
+    root.classList.toggle('is-playing', playing);
+    q('.vp__play').setAttribute('aria-label', playing ? S.pause : S.play);
+  }
   v.addEventListener('play', () => {
-    if (document.activeElement === q('.vp__big')) q('.vp__play').focus({ preventScroll: true });
-    root.classList.add('is-playing', 'has-played'); q('.vp__play').setAttribute('aria-label', S.pause); });
-  v.addEventListener('pause', () => { root.classList.remove('is-playing'); q('.vp__play').setAttribute('aria-label', S.play); });
+    if (!v.paused) {
+      if (document.activeElement === q('.vp__big')) q('.vp__play').focus({ preventScroll: true });
+      root.classList.add('has-played');
+    }
+    syncPlayback();
+  });
+  v.addEventListener('pause', syncPlayback);
+  v.addEventListener('emptied', syncPlayback);
   function updateProgress(position) {
     const d = Number.isFinite(v.duration) && v.duration > 0 ? v.duration : 0;
     time.textContent = fmt(position) + ' / ' + fmt(d);

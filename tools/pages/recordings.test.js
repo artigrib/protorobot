@@ -491,3 +491,53 @@ for (const path of ['0/', 'en/0/']) {
     assert.equal(p.location.hash, chapter);
   });
 }
+
+for (const path of ['0/', 'en/0/']) {
+  test(path + ' resets the play control when changing recordings without a pause event', () => {
+    const p = player(path, chapter);
+    const button = p.root.querySelector('.vp__play');
+    const play = path === '0/' ? 'Přehrát' : 'Play';
+    const pause = path === '0/' ? 'Pauza' : 'Pause';
+    const classes = new Set();
+    p.root.classList = {
+      add(...names) { names.forEach(name => classes.add(name)); },
+      remove(...names) { names.forEach(name => classes.delete(name)); },
+      toggle(name, on) { on ? classes.add(name) : classes.delete(name); },
+      contains(name) { return classes.has(name); }
+    };
+    p.video.ready();
+    p.key('k');
+    p.video.dispatchEvent(new Event('play'));
+    assert.equal(button['aria-label'], pause);
+    assert.ok(classes.has('is-playing'));
+    assert.ok(classes.has('has-played'));
+    // Like Chromium, the source setter resets paused without a pause event.
+    p.navigate('#03-danieau-reachy-mini-t70');
+    assert.equal(p.video.paused, true);
+    assert.equal(button['aria-label'], play);
+    assert.equal(classes.has('is-playing'), false);
+    assert.equal(classes.has('has-played'), false);
+    p.video.dispatchEvent(new Event('emptied'));
+    p.video.ready();
+    assert.equal(p.video.currentTime, 70);
+    assert.equal(p.video.plays, 1, 'opening a shared chapter does not start playback');
+    p.key('k');
+    p.video.dispatchEvent(new Event('play'));
+    assert.equal(button['aria-label'], pause);
+    assert.ok(classes.has('is-playing'));
+    p.video.pause();
+    p.video.dispatchEvent(new Event('pause'));
+    assert.equal(button['aria-label'], play);
+    assert.equal(classes.has('is-playing'), false);
+    // A queued play event after a pause must not show the pause icon again.
+    p.video.dispatchEvent(new Event('play'));
+    assert.equal(button['aria-label'], play);
+    assert.equal(classes.has('is-playing'), false);
+    p.key('k');
+    p.video.dispatchEvent(new Event('play'));
+    p.video.paused = true;
+    p.video.dispatchEvent(new Event('emptied'));
+    assert.equal(button['aria-label'], play);
+    assert.equal(classes.has('is-playing'), false);
+  });
+}
