@@ -474,7 +474,9 @@ html.lb-open{overflow:hidden}
 .vp__big:hover,.vp__big:focus-visible{background:var(--black);color:var(--white)}
 .vp.is-playing .vp__big,.vp.has-played .vp__big{display:none}
 .vp__bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:8px;padding:10px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:var(--white)}
-.vp.is-playing.is-idle .vp__bar:not(:focus-within){opacity:0}
+@media (hover:hover) and (pointer:fine){
+  .vp.is-playing.is-idle .vp__bar:not(:focus-within){opacity:0;pointer-events:none}
+}
 .vp__btn{flex:none;height:36px;min-width:36px;padding:0 10px;border:0;border-radius:999px;background:rgba(255,255,255,.14);color:var(--white);font:600 14px var(--font);cursor:pointer;display:grid;place-items:center}
 .vp__btn:hover,.vp__btn:focus-visible{background:var(--orange);color:var(--black)}
 .vp__btn svg{width:20px;height:20px;fill:currentColor;stroke:currentColor;stroke-width:0}
