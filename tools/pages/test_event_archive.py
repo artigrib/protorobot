@@ -38,6 +38,21 @@ class EventArchiveTests(unittest.TestCase):
                 self.assertIn('id="venture-workshop"', heading)
                 self.assertIn('id="build-season"', heading)
 
+    def test_archive_fragment_targets_focus_without_script(self):
+        for prefix in ("", "en/"):
+            for number, fragments in (
+                (0, ("main", "photos", "recordings")),
+                (1, ("main", "photos", "slides", "speakers", "programme", "where", "jobs")),
+            ):
+                with self.subTest(prefix=prefix, number=number):
+                    page = read(f"{prefix}{number}/index.html")
+                    for fragment in fragments:
+                        self.assertIn(f'href="#{fragment}"', page)
+                        targets = re.findall(
+                            rf'<(?:main|section)\b[^>]*\bid="{fragment}"[^>]*>', page)
+                        self.assertEqual(len(targets), 1, fragment)
+                        self.assertIn('tabindex="-1"', targets[0], fragment)
+
     def test_brno_report_has_past_event_context(self):
         for prefix, status, heading, schedule_note in (
             ("", "Proběhlo · 26. 11. 2026", "Původní program",
@@ -64,7 +79,7 @@ class EventArchiveTests(unittest.TestCase):
         for prefix in ("", "en/"):
             with self.subTest(prefix=prefix):
                 page = read(prefix + "1/index.html")
-                speakers = page.split('id="speakers">', 1)[1].split("</section>", 1)[0]
+                speakers = re.search(r'<section\b[^>]*\bid="speakers"[^>]*>(.*?)</section>', page, re.S)[1]
                 cards = re.findall(r'<article class="spk">.*?</article>', speakers, re.S)
                 self.assertEqual(len(cards), 8)
                 for card in cards:
@@ -101,7 +116,7 @@ class EventArchiveTests(unittest.TestCase):
         for prefix in ("", "en/"):
             with self.subTest(prefix=prefix):
                 page = read(prefix + "1/index.html")
-                jobs = re.search(r'<section class="mod jobs" id="jobs">.*?</section>', page, re.S).group()
+                jobs = re.search(r'<section class="mod jobs" id="jobs"[^>]*>.*?</section>', page, re.S).group()
                 toast = re.search(r'<aside class="sponsor-toast".*?</aside>', page, re.S).group()
                 self.assertEqual(re.findall(r'href="([^"]+)"', jobs), [board, careers])
                 self.assertEqual(jobs.count('target="_blank" rel="noopener"'), 2)
