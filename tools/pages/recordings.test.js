@@ -89,7 +89,8 @@ function player(path, hash) {
   });
   const context = {
     window, history, location, document, Event, scrollY: 0, reduced: { matches: true },
-    matchMedia: () => ({ matches: true }), addEventListener: window.addEventListener.bind(window)
+    matchMedia: () => ({ matches: true }), addEventListener: window.addEventListener.bind(window),
+    clearTimeout() {}, setTimeout() { return 1; }
   };
   // Exercise the real inline section handler, shared header and player together.
   const navigation = page.slice(page.indexOf("document.addEventListener('click'", page.indexOf('/* ---------- navigation')),
@@ -108,6 +109,12 @@ function player(path, hash) {
       return links.map(link => { link.dispatchEvent(new Event('focus')); return link.href; });
     },
     chapterLinks: () => root.querySelector('.vp__chapters').children.map(li => li.children[0]),
+    key(key, modifiers = {}, target = root) {
+      const event = Object.assign(new Event('keydown', { cancelable: true }), { key }, modifiers);
+      Object.defineProperty(event, 'target', { value: target });
+      root.dispatchEvent(event);
+      return event.defaultPrevented;
+    },
     navigate(hash) { location.hash = hash; window.dispatchEvent(new Event('hashchange')); }
   };
 }
@@ -206,5 +213,42 @@ for (const path of ['0/', 'en/0/']) {
     start.navigate('#04-bruna-kord');
     start.video.ready();
     assert.equal(start.video.currentTime, 0);
+  });
+}
+
+for (const path of ['0/', 'en/0/']) {
+  test(path + ' preserves browser and assistive-technology keyboard shortcuts', () => {
+    const p = player(path, chapter);
+    p.video.ready();
+    for (const [key, modifiers] of [
+      ['f', { ctrlKey: true }], ['k', { ctrlKey: true }],
+      ['l', { ctrlKey: true }], ['k', { metaKey: true }],
+      ['ArrowLeft', { altKey: true }], ['ArrowRight', { shiftKey: true }],
+      ['k', { isComposing: true }]
+    ]) {
+      assert.equal(p.key(key, modifiers), false, key + ' must not be consumed');
+      assert.equal(p.video.currentTime, 99);
+      assert.equal(p.video.plays, 0);
+    }
+    const link = p.chapterLinks()[2];
+    link.matches = selector => selector === '.vp__chapters a';
+    assert.equal(p.key(' ', { ctrlKey: true }, link), false);
+    assert.equal(p.video.plays, 0);
+    assert.equal(p.key('ArrowRight'), true);
+    assert.equal(p.video.currentTime, 104);
+    assert.equal(p.key('ArrowLeft'), true);
+    assert.equal(p.video.currentTime, 99);
+    assert.equal(p.key('k'), true);
+    assert.equal(p.video.plays, 1);
+    const range = new Element('input');
+    range.matches = selector => selector === 'input[type=range]';
+    assert.equal(p.key('ArrowRight', {}, range), false);
+    assert.equal(p.video.currentTime, 99);
+    assert.equal(p.key(' ', {}, new Element('button')), false);
+    assert.equal(p.key(' ', { repeat: true }, link), true);
+    assert.equal(p.video.plays, 1);
+    assert.equal(p.key(' ', {}, link), true);
+    assert.equal(p.video.plays, 2);
+    assert.equal(p.location.hash, chapter);
   });
 }

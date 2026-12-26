@@ -146,6 +146,8 @@
   const wake = () => { root.classList.remove('is-idle'); clearTimeout(idleT); idleT = setTimeout(() => root.classList.add('is-idle'), 2500); };
   root.addEventListener('pointermove', wake); root.addEventListener('touchstart', wake, { passive: true });
   root.addEventListener('keydown', e => {
+    // Leave browser, assistive-technology and IME shortcuts to their owners.
+    if (e.defaultPrevented || e.isComposing || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
     if (e.key === ' ' && e.target.matches('.vp__chapters a')) {
       e.preventDefault();
       if (!e.repeat) e.target.click();
