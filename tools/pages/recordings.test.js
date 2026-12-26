@@ -45,6 +45,8 @@ function player(path, hash) {
   const data = page.match(/window\.PR_MEDIA_BASE\s*=[\s\S]*?window\.PR_I18N\s*=\s*\{[^\n]*\};/)[0];
   runInNewContext(data, { window });
   const root = new Element(), section = new Element('section');
+  root.querySelector('.vp__speed').setAttribute('aria-label',
+    page.match(/class="vp__btn vp__speed"[^>]*aria-label="([^"]+)"/)[1]);
   const cards = window.PR_LECTURES.map(talk => {
     const card = new Element('article');
     card.querySelector = key => key === '.rec__play' ? card.button : null;
@@ -55,7 +57,7 @@ function player(path, hash) {
   });
   const video = Object.assign(root.querySelector('.vp__video'), {
     paused: true, plays: 0, currentTime: 0, readyState: 0, duration: 1800,
-    volume: 1, muted: false,
+    volume: 1, muted: false, playbackRate: 1,
     async play() { this.plays++; this.paused = false; },
     pause() { this.paused = true; },
     ready() { this.readyState = 1; this.dispatchEvent(new Event('loadedmetadata')); }
@@ -303,5 +305,41 @@ for (const path of ['0/', 'en/0/']) {
     fresh.root.querySelector('.vp__mute').onclick();
     assert.equal(fresh.video.volume, 1);
     assert.equal(fresh.video.muted, false);
+  });
+}
+
+for (const path of ['0/', 'en/0/']) {
+  test(path + ' exposes playback position and speed to assistive technology', () => {
+    const p = player(path, chapter);
+    const seek = p.root.querySelector('.vp__seek');
+    const speed = p.root.querySelector('.vp__speed');
+    const label = path === '0/' ? 'Rychlost' : 'Speed';
+    p.video.ready();
+    assert.equal(seek['aria-valuetext'], '1:39 / 30:00');
+    p.video.currentTime = 600;
+    p.video.dispatchEvent(new Event('timeupdate'));
+    assert.equal(seek['aria-valuetext'], '10:00 / 30:00');
+    seek.matches = selector => selector === ':active';
+    seek.value = '500';
+    seek.dispatchEvent(new Event('input'));
+    assert.equal(p.video.currentTime, 900);
+    assert.equal(seek['aria-valuetext'], '15:00 / 30:00');
+    p.video.currentTime = 901;
+    p.video.dispatchEvent(new Event('timeupdate'));
+    assert.equal(seek['aria-valuetext'], '15:00 / 30:00');
+    seek.matches = () => false;
+    p.video.duration = Infinity;
+    p.video.dispatchEvent(new Event('timeupdate'));
+    assert.equal(seek['aria-valuetext'], '0:00 / 0:00');
+    seek.value = '500';
+    seek.dispatchEvent(new Event('input'));
+    assert.equal(p.video.currentTime, 901);
+    assert.equal(speed['aria-label'], label + ': 1×');
+    speed.onclick();
+    assert.equal(speed['aria-label'], label + ': 1.25×');
+    p.video.playbackRate = 0.75;
+    p.video.dispatchEvent(new Event('ratechange'));
+    assert.equal(speed.textContent, '0.75×');
+    assert.equal(speed['aria-label'], label + ': 0.75×');
   });
 }

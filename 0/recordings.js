@@ -114,9 +114,13 @@
     root.classList.add('is-playing', 'has-played'); q('.vp__play').setAttribute('aria-label', S.pause); });
   v.addEventListener('pause', () => { root.classList.remove('is-playing'); q('.vp__play').setAttribute('aria-label', S.play); });
   function updateProgress(position) {
-    const d = v.duration || 0;
-    if (!seek.matches(':active')) seek.value = d ? Math.round(position / d * 1000) : 0;
+    const d = Number.isFinite(v.duration) && v.duration > 0 ? v.duration : 0;
     time.textContent = fmt(position) + ' / ' + fmt(d);
+    if (!seek.matches(':active')) {
+      const current = d ? Math.min(d, Math.max(0, position)) : 0;
+      seek.value = d ? Math.round(current / d * 1000) : 0;
+      seek.setAttribute('aria-valuetext', fmt(current) + ' / ' + fmt(d));
+    }
     let active = null;
     list[cur].ch.forEach(([start], k) => {
       if (start <= position) active = ulC.children[k].firstElementChild;
@@ -132,7 +136,12 @@
     pendingStart = null;
     updateProgress(v.currentTime);
   });
-  seek.addEventListener('input', () => { if (v.duration) v.currentTime = seek.value / 1000 * v.duration; });
+  seek.addEventListener('input', () => {
+    if (!Number.isFinite(v.duration) || v.duration <= 0) return;
+    const position = seek.value / 1000 * v.duration;
+    v.currentTime = position;
+    seek.setAttribute('aria-valuetext', fmt(position) + ' / ' + fmt(v.duration));
+  });
   const mute = q('.vp__mute');
   let lastVolume = v.volume || 1;
   function syncVolume() {
@@ -160,7 +169,18 @@
   mute.onclick = toggleMute;
   v.addEventListener('volumechange', syncVolume);
   syncVolume();
-  spd.onclick = () => { const n = speeds[(speeds.indexOf(v.playbackRate) + 1) % speeds.length]; v.playbackRate = n; spd.textContent = n + '×'; };
+  const speedLabel = spd.getAttribute('aria-label');
+  function syncSpeed() {
+    const rate = v.playbackRate + '×';
+    spd.textContent = rate;
+    spd.setAttribute('aria-label', speedLabel + ': ' + rate);
+  }
+  spd.onclick = () => {
+    v.playbackRate = speeds[(speeds.indexOf(v.playbackRate) + 1) % speeds.length];
+    syncSpeed();
+  };
+  v.addEventListener('ratechange', syncSpeed);
+  syncSpeed();
   const fs = () => {
     if (document.fullscreenElement) return document.exitFullscreen();
     if (root.requestFullscreen) return root.requestFullscreen();
