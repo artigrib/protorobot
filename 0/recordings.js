@@ -205,7 +205,13 @@
     if (e.target.matches('input[type=range]') && /Arrow/.test(e.key)) return;
     const k = e.key.toLowerCase(), h = { ' ': toggle, k: toggle, f: fs, m: toggleMute,
       arrowleft: () => seekBy(-5), arrowright: () => seekBy(5), j: () => seekBy(-10), l: () => seekBy(10) }[k];
-    if (h && !(k === ' ' && e.target.tagName === 'BUTTON')) { e.preventDefault(); h(); wake(); }
+    if (h && !(k === ' ' && e.target.tagName === 'BUTTON')) {
+      e.preventDefault();
+      // Holding a toggle key must not repeatedly play, pause, mute or enter fullscreen.
+      // Keep native key repeat for seeking, so a held arrow still scans the recording.
+      if (e.repeat && [' ', 'k', 'm', 'f'].includes(k)) return;
+      h(); wake();
+    }
   });
 
   function restoreRecording() {

@@ -374,3 +374,40 @@ for (const path of ['0/', 'en/0/']) {
     assert.equal(p.video.plays, 0);
   });
 }
+
+for (const path of ['0/', 'en/0/']) {
+  test(path + ' ignores repeated toggle shortcuts but keeps repeated seeking', () => {
+    const p = player(path, chapter);
+    p.video.ready();
+    let fullscreenRequests = 0;
+    p.root.requestFullscreen = () => { fullscreenRequests++; };
+    for (const key of [' ', 'k', 'K', 'm', 'f']) {
+      assert.equal(p.key(key, { repeat: true }), true);
+      assert.equal(p.video.plays, 0);
+      assert.equal(p.video.paused, true);
+      assert.equal(p.video.muted, false);
+      assert.equal(fullscreenRequests, 0);
+    }
+    assert.equal(p.key('k'), true);
+    assert.equal(p.video.plays, 1);
+    assert.equal(p.key('k', { repeat: true }), true);
+    assert.equal(p.video.paused, false);
+    assert.equal(p.key(' '), true);
+    assert.equal(p.video.paused, true);
+    assert.equal(p.key('m'), true);
+    assert.equal(p.key('m', { repeat: true }), true);
+    assert.equal(p.video.muted, true);
+    assert.equal(p.key('f'), true);
+    assert.equal(p.key('f', { repeat: true }), true);
+    assert.equal(fullscreenRequests, 1);
+    for (const key of ['ArrowRight', 'ArrowRight', 'l', 'ArrowLeft', 'j']) {
+      assert.equal(p.key(key, { repeat: true }), true);
+    }
+    assert.equal(p.video.currentTime, 104);
+    assert.equal(p.key(' ', { repeat: true }, new Element('button')), false);
+    const range = new Element('input');
+    range.matches = selector => selector === 'input[type=range]';
+    assert.equal(p.key('ArrowRight', { repeat: true }, range), false);
+    assert.equal(p.location.hash, chapter);
+  });
+}
