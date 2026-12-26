@@ -505,6 +505,14 @@ html.lb-open{overflow:hidden}
 .vp__list .is-soon button{cursor:default;opacity:.55}
 @media (max-width:900px){.vp{grid-template-columns:1fr}.vp__side{max-height:340px;min-height:0}.vp__list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.vp__vol{display:none}.vp__bar{gap:4px;padding:6px}.vp__big{width:64px;height:64px}}
+@media (max-width:420px){
+  .vp__stage{display:grid;grid-template: minmax(0,1fr) auto / minmax(0,1fr)}
+  .vp__big{position:relative;inset:auto;margin:0;grid-area:1/1;place-self:center}
+  .vp__bar{position:relative;grid-area:2/1;display:grid;grid-template-columns:auto minmax(0,1fr) auto}
+  .vp__seek{width:100%;min-width:0}
+  .vp__speed{justify-self:center}
+  .vp__fs{justify-self:end}
+}
 
 /* ---------- recordings: one card per talk, the card is the speaker ---------- */
 .rec-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3) var(--g);margin-top:var(--s3)}
