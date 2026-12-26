@@ -343,3 +343,34 @@ for (const path of ['0/', 'en/0/']) {
     assert.equal(speed['aria-label'], label + ': 0.75×');
   });
 }
+
+for (const path of ['0/', 'en/0/']) {
+  test(path + ' keeps seeking within the loaded recording', () => {
+    const p = player(path, chapter);
+    const seek = p.root.querySelector('.vp__seek');
+    // A duration from the previous source must not permit seeking before metadata.
+    for (const key of ['ArrowRight', 'ArrowLeft', 'j', 'l']) {
+      assert.equal(p.key(key), true);
+      assert.equal(p.video.currentTime, 0);
+    }
+    seek.value = '500';
+    seek.dispatchEvent(new Event('input'));
+    assert.equal(p.video.currentTime, 0);
+    p.video.ready();
+    assert.equal(p.video.currentTime, 99, 'the shared chapter is not overwritten');
+    p.video.currentTime = 2;
+    p.key('ArrowLeft');
+    assert.equal(p.video.currentTime, 0);
+    p.video.currentTime = 1798;
+    p.key('l');
+    assert.equal(p.video.currentTime, 1800);
+    for (const duration of [NaN, Infinity, 0]) {
+      p.video.duration = duration;
+      p.video.currentTime = 100;
+      p.key('ArrowRight');
+      assert.equal(p.video.currentTime, 100);
+    }
+    assert.equal(p.location.hash, chapter);
+    assert.equal(p.video.plays, 0);
+  });
+}

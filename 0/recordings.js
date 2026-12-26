@@ -136,8 +136,13 @@
     pendingStart = null;
     updateProgress(v.currentTime);
   });
+  const canSeek = () => v.readyState >= 1 && Number.isFinite(v.duration) && v.duration > 0;
+  function seekBy(delta) {
+    if (!canSeek()) return;
+    v.currentTime = Math.max(0, Math.min(v.duration, v.currentTime + delta));
+  }
   seek.addEventListener('input', () => {
-    if (!Number.isFinite(v.duration) || v.duration <= 0) return;
+    if (!canSeek()) return;
     const position = seek.value / 1000 * v.duration;
     v.currentTime = position;
     seek.setAttribute('aria-valuetext', fmt(position) + ' / ' + fmt(v.duration));
@@ -199,7 +204,7 @@
     }
     if (e.target.matches('input[type=range]') && /Arrow/.test(e.key)) return;
     const k = e.key.toLowerCase(), h = { ' ': toggle, k: toggle, f: fs, m: toggleMute,
-      arrowleft: () => { v.currentTime -= 5; }, arrowright: () => { v.currentTime += 5; }, j: () => { v.currentTime -= 10; }, l: () => { v.currentTime += 10; } }[k];
+      arrowleft: () => seekBy(-5), arrowright: () => seekBy(5), j: () => seekBy(-10), l: () => seekBy(10) }[k];
     if (h && !(k === ' ' && e.target.tagName === 'BUTTON')) { e.preventDefault(); h(); wake(); }
   });
 
