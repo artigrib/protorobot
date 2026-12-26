@@ -19,7 +19,7 @@
 .sh__p[aria-current]{background:var(--sh-orange);color:#000}
 .sh__brand{font-style:italic;font-weight:900;letter-spacing:-.02em;flex:none;overflow:hidden;max-width:15em;transition:max-width .3s,padding .3s,opacity .2s,background .18s}
 /* on the home page the hero already carries the wordmark at full size, so the small one waits until the hero is gone */
-.sh--home.sh--overhero:not(.sh--open) .sh__brand{max-width:0;padding:0;opacity:0;margin-right:calc(-1 * var(--sh-gap));visibility:hidden}
+.sh--home.sh--overhero:not(.sh--open) .sh__brand:not(:focus){max-width:0;padding:0;opacity:0;margin-right:calc(-1 * var(--sh-gap));visibility:hidden}
 .sh__lang{padding:0 18px}
 .sh__cta{background:var(--sh-orange);color:#000}
 .sh__cta:hover{background:#000;color:#fff}
