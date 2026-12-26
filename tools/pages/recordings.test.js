@@ -55,6 +55,7 @@ function player(path, hash) {
   });
   const video = Object.assign(root.querySelector('.vp__video'), {
     paused: true, plays: 0, currentTime: 0, readyState: 0, duration: 1800,
+    volume: 1, muted: false,
     async play() { this.plays++; this.paused = false; },
     pause() { this.paused = true; },
     ready() { this.readyState = 1; this.dispatchEvent(new Event('loadedmetadata')); }
@@ -99,7 +100,7 @@ function player(path, hash) {
   runInNewContext(read('site.js'), context);
   runInNewContext(read('0/recordings.js'), context);
   window.dispatchEvent(new Event('pageshow'));
-  return { video, location, cards, section, talks: window.PR_LECTURES,
+  return { video, location, cards, section, root, talks: window.PR_LECTURES,
     visitSection(id) {
       const anchor = Object.assign(new Element('a'), { href: '#' + id });
       document.closest = () => anchor;
@@ -250,5 +251,57 @@ for (const path of ['0/', 'en/0/']) {
     assert.equal(p.key(' ', {}, link), true);
     assert.equal(p.video.plays, 2);
     assert.equal(p.location.hash, chapter);
+  });
+}
+
+for (const path of ['0/', 'en/0/']) {
+  test(path + ' restores audible volume and exposes mute state', () => {
+    const p = player(path, chapter);
+    const mute = p.root.querySelector('.vp__mute');
+    const slider = p.root.querySelector('.vp__vol');
+    const check = (volume, muted) => {
+      assert.equal(p.video.volume, volume);
+      assert.equal(p.video.muted, muted);
+      assert.equal(+slider.value, volume);
+      assert.equal(mute['aria-pressed'], String(muted || volume === 0));
+    };
+    const set = value => {
+      slider.value = String(value);
+      slider.dispatchEvent(new Event('input'));
+    };
+    check(1, false);
+    mute.onclick();
+    check(1, true);
+    assert.equal(p.key('m'), true);
+    check(1, false);
+    set(0.35);
+    check(0.35, false);
+    set(0);
+    check(0, true);
+    mute.onclick();
+    check(0.35, false);
+    set(0);
+    assert.equal(p.key('m'), true);
+    check(0.35, false);
+    mute.onclick();
+    set(0.6);
+    check(0.6, false);
+    // Native/media-driven changes must update the visible and accessible controls.
+    p.video.volume = 0.2;
+    p.video.muted = true;
+    p.video.dispatchEvent(new Event('volumechange'));
+    check(0.2, true);
+    p.video.volume = 0;
+    p.video.muted = false;
+    p.video.dispatchEvent(new Event('volumechange'));
+    check(0, false);
+    mute.onclick();
+    check(0.2, false);
+    const fresh = player(path, chapter);
+    fresh.root.querySelector('.vp__vol').value = '0';
+    fresh.root.querySelector('.vp__vol').dispatchEvent(new Event('input'));
+    fresh.root.querySelector('.vp__mute').onclick();
+    assert.equal(fresh.video.volume, 1);
+    assert.equal(fresh.video.muted, false);
   });
 }

@@ -133,9 +133,33 @@
     updateProgress(v.currentTime);
   });
   seek.addEventListener('input', () => { if (v.duration) v.currentTime = seek.value / 1000 * v.duration; });
-  vol.addEventListener('input', () => { v.volume = +vol.value; v.muted = v.volume === 0; });
-  q('.vp__mute').onclick = () => { v.muted = !v.muted; };
-  v.addEventListener('volumechange', () => root.classList.toggle('is-muted', v.muted || v.volume === 0));
+  const mute = q('.vp__mute');
+  let lastVolume = v.volume || 1;
+  function syncVolume() {
+    if (v.volume > 0) lastVolume = v.volume;
+    const silent = v.muted || v.volume === 0;
+    root.classList.toggle('is-muted', silent);
+    mute.setAttribute('aria-pressed', String(silent));
+    vol.value = v.volume;
+  }
+  function toggleMute() {
+    if (v.muted || v.volume === 0) {
+      // Unmuting after setting the slider to zero must restore audible volume.
+      if (v.volume === 0) v.volume = lastVolume;
+      v.muted = false;
+    } else {
+      v.muted = true;
+    }
+    syncVolume();
+  }
+  vol.addEventListener('input', () => {
+    v.volume = +vol.value;
+    v.muted = v.volume === 0;
+    syncVolume();
+  });
+  mute.onclick = toggleMute;
+  v.addEventListener('volumechange', syncVolume);
+  syncVolume();
   spd.onclick = () => { const n = speeds[(speeds.indexOf(v.playbackRate) + 1) % speeds.length]; v.playbackRate = n; spd.textContent = n + '×'; };
   const fs = () => {
     if (document.fullscreenElement) return document.exitFullscreen();
@@ -154,7 +178,7 @@
       return;
     }
     if (e.target.matches('input[type=range]') && /Arrow/.test(e.key)) return;
-    const k = e.key.toLowerCase(), h = { ' ': toggle, k: toggle, f: fs, m: () => { v.muted = !v.muted; },
+    const k = e.key.toLowerCase(), h = { ' ': toggle, k: toggle, f: fs, m: toggleMute,
       arrowleft: () => { v.currentTime -= 5; }, arrowright: () => { v.currentTime += 5; }, j: () => { v.currentTime -= 10; }, l: () => { v.currentTime += 10; } }[k];
     if (h && !(k === ' ' && e.target.tagName === 'BUTTON')) { e.preventDefault(); h(); wake(); }
   });
