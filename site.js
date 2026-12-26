@@ -71,14 +71,25 @@
     setOpen(false);
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) { setOpen(false); btn.focus(); } });
+  const desktopLinks = [...sh.querySelectorAll('.sh__nav a, .sh__sub a, .sh__cta')];
+  // Some browsers blur a link hidden by the media query before dispatching
+  // its change event. Recover only focus lost from the disappearing controls.
+  sh.addEventListener('focusout', e => {
+    if (!wide.matches && !e.relatedTarget && desktopLinks.includes(e.target) && !e.target.getClientRects().length) {
+      btn.focus({ preventScroll: true });
+    }
+  });
   wide.addEventListener?.('change', () => {
-    if (!wide.matches || !isOpen()) return;
+    if (!wide.matches) {
+      if (desktopLinks.includes(document.activeElement)) btn.focus({ preventScroll: true });
+      return;
+    }
+    if (!isOpen()) return;
     // The burger and mobile links disappear at this breakpoint. Capture the
     // focused destination before closing, then move focus to a visible peer.
     const active = document.activeElement;
     const fromMenu = menu.contains(active);
     const needsFocus = fromMenu || active === btn || active === document.body || !active;
-    const desktopLinks = [...sh.querySelectorAll('.sh__nav a, .sh__sub a, .sh__cta')];
     const visible = desktopLinks.filter(link => link.getClientRects().length);
     const peer = fromMenu && visible.find(link => link.getAttribute('href') === active.getAttribute('href'));
     setOpen(false);

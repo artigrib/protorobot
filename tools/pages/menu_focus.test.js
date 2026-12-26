@@ -52,7 +52,7 @@ function fixture() {
     menu.emit('click', { button: 0, target: { closest: () => link }, ...options });
   };
   const resize = matches => { wide.matches = matches; wide.emit('change'); };
-  return { document, btn, menu, skip, main, footer, wrap, link, activate, resize, first, current, peer, language, body };
+  return { document, btn, menu, skip, main, footer, wrap, link, activate, resize, first, current, peer, language, body, header, wide };
 }
 
 test('open isolates the skip link and restores pre-existing inert states on Escape', () => {
@@ -122,4 +122,39 @@ test('widening preserves focus on the language link and does nothing to a closed
   assert.equal(f.menu.hidden, true);
   f.main.focus(); f.resize(false); f.resize(true);
   assert.equal(f.document.activeElement, f.main);
+});
+
+test('narrowing moves focused desktop controls to the closed burger', () => {
+  for (const target of ['first', 'current', 'peer']) {
+    const f = fixture(); f.resize(true); f[target].focus();
+    f.resize(false);
+    assert.equal(f.document.activeElement, f.btn);
+    assert.equal(f.menu.hidden, true);
+    assert.equal(f.main.inert, false);
+  }
+});
+
+test('narrowing recovers focus when CSS hides a control before the change event', () => {
+  const f = fixture(); f.resize(true); f.peer.focus();
+  f.wide.matches = false;
+  f.peer.hidden = true;
+  f.body.focus();
+  f.header.emit('focusout', { target: f.peer, relatedTarget: null });
+  f.resize(false);
+  assert.equal(f.document.activeElement, f.btn);
+  assert.equal(f.menu.hidden, true);
+});
+
+test('narrowing does not steal focus or recover an ordinary blur', () => {
+  for (const target of ['language', 'main', 'body']) {
+    const f = fixture(); f.resize(true); f[target].focus(); f.resize(false);
+    assert.equal(f.document.activeElement, f[target]);
+  }
+  const f = fixture(); f.resize(true); f.wide.matches = false;
+  f.body.focus();
+  f.header.emit('focusout', { target: f.peer, relatedTarget: null });
+  assert.equal(f.document.activeElement, f.body);
+  f.peer.hidden = true; f.language.focus();
+  f.header.emit('focusout', { target: f.peer, relatedTarget: f.language });
+  assert.equal(f.document.activeElement, f.language);
 });
