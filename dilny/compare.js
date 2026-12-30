@@ -15,6 +15,7 @@
   const more = byId("compare-more");
   const places = new Map();
   let lastPick;
+  let copyRevision = 0;
 
   function element(tag, text) {
     const node = document.createElement(tag);
@@ -62,6 +63,8 @@
   }
 
   function resetCopy() {
+    // Invalidate pending clipboard results, even if the same selection is reopened.
+    copyRevision++;
     manual.hidden = true;
     status.textContent = "";
   }
@@ -170,11 +173,13 @@
   byId("compare-copy").addEventListener("click", async () => {
     const url = openLink.href;
     resetCopy();
+    const revision = copyRevision;
+    const isCurrent = () => revision === copyRevision && comparison.open && url === openLink.href;
     try {
       await navigator.clipboard.writeText(url);
-      if (comparison.open && url === openLink.href) status.textContent = labels.copied;
+      if (isCurrent()) status.textContent = labels.copied;
     } catch {
-      if (!comparison.open || url !== openLink.href) return;
+      if (!isCurrent()) return;
       manual.value = url;
       manual.hidden = false;
       status.textContent = labels.manual;
