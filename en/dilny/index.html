@@ -626,6 +626,8 @@ function fold(value){
     .replace(/\b(?:libraries|knihovn(?:a|y|u|e|ou|ach|am|ami))\b/g,"library")
     // MSLA is a kind of SLA; whole-word acronym matching would hide it.
     .replace(/\bmsla\b/g,"msla sla")
+    // Explicit 3D modelling supports both English spellings and Czech task verbs.
+    .replace(/\b3\s*d\s*(?:model(?:l?ing)|modelovan(?:i|im)|modelovat)\b/g,"3dmodeling")
     .replace(/\b3\s*d\s*(?=print|tisk|scan|sken)/g,"3d ")
     .replace(/\b(?:printers?|printing|tiskar[a-z]*|tisknout|tisk(?:u|em|y|um)?|tiscich)\b/g,"print")
     // CNC machining is a distinct capability; generic CNC can also mean embroidery.
