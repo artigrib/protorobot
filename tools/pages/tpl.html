@@ -458,7 +458,8 @@ const comparison=document.getElementById("comparison");
 // Match both languages without accents. Fold common task names and machine names
 // together, but don't treat a 3D scanner or embroidery machine as a printer or mill.
 function normalize(value){
-  return value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+  return value.toLowerCase().replace(/[₀-₉]/g,digit=>String(digit.charCodeAt(0)-0x2080))
+    .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
     .replace(/[^a-z0-9]+/g," ").trim();
 }
 function fold(value){
@@ -621,7 +622,7 @@ function apply(updateURL=false){
     // Count matches before restricting access, for targeted recovery.
     // Match technical acronyms and numbered districts as whole words.
     // ABS must not match Formlabs; VUT must not match ČVUT.
-    const matchesQuery=terms.every(term=>/^(?:vr|ar|ai|pc|ir|cvut|vut|abs|pla|petg|tpu|asa|fdm|sla|msla|sls|cad|cam|fpga|iot|praguedistrict\d+)$/.test(term)
+    const matchesQuery=terms.every(term=>/^(?:vr|ar|ai|pc|ir|cvut|vut|abs|pla|petg|tpu|asa|fdm|sla|msla|sls|cad|cam|fpga|iot|co2|praguedistrict\d+)$/.test(term)
         ?entry.keywords.split(" ").includes(term):entry.keywords.includes(term));
     const matchesRest=matchesQuery&&(!handsOn?.checked||entry.mode==="workshop")&&
       required.every(tool=>entry.tools.includes(tool));
