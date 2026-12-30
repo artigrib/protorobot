@@ -297,13 +297,13 @@ function exercisePage(html,path,Params,extraCity=false){
   checkMatches("resin casting",[]);
   // Fine-pitch soldering is more specific than general soldering.
   for(const query of ["mikropájení","mikropájet","micro soldering","micro-soldering","microsoldering","micro solder"]){
-    checkMatches(query,brno?[]:[8]);
+    checkMatches(query,brno?[2]:[8]);
     checkMatches(query,[],["public"]);
-    checkMatches(query,[],["members"]);
+    checkMatches(query,brno?[2]:[],["members"]);
     checkMatches(query,brno?[]:[8],["students"]);
   }
   for(const query of ["pájení","pájet","soldering","solder"])
-    checkMatches(query,brno?[4]:[3,4,7,8]);
+    checkMatches(query,brno?[2,4]:[3,4,7,8]);
   // Search for the explicitly listed station, including common Czech inflections.
   for(const query of ["solder station","solder stations","soldering station","soldering stations",
     "pájecí stanice","pájecí stanici","pájecí stanicí","pájecích stanicích"]){
@@ -324,7 +324,7 @@ function exercisePage(html,path,Params,extraCity=false){
   }
   checkMatches("electronics lab oscilloscope",brno?[2]:[]);
   checkMatches("electronics lab laser",[]);
-  checkMatches("electronics lab soldering",[]);
+  checkMatches("electronics lab soldering",brno?[2]:[]);
   // Search for ultrasonic cleaning by task or by the documented machine.
   for(const query of ["ultrasonic cleaner","ultrasonic cleaners","ultrasonic cleaning","ultrasonic bath","ultrasonic baths",
     "ultrazvuková čistička","ultrazvukové čističky","ultrazvukovou čističku","ultrazvukové čištění","ultrazvuková lázeň"]){
@@ -406,14 +406,14 @@ function exercisePage(html,path,Params,extraCity=false){
   checkMatches("laser sawing",[]);
   checkMatches("compressor",brno?[]:[4]);
   checkMatches("kompresor",brno?[]:[4]);
-  // Hot-air soldering is explicitly listed at HW Lab Praha, not every soldering bench.
+  // Hot-air soldering is explicitly listed at HW Lab Praha and base48, not every soldering bench.
   for(const query of ["hot air soldering","hot-air soldering","soldering with hot air","solder with hot air","soldering using hot air","solder using hot air","pájení pomocí horkého vzduchu","pájet pomocí horkého vzduchu","horkovzdušné pájení","pájení horkým vzduchem","pájet horkým vzduchem","horký vzduch"]){
-    checkMatches(query,brno?[]:[3]);
+    checkMatches(query,brno?[2]:[3]);
     checkMatches(query,brno?[]:[3],["public"]);
     checkMatches(query,[],["students"]);
-    checkMatches(query,[],["members"]);
+    checkMatches(query,brno?[2]:[],["members"]);
   }
-  checkMatches("horkovzdušné pájení CNC",brno?[]:[3]);
+  checkMatches("horkovzdušné pájení CNC",brno?[2]:[3]);
   checkMatches("hot air soldering PCB saw",[]);
   checkMatches("hot air welding",[]);
   // Explicit wood/metal shops, not unrelated tools or historical descriptions.
@@ -444,7 +444,7 @@ function exercisePage(html,path,Params,extraCity=false){
   checkMatches("sváření CNC",brno?[2]:[]);
   checkMatches("svářením laser",brno?[]:[2]);
   checkMatches("sváření osciloskop",brno?[2]:[]);
-  checkMatches("sváření pájení",[]);
+  checkMatches("sváření pájení",brno?[2]:[]);
   if(!brno){
     const card=html.match(/<article class="card" id="m2"[\s\S]*?<\/article>/)[0];
     check(card.includes(path.startsWith("en/")?"on request":"na vyžádání"),"welding availability is explicit");

@@ -1598,6 +1598,8 @@ function fold(value){
     // Explicit hot-air soldering tasks keep the capability intersection.
     .replace(/\b(?:solder(?:ing)? (?:with|using) hot air|(?:pajeni|pajet) pomoci horkeho vzduchu)\b/g,"solder hotair")
     .replace(/\b(?:pajeci|pajeni|pajet|soldering)\b/g,"solder")
+    // Hot-air welding is a distinct process, not hot-air soldering plus a welding machine.
+    .replace(/\b(?:hot air weld(?:ing|ers?)?|weld(?:ing)? (?:with|using) hot air|horkovzdusn(?:e|y|a|ou|ym) (?:svarovani(?:m)?|svareni(?:m)?|svarovat|svaret|svareck[a-z]*)|(?:svarovani(?:m)?|svareni(?:m)?|svarovat|svaret) (?:horkym vzduchem|pomoci horkeho vzduchu))\b/g,"hotairwelding")
     .replace(/\b(?:hot air|horky vzduch|horkym vzduchem|horkovzdusn(?:e|y|a|ou|ym))\b/g,"hotair")
     .replace(/\b(?:dilna drevo a kov|wood and metal shop)\b/g,"wood shop metal shop")
     .replace(/\b(?:woodworking|woodshops?|wood shops?|drevodiln[ayue]|prace se drevem|obrabeni dreva)\b/g,"wood shop")
