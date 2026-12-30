@@ -626,6 +626,8 @@ function fold(value){
     .replace(/\b(?:libraries|knihovn(?:a|y|u|e|ou|ach|am|ami))\b/g,"library")
     // MSLA is a kind of SLA; whole-word acronym matching would hide it.
     .replace(/\bmsla\b/g,"msla sla")
+    // Laser engraving is searchable as a task without treating all lasers as engravers.
+    .replace(/\b(?:laser(?:ove)? (?:engrav(?:e|ing)|gravirov(?:at|ani(?:m)?))|(?:engrav(?:e|ing)|gravirov(?:at|ani(?:m)?)) (?:(?:with|using) (?:a |the )?laser|laserem|pomoci laseru))\b/g,"laser engraving")
     // Explicit 3D modelling supports both English spellings and Czech task verbs.
     .replace(/\b3\s*d\s*(?:model(?:l?ing)|modelovan(?:i|im)|modelovat)\b/g,"3dmodeling")
     .replace(/\b3\s*d\s*(?=print|tisk|scan|sken)/g,"3d ")
