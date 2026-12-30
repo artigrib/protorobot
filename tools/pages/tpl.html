@@ -488,6 +488,8 @@ function fold(value){
     // CNC machining is a distinct capability; generic CNC can also mean embroidery.
     .replace(/\bcnc (?:machining|obrabeni)\b/g,"cncmachining")
     .replace(/\b(?:mills?|milling(?: machines?)?|frezk[a-z]*|frezovan[a-z]*|frezovat|frez(?:a|y|u|e|ou|am|ach|ami)?|frezovaci stroj(?:e|u|em|ich)?)\b/g,"mill")
+    // Turning is a lathe operation, not a synonym for CNC milling.
+    .replace(/\b(?:lathes?|turning|soustruh(?:y|u|em|um|ech)?|soustruzen(?:i|im)|soustruzit)\b/g,"lathe")
     .replace(/\b(?:scans?|scanners?|scanning|sken(?:er[a-z]*|ovan[a-z]*|ovat)?)\b/g,"scan")
     // The documented electro lab is a venue type, not every workshop with electronics.
     .replace(/\b(?:electro\s*lab|electronics? (?:labs?|laborator(?:y|ies))|elektrolab|elektronick(?:a|e|ou) laborator|laborator elektroniky)\b/g,"electrolab")
