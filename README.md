@@ -79,11 +79,20 @@ the series on Luma. When #1 has a date, rebuild the homepage as its landing page
 and add /1/ after it happens. Talk recordings go into the program list on /0/ (placeholder line there).
 Old hero photos from other events (img/card-*, h-*, v-*) are no longer used.
 
+## Prague recording links
+
+The Czech and English /0/ pages share `0/recordings.js`. Keep the recording IDs
+and chapter start times in both PR_LECTURES lists aligned. The original
+`#02-vitek-humanoids` opens the talk at the start. A chapter link such as
+`#02-vitek-humanoids-t99` opens at 1:39 without autoplay. Switching languages
+returns to the selected chapter. Ordinary playback leaves the shared URL unchanged.
+Run `node --test tools/pages/recordings.test.js` for offline navigation tests.
+
 ## Workshop finder
 
 Run `python3 tools/pages/gen.py .` to rebuild the Czechia, Prague and Brno directories in Czech and English.
 The generator writes workshop cards into HTML so visitors can read them without JavaScript.
-Search uses names, areas, workshop types and equipment in both languages. Keep equipment labels explicit.
+Search uses names, areas, workshop types, equipment and access category labels in both languages. Keep equipment labels explicit.
 Historical notes and access descriptions can mention tools a workshop does not have.
 
 The national map at `/dilny/cesko/` counts matching places per region. Selecting a region filters the list.
@@ -95,6 +104,9 @@ Assign each record a permanent positive integer `uid` above the highest existing
 The national directory uses this number for its card and shared selections. For a new Prague or Brno location include a `pin` object
 with its city-specific `n`, latitude `lat` and longitude `lon`. Brno reserves number 5 for the relocation notice.
 The SVG boundaries in `regions/paths.json` are adapted from Jindra Lacko's regional map (see `regions/LICENSE.txt`).
+
+Cards with pins offer a Show on map button when JavaScript is available, returning keyboard focus to the corresponding pin.
+Published contact e-mail addresses are native links and remain readable without JavaScript.
 
 City maps use approximate positions. A workshop without a published address stays in the list without a pin.
 Selecting several access categories shows their union. Clearing them includes all categories.
@@ -112,6 +124,7 @@ Check that changing language keeps the comparison open, removing one place updat
 Check both languages after editing the data. A public laser search in Prague should find NTK, HW Lab and PONK.
 Public 3D printing in Brno should find both KJM branches. Check that clearing filters restores the full list and that
 the Brno relocation notice at `#m5` remains separate from the results.
+Run `node --test tools/pages/workshop_navigation.test.js` for the map/list navigation regression tests (DOM substitutes; not a browser layout test).
 
 ## Editing tips
 
@@ -125,13 +138,18 @@ the Brno relocation notice at `#m5` remains separate from the results.
 GitHub Pages serves the main branch from the repository root. Pushing to main publishes within a minute or two.
 DNS: `protorobot.cz` A records → 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153; `www` CNAME → `<github-user>.github.io`.
 
-## Grants list (since 30 Oct 2026)
+## Grants catalogue
 
-    granty/index.html, en/granty/index.html   "Peníze na roboty": grants, EU calls, accelerators, compute credits and
-                    hardware perks for robotics startups, filter by type. "Closing soon" shows deadlines in the next 90 days
-                    and is computed in the browser, so passed dates drop out and get struck through on their own.
-                    Both files are generated from one data list; every item was checked on its official page on 30 Oct 2026.
-                    Recheck monthly: amounts and calls change. The map page and the grants page share header and footer.
+Run `python3 tools/pages/gen_granty.py .` to build both languages, then
+`node --test tools/pages/grant_search.test.js` to check the filters and calendar.
+Search matches the name, category, amount and description in either language without accents.
+Search, type and availability apply to the list and the next 90 days together.
+The catalogue preserves all three filters in a `#find?` fragment on reload and when switching languages. Ordinary section links remain valid; clearing filters removes the filter fragment. Run `node --test tools/pages/grant_navigation.test.js` for offline navigation regression tests.
+
+The default excludes closed programmes. A listing is not proof that applications are open.
+Use ROLLING for ongoing programmes without dates. For rolling applications with scheduled
+review rounds, keep status="rolling" and use batch dates. Mark pauses and closures explicitly
+if dates alone cannot describe them. Timed cut-offs use Brussels time.
 
 ## Page generators
 

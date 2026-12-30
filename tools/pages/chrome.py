@@ -14,7 +14,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 LUMA = "https://luma.com/user/protorobot"
-VERSION = "5"
+VERSION = "6"
 
 T = {
     "cs": dict(

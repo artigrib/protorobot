@@ -115,7 +115,7 @@
       for (const row of rows) {
         const cell = element("td");
         const content = card.querySelector(fields[row.dataset.field]).cloneNode(true);
-        content.querySelector(".compare-pick")?.remove();
+        for (const action of content.querySelectorAll(".compare-pick, .map-action")) action.remove();
         cell.dataset.access = place.acc;
         cell.append(content);
         row.append(cell);

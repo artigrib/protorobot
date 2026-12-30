@@ -14,9 +14,10 @@ T = {
   h1a="Kde stavět", h1b="v Praze", cities="Město", prague="Praha",
   find="Najít dílnu", search_label="Vybavení, dílna nebo čtvrť", example="Např. laser, 3D tisk, pájení",
   access_label="Přístup", public_label="Veřejnost", members_label="Členství nebo přihláška", students_label="Studenti",
-  show_list="Seznam", reset="Zrušit filtry", edit="Upravit filtry", results="Nalezeno",
+  show_list="Seznam", reset="Zrušit filtry", clear_access="Zrušit jen filtr přístupu", edit="Upravit filtry", results="Nalezeno",
   empty="Žádná dílna neodpovídá výběru. Zkuste jiné vybavení nebo změňte přístup.",
   unmapped="V seznamu je i dílna bez zveřejněné adresy.",
+  show_map="Ukázat na mapě",
   checked="doplněno 24. 12. 2026", active="aktivních míst",
   equipment_label="Vybavení", equipment_note="vše vybrané",
   pick="Porovnat", picked="Vybráno", compare="Porovnání míst", unpick="Odebrat", clear_picks="Zrušit výběr",
@@ -48,9 +49,10 @@ T = {
   h1a="Where to build", h1b="in Prague", cities="City", prague="Prague",
   find="Find a workshop", search_label="Equipment, workshop or area", example="Try laser, 3D printing or CNC",
   access_label="Access", public_label="Public", members_label="Membership or application", students_label="Students",
-  show_list="View list", reset="Clear filters", edit="Edit filters", results="Showing",
+  show_list="View list", reset="Clear filters", clear_access="Clear access filter only", edit="Edit filters", results="Showing",
   empty="No matching workshops. Try different equipment or change the access filter.",
   unmapped="The list includes a workshop with no published address.",
+  show_map="Show on map",
   checked="updated 24 Dec 2026", active="active places",
   equipment_label="Equipment", equipment_note="match all",
   pick="Compare", picked="Selected", compare="Compare places", unpick="Remove", clear_picks="Clear selection",
@@ -82,9 +84,10 @@ P_PRAHA = [
   cs=dict(kind="hackerspace",area="Praha 3, Pod Kapličkou 3155/20",who="Členství 1 000 Kč měsíčně, studenti 250 Kč. Hosté jsou vítáni na přednáškách a akcích.",gear=["3D tisk","výroba DPS","elektronika","biolab"],lore="První český hackerspace, otevřený v říjnu 2010 v Bubenské 1. Odtud robot BRMBOT pro soutěž RoboTour, větev RepRapu, kterou komunita přijala jako doporučenou, a dílna s Mitchem Altmanem. V roce 2018 se přestěhoval na Žižkov, v říjnu 2026 oslavil 16. narozeniny."),
   en=dict(kind="hackerspace",area="Praha 3, Pod Kapličkou 3155/20",who="Membership CZK 1,000 a month, students CZK 250. Guests are welcome at talks and events.",gear=["3D printing","PCB making","electronics","biolab"],lore="The first Czech hackerspace, opened in October 2010 at Bubenská 1. Home of BRMBOT, built for the RoboTour contest, a RepRap branch the community adopted as recommended, and a workshop with Mitch Altman. Moved to Žižkov in 2018 and turned 16 in October 2026.")),
  dict(n=2,uid=2,name="Polytechnická dílna NTK",lat=50.1039,lon=14.3905,acc="public",q="Národní technická knihovna, Technická 6, Praha",web="https://www.techlib.cz/cs/84997-polytechnicka-dilna",mail="dilna@techlib.cz",
+  aliases=["Národní technická knihovna", "Czech National Library of Technology", "Polytechnic Workshop"],
   src=[("techlib.cz","https://www.techlib.cz/cs/84997-polytechnicka-dilna"),("fablabs.io","https://fablabs.io/labs/ntk3dworkshop")],
-  cs=dict(kind="veřejná dílna v knihovně",area="Praha 6, Technická 6, přízemí NTK",who="Registrace v NTK a česká adresa, od 18 let. Online školení a certifikát pro každý stroj, rezervace předem. Zdarma, platí se materiál.",gear=["3D tisk Prusa XL, MK4","laser Epilog","elektronika","dílna dřevo a kov","3D sken","svařování"],lore="Svařování MIG/MAG, TIG a MMA jednou měsíčně v halách FS ČVUT, od roku 2024. Pořádá i opravárenské dny otevřené všem."),
-  en=dict(kind="public library workshop",area="Praha 6, Technická 6, NTK ground floor",who="NTK registration and a Czech address, 18+. Online safety course and a certificate per machine, book ahead. Free, you pay for materials.",gear=["3D printing (Prusa XL, MK4)","Epilog laser","electronics","wood and metal shop","3D scanner","welding"],lore="MIG/MAG, TIG and MMA welding once a month in the ČVUT mechanical engineering halls, since 2024. Also runs repair days open to anyone.")),
+  cs=dict(kind="veřejná dílna v knihovně",area="Praha 6, Technická 6, přízemí NTK",who="Registrace v NTK a česká adresa, od 18 let. Online školení a certifikát pro každý stroj, rezervace předem. Zdarma, platí se materiál (svařovna má vlastní ceník).",gear=["3D tisk Prusa XL, MK4","laser Epilog","elektronika","dílna dřevo a kov","3D sken","svařování MIG/MAG, TIG, mikroTIG, MMA, svorníkové (na vyžádání)"],lore="Svařovna v halách FS ČVUT je na vyžádání; nutná rezervace předem, platí ceník FS ČVUT. Pořádá i opravárenské dny otevřené všem."),
+  en=dict(kind="public library workshop",area="Praha 6, Technická 6, NTK ground floor",who="NTK registration and a Czech address, 18+. Online safety course and a certificate per machine, book ahead. Free, you pay for materials (separate fees apply to welding).",gear=["3D printing (Prusa XL, MK4)","Epilog laser","electronics","wood and metal shop","3D scanner","MIG/MAG, TIG, MicroTIG, MMA, stud welding (on request)"],lore="The welding facility in the CTU mechanical engineering halls is available on request; advance booking and the faculty’s price list apply. The workshop also runs repair days open to anyone.")),
  dict(n=3,uid=3,name="HW Lab Praha",lat=50.0629,lon=14.4285,acc="public",q="Kongresové centrum Praha, 5. května 65",web="https://hwlab.praha.eu",mail="hwlab@hwlabpraha.cz",
   src=[("hwlab.praha.eu","https://hwlab.praha.eu/otevrena-dilna")],
   cs=dict(kind="městský makerspace",area="Praha 4, Kongresové centrum, vchod 11",who="Zdarma v otevírací době, platí se materiál. Předem online registrace a QR kód. Do 18 let s podpisem rodiče.",gear=["3D tisk Prusa, Formlabs, Bambu","laser xTool 55 W","pájení a horký vzduch","osciloskop","nářadí","CNC výšivka"],lore="Otevřen v červnu 2024 z iniciativy Magistrátu a místní tech komunity, provozuje DDM Praha 6. Otevřená dílna út až čt 16:30–20:00, ve čtvrtek opravy elektroniky."),
@@ -125,6 +128,7 @@ P_BRNO = [
   cs=dict(kind="hackerspace",area="Královo Pole, dvůr Palackého třída 742/82, vchod i z Mojmírova nám. 17",who="Členství 1 000 Kč měsíčně, studenti 600 Kč. Veřejnost může přijít prakticky bez omezení, nejlépe s členem; otevřeno ukazuje heatmapa na webu.",gear=["farma 3D tiskáren","elektrolab s osciloskopy","CNC","svařování","dřevodílna","cyklodílna","autodílna se zvedákem"],lore="Druhý nejstarší český hackerspace, spolek zapsaný 6. 8. 2010. Začínal na adrese s číslem 48, odtud jméno. Dnes dvůr v Králově Poli s garáží a dílnou."),
   en=dict(kind="hackerspace",area="Královo Pole, courtyard at Palackého třída 742/82, also from Mojmírovo nám. 17",who="Membership CZK 1,000 a month, students CZK 600. The public can drop in with virtually no restrictions, ideally with a member; the website heatmap shows when it is open.",gear=["3D printer farm","electro lab with oscilloscopes","CNC","welding","wood shop","bike shop","car workshop with a lift"],lore="The second oldest Czech hackerspace, registered on 6 Aug 2010. It started at an address with the number 48, hence the name. Today a courtyard in Královo Pole with a garage and a workshop.")),
  dict(n=3,uid=12,name="Makerspace KJM, IN-centrum",lat=49.1951,lon=16.6085,acc="public",q="náměstí Svobody 15, Brno",web="https://www.kjm.cz/pobocky/in-centrum",mail="incentrum@kjm.cz",
+  aliases=["Knihovna Jiřího Mahena", "Jiří Mahen Library"],
   src=[("kjm.cz","https://www.kjm.cz/pobocky/in-centrum"),("Brno Love 11/2026","https://www.brnolove.cz/makerspace-kjm-brno-poprve/")],
   cs=dict(kind="veřejný makerspace v knihovně",area="střed, náměstí Svobody 15, 2. patro Kleinova paláce",who="Zdarma pro všechny, platí se jen tisk: 30 Kč plus 7 Kč za 10 g. 3D tisk pondělí, úterý a čtvrtek 15 až 18, rezervace online, telefonem nebo e-mailem.",gear=["3D tisk (Prusa MK3S+ a MK4S)","VR Meta Quest 2","roboti Ozobot","kurzy digitálních dovedností"],lore="Pobočka Knihovny Jiřího Mahena pro digitální dovednosti. Bez pevné otevírací doby, žije kurzy a rezervacemi. Nejnižší práh vstupu v Brně: stačí přijít."),
   en=dict(kind="public library makerspace",area="centre, náměstí Svobody 15, 2nd floor of Klein Palace",who="Free for everyone, you pay only for printing: CZK 30 plus CZK 7 per 10 g. 3D printing Monday, Tuesday and Thursday 15:00 to 18:00, book online, by phone or e-mail.",gear=["3D printing (Prusa MK3S+ and MK4S)","VR Meta Quest 2","Ozobot robots","digital skills courses"],lore="The Jiří Mahen Library's branch for digital skills. No fixed opening hours, it runs on courses and bookings. The lowest entry barrier in Brno: just come.")),
@@ -144,10 +148,10 @@ BRNO_GEO = dict(offsets={1:[-72,20],2:[28,0],4:[31,15]},box=dict(lon0=16.540,lon
           dict(name="SVITAVA",lat=49.2160,lon=16.6285,rot=-85,pts=[[49.245,16.622],[49.236,16.626],[49.227,16.629],[49.218,16.629],[49.209,16.631],[49.200,16.632],[49.191,16.634],[49.182,16.636],[49.172,16.636]])],
   dpos=[[49.2320,16.5870],[49.2130,16.5690],[49.2040,16.5990],[49.2040,16.6180],[49.1870,16.6060],[49.2230,16.6130],[49.1950,16.5760],[49.2350,16.5640],[49.2170,16.6770]])
 CITIES = {
- "praha": dict(P=P_PRAHA, geo=PRAHA_GEO, dir="dilny",
+ "praha": dict(P=P_PRAHA, geo=PRAHA_GEO, dir="dilny", search_names=["Praha", "Prague", "Praze", "Prahy"],
    cs=dict(districts=["Holešovice","Dejvice","Strahov","Staré Město","Žižkov","Vinohrady","Smíchov","Nusle","Karlín"]),
    en=dict(districts=["Holešovice","Dejvice","Strahov","Old Town","Žižkov","Vinohrady","Smíchov","Nusle","Karlín"])),
- "brno": dict(P=P_BRNO, geo=BRNO_GEO, dir="dilny/brno",
+ "brno": dict(P=P_BRNO, geo=BRNO_GEO, dir="dilny/brno", search_names=["Brno", "Brně", "Brna"],
    notice_id="m5", notice_url="https://stehovani.fablabbrno.cz/hobbylab/",
    cs=dict(title="Kde stavět v Brně: FabLab, hackerspace a dílny | PROTO ROBOT", desc="Mapa brněnských dílen, kde se dá tisknout, pájet, řezat laserem a stavět roboty: FabLab Brno, base48, makerspace v knihovně, strojLAB na VUT. Kdo tam smí a co tam je.",
      h1b="v Brně", hlore="Brněnská maker scéna v čase",
@@ -207,6 +211,21 @@ def workshop_data(place):
     if "region" in place:
         data.update(region=place["region"], mode=place["type"])
         terms.extend((place["city"], *country.REGIONS[place["region"]][:2]))
+        city = {"Praha": "praha", "Brno": "brno"}.get(place["city"])
+    else:
+        city = "praha" if place in P_PRAHA else "brno"
+    # Index the actual access category, not access prose (which can mention exclusions).
+    for labels in T.values():
+        terms.extend([labels["acc"][place["acc"]], labels[place["acc"] + "_label"]])
+    # Index inflected city names even when the address names only a district.
+    if city:
+        terms.extend(CITIES[city]["search_names"])
+    # Explicit venue names are searchable without indexing unrelated historical prose.
+    terms.extend(place.get("aliases", []))
+    # Match the machining label without conflating CNC embroidery with machining.
+    if any("cnc" in tag.casefold().split() and "embroidery" not in tag.casefold()
+           for tag in place["en"]["gear"]):
+        terms.append("CNC machining")
     data["search"] = " ".join(terms)
     return data
 
@@ -223,7 +242,8 @@ def workshop_card(place, lang, labels):
         url = "https://www.google.com/maps/search/?api=1&query=" + quote(place["q"], safe="")
         links.append(link(url, labels["maps"]))
     if place["mail"]:
-        links.append(f'<span class="mail">{escape(place["mail"])}</span>')
+        address = place["mail"]
+        links.append(f'<a class="mail" href="mailto:{quote(address, safe="@")}">{escape(address)}</a>')
     references = info.get("src", place.get("src", []))
     sources = " · ".join(link(url, title) for title, url in references)
     source_note = f'<div class="src">{escape(labels["src"])}: {sources}</div>' if sources else ""

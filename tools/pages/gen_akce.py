@@ -25,7 +25,7 @@ h1 b{font-weight:700}
 .ev{list-style:none;margin-top:var(--s3);display:grid;gap:10px}
 .e{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr) auto;gap:var(--s1) var(--s3);align-items:start;background:var(--white);border-radius:24px;padding:var(--s3)}
 .e--now{background:var(--black);color:var(--white)}
-.e[id]{scroll-margin-top:88px}
+.e[id],.pasth[id]{scroll-margin-top:calc(88px + env(safe-area-inset-top))}
 .e .acts .pill{white-space:normal;height:auto;min-height:var(--pill-h);max-width:100%;padding-block:10px;text-align:center;line-height:1.2}
 .e .status{font-size:16px}
 .e--now .status{color:#ddd}
@@ -36,7 +36,7 @@ h1 b{font-weight:700}
 .e--now .when{color:var(--orange)}
 .city{display:block;margin-top:8px;font-size:14px;font-weight:400;letter-spacing:.02em;text-transform:uppercase;color:var(--grey-text)}
 .e--now .city{color:rgba(255,255,255,.7)}
-.e h2{font-weight:600;font-size:clamp(24px,2.4vw,34px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
+.e h2,.e h3{font-weight:600;font-size:clamp(24px,2.4vw,34px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
 .e p{margin-top:10px;font-size:18px;line-height:1.4;max-width:40em;text-wrap:pretty}
 .tag{display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:999px;border:2px solid currentColor;font-size:13px;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
 .e--now .tag{border-color:var(--orange);background:var(--orange);color:var(--black)}
@@ -58,21 +58,25 @@ T = {
  "cs": dict(
   path="akce/", other="/en/akce/", other_lang="en", other_label="EN", other_aria="English",
   title="Co chystáme | PROTO ROBOT",
-  past_h="Co už proběhlo",
+  past_h="Co už proběhlo", archive_link="Záznamy, prezentace a fotky",
   desc="Další setkání PROTO ROBOT: 12. ledna 2027 venture workshop pro zakladatele, v březnu a dubnu 2027 robotický hackathon Build Season.",
   skip="Přeskočit na obsah", kicker="Komunita PROTO ROBOT",
   h1="<b>Co</b> chystáme",
   lede="Otevřená setkání lidí z&nbsp;robotiky v&nbsp;Praze a&nbsp;Brně. Vstup je zdarma. U každé akce najdete informace o&nbsp;registraci.",
   nav=[("/#about", "O&nbsp;nás"), ("/dilny/", "Kde stavět"), ("/granty/", "Granty"), ("/#join", "Pro partnery")], here="Akce", follow="Sledovat",
   events=[
-   dict(past=True, when="23.&nbsp;10.", city="Praha · Pracovna", tag="Proběhlo",
+   dict(past=True, date="2026-10-23", when="23.&nbsp;10. 2026", city="Praha · Pracovna", tag="Proběhlo",
         name="#0 Physical AI, humanoidi a&nbsp;koboti",
         text="143 registrací, kolem 100 lidí v&nbsp;sále, 4&nbsp;přednášky a&nbsp;3&nbsp;živá dema.",
-        acts=[("/0/", "Záznamy a&nbsp;fotky", False, False)]),
-   dict(past=True, when="26.&nbsp;11.", city="Brno · FF MU, aula C33", tag="Proběhlo",
+        acts=[("/0/#recordings", "Záznamy", False, False),
+              ("/0/#photos", "Fotky z Prahy", False, False),
+              ("/0/", "Přehled #0", False, False)]),
+   dict(past=True, date="2026-11-26", when="26.&nbsp;11. 2026", city="Brno · FF MU, aula C33", tag="Proběhlo",
         name="#1 Roboti v&nbsp;laboratořích a&nbsp;nemocnicích",
         text="Robotická chirurgie z&nbsp;praxe, laboratorní robot openTube2, panel o&nbsp;robotech v&nbsp;péči a&nbsp;demo stoly. Kolem 100 lidí v&nbsp;sále.",
-        acts=[("/1/", "Fotky a&nbsp;prezentace", False, False)]),
+        acts=[("/1/#slides", "Prezentace", False, False),
+              ("/1/#photos", "Fotky z Brna", False, False),
+              ("/1/", "Přehled #1", False, False)]),
    # December open-source stack workshop: taken off on 9 Dec until a venue is confirmed (Arti)
    dict(anchor="venture-workshop", now=True, when="12.&nbsp;1. 2027", city="Praha · 17:00–20:00", tag="Termín potvrzen",
         name="Venture workshop pro robotické zakladatele",
@@ -93,21 +97,25 @@ T = {
  "en": dict(
   path="en/akce/", other="/akce/", other_lang="cs", other_label="CZ", other_aria="Česky",
   title="Upcoming events | PROTO ROBOT",
-  past_h="Past events",
+  past_h="Past events", archive_link="Recordings, slides and photos",
   desc="Next PROTO ROBOT events: a venture workshop for founders on 12 January 2027 and the Build Season robotics hackathon in March and April 2027.",
   skip="Skip to content", kicker="PROTO ROBOT community",
   h1="<b>What's</b> next",
   lede="Open meetups for people in robotics in Prague and Brno. Entry is free. See each event for registration details.",
   nav=[("/en/#about", "About"), ("/en/dilny/", "Where to build"), ("/en/granty/", "Grants"), ("/en/#join", "For partners")], here="Events", follow="Follow",
   events=[
-   dict(past=True, when="23&nbsp;Oct", city="Prague · Pracovna", tag="Took place",
+   dict(past=True, date="2026-10-23", when="23&nbsp;Oct 2026", city="Prague · Pracovna", tag="Took place",
         name="#0 Physical AI, humanoids and cobots",
         text="143 registered, about 100 people in the room, 4&nbsp;talks and 3&nbsp;live demos.",
-        acts=[("/en/0/", "Recordings and photos", False, False)]),
-   dict(past=True, when="26&nbsp;Nov", city="Brno · Faculty of Arts MU, C33", tag="Took place",
+        acts=[("/en/0/#recordings", "Recordings", False, False),
+              ("/en/0/#photos", "Prague photos", False, False),
+              ("/en/0/", "Event #0 overview", False, False)]),
+   dict(past=True, date="2026-11-26", when="26&nbsp;Nov 2026", city="Brno · Faculty of Arts MU, C33", tag="Took place",
         name="#1 Robots in labs and hospitals",
         text="Robotic surgery in practice, the openTube2 lab robot, a panel on robots in care and demo tables. About 100 people in the room.",
-        acts=[("/en/1/", "Photos and slides", False, False)]),
+        acts=[("/en/1/#slides", "Slides", False, False),
+              ("/en/1/#photos", "Brno photos", False, False),
+              ("/en/1/", "Event #1 overview", False, False)]),
    dict(anchor="venture-workshop", now=True, when="12&nbsp;Jan 2027", city="Prague · 17:00–20:00", tag="Date confirmed",
         name="Venture workshop for robotics founders",
         text="Learn how to fund a first hardware project, pitch it to investors and find support. An open panel is followed by a hands-on workshop.",
@@ -141,9 +149,11 @@ def page(lang):
             acts = '<div class="acts">' + "".join(
                 f'<a class="pill{" pill--orange" if o else ""}" href="{h}"{" target=\"_blank\" rel=\"noopener\"" if ext else ""}>{l}</a>'
                 for h, l, o, ext in e["acts"]) + "</div>"
+        heading = "h3" if e.get("past") else "h2"
+        when = f'<time datetime="{e["date"]}">{e["when"]}</time>' if e.get("date") else e["when"]
         (past if e.get("past") else evs).append(f'''  <li{anchor} class="e{" e--now" if e.get("now") else ""}{" e--past" if e.get("past") else ""}">
-    <div><div class="when">{e["when"]}</div><span class="city">{e["city"]}</span></div>
-    <div><h2>{e["name"]}</h2><p>{e["text"]}</p>{status}{acts}</div>
+    <div><div class="when">{when}</div><span class="city">{e["city"]}</span></div>
+    <div><{heading}>{e["name"]}</{heading}><p>{e["text"]}</p>{status}{acts}</div>
     <span class="tag">{e["tag"]}</span>
   </li>''')
     foot = "".join(f'<a href="{h}">{l}</a>' for h, l in t["foot"])
@@ -196,13 +206,14 @@ def page(lang):
   <div class="kicker"><svg viewBox="0 0 560 140" aria-hidden="true"><rect x="0" y="58" width="372" height="24" fill="#FF5A00"/><circle cx="442" cy="70" r="70" fill="#FF5A00"/></svg>{t["kicker"]}</div>
   <h1>{t["h1"]}</h1>
   <p class="lede">{t["lede"]}</p>
+  <div class="acts"><a class="pill" href="#past-events">{t["archive_link"]}</a></div>
 </div>
 
 <ol class="ev">
 {chr(10).join(evs)}
 </ol>
 
-<h2 class="kicker pasth">{t["past_h"]}</h2>
+<h2 class="kicker pasth" id="past-events" tabindex="-1">{t["past_h"]}</h2>
 <ol class="ev" reversed>
 {chr(10).join(reversed(past))}
 </ol>

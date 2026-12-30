@@ -110,7 +110,7 @@ h1 b{font-weight:700}
 .sw{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--dot);flex:none}
 [data-access="public"]{--dot:var(--orange);--ink:black;--badge:var(--orange)}
 [data-access="members"]{--dot:black;--ink:white;--badge:black}
-[data-access="students"]{--dot:var(--grey-text);--ink:white;--badge:var(--grey-pill)}
+[data-access="students"]{--dot:var(--grey-text);--ink:white;--badge:var(--grey-pill);--badge-ink:black}
 .actions{grid-column:1/-1;justify-content:space-between;gap:0 12px}
 .summary{font-size:16px;gap:0 18px;font-variant-numeric:tabular-nums}
 .text-action{display:inline-flex;align-items:center;min-height:44px;font:inherit;font-size:15px;color:inherit;cursor:pointer;background:none;border:none;text-decoration:underline;text-underline-offset:.2em}
@@ -165,7 +165,7 @@ section{margin-top:var(--s4)}
 .card h3{overflow-wrap:anywhere;font-size:24px;font-weight:600;letter-spacing:-.025em;line-height:1.1;margin-top:3px}
 .meta{font-size:14px;color:var(--grey-text);margin-top:4px}
 .body{grid-column:2;min-width:0}
-.access{background:var(--badge);color:var(--ink);display:inline-flex;align-items:center;margin-top:12px;min-height:28px;padding:4px 12px;border-radius:999px;font-size:13px;text-transform:uppercase;letter-spacing:.02em}
+.access{background:var(--badge);color:var(--badge-ink,var(--ink));display:inline-flex;align-items:center;margin-top:12px;min-height:28px;padding:4px 12px;border-radius:999px;font-size:13px;text-transform:uppercase;letter-spacing:.02em}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .tag{font-size:13px;min-height:26px;display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:var(--white)}
 .card p{margin-top:12px;font-size:16px;line-height:1.4}
@@ -173,7 +173,9 @@ section{margin-top:var(--s4)}
 .links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:14px;font-size:15px}
 .links a{text-transform:uppercase;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
 .links a:hover{color:var(--orange)}
-.links .mail{color:var(--grey-text);user-select:all;overflow-wrap:anywhere}
+.links .map-action{font:inherit;color:inherit;background:none;border:0;text-transform:uppercase;text-decoration:underline;text-underline-offset:.2em;min-height:44px;cursor:pointer;text-align:left}
+.links .map-action:hover{color:var(--grey-text)}
+.links .mail{color:inherit;text-transform:none;user-select:all;overflow-wrap:anywhere;min-width:0}
 .src{overflow-wrap:anywhere;font-size:13px;color:var(--grey-text);margin-top:10px}
 .src a{text-decoration:underline;text-underline-offset:.15em}
 .notice{margin-top:var(--s2);padding:var(--s2);background:var(--white);border-radius:20px;scroll-margin-top:96px}
@@ -257,7 +259,7 @@ section{margin-top:var(--s4)}
 }
 </style>
 <link rel="stylesheet" href="/dilny/compare.css?v=2">
-<script src="/dilny/compare.js?v=1" defer></script>
+<script src="/dilny/compare.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">{{skip}}</a>
@@ -275,7 +277,7 @@ section{margin-top:var(--s4)}
   </div>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
 <div class="hero">
   <div>
     <div class="kicker"><svg viewBox="0 0 560 140" aria-hidden="true"><rect x="0" y="58" width="372" height="24" fill="#FF5A00"/><circle cx="442" cy="70" r="70" fill="#FF5A00"/></svg><b>{{total}} {{active}}</b> · {{checked}}</div>
@@ -313,6 +315,7 @@ section{margin-top:var(--s4)}
     {{mode_filter}}
     <div class="summary">
       <span id="shown" role="status" aria-atomic="true">{{results}} <b id="match-count"></b></span>
+      <button class="text-action" id="clear-access" type="button" hidden>{{clear_access}}</button>
       <button class="text-action" type="reset" hidden>{{reset}}</button>
     </div>
     <a class="jump" href="#h-list">{{show_list}} <span aria-hidden="true">↓</span></a>
@@ -327,13 +330,13 @@ section{margin-top:var(--s4)}
       <svg id="map" viewBox="0 0 1000 {{map_height}}" role="group" aria-labelledby="h-map">{{drawing}}</svg>
       <div class="mapnote">{{mapnote}}{{map_credit}}</div>
     </div>
-    <p id="unmapped" hidden>{{unmapped}}</p>
   </section>
-  <section id="places" aria-labelledby="h-list">
+  <section id="places" aria-labelledby="h-list" data-map-action="{{show_map}}">
     <div class="sechead">
       <h2 id="h-list" tabindex="-1">{{hlist}}</h2>
       <a class="text-action" href="#workshop-search" hidden>{{edit}}</a>
     </div>
+    <p id="unmapped" hidden>{{unmapped}}</p>
     <div class="cards" id="cards">{{cards}}</div>
   </section>
 </div>
@@ -432,12 +435,16 @@ const choices=[...finder.querySelectorAll('[name="access"]')];
 const tools=[...finder.querySelectorAll('[name="tool"]')];
 const jump=finder.querySelector(".jump");
 const reset=finder.querySelector('[type="reset"]');
+const clearAccess=document.getElementById("clear-access");
 const list=document.getElementById("places");
 const heading=document.getElementById("h-list");
 const defaultHeading=heading.textContent;
 const languageLinks=document.querySelectorAll(".sh__lang, .sf a[hreflang], #compare-lang");
 const results=document.querySelector(".results");
 const mapPanel=document.querySelector(".map-panel");
+const edit=list.querySelector(".text-action");
+const currentCity=document.querySelector(".cities a[aria-current]");
+const currentCityPath=currentCity.getAttribute("href");
 const cityLinks=[...document.querySelectorAll(".cities a:not([aria-current])")].map(link=>[link,link.getAttribute("href")]);
 const region=document.getElementById("region");
 const handsOn=document.getElementById("hands-on");
@@ -456,16 +463,74 @@ function normalize(value){
 }
 function fold(value){
   return value
-    .replace(/\b3\s*d\s*(?=print|tisk)/g,"3d ")
-    .replace(/\b(?:printers?|printing|tiskar[a-z]*|tisknout|tisk)\b/g,"print")
-    .replace(/\b(?:pajeci|pajeni|pajet|soldering|mikropajeni)\b/g,"solder")
-    .replace(/\b(?:svarovani|svarovat|welding)\b/g,"weld")
-    .replace(/\b(?:laserem|laserove|laser)\s+(?:cutting|cut|rezani)\b|\b(?:rezat|rezani) laserem\b/g,"laser");
+    // Accept spaced and compact lab names without matching unrelated printer brands.
+    .replace(/\b(hw|prusa|fab|stroj)\s+lab\b/g,"$1lab")
+    // District numbers belong to the area label, not unrelated address or equipment digits.
+    .replace(/\b(?:praha|praze|prahy|prague)\s+([1-9]\d*)\b/g,"praguedistrict$1")
+    // University names and abbreviations refer only to explicitly indexed affiliations.
+    .replace(/\b(?:ctu|czech technical university(?: in)?|ceske vysoke uceni technicke(?: v)?)\b/g,"cvut")
+    .replace(/\b(?:brno university of technology|vysoke uceni technicke(?: v)?)\b/g,"vut")
+    // Natural access phrases map to published categories, not free or unrestricted entry.
+    .replace(/\b(?:public access|(?:access )?for (?:the )?public|verejny pristup|(?:pristup )?pro verejnost)\b/g,"public")
+    .replace(/\b(?:student access|(?:access )?for students|(?:pristup )?pro studenty|studentsky pristup)\b/g,"students")
+    .replace(/\b(?:(?:member(?:s|ship)? access|(?:access )?for members|access by (?:membership|application))|(?:pristup )?pro cleny|clensky pristup|pristup na prihlasku)\b/g,"membership")
+    // Library workshop and library makerspace describe the same documented venue type.
+    .replace(/\b(?:library (?:workshops?|makerspaces?)|(?:workshops?|makerspaces?) in (?:a |the )?library|knihovni (?:diln[ayue]|makerspace)|(?:diln[ayue]|makerspace) v knihovne)\b/g,"libraryworkshop")
+    .replace(/\b(?:libraries|knihovn(?:a|y|u|e|ou|ach|am|ami))\b/g,"library")
+    .replace(/\b3\s*d\s*(?=print|tisk|scan|sken)/g,"3d ")
+    .replace(/\b(?:printers?|printing|tiskar[a-z]*|tisknout|tisk(?:u|em|y|um)?|tiscich)\b/g,"print")
+    // CNC machining is a distinct capability; generic CNC can also mean embroidery.
+    .replace(/\bcnc (?:machining|obrabeni)\b/g,"cncmachining")
+    .replace(/\b(?:mills?|milling(?: machines?)?|frezk[a-z]*|frezovan[a-z]*|frezovat|frez(?:a|y|u|e|ou|am|ach|ami)?|frezovaci stroj(?:e|u|em|ich)?)\b/g,"mill")
+    .replace(/\b(?:scans?|scanners?|scanning|sken(?:er[a-z]*|ovan[a-z]*|ovat)?)\b/g,"scan")
+    // The documented electro lab is a venue type, not every workshop with electronics.
+    .replace(/\b(?:electro\s*lab|electronics? (?:labs?|laborator(?:y|ies))|elektrolab|elektronick(?:a|e|ou) laborator|laborator elektroniky)\b/g,"electrolab")
+    // Electronics as a documented capability is distinct from the lab venue type above.
+    .replace(/\b(?:work(?:ing)? with electronics|prace s elektronikou|pracovat s elektronikou|elektronik(?:a|y|u|ou)|elektronice)\b/g,"electronics")
+    // Expand the documented IoT capability without implying general electronics support.
+    .replace(/\b(?:internet of things|internet(?:u|em)? veci)\b/g,"iot")
+    // Keep the documented prototyping capability searchable in both languages.
+    .replace(/\b(?:prototyping|prototypovan(?:i|im)|prototypovat)\b/g,"prototyping")
+    .replace(/\b(?:oscilloscopes?|osciloskop(?:y|u|em|um|ech)?)\b/g,"oscilloscope")
+    .replace(/\b(?:ultrasonic (?:cleaners?|cleaning|baths?)|ultrazvukov(?:a|e|ou|ych) (?:cistick(?:a|y|u|ou|ach)|cisteni|lazen|lazne))\b/g,"ultrasoniccleaner")
+    .replace(/\b(?:logic analy[sz]ers?|logick(?:y|e|ych|ym) analyzator(?:y|u|em|um|ech)?)\b/g,"logic analyzer")
+    .replace(/\b(?:vinyl\s+(?:cutters?|cutting(?: machines?)?)|cutting plotters?|(?:rezaci )?plotr(?:y|u|em|ech|um)?|plotters?)\b/g,"cutting plotter")
+    // A drill press is not a handheld drill plus the substring "press" in compressor.
+    .replace(/\b(?:drill\s+press(?:es)?|(?:stojanov[a-z]*|sloupov[a-z]*) vrtack[a-z]*)\b/g,"drillpress")
+    .replace(/\b(?:drills?|drilling|vrtack[a-z]*|vrtani|vrtat)\b/g,"drill")
+    .replace(/\b(?:grinders?|grinding|brusk[a-z]*|brouseni|brousit)\b/g,"grind")
+    .replace(/\b(?:(?:rezat|rezani) pilou|saws?|sawing|pil(?:a|y|u|ou))\b/g,"saw")
+    // Vehicle workshop tasks map only to the explicitly documented workshop and lift labels.
+    .replace(/\b(?:(?:car|auto|automotive) workshop with a lift|autodilna se zvedakem)\b/g,"carworkshop carlift")
+    .replace(/\b(?:(?:bike|bicycle) (?:shops?|workshops?|repair(?:s)?)|repair(?:ing)? (?:a )?(?:bikes?|bicycles?)|cyklodiln(?:a|y|u|e|ou)|oprav(?:a|y|it) (?:kol|kola|jizdni kolo|jizdniho kola|jizdnich kol)|servis (?:kol|kola))\b/g,"bikeworkshop")
+    .replace(/\b(?:(?:car|auto|automotive) (?:workshops?|repair(?:s)?)|repair(?:ing)? (?:a )?cars?|autodiln(?:a|y|u|e|ou)|oprav(?:a|y|it) (?:auto|auta|aut|automobilu|automobily))\b/g,"carworkshop")
+    // A car lift and a bike shop do not establish the presence of a bike lift.
+    .replace(/\b(?:(?:bike|bicycle) lifts?|zvedak (?:na|pro) (?:kolo|kola|jizdni kola))\b/g,"bikelift")
+    .replace(/\b(?:(?:car|vehicle|automotive) lifts?|automobilov(?:y|e) zvedak(?:y|u)?|zvedak na auta|zvedak pro auta)\b/g,"carlift")
+    .replace(/\b(?:virtual reality|virtualni realit[ayue])\b/g,"vr")
+    .replace(/\b(?:augmented reality|rozsirena realita|rozsirene reality|rozsirenou realitou)\b/g,"ar")
+    .replace(/\b(?:embroidery(?: machines?)?|embroider(?:ing)?|vysivk[ayue]|vysivani|vysivat|vysivaci stroj(?:e|u|em)?)\b/g,"embroidery")
+    .replace(/\b(?:micro\s*solder(?:ing)?|mikropajeni|mikropajet)\b/g,"microsolder")
+    // A documented soldering station is more specific than general soldering.
+    .replace(/\b(?:solder(?:ing)? stations?|pajeci(?:ch)? stanic(?:e|i|emi|im|ich))\b/g,"solderstation")
+    // Explicit hot-air soldering tasks keep the capability intersection.
+    .replace(/\b(?:solder(?:ing)? (?:with|using) hot air|(?:pajeni|pajet) pomoci horkeho vzduchu)\b/g,"solder hotair")
+    .replace(/\b(?:pajeci|pajeni|pajet|soldering)\b/g,"solder")
+    .replace(/\b(?:hot air|horky vzduch|horkym vzduchem|horkovzdusn(?:e|y|a|ou|ym))\b/g,"hotair")
+    .replace(/\b(?:dilna drevo a kov|wood and metal shop)\b/g,"wood shop metal shop")
+    .replace(/\b(?:woodworking|woodshops?|wood shops?|drevodiln[ayue]|prace se drevem|obrabeni dreva)\b/g,"wood shop")
+    .replace(/\b(?:metalworking|metalshops?|metal shops?|kovodiln[ayue]|prace s kovem|obrabeni kovu)\b/g,"metal shop")
+    .replace(/\b(?:svarovani(?:m)?|svareni(?:m)?|svarovat|svaret|welding)\b/g,"weld")
+    .replace(/\b(?:vacuum cast(?:ing)?|cast(?:ing)? under vacuum|vakuov(?:e|eho|ym) (?:liti(?:m)?|odlevani(?:m)?|odlevat|odlit))\b/g,"vacuumcasting")
+    .replace(/\b(?:dps|pcbs|printed circuit boards?|plosny spoj|plosne spoje|plosnych spoju|plosneho spoje)\b/g,"pcb")
+    .replace(/\b(?:pcb (?:making|fabrication|manufacturing|production)|(?:(?:make|making|fabricate|fabricating|fabrication|manufacture|manufacturing|produce|producing|production) (?:of )?|(?:vyroba|vyrobu|vyrobe|vyroby|vyrobou|vyrobit) (?:des(?:ky|ek|ku) )?)pcb)\b/g,"pcbfabrication")
+    .replace(/\b(?:pcb etch(?:ing)?|(?:etch(?:ing)?(?: of)?|lept(?:ani(?:m)?|at)) (?:des(?:ky|ek) )?pcb)\b/g,"pcbetching")
+    .replace(/\b(?:laser\s+(?:cutters?|cutting machines?)|laserov(?:a|e|ou|ych)\s+(?:rezack(?:a|y|u|ou|ach)|rezacek)|(?:laserem|laserove|laser)\s+(?:cutting|cut|rezani|rezat))\b|\b(?:rezat|rezani) laserem\b|\b(?:cut(?:ting)? (?:with|using) (?:a |the )?laser|(?:rezat|rezani) pomoci laseru)\b/g,"laser");
 }
 
 const entries=P.map(p=>{
   const raw=normalize(p.search);
-  return {card:document.getElementById("m"+p.n),pin:pins[p.n],region:p.region,mode:p.mode,tools:p.tools,access:p.acc,keywords:raw+" "+fold(raw)};
+  return {card:document.getElementById("m"+p.n),pin:pins[p.n],name:p.name,region:p.region,mode:p.mode,tools:p.tools,access:p.acc,keywords:raw+" "+fold(raw)};
 });
 function highlight(entry,on){
   entry.card.classList.toggle("on",on);
@@ -473,10 +538,30 @@ function highlight(entry,on){
 }
 entries.forEach(entry=>{
   const card=entry.card;
+  // Keep the map and list paired while either surface is hovered or focused.
+  const syncHighlight=(active=document.activeElement)=>highlight(entry,!card.hidden&&(
+    card.contains(active)||active===entry.pin||card.matches(":hover")||!!entry.pin?.matches(":hover")));
   card.addEventListener("mouseenter",()=>highlight(entry,true));
-  card.addEventListener("mouseleave",()=>highlight(entry,card.contains(document.activeElement)));
+  card.addEventListener("mouseleave",()=>syncHighlight());
   card.addEventListener("focusin",()=>highlight(entry,true));
-  card.addEventListener("focusout",e=>{if(!card.contains(e.relatedTarget))highlight(entry,false)});
+  card.addEventListener("focusout",e=>syncHighlight(e.relatedTarget));
+  if(entry.pin){
+    const button=document.createElement("button");
+    button.type="button";
+    button.className="map-action";
+    button.textContent=list.dataset.mapAction;
+    button.setAttribute("aria-label",list.dataset.mapAction+": "+entry.name);
+    button.addEventListener("click",()=>{
+      if(entry.card.hidden||mapPanel.hidden)return;
+      entry.pin.focus({preventScroll:true});
+      entry.pin.scrollIntoView({block:"nearest",inline:"nearest"});
+    });
+    card.querySelector(".links").appendChild(button);
+    entry.pin.addEventListener("mouseenter",()=>highlight(entry,true));
+    entry.pin.addEventListener("mouseleave",()=>syncHighlight());
+    entry.pin.addEventListener("focus",()=>highlight(entry,true));
+    entry.pin.addEventListener("blur",e=>syncHighlight(e.relatedTarget));
+  }
 });
 function focusCard(n){
   const card=document.getElementById("m"+n);
@@ -506,18 +591,38 @@ for(const group of regions){
 }
 
 function apply(updateURL=false){
-  const terms=fold(normalize(search.value)).split(" ").filter(Boolean);
+  // Capture focus before hiding results: history navigation can change filters
+  // while a card, map pin or finder action has keyboard focus.
+  const active=document.activeElement;
+  const terms=fold(normalize(search.value))
+    // The directory includes all workshops; generic venue words must not narrow an access search.
+    .replace(/\b(?:(?:in )?public workshops?|workshops? (?:public|open to (?:the )?public)|(?:v(?:e)? )?verejn(?:a|e|ou|ych) diln(?:a|y|u|e|ach)|diln(?:a|y|u|e|ach) public)\b/g,"public")
+    // Explicit student/member access queries use the same directory-wide semantics.
+    .replace(/\b(?:workshops?|diln(?:a|y|u|e|ach)) (students|membership)\b/g,"$1")
+    .split(" ").filter(Boolean)
+    // A natural-language conjunction between search terms is not equipment.
+    // Fold named phrases first (e.g. "wood and metal shop").
+    .filter((term,i,all)=>term!=="and"||i===0||i===all.length-1)
+    // BUT is an English university acronym, but can also be ordinary prose in indexed data.
+    .map(term=>term==="but"?"vut":term);
   const selected=choices.filter(input=>input.checked).map(input=>input.value);
   const required=tools.filter(input=>input.checked).map(input=>input.value);
-  let count=0,mapped=0;
+  let count=0,mapped=0,focusLost=false,queryMatches=0;
   const counts={};
   for(const entry of entries){
-    const match=(!selected.length||selected.includes(entry.access)) &&
-      (!handsOn?.checked||entry.mode==="workshop") &&
-      required.every(tool=>entry.tools.includes(tool)) &&
-      terms.every(term=>entry.keywords.includes(term));
+    // Count matches before restricting access, for targeted recovery.
+    // Match technical acronyms and numbered districts as whole words.
+    // ABS must not match Formlabs; VUT must not match ČVUT.
+    const matchesQuery=terms.every(term=>/^(?:vr|ar|ai|pc|ir|cvut|vut|abs|pla|petg|tpu|asa|fdm|sla|msla|sls|cad|cam|fpga|iot|praguedistrict\d+)$/.test(term)
+        ?entry.keywords.split(" ").includes(term):entry.keywords.includes(term));
+    const matchesRest=matchesQuery&&(!handsOn?.checked||entry.mode==="workshop")&&
+      required.every(tool=>entry.tools.includes(tool));
+    const inRegion=!region?.value||entry.region===region.value;
+    if(matchesRest&&inRegion)queryMatches++;
+    const match=matchesRest&&(!selected.length||selected.includes(entry.access));
     if(match&&entry.region)counts[entry.region]=(counts[entry.region]||0)+1;
-    const show=match&&(!region?.value||entry.region===region.value);
+    const show=match&&inRegion;
+    if(!show&&(entry.card.contains(active)||entry.pin===active))focusLost=true;
     entry.card.hidden=!show;
     if(entry.pin){
       entry.pin.setAttribute("aria-hidden",String(!show));
@@ -539,14 +644,17 @@ function apply(updateURL=false){
     group.setAttribute("tabindex",n||active?"0":"-1");
   }
   reset.hidden=!search.value&&!selected.length&&!required.length&&!region?.value&&!handsOn?.checked;
+  clearAccess.hidden=count!==0||!selected.length||queryMatches===0;
   jump.hidden=count===0;
   results.hidden=D.national?!Object.keys(counts).length:count===0;
   mapPanel.hidden=!D.national&&mapped===0;
   list.hidden=!count;
   document.getElementById("unmapped").hidden=D.national||mapped===count;
   finder.querySelector(".empty").hidden=count>0;
+  if(focusLost||(list.hidden&&list.contains(active))||(results.hidden&&results.contains(active))||(jump.hidden&&active===jump)||
+    (reset.hidden&&active===reset)||(clearAccess.hidden&&active===clearAccess))search.focus();
 
-  // Only shared filters follow links to the city maps. Fragments stay in the browser.
+  // Only shared filters follow links to the other areas. Fragments stay in the browser.
   const params=new URLSearchParams();
   if(search.value.trim())params.set("q",search.value.trim());
   for(const access of selected)params.append("access",access);
@@ -558,20 +666,23 @@ function apply(updateURL=false){
     if(region.value)params.set("region",region.value);
     if(handsOn.checked)params.set("hands","1");
   }
+  const current=params.toString();
+  currentCity.href=currentCityPath+location.search+(current?"#find?"+current:"");
   if(comparison.open&&picked.size)params.set("compare","1");
   const fragment=params.toString()?"#find?"+params:"";
   for(const link of languageLinks){
     link.dataset.filters=fragment;
     link.hash=fragment;
   }
-  // Keep the current selection shareable without adding a history step per keystroke.
-  if(updateURL && location.hash!==fragment){
+  // Only edits replace the current URL, without adding a history step per keystroke.
+  // Ordinary section anchors stay when there is no filter to save.
+  if(updateURL&&(fragment||location.hash.startsWith("#find?"))&&location.hash!==fragment)
     history.replaceState(history.state,"",location.pathname+location.search+fragment);
-  }
 }
 function restoreFilters(){
+  // No fragment means an unfiltered directory; section anchors keep current filters.
+  if(location.hash&&!location.hash.startsWith("#find?"))return false;
   picked.clear();
-  if(!location.hash.startsWith("#find?"))return;
   const params=new URLSearchParams(location.hash.slice(6));
   for(const uid of params.getAll("pick"))if(knownIds.has(uid))picked.add(uid);
   search.value=params.get("q")||"";
@@ -582,8 +693,31 @@ function restoreFilters(){
   }
   for(const input of choices)input.checked=params.getAll("access").includes(input.value);
   for(const input of tools)input.checked=params.getAll("tool").includes(input.value);
+  return true;
 }
+// Search and results are on the same page. Keep the shareable filter URL
+// while moving keyboard focus between them; ordinary links stay native.
+function keepFilterLink(link,target){
+  link.addEventListener("click",e=>{
+    if(!location.hash.startsWith("#find?")||e.defaultPrevented||e.button!==0||
+      e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:"start"});
+  });
+}
+keepFilterLink(document.querySelector(".skip"),document.getElementById("main"));
+keepFilterLink(jump,document.getElementById("h-list"));
+keepFilterLink(edit,search);
+restoreFilters();
 finder.addEventListener("input",()=>apply(true));
+clearAccess.addEventListener("click",()=>{
+  if(clearAccess.hidden)return;
+  for(const input of choices)input.checked=false;
+  search.focus();
+  // Reuse the normal input path, including shared language navigation.
+  finder.dispatchEvent(new Event("input",{bubbles:true}));
+});
 finder.addEventListener("reset",()=>{
   requestAnimationFrame(()=>{apply(true);search.focus()});
 });
@@ -591,21 +725,13 @@ finder.addEventListener("submit",e=>{
   e.preventDefault();
   if(!jump.hidden)jump.click();
 });
-const edit=list.querySelector(".text-action");
-for(const [link,target] of [[jump,heading],[edit,search]]){
-  link.addEventListener("click",e=>{
-    if(!location.hash.startsWith("#find?")||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-    e.preventDefault();
-    target.focus({preventScroll:true});
-    target.scrollIntoView({block:"start"});
-  });
-}
 finder.hidden=false;
 edit.hidden=false;
-restoreFilters();
 apply();
-window.addEventListener("hashchange",()=>{restoreFilters();apply()});
-window.addEventListener("pageshow",()=>apply());
+window.addEventListener("pageshow",()=>{restoreFilters();apply()});
+window.addEventListener("hashchange",()=>{
+  if(restoreFilters())apply();
+});
 </script>
 </body>
 </html>

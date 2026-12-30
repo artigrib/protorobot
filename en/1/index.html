@@ -241,18 +241,17 @@ p a{text-decoration:underline;text-underline-offset:.15em;text-decoration-thickn
 .badge.is-flipped .badge__flip{transform:rotateX(180deg)}
 @media (max-width:640px){.hero__type span{font-size:22vw}}
 
-/* sponsor + partners on the hero's dark bottom: one grid, a label column and a logo column.
-   Everything is a multiple of one logo unit --lu: spacing --u = .375lu, partner row --row = .66lu, and each logo's height = lu * --k.
-   --k equalises optical area, not height: k ~ 1/sqrt(ink aspect ratio) * (ink density)^-1/4, then trimmed by eye (see commit). */
-.hero__cos{--lu:min(48px,5.4vh,(100vw - 110px) / 42.7);--u:calc(var(--lu) * .375);--row:calc(var(--lu) * .66);--rev:calc(var(--lu) * .78);
+/* With --k scaling each logo by its visual weight, the partners and gaps
+   take 45.18 logo units (--lu). Reserve room for the label, gutters and scrollbar. */
+.hero__cos{--lu:min(48px,5.4vh,(100vw - 120px) / 46);--u:calc(var(--lu) * .375);--row:calc(var(--lu) * .66);--rev:calc(var(--lu) * .78);
   position:absolute;z-index:3;left:0;right:0;bottom:calc(var(--s3) + env(safe-area-inset-bottom));padding:0 var(--gt);color:var(--white);
-  display:grid;grid-template-columns:max-content max-content;justify-content:center;column-gap:var(--u);row-gap:var(--u)}
-.hero__cos__label{align-self:start;display:flex;align-items:center;height:var(--row);font-size:12px;line-height:1;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;opacity:.75}
+  display:grid;grid-template-columns:max-content minmax(0,max-content);justify-content:center;column-gap:var(--u);row-gap:var(--u)}
+.hero__cos__label{align-self:center;display:flex;align-items:center;height:var(--row);font-size:12px;line-height:1;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;opacity:.75}
 .hero__cos__label--sponsor{height:var(--rev);color:var(--orange);opacity:1}
 .hero__cos__logos{display:flex;align-items:center;column-gap:calc(var(--u) * 2)}
-.hero__cos__logos--partners{grid-auto-rows:var(--row);height:var(--row)}
-.hero__cos .co{display:flex;align-items:center;min-width:0}
-.hero__cos .co img{display:block;width:auto;height:calc(var(--lu) * var(--k));opacity:.92}
+.hero__cos__logos--partners{min-width:0}
+.hero__cos .co{display:flex;align-items:center;justify-content:center;min-width:0;min-height:24px}
+.hero__cos .co img{display:block;width:auto;height:calc(var(--lu) * var(--k));object-fit:contain;opacity:.92}
 .hero__cos .co:hover img{opacity:1}
 .hero__cos .co--revel img{height:var(--rev);margin-left:calc(var(--rev) * -.17)}   /* the file has 17% of its height empty on the left */
 .co--promedica{--k:.56}.co--techzdravi{--k:.36}.co--kvant{--k:.53}.co--printed{--k:.30}
@@ -260,35 +259,31 @@ p a{text-decoration:underline;text-underline-offset:.15em;text-decoration-thickn
 /* Printed Robotics: the SVG carries a hairline frame and wide margins round its words; show just the words (k sizes their height) */
 .hero__cos .co--printed{overflow:hidden}
 .hero__cos .co--printed img{--t:calc(var(--lu) * var(--k));height:calc(var(--t) / .4425);margin:calc(var(--t) * -.6158) calc(var(--t) * -.4628) calc(var(--t) * -.644) calc(var(--t) * -.4574)}
-/* tablets: partners in a grid of equal cells (cell = 3.3lu), each logo centred in its cell; 13 logos: 3 columns on portrait
-   tablets with the last logo centred under them, 7 + 6 on landscape tablets */
+/* The same 15 partners fill five rows in portrait and three in landscape. */
 @media (max-width:1099px){
-  .hero__cos{--lu:min(44px,3.9vh,(100vw - 110px) / 12.6);--cols:3}
-  .hero__cos__logos{display:grid;grid-template-columns:repeat(var(--cols),calc(var(--lu) * 3.3));column-gap:var(--u);row-gap:calc(var(--u) / 2);height:auto}
-  .hero__cos .co{justify-content:center}
-  .hero__cos__logos--partners .co:last-of-type{grid-column:1/-1}
+  .hero__cos{--lu:min(44px,3.9vh,(100vw - 120px) / 13.5);--cols:3}
+  .hero__cos__logos{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,calc(var(--lu) * 4.2)));column-gap:var(--u);row-gap:calc(var(--u) / 2)}
 }
-@media (max-width:1099px) and (orientation:landscape){.hero__cos{--lu:min(44px,3.9vh,(100vw - 110px) / 27.3);--cols:7}.hero__cos__logos--partners .co:last-of-type{grid-column:auto}}
-/* phones: the same label column, partners in a 2 x 4 grid of equal cells */
+@media (max-width:1099px) and (orientation:landscape){
+  .hero__cos{--lu:min(44px,3.9vh,(100vw - 120px) / 22.5);--cols:5}
+}
 @media (max-width:640px){
-  .hero__cos{--lu:min(40px,(100vw - 2 * var(--gt) - 64px) / 7.3,(100svh - 400px) / 7.6);bottom:calc(var(--s2) + env(safe-area-inset-bottom))}
+  .hero__cos{bottom:calc(var(--s2) + env(safe-area-inset-bottom))}
   .hero__cos__label{font-size:10.5px;letter-spacing:.05em}
-  .hero__cos{--cols:2}
 }
 /* short screens: a smaller unit and the strip closer to the edge so it never reaches the badge */
 @media (max-height:760px) and (min-width:641px){.hero__cos{bottom:calc(var(--s2) + env(safe-area-inset-bottom))}}
-/* phones on their side: sponsor and partners share one line */
+/* The label and 15 links form two rows on short landscape screens. */
 @media (orientation:landscape) and (max-height:500px){
-  .hero__cos{--lu:min(28px,(100vw - 150px) / 37.2);grid-template-columns:repeat(4,max-content);bottom:calc(var(--s1) + env(safe-area-inset-bottom))}
-  .hero__cos__label{font-size:10.5px}
-  .hero__cos__logos{display:flex;column-gap:calc(var(--u) * 1.5)}
-  .hero__cos .co{justify-content:flex-start}
-  .hero__cos__logos--sponsor{margin-right:var(--u)}
+  .hero__cos{--lu:min(28px,3.8vw);grid-template-columns:minmax(max-content,1fr) repeat(7,minmax(0,1fr));gap:4px 8px;
+    padding-inline:max(var(--gt),env(safe-area-inset-left)) max(var(--gt),env(safe-area-inset-right));bottom:calc(var(--s1) + env(safe-area-inset-bottom))}
+  .hero__cos__label{font-size:10.5px;justify-content:center}
+  .hero__cos__logos--partners{display:contents}
 }
 /* short screens (phones on their side, iPhone SE behind its toolbars): the hero is one screen, never taller */
 @media (max-width:640px),(max-height:500px){.hero{min-height:0}}
 
-/* short screens: a smaller badge and company line; phones on their side also get a smaller title and the companies on one line */
+/* short screens: a smaller badge and company line; phones on their side also get a smaller title and two compact partner rows */
 @media (max-height:500px){
   .plates{--ph:34px;gap:4px}
 }
@@ -429,7 +424,7 @@ p a{text-decoration:underline;text-underline-offset:.15em;text-decoration-thickn
 .lb__orig:hover,.lb__orig:focus-visible{background:var(--orange);color:var(--black)}
 .lb__orig svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
 .lb__count{font-size:15px;letter-spacing:.02em;opacity:.8;font-variant-numeric:tabular-nums}
-.lb__stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:0;padding:0 var(--g);touch-action:pan-y}
+.lb__stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:0;padding:0 var(--g);touch-action:pan-y pinch-zoom}
 .lb__img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;user-select:none;-webkit-user-drag:none;transition:opacity .2s}
 .lb__img.is-loading{opacity:.35}
 .lb__btn{width:52px;height:52px;border-radius:999px;border:0;background:rgba(255,255,255,.14);color:var(--white);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font:inherit;transition:background .18s}
@@ -553,12 +548,12 @@ html.lb-open{overflow:hidden}
 .spk .photo::after{background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.18))}
 @media (max-width:760px){.spk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.spk,.spk:nth-child(-n+3){grid-column:auto}}
 @media (max-width:560px){.spk-grid{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:640px) and (max-height:700px){.hero__cos{--lu:min(27px,(100vw - 2 * var(--gt) - 64px) / 7.3)}}
 .hero__cos__br{display:none}
 /* the hero reads top to bottom as one phrase: #1 BRNO / PROTO ROBOT / the sponsors. The sponsors are two tiers of black plates
    in the badge's language (so REVEL's orange mark always sits on black): the main sponsor first, the sponsor after it,
    both plates one height. Side by side on wide screens, stacked to one column width on portrait phones. */
 .sponsors{display:contents}
+.archive-status{grid-column:1/-1;margin:0;padding:6px 8px;background:var(--black);color:var(--white);text-align:center;font-size:clamp(12px,1.4vw,16px);line-height:1.2;font-weight:600}
 .sponsor--main{grid-column:1/-1;height:calc(var(--ph) * 1.3)}
 .sponsor--main .sponsor__l{font-size:14px}
 .sponsor{display:flex;align-items:center;justify-content:center;gap:calc(var(--ph) * .24);flex:none;height:var(--ph);padding:0 calc(var(--ph) * .4);background:var(--black);color:var(--white);text-decoration:none;white-space:nowrap}
@@ -571,14 +566,12 @@ html.lb-open{overflow:hidden}
 @media (max-width:640px) and (orientation:portrait){.plates{--ph:36px;gap:4px}.sponsor__l{font-size:10px}.sponsor--main .sponsor__l{font-size:11px}.sponsor--sub,.sponsor--org{flex-direction:column;gap:5px;height:calc(var(--ph) * 1.45);padding:0 8px}}
 @media (orientation:landscape) and (max-height:500px){.sponsor__l{font-size:10px}}
 
-/* portrait phones: the logos leave the strip and form centred lines, each label the first word of its line,
-   built by optical width (lu at k, gaps .75): promedica KVANT 7.1 / Technologie Zdraví PRINTED 6.8 / EDIH cnaip BMR 6.1 / APSS ČAS 5.9 /
-   ČAAI Brno.AI 5.2 / FEKT UTB 7.1, the companies first. The widest line fills the column, so the unit is width-driven; on short phones the height term wins.
-   Lines are cut by full-width spacers (<i>) whose height is the line gap; the markup keeps the strip order and `order` regroups it. */
+/* On portrait phones, pair the label with FEKT and group the remaining
+   partners by width. Full-width spacers keep the pairs on separate lines. */
 @media (max-width:640px) and (orientation:portrait){
-  .hero__cos{--lu:min(48px,(100vw - 2 * var(--gt)) / 7.4,(100svh - 340px) / 10.4);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:calc(var(--u) * 2);row-gap:0}
+  .hero__cos{--lu:min(48px,(100vw - 2 * var(--gt)) / 7.4,max(12px,(100svh - 340px) / 10.4));display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:calc(var(--u) * 2);row-gap:0}
   .hero__cos__logos,.hero__cos__logos--partners{display:contents}
-  .hero__cos .co{height:auto;justify-content:center}
+  .hero__cos .co{min-height:min(24px,calc(var(--lu) * .75))}
   .hero__cos__label{height:auto;align-self:center}
   .hero__cos__br{display:block;flex:0 0 100%;height:calc(var(--u) * 1.5)}
   .hero__cos__label{order:1}.co--fekt{order:2}.hero__cos__br:nth-of-type(1){order:3}
@@ -588,15 +581,6 @@ html.lb-open{overflow:hidden}
   .co--bmr{order:13}.co--cnaip{order:14}.hero__cos__br:nth-of-type(5){order:15}
   .co--promedica{order:16}.co--kvant{order:17}.hero__cos__br:nth-of-type(6){order:18}.co--techzdravi{order:19}.co--hotskola{order:20}.hero__cos__br:nth-of-type(7){order:21}.co--tropic{order:22}.co--unify{order:23}
 }
-/* ---------- jobs: the main sponsor's hiring block, right after the demo tables ---------- */
-.jobs__roles{margin-top:var(--s3);border-top:1px solid var(--black);max-width:960px;counter-reset:role}
-.jobs__intro .tl-note{margin-top:var(--s2)}
-.jobs__roles a{color:inherit;text-decoration:none;display:flex;justify-content:space-between;gap:var(--s1)}.jobs__roles a::after{content:"↗";font-weight:400;opacity:.5;transition:opacity .2s,transform .2s}.jobs__roles a:hover{color:var(--orange)}.jobs__roles a:hover::after{opacity:1;transform:translate(2px,-2px)}
-@media (min-width:900px){.jobs__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--g);align-items:start}.jobs__grid .jobs__roles{margin-top:0;max-width:none}}
-.jobs__roles li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:var(--s2);align-items:baseline;padding:var(--s1) 0;border-bottom:1px solid var(--grey-line);font-weight:600;font-size:clamp(19px,1.6vw,23px);line-height:1.25;letter-spacing:-.01em;counter-increment:role}
-.jobs__roles li::before{content:counter(role,decimal-leading-zero);font-weight:300;font-size:clamp(24px,2.4vw,34px);letter-spacing:-.03em;line-height:1}
-@media (max-width:640px){.jobs__roles li{grid-template-columns:44px minmax(0,1fr);gap:var(--s1)}.jobs__roles li::before{font-size:22px}}
-
 /* ---------- sponsor toast: a notification card for one sponsor, filled from data attributes (see the aside) ----------
    black card in the sponsor plates' language, corners concentric with the pill inside it, bottom right on desktop,
    full width between the gutters on phones; shown past the hero, hidden over #jobs and the footer */
@@ -607,7 +591,7 @@ html.lb-open{overflow:hidden}
   background:var(--black);color:var(--white);box-shadow:0 18px 40px -12px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.18);
   opacity:0;visibility:hidden;transform:translateY(calc(100% + var(--g)));pointer-events:none;
   transition:opacity .35s ease,transform .6s var(--ease-out),visibility 0s linear .6s}
-.sponsor-toast[hidden]{display:none}
+.sponsor-toast[hidden],.sh-lock .sponsor-toast{display:none}
 .sponsor-toast.is-on{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity .35s ease,transform .6s var(--ease-out),visibility 0s}
 .sponsor-toast__head{grid-area:head;display:flex;align-items:center;gap:12px;min-width:0;padding-top:4px}
 .sponsor-toast__logo{display:block;flex:none;border-radius:4px}
@@ -680,8 +664,8 @@ html.lb-open{overflow:hidden}
 .quote__tr{font-size:13px;color:var(--grey-text);margin-top:calc(var(--s2)*-1)}
 @media (pointer:coarse){.quotes__partners a,.quote__link,.links a,.src a,.foot a,.row h3 a,.chapters a{display:inline-flex;align-items:center;min-height:44px}}
 </style>
-<link rel="stylesheet" href="/site.css?v=5">
-<script src="/site.js?v=5" defer></script>
+<link rel="stylesheet" href="/site.css?v=6">
+<script src="/site.js?v=6" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -724,7 +708,7 @@ html.lb-open{overflow:hidden}
 <!--/chrome:header-->
 
 <div class="page" id="page">
-<main id="main">
+<main id="main" tabindex="-1">
 
 <section class="hero" id="top" aria-label="Proto Robot #1 Brno">
   <div class="hero__bg">
@@ -741,20 +725,20 @@ html.lb-open{overflow:hidden}
     <div class="slide"><img src="/img/1/v-4.webp" alt="" loading="lazy" decoding="async"></div>
     </div>
   </div>
-  <p class="vh">PROTO ROBOT #1 Brno, Thursday 26 November 2026, Faculty of Arts MU, Arna Nováka 1</p>
-  <div class="hero__type" id="type" aria-hidden="true" data-faces='[["PROTO","ROBOT"],["26 NOV","BRNO"]]'><div class="hero__type__in"><span>PROTO</span><span>ROBOT</span></div></div>
-  <div class="plates" id="plates"><div class="sponsors" id="sponsors" role="group" aria-label="Organizer and sponsors"><a class="sponsor sponsor--main" href="https://revelrobotics.com" target="_blank" rel="noopener"><span class="sponsor__l">General sponsor</span><img width="361" height="120" src="/img/1/logo/revel-orange.png" alt="REVEL Robotics"></a><a class="sponsor sponsor--sub" href="https://exoskelets.cz" target="_blank" rel="noopener"><span class="sponsor__l">Sponsor</span><img width="1416" height="120" src="/img/1/logo/exoskelets-orange.png" alt="Exoskelets (Technologie zdraví)"></a><a class="sponsor sponsor--org" href="https://printedrobotics.cz" target="_blank" rel="noopener"><span class="sponsor__l">Organizer</span><img width="975" height="100" src="/img/1/logo/printedrobotics-orange.png" alt="Printed Robotics"></a></div></div>
+  <p class="vh">PROTO ROBOT #1 Brno, Faculty of Arts MU, Arna Nováka 1</p>
+  <div class="hero__type" id="type" aria-hidden="true" data-faces='[["PROTO","ROBOT"],["#1","BRNO"]]'><div class="hero__type__in"><span>PROTO</span><span>ROBOT</span></div></div>
+  <div class="plates" id="plates"><p class="archive-status">Past event · 26 Nov 2026</p><div class="sponsors" id="sponsors" role="group" aria-label="Organizer and sponsors"><a class="sponsor sponsor--main" href="https://revelrobotics.com" target="_blank" rel="noopener"><span class="sponsor__l">General sponsor</span><img width="361" height="120" src="/img/1/logo/revel-orange.png" alt="REVEL Robotics"></a><a class="sponsor sponsor--sub" href="https://exoskelets.cz" target="_blank" rel="noopener"><span class="sponsor__l">Sponsor</span><img width="1416" height="120" src="/img/1/logo/exoskelets-orange.png" alt="Exoskelets (Technologie zdraví)"></a><a class="sponsor sponsor--org" href="https://printedrobotics.cz" target="_blank" rel="noopener"><span class="sponsor__l">Organizer</span><img width="975" height="100" src="/img/1/logo/printedrobotics-orange.png" alt="Printed Robotics"></a></div></div>
   <div class="hero__cos"><span class="hero__cos__label">Partners</span><div class="hero__cos__logos hero__cos__logos--partners"><a class="co co--fekt" href="https://www.fekt.vut.cz" target="_blank" rel="noopener" aria-label="FEKT VUT v Brně"><img width="1143" height="180" src="/img/1/logo/fekt-white.png" alt="Fakulta elektrotechniky a komunikačních technologií VUT v Brně"></a><a class="co co--edih" href="https://www.edihctu.eu/event/proto-robot-1/" target="_blank" rel="noopener" aria-label="EDIH CTU"><img width="843" height="413" src="/img/1/logo/edih-white.png" alt="EDIH CTU"></a><a class="co co--utbft" href="https://ft.utb.cz" target="_blank" rel="noopener" aria-label="Tomas Bata University in Zlín, Faculty of Technology"><img width="1126" height="180" src="/img/1/logo/utbft-white.png" alt="Tomas Bata University in Zlín, Faculty of Technology"></a><a class="co co--bmr" href="https://mars.fekt.vut.cz" target="_blank" rel="noopener" aria-label="Brno Mars Rover"><img width="542" height="180" src="/img/1/logo/bmr-white.png" alt="Brno Mars Rover"></a><a class="co co--cas" href="https://www.cnna.cz" target="_blank" rel="noopener" aria-label="Česká asociace sester"><img width="460" height="456" src="/img/1/logo/cas-white.png" alt="Česká asociace sester"></a><a class="co co--unify" href="https://www.unify-cr.cz/udalosti/proto-robot-1-brno-roboti-v-laboratorich-a-nemocnicich" target="_blank" rel="noopener" aria-label="UNIFY ČR"><img width="425" height="180" src="/img/1/logo/unify-white.png" alt="Unie fyzioterapeutů České republiky (UNIFY ČR), Czech physiotherapists union"></a><a class="co co--apss" href="https://www.apsscr.cz" target="_blank" rel="noopener" aria-label="Asociace poskytovatelů sociálních služeb ČR"><img width="1082" height="160" src="/img/1/logo/apss-white.png" alt="Asociace poskytovatelů sociálních služeb ČR"></a><a class="co co--caai" href="https://asociace.ai/akce/proto-robot-1-brno-roboti-v-laboratorich-a-nemocnicich/" target="_blank" rel="noopener" aria-label="Česká asociace umělé inteligence"><img width="15532" height="3244" src="/img/1/logo/caai-white.svg" alt="Česká asociace umělé inteligence"></a><a class="co co--cnaip" href="https://cnaip.cz" target="_blank" rel="noopener" aria-label="Česká národní AI platforma (CNAIP)"><img width="109" height="44" src="/img/1/logo/cnaip-white.svg" alt="Česká národní AI platforma (CNAIP)"></a><a class="co co--brnoai" href="https://www.brno.ai" target="_blank" rel="noopener" aria-label="Brno.AI"><img width="1920" height="548" src="/img/1/logo/brnoai-white.svg" alt="Brno.AI"></a><a class="co co--promedica" href="https://www.promedica-praha.cz" target="_blank" rel="noopener" aria-label="Promedica Praha Group"><img width="547" height="120" src="/img/1/logo/promedica.png" alt="Promedica Praha Group"></a><a class="co co--kvant" href="https://www.humanoidrobots.sk" target="_blank" rel="noopener" aria-label="KVANT Robotics"><img width="423" height="120" src="/img/1/logo/kvant.png" alt="KVANT Robotics"></a><a class="co co--techzdravi" href="https://www.linkedin.com/company/technologie-zdrav%C3%AD/" target="_blank" rel="noopener" aria-label="Technologie Zdraví"><img width="1556" height="180" src="/img/1/logo/techzdravi-white.png" alt="Technologie Zdraví"></a><a class="co co--hotskola" href="https://www.hotskolabrno.cz" target="_blank" rel="noopener" aria-label="Hotelová škola Brno, catering"><img width="408" height="182" src="/img/1/logo/hotskola-white.png" alt="Hotelová škola Brno"></a><a class="co co--tropic" href="https://tropicsquare.com" target="_blank" rel="noopener" aria-label="Tropic Square"><img width="668" height="105" src="/img/1/logo/tropicsquare-white.svg" alt="Tropic Square, TROPIC01 secure element"></a><i class="hero__cos__br" aria-hidden="true"></i><i class="hero__cos__br" aria-hidden="true"></i><i class="hero__cos__br" aria-hidden="true"></i><i class="hero__cos__br" aria-hidden="true"></i><i class="hero__cos__br" aria-hidden="true"></i><i class="hero__cos__br" aria-hidden="true"></i><i class="hero__cos__br" aria-hidden="true"></i></div></div>
 </section>
 
 <section class="mod intro" id="about">
   <ul class="nums" aria-label="#1 in numbers"><li><b>~100</b><span>people in the hall</span></li><li><b>8</b><span>speakers</span></li><li><b>6</b><span>demo tables</span></li><li><b>4</b><span>countries: CZ,&nbsp;SK,&nbsp;AT,&nbsp;PL</span></li></ul>
   <h1 class="vh">PROTO ROBOT #1 Brno</h1>
-  <p>It took place on Thursday 26&nbsp;Nov at the Faculty of Arts, Masaryk University. Robots already operate on patients in Czechia, help people walk again and take load off nurses. The evening showed how such solutions get deployed and brought together people from hospitals, labs and engineering. They came from Czechia, Slovakia, Austria and Poland.</p>
+  <p>It took place on Thursday 26&nbsp;Nov 2026 at the Faculty of Arts, Masaryk University. Robots already operate on patients in Czechia, help people walk again and take load off nurses. The evening showed how such solutions get deployed and brought together people from hospitals, labs and engineering. They came from Czechia, Slovakia, Austria and Poland.</p>
   <p class="facts"><a href="#photos">Photos</a><a href="#slides">Slides</a><a href="#speakers">Speakers</a><a href="#programme">Programme</a><a class="pill--orange" href="https://luma.com/user/protorobot" target="_blank" rel="noopener">Follow on Luma</a></p>
 </section>
 
-<section class="mod story" id="photos">
+<section class="mod story" id="photos" tabindex="-1">
   <h2>Photos</h2>
   <p class="lede">On Thursday 26 Nov about a hundred people from hospitals, labs, universities and robotics companies filled lecture hall C33 at the Faculty of Arts, Masaryk University. Here is the evening from the doors to the last lightning talk.</p>
   <div class="gal gal--lead">
@@ -793,7 +777,7 @@ html.lb-open{overflow:hidden}
   </div>
 </section>
 
-<section class="mod" id="slides">
+<section class="mod" id="slides" tabindex="-1">
   <h2>Slides</h2>
   <ul class="decks">
     <li><a href="/1/prezentace/opentube2-vut.pdf" target="_blank" rel="noopener"><b>A robot in the lab: the openTube2 system from BUT</b><span>prof. Ing. Radomil Matoušek, Ph.D., FEKT VUT · PDF, in Czech</span></a></li>
@@ -811,7 +795,7 @@ html.lb-open{overflow:hidden}
   <p class="quotes__partners">Partners wrote about it beforehand too: <a href="https://lnkd.in/p/dW4_cfYE" target="_blank" rel="noopener">EDIH CTU</a> · <a href="https://lnkd.in/p/dKZQfJYU" target="_blank" rel="noopener">Česká asociace umělé inteligence</a></p>
 </section>
 
-<section class="mod speakers" id="speakers">
+<section class="mod speakers" id="speakers" tabindex="-1">
   <h2>Speakers</h2>
   <div class="spk-grid">
     <article class="spk">
@@ -819,32 +803,40 @@ html.lb-open{overflow:hidden}
       <h3 class="spk__name">Radomil Matoušek</h3>
       <p class="spk__org">Brno University of Technology, FEEC</p>
       <p class="spk__talk">A robot in the lab: the openTube2 system from BUT</p>
-      <a class="deck-link" href="/1/prezentace/opentube2-vut.pdf" hreflang="cs" target="_blank" rel="noopener" aria-label="Slides · PDF in Czech · A robot in the lab: the openTube2 system from BUT">Slides · PDF in Czech</a>
-      <p class="spk__note">Professor of applied computer science, AI ambassador of FEEC BUT and head of R&amp;D of the openTube2 system.</p>
+      <div class="spk__details">
+        <a class="deck-link" href="/1/prezentace/opentube2-vut.pdf" hreflang="cs" target="_blank" rel="noopener" aria-label="Slides · PDF in Czech · A robot in the lab: the openTube2 system from BUT">Slides · PDF in Czech</a>
+        <p class="spk__note">Professor of applied computer science, AI ambassador of FEEC BUT and head of R&amp;D of the openTube2 system.</p>
+      </div>
     </article>
     <article class="spk">
       <div class="photo"><img src="/img/1/sp-filipensky.webp" alt="Petr Filipenský" width="600" height="600" loading="lazy" decoding="async"></div>
       <h3 class="spk__name">Petr Filipenský</h3>
       <p class="spk__org">St. Anne's University Hospital Brno</p>
       <p class="spk__talk">Robotic surgery in practice: da Vinci at FNUSA</p>
-      <a class="deck-link" href="/1/prezentace/davinci-fnusa.pdf" hreflang="cs" target="_blank" rel="noopener" aria-label="Slides · PDF in Czech · Robotic surgery in practice: da Vinci at FNUSA">Slides · PDF in Czech</a>
-      <p class="spk__note">Head of department. FNUSA has operated with a da Vinci robot since 2023, about 269 procedures in 2025.</p>
+      <div class="spk__details">
+        <a class="deck-link" href="/1/prezentace/davinci-fnusa.pdf" hreflang="cs" target="_blank" rel="noopener" aria-label="Slides · PDF in Czech · Robotic surgery in practice: da Vinci at FNUSA">Slides · PDF in Czech</a>
+        <p class="spk__note">Head of department. FNUSA has operated with a da Vinci robot since 2023, about 269 procedures in 2025.</p>
+      </div>
     </article>
     <article class="spk">
       <div class="photo"><img src="/img/1/sp-borek.webp" alt="Kamil Bořek" width="600" height="600" loading="lazy" decoding="async"></div>
       <h3 class="spk__name">Kamil Bořek</h3>
       <p class="spk__org">Promedica Praha Group</p>
       <p class="spk__talk">How a surgical robot gets into a hospital: Versius</p>
-      <a class="deck-link" href="/1/prezentace/versius-promedica.pdf" hreflang="cs" target="_blank" rel="noopener" aria-label="Slides · PDF in Czech · How a surgical robot gets into a hospital: Versius">Slides · PDF in Czech</a>
-      <p class="spk__note">Sales and project manager for high-tech. Promedica represents the Versius surgical system by CMR Surgical in Czechia, the robot FN Brno operates with.</p>
+      <div class="spk__details">
+        <a class="deck-link" href="/1/prezentace/versius-promedica.pdf" hreflang="cs" target="_blank" rel="noopener" aria-label="Slides · PDF in Czech · How a surgical robot gets into a hospital: Versius">Slides · PDF in Czech</a>
+        <p class="spk__note">Sales and project manager for high-tech. Promedica represents the Versius surgical system by CMR Surgical in Czechia, the robot FN Brno operates with.</p>
+      </div>
     </article>
     <article class="spk">
       <div class="photo"><img src="/img/1/sp-krizova.webp" alt="Barbora Křížová" width="600" height="600" loading="lazy" decoding="async"></div>
       <h3 class="spk__name">Barbora Křížová</h3>
       <p class="spk__org">Exoskelets</p>
       <p class="spk__talk">Exoskeletons in care: research with Mendel University</p>
-      <a class="deck-link" href="/1/prezentace/exoskelety-dnes.pdf" hreflang="cs" target="_blank" rel="noopener" aria-label="Slides · PDF in Czech · Exoskeletons in care: research with Mendel University">Slides · PDF in Czech</a>
-      <p class="spk__note">Exoskeleton research with Mendel University that Technologie Zdraví presented to physiotherapists at University Hospital Brno.</p>
+      <div class="spk__details">
+        <a class="deck-link" href="/1/prezentace/exoskelety-dnes.pdf" hreflang="cs" target="_blank" rel="noopener" aria-label="Slides · PDF in Czech · Exoskeletons in care: research with Mendel University">Slides · PDF in Czech</a>
+        <p class="spk__note">Exoskeleton research with Mendel University that Technologie Zdraví presented to physiotherapists at University Hospital Brno.</p>
+      </div>
     </article>
     <article class="spk">
       <div class="photo"><img src="/img/1/sp-vidovicova.webp" alt="Lucie Vidovićová" width="600" height="600" loading="lazy" decoding="async"></div>
@@ -872,14 +864,15 @@ html.lb-open{overflow:hidden}
       <h3 class="spk__name">Zhenya Orlova</h3>
       <p class="spk__org">REVEL Robotics</p>
       <p class="spk__talk">Panel: Robots in care</p>
-      <p class="spk__note">Collects sEMG muscle data that robots learn human hand movements from. The robot hand is on the demo table.</p>
+      <p class="spk__note">Collects sEMG muscle data that robots learn human hand movements from. Guests could see the robot hand at the demo table.</p>
     </article>
   </div>
   <p class="note">Lightning talks: teams, two minutes each, first come, first served.</p>
 </section>
 
-<section class="mod" id="programme">
-  <h2>Programme</h2>
+<section class="mod" id="programme" tabindex="-1">
+  <h2>Original programme</h2>
+  <p class="note">The times below are from the original schedule for the evening.</p>
   <ol class="tl">
     <li><time datetime="2026-11-26T18:30+01:00">18:30</time><div><b>Doors</b><span>Demo tables and refreshments by aula C33</span></div></li>
     <li><time datetime="2026-11-26T19:30+01:00">19:30</time><div><b>Opening</b><span>PROTO ROBOT #1 Brno</span></div></li>
@@ -888,10 +881,10 @@ html.lb-open{overflow:hidden}
     <li><time datetime="2026-11-26T20:00+01:00">20:00</time><div><b>How a surgical robot gets into a hospital: Versius</b><span>Kamil Bořek, Promedica Praha Group</span><a class="deck-link" href="/1/prezentace/versius-promedica.pdf" hreflang="cs" target="_blank" rel="noopener" aria-label="Slides · PDF in Czech · How a surgical robot gets into a hospital: Versius">Slides · PDF in Czech</a></div></li>
     <li><time datetime="2026-11-26T20:15+01:00">20:15</time><div><b>Exoskeletons in care: research with Mendel University</b><span>Barbora Křížová, Exoskelets</span><a class="deck-link" href="/1/prezentace/exoskelety-dnes.pdf" hreflang="cs" target="_blank" rel="noopener" aria-label="Slides · PDF in Czech · Exoskeletons in care: research with Mendel University">Slides · PDF in Czech</a></div></li>
     <li><time datetime="2026-11-26T20:25+01:00">20:25</time><div><b>Panel: Robots in care. Who accepts them, and what is ethical?</b><span>Lucie Vidovićová (FSS MU), David Černý (Institute of Computer Science, CAS), Jana Mikešová (Rehabilitation Clinic, FN Brno), Zhenya Orlova (REVEL Robotics). Moderated by Arti</span></div></li>
-    <li><time datetime="2026-11-26T20:55+01:00">20:55</time><div><b>Lightning: show your project</b><span>Teams, 2 minutes each, sign up at registration</span><a class="deck-link" href="/1/prezentace/brno-mars-rover.pdf" hreflang="cs" target="_blank" rel="noopener" aria-label="Brno Mars Rover · Slides · PDF in Czech · Brno Mars Rover">Brno Mars Rover · Slides · PDF in Czech</a></div></li>
+    <li><time datetime="2026-11-26T20:55+01:00">20:55</time><div><b>Lightning talks</b><span>Teams presented their projects, with 2 minutes per talk.</span><a class="deck-link" href="/1/prezentace/brno-mars-rover.pdf" hreflang="cs" target="_blank" rel="noopener" aria-label="Brno Mars Rover · Slides · PDF in Czech · Brno Mars Rover">Brno Mars Rover · Slides · PDF in Czech</a></div></li>
     <li><time datetime="2026-11-26T21:10+01:00">21:10</time><div><b>Networking and demo tables</b><span>Until 21:40. VR simulator of a surgical robot, a lifting exoskeleton, a robot hand that mirrors yours, a humanoid robot from KVANT Robotics, Bratislava, a Mars rover by BUT students, the TROPIC01 secure chip by Tropic Square</span></div></li>
   </ol>
-  <p class="note">The programme runs without a break; questions are for the networking. Talks in Czech, demo tables also in English.</p>
+  <p class="note">Talks were in Czech, with demos also in English.</p>
   <div class="demo-grid">
     <figure class="demo"><div class="photo"><img src="/img/1/demo-vrsim.webp" alt="" loading="lazy" decoding="async"></div><figcaption><b>Surgical robot console</b><span>VR simulator, guests tried steering the arms</span></figcaption></figure>
     <figure class="demo"><div class="photo"><img src="/img/1/demo-musclesuit.webp" alt="" loading="lazy" decoding="async"></div><figcaption><b>Lifting exoskeleton</b><span>Guests put it on and lifted a load; built for nurses and carers</span></figcaption></figure>
@@ -900,26 +893,17 @@ html.lb-open{overflow:hidden}
   </div>
 </section>
 
-<section class="mod jobs" id="jobs">
+<section class="mod jobs" id="jobs" tabindex="-1">
   <h2>Jobs in robotics</h2>
-  <div class="jobs__grid">
-    <div class="jobs__intro">
-      <p class="lede">REVEL Robotics, the evening’s main sponsor, is growing its team. See the open roles below and on their website.</p>
-      <div class="cta-row"><a class="pill pill--dark" href="https://revelrobotics.com" target="_blank" rel="noopener">revelrobotics.com</a></div>
-    </div>
-    <!-- roles from REVEL (English titles in both languages), links to their Ashby job posts -->
-  <ul class="jobs__roles" aria-label="Open roles at REVEL Robotics">
-    <li lang="en"><a href="https://jobs.ashbyhq.com/revelrobotics/9328e553-3426-4ae4-90f6-0f2ad420359b" target="_blank" rel="noopener">sEMG / Biosignal ML Scientist</a></li>
-    <li lang="en"><a href="https://jobs.ashbyhq.com/revelrobotics/58c03266-0610-4470-857b-67380eea79c2" target="_blank" rel="noopener">RAI Robot Learning Engineer</a></li>
-    <li lang="en"><a href="https://jobs.ashbyhq.com/revelrobotics/f8b76581-38c6-42df-96c7-1e3ede387835" target="_blank" rel="noopener">Junior Data Collection Specialist</a></li>
-    <li lang="en"><a href="https://jobs.ashbyhq.com/revelrobotics/78885195-b6ce-4e1a-8d97-c7bf160738af" target="_blank" rel="noopener">Mechanical Engineer, Wearables</a></li>
-    <li lang="en"><a href="https://jobs.ashbyhq.com/revelrobotics/814efd36-de9d-410f-9f41-0020a24f1e01" target="_blank" rel="noopener">Data Collection Operations Lead</a></li>
-  </ul>
+  <p class="lede">For current job openings at REVEL Robotics, the evening’s main sponsor, see the company’s official job board.</p>
+  <div class="cta-row">
+    <a class="pill pill--dark" href="https://jobs.ashbyhq.com/revelrobotics" target="_blank" rel="noopener">Open roles</a>
+    <a class="pill" href="https://revelrobotics.com/careers-culture" target="_blank" rel="noopener">Careers at REVEL</a>
   </div>
 </section>
 
-<section class="mod where" id="where">
-  <h2>Where</h2>
+<section class="mod where" id="where" tabindex="-1">
+  <h2>Venue</h2>
   <div class="where__grid">
     <div>
       <p class="lede"><b>Lecture hall C33, Faculty of Arts, Masaryk University</b><br>Arna Nováka 1, Brno, building C, 3rd floor</p>
@@ -931,7 +915,7 @@ html.lb-open{overflow:hidden}
 </section>
 
 <section class="mod" id="who">
-  <h2>Who it is for</h2>
+  <h2>Who the evening was for</h2>
   <p class="lede">Robotics engineers and developers, clinicians, nurses, physiotherapists, lab staff, students of VUT (FEKT, FSI, FIT) and MUNI (FI, LF), founders of medtech startups.</p>
 </section>
 
@@ -969,16 +953,15 @@ html.lb-open{overflow:hidden}
 
 <!-- sponsor toast: to reuse for another sponsor, change data-sponsor (also the key that remembers a close), data-lines,
      the logo, label, title and the CTA's href (the block it points to hides the toast while in view) -->
-<aside class="sponsor-toast" aria-label="Main sponsor REVEL Robotics is hiring" hidden
-  data-sponsor="revel" data-after="top" data-snooze-days="7" data-cycle-seconds="4.5"
-  data-lines='["Hiring: sEMG / Biosignal ML Scientist", "Hiring: RAI Robot Learning Engineer", "Hiring: Junior Data Collection Specialist", "Hiring: Mechanical Engineer, Wearables", "Hiring: Data Collection Engineer"]'>
+<aside class="sponsor-toast" aria-label="Careers at main sponsor REVEL Robotics" hidden
+  data-sponsor="revel" data-after="top" data-snooze-days="7">
   <div class="sponsor-toast__head">
     <a class="sponsor-toast__logo" href="https://revelrobotics.com" target="_blank" rel="noopener"><img src="/img/1/logo/revel-orange.png" alt="REVEL Robotics" width="361" height="120"></a>
-    <p class="sponsor-toast__label"><span class="sponsor-toast__live" aria-hidden="true"></span>Main sponsor</p>
+    <p class="sponsor-toast__label">Main sponsor</p>
   </div>
   <div class="sponsor-toast__text">
-    <p class="sponsor-toast__title">REVEL Robotics is hiring</p>
-    <p class="sponsor-toast__lines">Hiring: sEMG / Biosignal ML Scientist</p>
+    <p class="sponsor-toast__title">Careers at REVEL Robotics</p>
+    <p class="sponsor-toast__lines">See roles on the official job board.</p>
   </div>
   <a class="pill pill--orange sponsor-toast__cta" href="#jobs">Open roles</a>
   <button class="sponsor-toast__x" type="button" aria-label="Close"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -1029,7 +1012,7 @@ html.lb-open{overflow:hidden}
 
   let typeLayoutPending = false;
   const centreType = () => {
-    if (type.dataset.face && type.dataset.face !== '0') { typeLayoutPending = true; return; }   // only the PROTO ROBOT face sets the layout; the date face reuses it
+    if (type.dataset.face && type.dataset.face !== '0') { typeLayoutPending = true; return; }   // only the PROTO ROBOT face sets the layout; the edition face reuses it
     if (type.classList.contains('is-out') || type._moving) { typeLayoutPending = true; return; }   // letters are slid apart or still sliding: measure later
     typeLayoutPending = false;
     const set = (k, v) => type.style.setProperty(k, v);
@@ -1102,6 +1085,7 @@ html.lb-open{overflow:hidden}
 
   /* ---------- navigation ---------- */
   document.addEventListener('click', e => {
+    if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     const a = e.target.closest('a[href^="#"]'); if (!a) return;
     const target = document.getElementById(a.getAttribute('href').slice(1)); if (!target) return;
     e.preventDefault();
@@ -1180,7 +1164,7 @@ html.lb-open{overflow:hidden}
     let timer = null;
     const tick = () => {
       carousel.step();
-      titleFace.next();   // each photo change slides the title apart and back as the other face: the name, then the date and city
+      titleFace.next();   // each photo change slides the title apart and back as the other face: the name, then the edition and city
     };
     const stop = () => { clearInterval(timer); timer = null; };
     const start = () => { stop(); carousel.reset(); titleFace.reset(); titleIn(); timer = setInterval(tick, BEAT_MS); };
@@ -1243,7 +1227,7 @@ html.lb-open{overflow:hidden}
   const img = dlg.querySelector('.lb__img'), count = dlg.querySelector('.lb__count');
   const orig = dlg.querySelector('.lb__orig');
   const of = dlg.dataset.of;
-  let i = 0, pushed = false;
+  let i = 0, pushed = false, openedFrom;
   const preload = k => { const n = links[(k + links.length) % links.length]; if (n) { const im = new Image(); im.src = n.dataset.full; } };
   const show = k => {
     i = (k + links.length) % links.length;
@@ -1257,6 +1241,7 @@ html.lb-open{overflow:hidden}
     preload(i + 1); preload(i - 1);
   };
   const open = k => {
+    openedFrom = links[k];
     show(k);
     document.documentElement.classList.add('lb-open');
     dlg.showModal();
@@ -1269,10 +1254,10 @@ html.lb-open{overflow:hidden}
     document.documentElement.classList.remove('lb-open');
     if (pushed && !fromHistory) { pushed = false; history.back(); }
     pushed = false;
-    links[i].focus({ preventScroll: true });
+    openedFrom.focus({ preventScroll: true });
   };
   links.forEach((a, k) => a.addEventListener('click', e => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;   // let people open the original in a new tab
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault(); open(k);
   }));
   dlg.querySelector('.lb__close').addEventListener('click', () => close());
@@ -1281,18 +1266,23 @@ html.lb-open{overflow:hidden}
   dlg.addEventListener('cancel', e => { e.preventDefault(); close(); });
   dlg.addEventListener('click', e => { if (e.target === dlg || e.target.classList.contains('lb__stage')) close(); });
   document.addEventListener('keydown', e => {
-    if (!dlg.open) return;
+    if (!dlg.open || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     if (e.key === 'ArrowRight') { e.preventDefault(); show(i + 1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); show(i - 1); }
   });
   addEventListener('popstate', () => { if (dlg.open) { pushed = false; close(true); } });
-  // swipe left/right on the photo
-  let x0 = null, y0 = 0;
+  // Ignore pinch gestures and cancelled swipes.
+  let start = null;
   const stage = dlg.querySelector('.lb__stage');
-  stage.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  stage.addEventListener('touchstart', e => {
+    start = e.touches.length === 1 ? e.touches[0] : null;
+  }, { passive: true });
+  stage.addEventListener('touchcancel', () => { start = null; }, { passive: true });
   stage.addEventListener('touchend', e => {
-    if (x0 === null) return;
-    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    const from = start, to = e.changedTouches[0];
+    start = null;
+    if (!from || e.touches.length || e.changedTouches.length !== 1 || from.identifier !== to.identifier) return;
+    const dx = to.clientX - from.clientX, dy = to.clientY - from.clientY;
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(i + (dx < 0 ? 1 : -1));
   }, { passive: true });
 })();
