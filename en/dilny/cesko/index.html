@@ -1557,6 +1557,8 @@ function fold(value){
     .replace(/\b(?:laser(?:ove)? (?:engrav(?:e|ing)|gravirov(?:at|ani(?:m)?))|(?:engrav(?:e|ing)|gravirov(?:at|ani(?:m)?)) (?:(?:with|using) (?:a |the )?laser|laserem|pomoci laseru))\b/g,"laser engraving")
     // Explicit 3D modelling supports both English spellings and Czech task verbs.
     .replace(/\b3\s*d\s*(?:model(?:l?ing)|modelovan(?:i|im)|modelovat)\b/g,"3dmodeling")
+    // Reverse-order task wording must not treat "in" or "ve" as equipment.
+    .replace(/\b(?:(?:scan(?:ning|s)?) in|sken(?:ovat|ovani|ovanim)? (?:ve|v)) 3\s*d\b/g,"3d scan")
     .replace(/\b3\s*d\s*(?=print|tisk|scan|sken)/g,"3d ")
     .replace(/\b(?:printers?|printing|tiskar[a-z]*|tisknout|tisk(?:u|em|y|um)?|tiscich)\b/g,"print")
     // CNC machining is a distinct capability; generic CNC can also mean embroidery.
