@@ -782,6 +782,12 @@ function exercisePage(html,path,Params,extraCity=false){
     check(entries[added].card.hidden===!shown,query+": added venue "+(shown?"found":"excluded"));
   }
 }
+test("searching for SLA also finds MSLA printers",()=>{
+  const html=fs.readFileSync(path.join(__dirname,"../..","dilny/cesko/index.html"),"utf8");
+  const source=html.match(/function normalize[\s\S]*?\n}\nfunction fold[\s\S]*?\n}/)[0];
+  const words=new Function(source+"\nreturn value=>fold(normalize(value)).split(' ');")();
+  if(!words("tisk MSLA").includes("sla")||words("SLA").includes("msla"))throw Error("SLA must match MSLA, not the reverse");
+});
 for(const page of ["dilny/index.html","dilny/brno/index.html","en/dilny/index.html","en/dilny/brno/index.html"]){
   test(page+" search, map/list focus, unlocated workshop and badge contrast",()=>{
     const html=fs.readFileSync(path.join(__dirname,"../..",page),"utf8");
