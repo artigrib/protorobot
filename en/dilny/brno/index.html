@@ -559,8 +559,8 @@ function fold(value){
     .replace(/\b(?:ctu|czech technical university(?: in)?|ceske vysoke uceni technicke(?: v)?)\b/g,"cvut")
     .replace(/\b(?:brno university of technology|vysoke uceni technicke(?: v)?)\b/g,"vut")
     // Natural access phrases map to published categories, not free or unrestricted entry.
-    .replace(/\b(?:public access|(?:access )?for (?:the )?public|verejny pristup|(?:pristup )?pro verejnost)\b/g,"public")
-    .replace(/\b(?:student access|(?:access )?for students|(?:pristup )?pro studenty|studentsky pristup)\b/g,"students")
+    .replace(/\b(?:public access|(?:access )?for (?:the )?public|open to (?:the )?public|verejny pristup|(?:pristup )?pro verejnost|(?:pristup|pristupn(?:a|e|y)|otevren(?:a|e|o|y)) verejnosti)\b/g,"public")
+    .replace(/\b(?:student access|(?:access )?for students|(?:pristup )?pro studenty|studentsky pristup|(?:(?:pristup|pristupn(?:a|e|y)|otevren(?:a|e|o|y)) )?studentum|studenti)\b/g,"students")
     .replace(/\b(?:(?:member(?:s|ship)? access|(?:access )?for members|access by (?:membership|application))|(?:pristup )?pro cleny|clensky pristup|pristup na prihlasku)\b/g,"membership")
     // Library workshop and library makerspace describe the same documented venue type.
     .replace(/\b(?:library (?:workshops?|makerspaces?)|(?:workshops?|makerspaces?) in (?:a |the )?library|knihovni (?:diln[ayue]|makerspace)|(?:diln[ayue]|makerspace) v knihovne)\b/g,"libraryworkshop")
@@ -711,9 +711,12 @@ function apply(updateURL=false){
   const counts={};
   for(const entry of entries){
     // Count matches before restricting access, for targeted recovery.
-    // Match technical acronyms and numbered districts as whole words.
-    // ABS must not match Formlabs; VUT must not match ČVUT.
-    const matchesQuery=terms.every(term=>/^(?:vr|ar|ai|pc|ir|cvut|vut|abs|pla|petg|tpu|asa|fdm|sla|msla|sls|cad|cam|fpga|iot|co2|praguedistrict\d+)$/.test(term)
+    // Access terms describe the published category, not text in a name or address.
+    // For example, Studentská street does not imply student access.
+    // Technical acronyms and numbered districts still match whole words.
+    const matchesQuery=terms.every(term=>term==="public"||term==="students"||term==="membership"
+        ?entry.access===(term==="membership"?"members":term)
+        :/^(?:vr|ar|ai|pc|ir|cvut|vut|abs|pla|petg|tpu|asa|fdm|sla|msla|sls|cad|cam|fpga|iot|co2|praguedistrict\d+)$/.test(term)
         ?entry.keywords.split(" ").includes(term):entry.keywords.includes(term));
     const matchesRest=matchesQuery&&(!handsOn?.checked||entry.mode==="workshop")&&
       required.every(tool=>entry.tools.includes(tool));
